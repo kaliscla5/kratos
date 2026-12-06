@@ -20,9 +20,12 @@ Les bougies de chaque zone sont lues en minutes, puis rééchantillonnées à l'
 
 import itertools
 import json
+import multiprocessing
+import os
 import subprocess
 import sys
 from datetime import UTC, datetime
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import pandas as pd
@@ -124,6 +127,43 @@ def _cles_ouvertes(chemins: "_Chemins", ouvertures: list[dict]) -> dict[str, str
     return cles
 
 
+_TRAVAIL: dict = {}  # données partagées avec chaque processus de calcul, posées une fois
+
+
+def _initialiser(par_unite: dict, couts: Couts, barre: dict) -> None:
+    _TRAVAIL.update(par_unite=par_unite, couts=couts, barre=barre)
+
+
+def _juger_un(tache: tuple) -> dict:
+    """Juge un essai (instance neuve) ; un arrêt du calcul est rendu au processus principal."""
+    famille, unite, params = tache
+    try:
+        return juger_essai(_TRAVAIL["par_unite"][unite], famille(unite), params, _TRAVAIL["couts"], _TRAVAIL["barre"])
+    except SystemExit as arret:
+        return {"_arret": str(arret.code)}
+
+
+def _juger_tous(taches: list[tuple], par_unite: dict, couts: Couts, barre: dict, processus: int | None) -> list[dict]:
+    """Juge les essais, dans l'ordre, sur plusieurs processus (un seul si `processus == 1`).
+
+    Chaque essai est indépendant : le résultat est le même qu'en série, seul le temps change.
+    """
+    jugees = {u: {z: par_unite[u][z] for z in ZONES_JUGEES} for u in par_unite}
+    if processus == 1 or len(taches) <= 1:
+        _initialiser(jugees, couts, barre)
+        resultats = [_juger_un(t) for t in taches]
+    else:
+        with ProcessPoolExecutor(
+            max_workers=processus or os.cpu_count(), mp_context=multiprocessing.get_context("spawn"),
+            initializer=_initialiser, initargs=(jugees, couts, barre),
+        ) as pool:
+            resultats = list(pool.map(_juger_un, taches))
+    for r in resultats:
+        if "_arret" in r:
+            raise SystemExit(r["_arret"])
+    return resultats
+
+
 def _lire_liste(chemin: Path) -> list[dict]:
     return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else []
 
@@ -166,17 +206,25 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
     }
     par_unite: dict[str, dict] = {}
     nouveaux: dict[str, tuple] = {}  # identité -> (classe de la stratégie, unité) des essais à juger
+    a_juger = []  # (essai, entrée) sans verdict sur cette version, dans l'ordre des essais
+    for essai, entree in zip(essais, entrees):
+        if entree["identite"] in rendus:
+            continue
+        unite = entree["unite"]
+        if unite not in par_unite:
+            par_unite[unite] = {z: reechantillonner(b, unite, cal) for z, b in minutes.items()}
+        nouveaux[entree["identite"]] = (type(essai["strategie"]), unite)
+        a_juger.append((essai, entree))
+    taches = [(type(essai["strategie"]), entree["unite"], essai["params"]) for essai, entree in a_juger]
+    jugements = dict(zip((entree["identite"] for _, entree in a_juger),
+                         _juger_tous(taches, par_unite, couts, barre, processus)))
+
     verdicts = []
     for essai, entree in zip(essais, entrees):
         if entree["identite"] in rendus:  # un verdict rendu ne change plus
             verdicts.append(rendus[entree["identite"]])
             continue
-        unite = entree["unite"]
-        if unite not in par_unite:
-            par_unite[unite] = {z: reechantillonner(b, unite, cal) for z, b in minutes.items()}
-        famille = type(essai["strategie"])
-        nouveaux[entree["identite"]] = (famille, unite)
-        juge = juger_essai(par_unite[unite], famille(unite), essai["params"], couts, barre)  # instance neuve
+        juge = jugements[entree["identite"]]
         verdicts.append({
             "identite": entree["identite"],
             "strategie_id": entree["strategie_id"],
