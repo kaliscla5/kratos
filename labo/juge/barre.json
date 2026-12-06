@@ -1,18 +1,28 @@
 {
-  "version": 2,
-  "ecrite_le": "2026-12-02",
-  "motif": "1168 jours stockés, du 2023-03-02 au 2026-12-01. Jours entiers : 701 recherche, 234 validation, 233 coffre.",
+  "version": 3,
+  "ecrite_le": "2026-12-06",
+  "motif": "Mêmes zones et seuils que la v2 (1168 jours, du 2023-03-02 au 2026-12-01 ; 701 recherche, 234 validation, 233 coffre). Changements : la perte max de 10 % s'applique aussi au coffre ; les frais d'ouverture (0,04 USD par once) sont prélevés ; le test du hasard rejoue tout le registre de la version ; une retouche de fichier ne rouvre plus le coffre. Plus stricte que la v2, jamais plus souple. Les jours 2026-11-02 à 2026-12-01 ont servi en v1 (aucun essai gardé) et restent dans le coffre.",
   "source_recherche_validation": "tradelocker",
   "source_coffre": "tradelocker",
   "zones": {
-    "recherche": ["2023-03-02", "2025-06-04"],
-    "validation": ["2025-06-04", "2026-03-04"],
-    "coffre": ["2026-03-04", "2026-12-02"]
+    "recherche": [
+      "2023-03-02",
+      "2025-06-04"
+    ],
+    "validation": [
+      "2025-06-04",
+      "2026-03-04"
+    ],
+    "coffre": [
+      "2026-03-04",
+      "2026-12-02"
+    ]
   },
   "compte": 10000,
   "risque": 0.01,
   "perte_max_pct": 10,
   "trades_min": 30,
   "series_controle": 100,
-  "hasard_max": 0.25
+  "hasard_max": 0.25,
+  "perte_max_pct_coffre": 10
 }

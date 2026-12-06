@@ -316,3 +316,56 @@ def test_coffre_deja_ouvert_reprend_le_resultat_enregistre(depot):
     tendance = next(v for v in resultat["verdicts"] if v["strategie_id"] == "tendance-1h")
     assert (tendance["verdict"], tendance["motif"]) == ("retenue", "coffre en perte")
     assert coffre.read_bytes() == avant
+
+
+def test_hasard_rejoue_tout_le_registre_meme_une_strategie_retiree(depot, monkeypatch):
+    import strategies_test_passage as module
+
+    passage.enregistrer_essais(depot)  # Gagne, Perd et Tendance au registre
+    monkeypatch.setattr(passage, "catalogue", lambda: [module.Perd("1h"), module.Tendance("1h")])
+    monkeypatch.setattr(ancres, "CHOIX", (("perd-1h", 1),))
+    vus = []
+    vrai = passage.meilleurs_par_serie
+
+    def espion(essais, *args, **kwargs):
+        vus.extend(e["strategie_id"] for e in essais)
+        return vrai(essais, *args, **kwargs)
+
+    monkeypatch.setattr(passage, "meilleurs_par_serie", espion)
+    passage.executer(depot, verifier_commit=False, processus=1)
+    assert vus.count("gagne-1h") == 2  # retirée du catalogue, toujours dans le test du hasard
+
+
+def test_retouche_du_fichier_ne_rouvre_pas_le_coffre(depot):
+    passage.enregistrer_essais(depot)
+    premier = passage.executer(depot, verifier_commit=False, processus=1)
+    assert any(v["verdict"] == "confirmee" for v in premier["verdicts"])
+    coffre = depot / "labo" / "sorties" / "registre" / "coffre.json"
+    avant = coffre.read_bytes()
+
+    import strategies_test_passage as module
+
+    fichier = module.__file__
+    with open(fichier, "a", encoding="utf-8") as f:
+        f.write("\n# retouche sans effet\n")
+    assert passage.enregistrer_essais(depot) == 4  # nouvelles identités
+    deuxieme = passage.executer(depot, verifier_commit=False, processus=1)
+    nouveaux = [v for v in deuxieme["verdicts"] if v["juge_le"] == deuxieme["horodatage"]]
+    assert nouveaux
+    assert not any(v["verdict"] == "confirmee" for v in nouveaux)
+    bloques = [v for v in nouveaux if v["verdict"] == "retenue"]
+    assert bloques and all("coffre déjà ouvert" in v["motif"] for v in bloques)
+    assert coffre.read_bytes() == avant
+
+
+def test_resultat_de_coffre_repris_est_rejuge_avec_la_nouvelle_barre(depot):
+    passage.enregistrer_essais(depot)
+    passage.executer(depot, verifier_commit=False, processus=1)
+    barre_v2 = {**BARRE, "version": 2, "motif": "Plus stricte au coffre.", "perte_max_pct_coffre": -1}
+    (depot / "labo" / "juge" / "barre.json").write_text(json.dumps(barre_v2), encoding="utf-8")
+    passage.enregistrer_essais(depot)
+    deuxieme = passage.executer(depot, verifier_commit=False, processus=1)
+    assert deuxieme["confirmes"] == 0
+    tendance = next(v for v in deuxieme["verdicts"] if v["strategie_id"] == "tendance-1h")
+    assert tendance["verdict"] == "retenue"
+    assert "au coffre" in tendance["motif"]
