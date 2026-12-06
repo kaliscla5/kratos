@@ -319,6 +319,91 @@ def _agents(passage, racine: Path) -> dict:
     }
 
 
+def _fmt_usd(valeur: float | int | None) -> str:
+    if valeur is None:
+        return "—"
+    texte = f"{float(valeur):.2f}".rstrip("0").rstrip(".")
+    return texte.replace(".", ",")
+
+
+def _trades_papier(journal: dict) -> tuple[list[dict], dict | None]:
+    """Paires entrée/sortie → trades fermés avec P&L USD + position ouverte séparée."""
+    from labo.papier.suivre import _onces, _resultat_usd, enrichir_resultats
+
+    if journal.get("lignes"):
+        enrichir_resultats(journal)
+
+    compte = float(journal.get("compte_usd", 10_000))
+    risque = float(journal.get("risque_par_trade", 0.01))
+    lignes = journal.get("lignes") or []
+    trades: list[dict] = []
+    ouverte = None
+    for ligne in lignes:
+        if ligne.get("evenement") == "entree" and ligne.get("garde_fou") == "ok":
+            ouverte = ligne
+        elif ligne.get("evenement") == "sortie" and ouverte is not None:
+            sens = int(ligne.get("sens") if ligne.get("sens") is not None else ouverte.get("sens") or 0)
+            prix_entree = float(ligne.get("prix_entree", ouverte["prix_ref"]))
+            prix_sortie = float(ligne["prix_ref"])
+            onces = ligne.get("onces", ouverte.get("onces"))
+            if onces is None:
+                onces = _onces(compte, risque, ouverte["prix_ref"], ouverte.get("stop") or prix_entree)
+            resultat = ligne.get("resultat_usd")
+            if resultat is None:
+                resultat = _resultat_usd(sens, prix_entree, prix_sortie, onces)
+            sens_txt = "achat" if sens == 1 else "vente"
+            trades.append({
+                "id": f"{ouverte.get('bougie_t', '?')}→{ligne.get('bougie_t', '?')}",
+                "etat": "ferme",
+                "evenement": "sortie",
+                "sens": sens,
+                "unite": ligne.get("unite") or ouverte.get("unite"),
+                "entree_t": ouverte.get("bougie_t"),
+                "sortie_t": ligne.get("bougie_t"),
+                "prix_entree": prix_entree,
+                "prix_sortie": prix_sortie,
+                "onces": onces,
+                "resultat_usd": resultat,
+                "texte": (
+                    f"Résultat {_fmt_usd(resultat)} USD · {sens_txt} "
+                    f"({_fmt_usd(prix_entree)} → {_fmt_usd(prix_sortie)})"
+                ),
+                "mode": "papier",
+                "live": False,
+            })
+            ouverte = None
+        elif ligne.get("evenement") == "sortie":
+            ouverte = None
+
+    position = journal.get("position")
+    position_ouverte = None
+    if position:
+        sens = int(position.get("sens") or 0)
+        sens_txt = "achat" if sens == 1 else "vente"
+        prix = position.get("prix_entree")
+        stop = position.get("stop")
+        onces = position.get("onces")
+        if onces is None and prix is not None and stop is not None:
+            onces = _onces(compte, risque, prix, stop)
+        position_ouverte = {
+            "etat": "ouverte",
+            "sens": sens,
+            "prix_entree": prix,
+            "stop": stop,
+            "onces": onces,
+            "bougie_entree": position.get("bougie_entree"),
+            "unite": position.get("unite"),
+            "tenues": position.get("tenues"),
+            "texte": (
+                f"Position ouverte · {sens_txt} @ {_fmt_usd(prix)} · stop {_fmt_usd(stop)} "
+                "— pas un résultat fermé"
+            ),
+            "mode": "papier",
+            "live": False,
+        }
+    return trades, position_ouverte
+
+
 def _papier(passage, racine: Path) -> dict:
     """Journal papier + live verrouillé. Ouvert seulement après un oui dans Décisions."""
     confirmees = []
@@ -342,7 +427,8 @@ def _papier(passage, racine: Path) -> dict:
             })
     journal = _journal(racine) or {}
     decision = _suivi_papier(racine) or {}
-    lignes = journal.get("lignes") or []
+    lignes_brutes = journal.get("lignes") or []
+    trades, position_ouverte = _trades_papier(journal) if journal else ([], None)
     if journal.get("etat") == "ouvert":
         etat = "ouvert"
         texte = (
@@ -375,12 +461,15 @@ def _papier(passage, racine: Path) -> dict:
             "decision_id": decision.get("id") or journal.get("decision_id"),
             "reponse": decision.get("reponse"),
         },
-        "journal": lignes,
+        "journal": trades,
+        "position_ouverte": position_ouverte,
         "journal_meta": {
             "etat": journal.get("etat"),
             "ouvert_le": journal.get("ouvert_le"),
             "note": journal.get("note"),
-            "nombre_lignes": len(lignes),
+            "nombre_lignes": len(lignes_brutes),
+            "nombre_trades_fermes": len(trades),
+            "position_ouverte": bool(position_ouverte),
         },
         "live": {
             "etat": "verrouillé",

@@ -1171,16 +1171,36 @@
           var meta = p.journal_meta || {};
           if (meta.etat === "ouvert") {
             corps.appendChild(ligne("Journal", meta.note || "Ouvert.", "ouvert", "ok"));
-            if ((p.journal || []).length) {
-              p.journal.forEach(function (j) {
+            if (p.position_ouverte) {
+              var po = p.position_ouverte;
+              corps.appendChild(ligne(
+                "Position ouverte",
+                po.texte || (
+                  "Position ouverte · " + (po.sens === 1 ? "achat" : "vente") +
+                  " @ " + nombre(po.prix_entree) + " · stop " + nombre(po.stop) +
+                  " — pas un résultat fermé"
+                ),
+                "ouverte",
+                "ok"
+              ));
+            }
+            var fermes = (p.journal || []).filter(function (j) {
+              return j.etat === "ferme" || j.resultat_usd != null || j.evenement === "sortie";
+            });
+            if (fermes.length) {
+              fermes.forEach(function (j) {
+                var tag = j.resultat_usd > 0 ? "ok" : (j.resultat_usd < 0 ? "no" : "");
                 corps.appendChild(ligne(
-                  j.id || j.entree_t || "trade",
+                  j.id || j.sortie_t || j.entree_t || "trade fermé",
                   j.texte || ("Résultat " + nombre(j.resultat_usd) + " USD · " + (j.sens === 1 ? "achat" : "vente")),
-                  "ligne"
+                  j.resultat_usd != null ? (nombre(j.resultat_usd) + " USD") : "fermé",
+                  tag
                 ));
               });
+            } else if (!p.position_ouverte) {
+              corps.appendChild(el("p", "vide", "Ouvert, encore aucun trade fermé. Le robot démo écrira les résultats ici. Aucun ordre réel."));
             } else {
-              corps.appendChild(el("p", "vide", "Ouvert, encore aucune ligne. Le robot démo écrira les trades ici. Aucun ordre réel."));
+              corps.appendChild(el("p", "vide", "Aucun trade fermé pour l’instant — la position ci-dessus est encore ouverte."));
             }
           } else if (meta.etat === "fermé" || p.etat === "fermé") {
             corps.appendChild(el("p", "vide", meta.note || "Fermé."));
