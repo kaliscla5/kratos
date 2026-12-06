@@ -20,6 +20,7 @@ UNITES_FAMILLES = {
     "orc": ("15min",),
     "pullback": ("15min",),
     "pausegain": ("1j",),
+    "pausestop": ("1j",),
 }
 PAS = {"1j": "1D", "1h": "1h", "15min": "15min"}
 
