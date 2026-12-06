@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-06T16:43:10.650724+00:00",
+  "horodatage": "2026-12-06T16:47:47.241079+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -355,6 +355,47 @@
       }
     },
     {
+      "id": "pausestop",
+      "description": "Même idée que pause, en journalier seulement : un cran d'amplitude sous le quasi-miss pour tenir la perte max sans retomber sous les trades min.",
+      "unites": {
+        "1j": {
+          "params": {
+            "amplitude": 1.25,
+            "pause": 3,
+            "tenue": 3
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 79,
+            "resultat_usd": -111.15857878773394,
+            "resultat_pct": -1.1115857878773394,
+            "perte_max_pct": 8.93132833945653,
+            "gagnants_pct": 29.11392405063291
+          },
+          "validation": {
+            "trades": 28,
+            "resultat_usd": 605.4606886725433,
+            "resultat_pct": 6.054606886725432,
+            "perte_max_pct": 3.5442918871770916,
+            "gagnants_pct": 39.285714285714285
+          },
+          "motif": "recherche en perte"
+        }
+      },
+      "grille": {
+        "pause": [
+          3
+        ],
+        "amplitude": [
+          1.25
+        ],
+        "tenue": [
+          3
+        ]
+      }
+    },
+    {
       "id": "pullback",
       "description": "Pullback 15 minutes sur l'EMA21 dans le sens de la tendance 1h (EMA50/200), fenêtres Londres ou New York UTC, stop ATR, objectif 2R, une entrée par jour.",
       "unites": {
@@ -540,5 +581,5 @@
       }
     }
   ],
-  "source_horodatage": "2026-12-06T16:43:08+00:00"
+  "source_horodatage": "2026-12-06T16:47:44+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-06T16:43:10.650724+00:00",
+  "horodatage": "2026-12-06T16:47:47.241079+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -25,6 +25,10 @@
     {
       "id": "pausegain",
       "idee": "Une pause journalière un peu plus large, tenue un peu plus longue, peut garder le gain en limitant la plus mauvaise descente."
+    },
+    {
+      "id": "pausestop",
+      "idee": "Une pause journalière un peu plus serrée peut limiter la plus mauvaise descente tout en gardant assez d'entrées."
     },
     {
       "id": "pullback",
