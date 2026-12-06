@@ -1,18 +1,18 @@
 {
-  "strategie_id": "pause-1j",
-  "famille": "pause",
+  "strategie_id": "pauseproche-1j",
+  "famille": "pauseproche",
   "params": {
     "amplitude": 1.5,
     "pause": 3,
     "tenue": 3
   },
   "delta_grille": {
-    "amplitude": 1.25
+    "amplitude": 1.4
   },
-  "motif": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier amplitude=1.25 (saute le déjà jugé).",
+  "motif": "Cran fin sous le quasi-miss (1.5). 1.25 déjà jugé via pausestop — on ne reclône pas.",
   "motif_source": "perte max 10,6 % > 10 % en recherche",
   "source_horodatage_passage": "2026-12-06T16:47:44+00:00",
-  "horodatage": "2026-12-06T17:03:04.277345+00:00",
+  "horodatage": "2026-12-06T17:10:00+00:00",
   "identite_source": "fb3ae4ddeb151adeb0c873f2362d548b455f1c4e1ad8b32e6fcffedb4f33b4f4",
   "role": "faiseur",
   "ordre": false,

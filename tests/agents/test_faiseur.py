@@ -57,8 +57,8 @@ def test_proposition_unique_depuis_prochaines(tmp_path):
     assert prop["strategie_id"] == "pause-1j"
     assert prop["famille"] == "pause"
     assert prop["params"] == {"amplitude": 1.5, "pause": 3, "tenue": 3}
-    # Cran intermédiaire avant le palier 1.0 (inédit par défaut).
-    assert prop["delta_grille"] == {"amplitude": 1.25}
+    # Cran fin avant le milieu catalogue (1.5 → 1.4 puis 1.25…).
+    assert prop["delta_grille"] == {"amplitude": 1.4}
     assert prop["ordre"] is False and prop["live"] is False
     assert prop["role"] == "faiseur"
     assert "perte max" in prop["motif_source"]
@@ -71,45 +71,38 @@ def test_proposition_unique_depuis_prochaines(tmp_path):
 
 
 def test_saute_amplitude_deja_jugee(tmp_path):
-    """Le run Agents a reproposé 1.0 alors qu'il était mort — ne plus le faire."""
-    racine = _depot(
-        tmp_path,
-        verdicts=[
-            {
-                "strategie_id": "pause-1j",
-                "params": {"amplitude": 1.25, "pause": 3, "tenue": 3},
-                "verdict": "jetee",
-                "motif": "recherche en perte",
-            },
-            {
-                "strategie_id": "pause-1j",
-                "params": {"amplitude": 1.0, "pause": 3, "tenue": 3},
-                "verdict": "jetee",
-                "motif": "moins de 30 trades en recherche",
-            },
-        ],
-    )
+    """Ne repropose pas un mort ; saute aussi les cousins pause* (ex. pausestop)."""
+    base = {"pause": 3, "tenue": 3}
+    juges = [
+        {"strategie_id": "pause-1j", "params": {**base, "amplitude": amp}, "verdict": "jetee"}
+        for amp in (1.4, 1.3, 1.2, 1.1, 1.25, 1.0)
+    ]
+    juges.append({
+        "strategie_id": "pausestop-1j",
+        "params": {**base, "amplitude": 1.25},
+        "verdict": "jetee",
+    })
+    racine = _depot(tmp_path, verdicts=juges)
     prop = proposer(racine, maintenant=MAINTENANT)
-    # 1.25 et 1.0 sautés → cran suivant (ex. pause plus longue / autre levier).
     assert prop["delta_grille"] != {"amplitude": 1.0}
     assert prop["delta_grille"] != {"amplitude": 1.25}
     proposes = {**prop["params"], **prop["delta_grille"]}
-    assert proposes != {"amplitude": 1.0, "pause": 3, "tenue": 3}
-    assert proposes != {"amplitude": 1.25, "pause": 3, "tenue": 3}
+    assert proposes["amplitude"] not in (1.0, 1.25, 1.4)
 
 
-def test_saute_via_registre_verdicts(tmp_path):
+def test_saute_cousin_pausestop_meme_params(tmp_path):
+    """pausestop a déjà jugé amp 1.25 — ne pas le rejouer sous pause-1j."""
     racine = _depot(tmp_path)
     _ecrire(tmp_path / "labo" / "sorties" / "registre" / "verdicts.json", [
         {
-            "strategie_id": "pause-1j",
+            "strategie_id": "pausestop-1j",
             "params": {"amplitude": 1.25, "pause": 3, "tenue": 3},
             "verdict": "jetee",
-            "motif": "x",
+            "motif": "recherche en perte",
         },
     ])
     prop = proposer(racine, maintenant=MAINTENANT)
-    assert prop["delta_grille"] == {"amplitude": 1.0}
+    assert prop["delta_grille"] == {"amplitude": 1.4}
 
 
 def test_refuse_live_et_ordre():
@@ -175,7 +168,7 @@ def test_passe_a_la_prochaine_si_tous_crans_epuises(tmp_path):
     params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
     juges = [
         {"strategie_id": "pause-1j", "params": {**params, "amplitude": amp}, "verdict": "jetee"}
-        for amp in (1.25, 1.0, 0.5)
+        for amp in (1.4, 1.3, 1.2, 1.1, 1.25, 1.0, 0.5)
     ]
     # Candidats restants typiques : pause plus longue / tenue plus haute.
     juges += [
