@@ -1,8 +1,23 @@
-name: Agents (Faiseur)
+name: Agents (Faiseur / Lecteur)
 
-# Génère une proposition.json depuis prochaines. Pas de LLM, pas de merge, pas d'ordre.
+# Faiseur : proposition depuis prochaines. Lecteur : idées depuis une source fournie.
+# Pas de LLM, pas de merge, pas d'ordre.
 on:
   workflow_dispatch:
+    inputs:
+      role:
+        description: Faiseur (prochaines → proposition) ou Lecteur (source → idées)
+        required: true
+        type: choice
+        default: faiseur
+        options:
+          - faiseur
+          - lecteur
+      source:
+        description: Chemin source pour le Lecteur (ex. labo/agents/sources/exemple-lecteur.md)
+        required: false
+        default: labo/agents/sources/exemple-lecteur.md
+        type: string
 
 permissions:
   contents: write
@@ -12,8 +27,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  proposer:
+  agents:
     runs-on: ubuntu-latest
+    env:
+      AGENT_ROLE: ${{ inputs.role }}
+      AGENT_SOURCE: ${{ inputs.source }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,14 +39,23 @@ jobs:
           python-version: "3.12"
       - name: Installer
         run: pip install -r requirements.txt
-      - name: Proposer une hypothèse
+      - name: Lancer le rôle
         run: |
-          python -m labo.agents
+          if [ "$AGENT_ROLE" = "lecteur" ]; then
+            python -m labo.agents.lecteur "$AGENT_SOURCE"
+          else
+            python -m labo.agents
+          fi
           python -m labo.sorties.ecrire
-      - name: Publier la proposition
+      - name: Publier
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          bash .github/scripts/publier.sh "Proposition Faiseur (pas d'ordre, pas de merge)." \
-            "python -m labo.agents && python -m labo.sorties.ecrire" \
-            labo/sorties
+          if [ "$AGENT_ROLE" = "lecteur" ]; then
+            msg="Lecture Lecteur (pas d'ordre, pas de merge)."
+            regen="python -m labo.agents.lecteur \"$AGENT_SOURCE\" && python -m labo.sorties.ecrire"
+          else
+            msg="Proposition Faiseur (pas d'ordre, pas de merge)."
+            regen="python -m labo.agents && python -m labo.sorties.ecrire"
+          fi
+          bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties

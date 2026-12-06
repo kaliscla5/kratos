@@ -1,6 +1,6 @@
 # Agents chercheurs (étape 4)
 
-L'IA propose, le code juge. Premier branchement = **Faiseur** minimal, sans LLM.
+L'IA propose, le code juge. Branchés : **Faiseur** + **Lecteur**. Pas de LLM.
 
 ## Faiseur
 
@@ -13,7 +13,7 @@ Règles dures (en code) :
 - `ordre: false`, `live: false`
 - aucun champ PnL / marché inventé (le juge calcule)
 - saute les `(strategie_id, params)` déjà présents dans `dernier_passage` / `registre/verdicts.json`
-- saute aussi les cousins `pause*` aux **mêmes params** (même logique `Pause` — pas de clone pausestop)
+- saute aussi les cousins `pause*` aux **mêmes params** (même logique `Pause`)
 
 ```bash
 python -m labo.agents
@@ -21,21 +21,31 @@ python -m labo.agents
 python -m labo.agents.faiseur
 ```
 
-Puis rafraîchir la page labo :
+## Lecteur
+
+Lit une **source fournie** (fichier local), écrit `labo/sorties/lecture.json` :
+idées qualitatives **sans aucun chiffre**. Pas de réseau, pas d'invention.
+
+```bash
+python -m labo.agents.lecteur labo/agents/sources/exemple-lecteur.md
+```
+
+## Après coup
 
 ```bash
 python -m labo.sorties.ecrire
 ```
 
-`agents.json` passe à `proposition_prete` si la proposition est valide. **Pas** d'autopilote merge : un humain (ou PR suivant) matérialise la grille dans `labo/strategies/*.py`, puis `juge.yml`.
+`agents.json` : `proposition_prete` ou `lecture_prete`. **Pas** d'autopilote merge.
 
 ## Workflow GitHub
 
-`agents.yml` — **à la main seulement** (`workflow_dispatch`). Groupe concurrency `kratos` (ne chevauche pas juge/collecte). Publie `proposition.json` + sorties via `publier.sh`. **Ne merge pas**, n'ouvre pas de PR stratégie, ne touche ni barre ni interrupteur.
+`agents.yml` — **à la main** (`workflow_dispatch`) : choisir `faiseur` ou `lecteur` (+ chemin source).
+Groupe concurrency `kratos`. Publie seulement `labo/sorties`.
 
-## Hors scope (PR suivants)
+## Hors scope (plus tard)
 
-- LLM / secret API
-- Éclaireur web, Lecteur, Résumeur
+- Éclaireur web, Résumeur
+- secret LLM
 - ouverture auto d'un PR stratégie / merge automatique
 - toucher `INTERRUPTEUR`, barre, coûts
