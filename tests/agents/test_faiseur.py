@@ -1,4 +1,4 @@
-"""Faiseur minimal : une proposition, refuse live/ordre, lit prochaines."""
+"""Faiseur minimal : une proposition, refuse live/ordre, lit prochaines, saute le déjà jugé."""
 
 import json
 from datetime import UTC, datetime
@@ -16,30 +16,35 @@ from labo.agents.faiseur import (
 MAINTENANT = datetime(2026, 12, 6, 16, 0, tzinfo=UTC)
 
 
-def _ecrire(chemin: Path, contenu: dict) -> None:
+def _ecrire(chemin: Path, contenu) -> None:
     chemin.parent.mkdir(parents=True, exist_ok=True)
     chemin.write_text(json.dumps(contenu, ensure_ascii=False), encoding="utf-8")
 
 
-def _depot(tmp_path: Path, *, prochaines: list | None = None) -> Path:
+def _proche(**kwargs):
+    base = {
+        "strategie_id": "pause-1j",
+        "identite": "abc",
+        "params": {"amplitude": 1.5, "pause": 3, "tenue": 3},
+        "motif": "perte max 10,6 % > 10 % en recherche",
+        "rang": "proche",
+        "note": 0.9941,
+        "suggestion": (
+            "Variante de pause : stop plus près ou moins de trades "
+            "pour tenir la perte max en recherche."
+        ),
+    }
+    base.update(kwargs)
+    return base
+
+
+def _depot(tmp_path: Path, *, prochaines: list | None = None, verdicts: list | None = None) -> Path:
     (tmp_path / "labo" / "strategies").mkdir(parents=True)
     (tmp_path / "labo" / "strategies" / "CONTRAT.md").write_text("# contrat\n", encoding="utf-8")
     passage = {
         "horodatage": "2026-12-06T13:39:56+00:00",
-        "prochaines": prochaines if prochaines is not None else [
-            {
-                "strategie_id": "pause-1j",
-                "identite": "abc",
-                "params": {"amplitude": 1.5, "pause": 3, "tenue": 3},
-                "motif": "perte max 10,6 % > 10 % en recherche",
-                "rang": "proche",
-                "note": 0.9941,
-                "suggestion": (
-                    "Variante de pause : stop plus près ou moins de trades "
-                    "pour tenir la perte max en recherche."
-                ),
-            }
-        ],
+        "prochaines": prochaines if prochaines is not None else [_proche()],
+        "verdicts": verdicts or [],
         "labo_utile": {"prochaine_hypothese": "Variante de pause…"},
     }
     _ecrire(tmp_path / "labo" / "sorties" / "dernier_passage.json", passage)
@@ -52,7 +57,8 @@ def test_proposition_unique_depuis_prochaines(tmp_path):
     assert prop["strategie_id"] == "pause-1j"
     assert prop["famille"] == "pause"
     assert prop["params"] == {"amplitude": 1.5, "pause": 3, "tenue": 3}
-    assert prop["delta_grille"] == {"amplitude": 1.0}  # un seul levier
+    # Cran intermédiaire avant le palier 1.0 (inédit par défaut).
+    assert prop["delta_grille"] == {"amplitude": 1.25}
     assert prop["ordre"] is False and prop["live"] is False
     assert prop["role"] == "faiseur"
     assert "perte max" in prop["motif_source"]
@@ -62,6 +68,48 @@ def test_proposition_unique_depuis_prochaines(tmp_path):
         assert interdit not in prop
     ecrit = json.loads((racine / "labo" / "sorties" / "proposition.json").read_text(encoding="utf-8"))
     assert ecrit == prop
+
+
+def test_saute_amplitude_deja_jugee(tmp_path):
+    """Le run Agents a reproposé 1.0 alors qu'il était mort — ne plus le faire."""
+    racine = _depot(
+        tmp_path,
+        verdicts=[
+            {
+                "strategie_id": "pause-1j",
+                "params": {"amplitude": 1.25, "pause": 3, "tenue": 3},
+                "verdict": "jetee",
+                "motif": "recherche en perte",
+            },
+            {
+                "strategie_id": "pause-1j",
+                "params": {"amplitude": 1.0, "pause": 3, "tenue": 3},
+                "verdict": "jetee",
+                "motif": "moins de 30 trades en recherche",
+            },
+        ],
+    )
+    prop = proposer(racine, maintenant=MAINTENANT)
+    # 1.25 et 1.0 sautés → cran suivant (ex. pause plus longue / autre levier).
+    assert prop["delta_grille"] != {"amplitude": 1.0}
+    assert prop["delta_grille"] != {"amplitude": 1.25}
+    proposes = {**prop["params"], **prop["delta_grille"]}
+    assert proposes != {"amplitude": 1.0, "pause": 3, "tenue": 3}
+    assert proposes != {"amplitude": 1.25, "pause": 3, "tenue": 3}
+
+
+def test_saute_via_registre_verdicts(tmp_path):
+    racine = _depot(tmp_path)
+    _ecrire(tmp_path / "labo" / "sorties" / "registre" / "verdicts.json", [
+        {
+            "strategie_id": "pause-1j",
+            "params": {"amplitude": 1.25, "pause": 3, "tenue": 3},
+            "verdict": "jetee",
+            "motif": "x",
+        },
+    ])
+    prop = proposer(racine, maintenant=MAINTENANT)
+    assert prop["delta_grille"] == {"amplitude": 1.0}
 
 
 def test_refuse_live_et_ordre():
@@ -112,7 +160,7 @@ def test_construire_ne_copie_pas_les_notes_marche():
         "motif": "recherche en perte",
         "suggestion": "Variante de tjr : resserrer les entrées",
         "note": 0.8,
-        "resultat_usd": 999,  # présent dans le proche → ignoré
+        "resultat_usd": 999,
     }
     prop = construire_depuis_proche(
         proche, horodatage_passage="t", maintenant=MAINTENANT
@@ -121,3 +169,36 @@ def test_construire_ne_copie_pas_les_notes_marche():
     assert prop["strategie_id"] == "tjr-15min"
     assert prop["famille"] == "tjr"
     assert len(prop["delta_grille"]) <= 1
+
+
+def test_passe_a_la_prochaine_si_tous_crans_epuises(tmp_path):
+    params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
+    juges = [
+        {"strategie_id": "pause-1j", "params": {**params, "amplitude": amp}, "verdict": "jetee"}
+        for amp in (1.25, 1.0, 0.5)
+    ]
+    # Candidats restants typiques : pause plus longue / tenue plus haute.
+    juges += [
+        {"strategie_id": "pause-1j", "params": {**params, "pause": 5}, "verdict": "jetee"},
+        {"strategie_id": "pause-1j", "params": {**params, "pause": 10}, "verdict": "jetee"},
+        {"strategie_id": "pause-1j", "params": {**params, "pause": 20}, "verdict": "jetee"},
+        {"strategie_id": "pause-1j", "params": {**params, "tenue": 8}, "verdict": "jetee"},
+        {"strategie_id": "pause-1j", "params": {**params, "tenue": 13}, "verdict": "jetee"},
+        {"strategie_id": "pause-1j", "params": {**params, "amplitude": 1.5}, "verdict": "jetee"},
+    ]
+    racine = _depot(
+        tmp_path,
+        prochaines=[
+            _proche(),
+            _proche(
+                strategie_id="pause-1h",
+                identite="def",
+                params={"amplitude": 1.5, "pause": 10, "tenue": 8},
+                motif="perte max 22 %",
+            ),
+        ],
+        verdicts=juges,
+    )
+    prop = proposer(racine, maintenant=MAINTENANT)
+    assert prop["strategie_id"] == "pause-1h"
+    assert len(prop["delta_grille"]) == 1

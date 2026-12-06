@@ -12,6 +12,7 @@ Règles dures (en code) :
 - une seule hypothèse (`strategie_id` / `famille` + au plus un levier dans `delta_grille`)
 - `ordre: false`, `live: false`
 - aucun champ PnL / marché inventé (le juge calcule)
+- saute les `(strategie_id, params)` déjà présents dans `dernier_passage` / `registre/verdicts.json`
 
 ```bash
 python -m labo.agents
