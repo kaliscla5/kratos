@@ -4,6 +4,8 @@ from labo.moteur.execution import Trade
 
 
 def mesurer(trades: list[Trade], compte_initial: float) -> dict:
+    if not compte_initial > 0:
+        raise ValueError(f"compte initial non valable : {compte_initial}")
     sommet = compte_initial
     perte_max = 0.0
     resultat = 0.0

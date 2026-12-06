@@ -54,6 +54,7 @@ def _depot_complet(racine):
     _ecrire(racine / "labo" / "juge" / "barre.json", {"version": 1, "zones": {"recherche": ["a", "b"]}})
     _ecrire(racine / "labo" / "moteur" / "couts.json", {
         "spread_par_heure": {}, "glissement": 0.1, "swap_long": -0.5, "swap_court": 0.2, "source": "Kalis",
+        "frais_ouverture_par_once": 0.04,
     })
 
 

@@ -95,7 +95,8 @@ def depot(tmp_path, monkeypatch):
     (racine / "labo" / "juge" / "ancres.json").write_text(
         json.dumps({"ecrites": False, "ancres": []}), encoding="utf-8")
     (racine / "labo" / "moteur" / "couts.json").write_text(
-        json.dumps({"spread_par_heure": {}, "glissement": 0.0, "swap_long": None, "swap_court": None}),
+        json.dumps({"spread_par_heure": {}, "glissement": 0.0, "swap_long": None, "swap_court": None,
+                    "frais_ouverture_par_once": 0.0}),
         encoding="utf-8")
     (racine / "labo" / "sorties" / "sonde.json").write_text(
         json.dumps({"spread_median_par_heure_utc": {str(h): 0.1 for h in range(24)},
