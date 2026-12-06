@@ -12,7 +12,7 @@ const path = require("path");
 
 const RACINE = path.resolve(__dirname, "..", "..");
 const SECTIONS = ["apercu", "lab", "recherche", "cartes", "strategies", "banque", "agents", "papier", "decisions", "couts", "machines"];
-const INTERDITS = ["GC=F", "Yahoo", "demo-xauusd", "live/"];
+const INTERDITS = ["GC=F", "Yahoo", "demo-xauusd", "live/", "Salle", "salle"];
 const LARGEUR = 375;
 
 function portLibre() {

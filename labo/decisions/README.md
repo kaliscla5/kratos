@@ -16,7 +16,7 @@ Une décision par fichier JSON, dans ce dossier.
 - `reponse` : `null` tant que la décision est en attente, puis `oui` ou `non`.
 - `date` : jour de la question, puis de la réponse une fois prise.
 
-## Depuis la salle
+## Depuis la page
 
 Sur la page **Décisions**, chaque ligne en attente a un **Oui** et un **Non**.
 

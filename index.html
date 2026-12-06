@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kratos</title>
+  <title>Kratos (lab Artémis)</title>
   <style>
     :root {
       --bg: #050607;
@@ -40,6 +40,12 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+    }
+    .brand .lab {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
     .brand, .topbar {
       height: 52px;
@@ -244,6 +250,7 @@
       <div class="brand">
         <button class="plus" type="button" id="plus" aria-label="Nouveau, rien à créer ici">+</button>
         <span class="word">Kratos</span>
+        <span class="lab">lab Artémis</span>
       </div>
       <nav class="nav" aria-label="Sections">
         <p class="group">Aperçu</p>
@@ -436,7 +443,7 @@
       setInterval(tickClock, 1000);
 
       // Cours or (spot public) plusieurs fois / min dans le navigateur — sans attendre un commit.
-      // robot.json (Actions) est une archive ; la salle ne lit pas son prix pour l'affichage live.
+      // robot.json (Actions) est une archive ; la page ne lit pas son prix pour l'affichage live.
       var COURS_MS = 2000;
       var coursEtat = { prix: null, iso: null, source: null, ok: false };
       function formaterCours(n) {
@@ -935,7 +942,7 @@
           } else {
             phrases.push("Le juge n’a pas encore rendu de verdict.");
           }
-          phrases.push("Spot public rafraîchi ~2 s sur toute la salle (live page, sans commit). Méthode Jessie. Rien n’est envoyé.");
+          phrases.push("Spot public rafraîchi ~2 s sur toute la page (live page, sans commit). Méthode Jessie. Rien n’est envoyé.");
           corps.appendChild(el("p", "lede", phrases.join(" ")));
           if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
         },
@@ -1029,7 +1036,7 @@
           corps.appendChild(bandeauR);
           if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
           var s = r.sources || {};
-          corps.appendChild(ligne("Spot public", "XAUUSD rafraîchi ~2 s sur la salle (affichage live, sans commit).", "cours", "ok"));
+          corps.appendChild(ligne("Spot public", "XAUUSD rafraîchi ~2 s sur la page (affichage live, sans commit).", "cours", "ok"));
           corps.appendChild(ligne("TradeLocker", "XAUUSD, compte démo : " + ((s.tradelocker || {}).etat || "—") + ".", "prix", "ok"));
           corps.appendChild(ligne("Historique long", "Besoin : " + ((s.historique || {}).etat || "—") + ".", (s.historique || {}).etat || "—"));
           corps.appendChild(ligne("Méthode Jessie", "L’IA propose, le code juge. Première stratégie écrite à la main. Pas de prix inventé, morts notées, live fermé.", "déjà vue", "ok"));
@@ -1327,7 +1334,7 @@
           corps.appendChild(ligne("Spread", Object.keys(sp).sort().map(function (h) { return h + " h : " + nombre(sp[h], 3); }).join(" · ") || "—", (c.spread_par_heure || {}).origine || ""));
           corps.appendChild(ligne("Glissement", "Origine : " + ((c.glissement || {}).origine || "—") + ".", "", ""));
           corps.appendChild(ligne("Frais de nuit", "Achat : " + ((c.swap_long || {}).origine || "—") + ". Vente : " + ((c.swap_court || {}).origine || "—") + ".", "", ""));
-          corps.appendChild(el("p", "lede", "Unité : USD par once, heures en UTC. Jessie : coûts affichés, pas de prix inventé."));
+          corps.appendChild(el("p", "lede", "Unité : USD par once, heures en UTC. Spread = photo unique (fiche 2 déc. 2026) recopiée 24 h — sonde sans bid/ask mesuré ; pas de prix inventé. Voir labo/moteur/README.md."));
         },
         machines: function (corps, d) {
           var m = d["machines.json"];
@@ -1345,7 +1352,7 @@
             corps.appendChild(ligne(noms[k] || k, h ? "Dernier passage réussi : " + quand(h) + (vieux ? ", donnée ancienne." : ".") : "Pas encore passé.", h ? (vieux ? "ancien" : "ok") : "jamais", h && !vieux ? "ok" : "no"));
           });
           corps.appendChild(ligne("Courtier", m.courtier || "—", "lecture", "ok"));
-          corps.appendChild(ligne("Robot démo (salle)", "Battement live dans la page — voir la barre sous le bandeau.", "en marche", "ok"));
+          corps.appendChild(ligne("Robot démo (page)", "Battement live dans la page — voir la barre sous le bandeau.", "en marche", "ok"));
           var rowBeat = el("div", "row");
           rowBeat.appendChild(el("b", null, "Dernier battement"));
           var corpsBeat = el("div");
@@ -1405,7 +1412,7 @@
               window.open(WORKFLOW_DECISIONS, "_blank", "noopener");
               noterDecision(
                 "Workflow ouvert : choisis « Run workflow », id = " + id + ", réponse = " + reponse +
-                  ". Ou colle un jeton (bouton ci-dessous) pour lancer depuis la salle.",
+                  ". Ou colle un jeton (bouton ci-dessous) pour lancer depuis la page.",
                 false
               );
               return;
