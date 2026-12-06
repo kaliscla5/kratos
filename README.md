@@ -1,6 +1,6 @@
-# Kratos
+# Kratos (lab Artémis)
 
-Kratos est le labo de recherche papier sur l'or, instrument XAUUSD, lu sur un compte démo TradeLocker. Il ne passe aucun ordre, même en démo : le robot démo prépare des demandes avec stop, les fait contrôler par le garde-fou, et l'interrupteur d'ordre réel (éteint) les refuse toutes. Le juge teste des stratégies contre une barre écrite d'avance. La page à la racine affiche seulement des fichiers produits par le labo.
+Kratos est le dépôt labo du produit **Artémis** : recherche papier sur l'or, instrument XAUUSD, lu sur un compte démo TradeLocker. Il ne passe aucun ordre, même en démo : le robot démo prépare des demandes avec stop, les fait contrôler par le garde-fou, et l'interrupteur d'ordre réel (éteint) les refuse toutes. Le juge teste des stratégies contre une barre écrite d'avance. La page à la racine affiche seulement des fichiers produits par le labo.
 
 Le dépôt est la seule référence. Ce qui n'y est pas n'existe pas pour le système.
 
@@ -14,6 +14,7 @@ Le dépôt est la seule référence. Ce qui n'y est pas n'existe pas pour le sys
 - `labo/decisions` : décisions écrites par un commit, pas par la page.
 - `labo/papier` : journal papier de la stratégie choisie, rejouée par le moteur du juge sur ses bougies fermées.
 - `labo/robot` : robot démo, garde-fou, interrupteur d'ordre réel éteint.
+- `labo/ops` : règles ops écrites (garde-fou vs juge, tailles, spread).
 - `donnees/xauusd/` : bougies minute, un fichier Parquet par jour et par source. Créé par la collecte.
 - `ancien/` : l'ancien labo GC=F. Il ne tourne plus.
 
