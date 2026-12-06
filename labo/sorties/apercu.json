@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-06T16:37:23.501107+00:00",
+  "horodatage": "2026-12-06T16:43:10.650724+00:00",
   "etape": 1,
   "donnees": {
     "derniere_mise_a_jour": "2026-12-06T13:19:35.219215+00:00",
@@ -22,6 +22,6 @@
     "retenue": 1,
     "confirmee": 1
   },
-  "passage_horodatage": "2026-12-06T13:39:56+00:00",
+  "passage_horodatage": "2026-12-06T16:43:08+00:00",
   "interrupteur": "éteint"
 }
