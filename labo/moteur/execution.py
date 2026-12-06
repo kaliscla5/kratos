@@ -21,7 +21,7 @@
   prix d'entrée, le stop passe au prix d'entrée pour les bougies suivantes.
 
 `simuler_detail` rend en plus la position encore ouverte et l'entrée en attente, sans les fermer :
-le journal papier s'en sert. Avec `debut`, aucune entrée n'est décidée avant cet instant
+le journal papier s'en sert. Avec `debut`, seule une bougie qui clôt après cet instant peut décider une entrée
 (la stratégie voit quand même tout l'historique). Par défaut, le comportement est celui de `simuler`.
 """
 
@@ -126,6 +126,11 @@ def _bascules(debut: pd.Timestamp, fin: pd.Timestamp, heure_ny: str) -> int:
     jours = pd.date_range(debut.tz_convert(FUSEAU_NY).date(), fin.tz_convert(FUSEAU_NY).date(), freq="D")
     instants = [pd.Timestamp(j.year, j.month, j.day, h, m, tz=FUSEAU_NY) for j in jours]
     return sum(debut < b <= fin for b in instants)
+
+
+def _cloture(t: pd.Timestamp, pas: pd.Timedelta | None) -> pd.Timestamp:
+    """Fin de la bougie qui ouvre à t (son ouverture si la durée est inconnue)."""
+    return t + pas if pas is not None else t
 
 
 def _armer_breakeven(pos: _Position, bougie) -> None:
@@ -250,7 +255,7 @@ def simuler_detail(
         decision = strategie.decider(bougies.iloc[: i + 1], params, position.entree.sens if position else 0)
         if isinstance(decision, Entree):
             _verifier_stop(decision, bougie.c)
-            if position is None and (debut is None or bougie.t >= debut):
+            if position is None and (debut is None or _cloture(bougie.t, pas) > debut):
                 en_attente = decision
                 distance = decision.sens * (bougie.c - decision.stop)
         elif decision == SORTIE:

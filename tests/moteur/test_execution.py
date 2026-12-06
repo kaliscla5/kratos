@@ -497,5 +497,7 @@ def test_simuler_detail_n_entre_pas_avant_debut():
 
     b = _bougies([(100, 101, 99, 100), (100, 101, 99, 100), (100, 101, 99, 100), (100, 101, 99, 100)])
     actions = {0: Entree(+1, stop=95), 2: Entree(+1, stop=95)}
-    detail = simuler_detail(b, Script(actions), {}, _couts(), debut=b["t"][1], fermer_en_fin=False)
-    assert detail.position.entree_t == b["t"][3]  # la décision en 0 est ignorée, celle en 2 passe
+    debut = b["t"][1] + pd.Timedelta(minutes=30)  # la bougie 1 clôt après, la bougie 0 avant
+    actions = {0: Entree(+1, stop=95), 1: Entree(+1, stop=95)}
+    detail = simuler_detail(b, Script(actions), {}, _couts(), debut=debut, fermer_en_fin=False)
+    assert detail.position.entree_t == b["t"][2]  # la décision en 0 est ignorée, celle en 1 passe

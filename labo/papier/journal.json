@@ -14,144 +14,178 @@
   "lignes": [
     {
       "evenement": "entree",
-      "unite": "1h",
-      "bougie_t": "2026-12-04T00:00:00+00:00",
-      "sens": -1,
-      "prix_ref": 3741.74,
-      "stop": 3744.37,
+      "unite": "1j",
+      "bougie_t": "2026-12-02T23:00:00+00:00",
+      "entree_t": "2026-12-02T23:00:00+00:00",
       "mode": "papier",
-      "garde_fou": "ok",
-      "ordre_reel": {
-        "statut": "refusé",
-        "motif": "interrupteur éteint : aucun ordre envoyé"
-      },
       "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00",
-      "onces": 2.63
-    },
-    {
-      "evenement": "sortie",
-      "unite": "1h",
-      "bougie_t": "2026-12-04T05:00:00+00:00",
-      "sens": -1,
-      "prix_ref": 3645.76,
-      "stop": 3744.37,
-      "mode": "papier",
-      "garde_fou": "ok",
-      "ordre_reel": {
-        "statut": "refusé",
-        "motif": "interrupteur éteint : aucun ordre envoyé"
-      },
-      "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00",
-      "onces": 2.63,
-      "prix_entree": 3741.74,
-      "resultat_usd": 252.43,
-      "etat": "ferme"
-    },
-    {
-      "evenement": "entree",
-      "unite": "1h",
-      "bougie_t": "2026-12-04T08:00:00+00:00",
-      "sens": -1,
-      "prix_ref": 3641.61,
-      "stop": 3653.48,
-      "mode": "papier",
-      "garde_fou": "ok",
-      "ordre_reel": {
-        "statut": "refusé",
-        "motif": "interrupteur éteint : aucun ordre envoyé"
-      },
-      "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00",
-      "onces": 2.63
-    },
-    {
-      "evenement": "sortie",
-      "unite": "1h",
-      "bougie_t": "2026-12-04T10:00:00+00:00",
-      "sens": -1,
-      "prix_ref": 3646.02,
-      "stop": 3653.48,
-      "mode": "papier",
-      "garde_fou": "ok",
-      "ordre_reel": {
-        "statut": "refusé",
-        "motif": "interrupteur éteint : aucun ordre envoyé"
-      },
-      "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00",
-      "onces": 2.63,
-      "prix_entree": 3641.61,
-      "resultat_usd": -11.6,
-      "etat": "ferme"
-    },
-    {
-      "evenement": "entree",
-      "unite": "1h",
-      "bougie_t": "2026-12-04T11:00:00+00:00",
+      "horodatage": "2026-12-06T12:30:13.653915+00:00",
       "sens": 1,
-      "prix_ref": 3655.74,
-      "stop": 3633.94,
-      "mode": "papier",
-      "garde_fou": "ok",
+      "prix_ref": 3663.16,
+      "prix_entree": 3663.16,
+      "stop": 3570.74,
+      "onces": 1.1181,
+      "compte_avant": 10000.0,
+      "garde_fou": "refusé : risque 103.34 USD > 1 % du compte",
       "ordre_reel": {
         "statut": "refusé",
-        "motif": "interrupteur éteint : aucun ordre envoyé"
+        "motif": "pas de demande : garde-fou"
       },
-      "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00",
-      "onces": 2.63
-    },
-    {
-      "evenement": "sortie",
-      "unite": "1h",
-      "bougie_t": "2026-12-04T12:00:00+00:00",
-      "sens": 1,
-      "prix_ref": 3648.96,
-      "stop": 3633.94,
-      "mode": "papier",
-      "garde_fou": "ok",
-      "ordre_reel": {
-        "statut": "refusé",
-        "motif": "interrupteur éteint : aucun ordre envoyé"
-      },
-      "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00",
-      "onces": 2.63,
-      "prix_entree": 3655.74,
-      "resultat_usd": -17.83,
-      "etat": "ferme"
-    },
-    {
-      "evenement": "entree",
-      "unite": "1h",
-      "bougie_t": "2026-12-04T19:00:00+00:00",
-      "sens": 1,
-      "prix_ref": 3784.53,
-      "stop": 3755.11,
-      "mode": "papier",
-      "garde_fou": "ok",
-      "ordre_reel": {
-        "statut": "refusé",
-        "motif": "interrupteur éteint : aucun ordre envoyé"
-      },
-      "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00",
-      "onces": 2.63
+      "note": "Trade compté comme au juge (taille calculée à la clôture de décision) ; le garde-fou du robot aurait refusé cette demande."
     }
   ],
-  "note": "Journal ouvert. Lignes sur bougies 1h fermées (Pause / params pausegain-1j). Juge historique 1j inchangé. Mode papier. Live verrouillé. Aucun ordre réel.",
-  "derniere_bougie_traitee": "2026-12-04T21:00:00+00:00",
+  "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j fermées : stop lu dans chaque bougie, coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
   "position": {
     "sens": 1,
-    "prix_entree": 3784.53,
-    "stop": 3755.11,
-    "bougie_entree": "2026-12-04T19:00:00+00:00",
-    "unite": "1h",
-    "tenues": 2,
-    "onces": 2.63
+    "prix_entree": 3663.16,
+    "stop": 3570.74,
+    "bougie_entree": "2026-12-02T23:00:00+00:00",
+    "unite": "1j",
+    "onces": 1.1181
   },
-  "unite_papier": "1h",
-  "lot_onces": 2.63
+  "unite_papier": "1j",
+  "archive_1h": {
+    "motif": "Ancien suivi sur bougies 1h, abandonné le 2026-12-06 : le stop n'était pas lu (un trade stoppé s'affichait en gain), l'entrée se faisait au prix de clôture du signal, sans spread ni frais, et l'unité n'était pas celle de la stratégie jugée (1j). Gardé pour mémoire, hors résultat.",
+    "lignes": [
+      {
+        "evenement": "entree",
+        "unite": "1h",
+        "bougie_t": "2026-12-04T00:00:00+00:00",
+        "sens": -1,
+        "prix_ref": 3741.74,
+        "stop": 3744.37,
+        "mode": "papier",
+        "garde_fou": "ok",
+        "ordre_reel": {
+          "statut": "refusé",
+          "motif": "interrupteur éteint : aucun ordre envoyé"
+        },
+        "live": false,
+        "horodatage": "2026-12-05T00:01:01.850523+00:00",
+        "onces": 2.63
+      },
+      {
+        "evenement": "sortie",
+        "unite": "1h",
+        "bougie_t": "2026-12-04T05:00:00+00:00",
+        "sens": -1,
+        "prix_ref": 3645.76,
+        "stop": 3744.37,
+        "mode": "papier",
+        "garde_fou": "ok",
+        "ordre_reel": {
+          "statut": "refusé",
+          "motif": "interrupteur éteint : aucun ordre envoyé"
+        },
+        "live": false,
+        "horodatage": "2026-12-05T00:01:01.850523+00:00",
+        "onces": 2.63,
+        "prix_entree": 3741.74,
+        "resultat_usd": 252.43,
+        "etat": "ferme"
+      },
+      {
+        "evenement": "entree",
+        "unite": "1h",
+        "bougie_t": "2026-12-04T08:00:00+00:00",
+        "sens": -1,
+        "prix_ref": 3641.61,
+        "stop": 3653.48,
+        "mode": "papier",
+        "garde_fou": "ok",
+        "ordre_reel": {
+          "statut": "refusé",
+          "motif": "interrupteur éteint : aucun ordre envoyé"
+        },
+        "live": false,
+        "horodatage": "2026-12-05T00:01:01.850523+00:00",
+        "onces": 2.63
+      },
+      {
+        "evenement": "sortie",
+        "unite": "1h",
+        "bougie_t": "2026-12-04T10:00:00+00:00",
+        "sens": -1,
+        "prix_ref": 3646.02,
+        "stop": 3653.48,
+        "mode": "papier",
+        "garde_fou": "ok",
+        "ordre_reel": {
+          "statut": "refusé",
+          "motif": "interrupteur éteint : aucun ordre envoyé"
+        },
+        "live": false,
+        "horodatage": "2026-12-05T00:01:01.850523+00:00",
+        "onces": 2.63,
+        "prix_entree": 3641.61,
+        "resultat_usd": -11.6,
+        "etat": "ferme"
+      },
+      {
+        "evenement": "entree",
+        "unite": "1h",
+        "bougie_t": "2026-12-04T11:00:00+00:00",
+        "sens": 1,
+        "prix_ref": 3655.74,
+        "stop": 3633.94,
+        "mode": "papier",
+        "garde_fou": "ok",
+        "ordre_reel": {
+          "statut": "refusé",
+          "motif": "interrupteur éteint : aucun ordre envoyé"
+        },
+        "live": false,
+        "horodatage": "2026-12-05T00:01:01.850523+00:00",
+        "onces": 2.63
+      },
+      {
+        "evenement": "sortie",
+        "unite": "1h",
+        "bougie_t": "2026-12-04T12:00:00+00:00",
+        "sens": 1,
+        "prix_ref": 3648.96,
+        "stop": 3633.94,
+        "mode": "papier",
+        "garde_fou": "ok",
+        "ordre_reel": {
+          "statut": "refusé",
+          "motif": "interrupteur éteint : aucun ordre envoyé"
+        },
+        "live": false,
+        "horodatage": "2026-12-05T00:01:01.850523+00:00",
+        "onces": 2.63,
+        "prix_entree": 3655.74,
+        "resultat_usd": -17.83,
+        "etat": "ferme"
+      },
+      {
+        "evenement": "entree",
+        "unite": "1h",
+        "bougie_t": "2026-12-04T19:00:00+00:00",
+        "sens": 1,
+        "prix_ref": 3784.53,
+        "stop": 3755.11,
+        "mode": "papier",
+        "garde_fou": "ok",
+        "ordre_reel": {
+          "statut": "refusé",
+          "motif": "interrupteur éteint : aucun ordre envoyé"
+        },
+        "live": false,
+        "horodatage": "2026-12-05T00:01:01.850523+00:00",
+        "onces": 2.63
+      }
+    ],
+    "position": {
+      "sens": 1,
+      "prix_entree": 3784.53,
+      "stop": 3755.11,
+      "bougie_entree": "2026-12-04T19:00:00+00:00",
+      "unite": "1h",
+      "tenues": 2,
+      "onces": 2.63
+    }
+  },
+  "en_attente": null,
+  "derniere_bougie_traitee": "2026-12-03T23:00:00+00:00"
 }

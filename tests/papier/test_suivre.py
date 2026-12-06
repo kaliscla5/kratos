@@ -2,206 +2,176 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+import pytest
 
-from labo.papier.suivre import LOT_PAPIER_ONCES, UNITE_PAPIER, _resultat_usd, enrichir_resultats, suivre
-from labo.strategies.base import SORTIE, Entree
+from labo.donnees.stockage import COLONNES
+from labo.moteur.couts import Couts
+from labo.papier import suivre as module
+from labo.papier.suivre import UNITE_PAPIER, suivre
+from labo.strategies.base import SORTIE, Entree, Strategie
+
+COUTS = Couts({h: 0.2 for h in range(24)}, 0.05, 0.0, 0.0, frais_ouverture=0.04)
 
 
-def _journal_ouvert(tmp_path: Path) -> Path:
+def _journal(tmp_path: Path, **extra) -> Path:
     chemin = tmp_path / "labo" / "papier" / "journal.json"
     chemin.parent.mkdir(parents=True)
     chemin.write_text(json.dumps({
         "etat": "ouvert",
-        "strategie_id": "pausegain-1j",
-        "params": {"pause": 3, "amplitude": 1.6, "tenue": 5},
+        "strategie_id": "script-1j",
+        "params": {"x": 1},
+        "ouvert_le": "2026-11-01",
         "mode": "papier",
         "live": False,
         "ordre_reel": False,
+        "compte_usd": 10_000,
+        "risque_par_trade": 0.01,
         "lignes": [],
+        **extra,
     }), encoding="utf-8")
     return chemin
 
 
-def _bougies_h(n: int = 30, start: str = "2026-11-01"):
-    t0 = pd.Timestamp(start, tz="UTC")
-    return pd.DataFrame({
-        "t": [t0 + pd.Timedelta(hours=i) for i in range(n)],
-        "o": [100.0] * n,
-        "h": [101.0] * n,
-        "l": [99.0] * n,
-        "c": [100.5] * n,
-        "bid_c": [100.4] * n,
-        "ask_c": [100.6] * n,
-    })
+def _jours(prix, debut="2026-11-02 23:00"):
+    """prix : liste de (o, h, l, c), une bougie par jour."""
+    df = pd.DataFrame(prix, columns=["o", "h", "l", "c"], dtype=float)
+    df.insert(0, "t", pd.date_range(debut, periods=len(prix), freq="1D", tz="UTC"))
+    df["bid_c"] = np.nan
+    df["ask_c"] = np.nan
+    return df[COLONNES]
+
+
+class Script(Strategie):
+    id = "script-1j"
+    description = "test"
+    grille = {}
+    actions: dict = {}
+
+    def __init__(self, unite="1j"):
+        super().__init__(unite)
+
+    def decider(self, bougies, params, en_position):
+        return self.actions.get(len(bougies) - 1)
+
+
+@pytest.fixture
+def brancher(monkeypatch):
+    def faire(bougies, actions):
+        Script.actions = actions
+        monkeypatch.setattr(module, "_bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
+        monkeypatch.setattr(module, "_couts", lambda racine: COUTS)
+        monkeypatch.setattr(module, "catalogue", lambda: [Script()])
+    return faire
+
+
+def _lire(chemin):
+    return json.loads(chemin.read_text(encoding="utf-8"))
 
 
 def test_suivre_ignore_si_journal_ferme(tmp_path):
     chemin = tmp_path / "labo" / "papier" / "journal.json"
     chemin.parent.mkdir(parents=True)
     chemin.write_text(json.dumps({"etat": "fermé", "lignes": []}), encoding="utf-8")
-    out = suivre(racine=tmp_path, journal_chemin=chemin)
-    assert out["etat"] == "ignore"
+    assert suivre(racine=tmp_path, journal_chemin=chemin)["etat"] == "ignore"
 
 
-def test_suivre_migre_depuis_1j_sans_backfill(tmp_path, monkeypatch):
-    chemin = _journal_ouvert(tmp_path)
-    journal = json.loads(chemin.read_text(encoding="utf-8"))
-    journal["derniere_bougie_traitee"] = "2026-12-02T23:00:00+00:00"
-    journal["unite_papier"] = "1j"
-    chemin.write_text(json.dumps(journal), encoding="utf-8")
-    bougies = _bougies_h(10, "2026-12-03")
-    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
+def test_stop_touche_dans_la_bougie_suivante_donne_une_perte(tmp_path, brancher):
+    """Le cas du 4 décembre : vente, stop juste au-dessus, la bougie suivante monte au-delà du stop."""
+    chemin = _journal(tmp_path)
+    bougies = _jours([
+        (3730, 3745, 3728, 3741.74),   # décision : vente, stop 3744,37
+        (3741.74, 3754.12, 3727, 3733),  # le haut franchit le stop
+        (3733, 3734, 3690, 3698),
+        (3698, 3700, 3640, 3645.76),   # l'ancien suivi sortait ici « en gain »
+    ])
+    brancher(bougies, {0: Entree(-1, stop=3744.37), 3: SORTIE})
+    out = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 6, tzinfo=UTC), journal_chemin=chemin)
+    assert out["lignes_ajoutees"] == 2
+    entree, sortie = _lire(chemin)["lignes"]
+    assert entree["evenement"] == "entree" and entree["unite"] == "1j"
+    assert sortie["motif_sortie"] == "stop"
+    assert sortie["resultat_usd"] < 0
+    assert sortie["prix_ref"] >= 3744.37  # sortie au stop (au ask), pas au prix plus bas d'après
+    assert sortie["couts_usd"] > 0
+    assert sortie["ordre_reel"]["statut"] == "refusé"
 
-    out = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 4, tzinfo=UTC), journal_chemin=chemin)
-    assert out["etat"] == "ancre"
-    assert out["lignes_ajoutees"] == 0
-    assert out["unite"] == "1h"
-    journal = json.loads(chemin.read_text(encoding="utf-8"))
-    assert journal["unite_papier"] == "1h"
+
+def test_entree_a_l_ouverture_suivante_avec_couts(tmp_path, brancher):
+    chemin = _journal(tmp_path)
+    bougies = _jours([(100, 101, 99, 100), (102, 103, 101, 102.5), (102.5, 104, 102, 103.5)])
+    brancher(bougies, {0: Entree(+1, stop=95), 1: SORTIE})
+    suivre(racine=tmp_path, maintenant=datetime(2026, 12, 6, tzinfo=UTC), journal_chemin=chemin)
+    entree, sortie = _lire(chemin)["lignes"]
+    assert entree["prix_entree"] == pytest.approx(102 + 0.1 + 0.05)  # ouverture de t+1, ask, glissement
+    assert sortie["prix_ref"] == pytest.approx(102.5 - 0.1 - 0.05)
+    brut = (sortie["prix_ref"] - sortie["prix_entree"]) * sortie["onces"]
+    assert sortie["resultat_usd"] < brut  # frais d'ouverture prélevés
+
+
+def test_rien_avant_l_ouverture_du_journal(tmp_path, brancher):
+    chemin = _journal(tmp_path, ouvert_le="2026-11-04")
+    bougies = _jours([(100, 101, 99, 100)] * 5)  # bougies du 2 au 6 novembre, 23:00
+    brancher(bougies, {0: Entree(+1, stop=95), 3: Entree(+1, stop=95)})
+    suivre(racine=tmp_path, maintenant=datetime(2026, 12, 6, tzinfo=UTC), journal_chemin=chemin)
+    journal = _lire(chemin)
+    assert [ligne["evenement"] for ligne in journal["lignes"]] == ["entree"]
+    assert journal["position"]["bougie_entree"].startswith("2026-11-06")
+
+
+def test_position_ouverte_puis_fermee_sans_reecrire(tmp_path, brancher):
+    chemin = _journal(tmp_path)
+    debut = _jours([(100, 101, 99, 100), (100, 101, 99, 100.5), (100.5, 101, 100, 100.8)])
+    brancher(debut, {0: Entree(+1, stop=95)})
+    suivre(racine=tmp_path, maintenant=datetime(2026, 12, 6, tzinfo=UTC), journal_chemin=chemin)
+    premier = _lire(chemin)
+    assert premier["position"] is not None
+    assert len(premier["lignes"]) == 1
+    entree = premier["lignes"][0]
+
+    suite = _jours([(100, 101, 99, 100), (100, 101, 99, 100.5), (100.5, 101, 100, 100.8), (100.8, 101, 90, 91)])
+    brancher(suite, {0: Entree(+1, stop=95)})
+    out = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 7, tzinfo=UTC), journal_chemin=chemin)
+    assert out["lignes_ajoutees"] == 1
+    second = _lire(chemin)
+    assert second["lignes"][0] == entree  # la ligne déjà écrite ne change pas
+    assert second["lignes"][1]["motif_sortie"] == "stop"
+    assert second["position"] is None
+
+    again = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 7, tzinfo=UTC), journal_chemin=chemin)
+    assert again["lignes_ajoutees"] == 0
+    assert _lire(chemin)["lignes"] == second["lignes"]
+
+
+def test_ancien_suivi_1h_mis_de_cote(tmp_path, brancher):
+    anciennes = [
+        {"evenement": "entree", "unite": "1h", "bougie_t": "2026-12-04T00:00:00+00:00", "sens": -1, "prix_ref": 3741.74},
+        {"evenement": "sortie", "unite": "1h", "bougie_t": "2026-12-04T05:00:00+00:00", "sens": -1, "prix_ref": 3645.76,
+         "resultat_usd": 252.43},
+    ]
+    chemin = _journal(tmp_path, unite_papier="1h", lot_onces=2.63, lignes=anciennes,
+                      position={"sens": 1, "prix_entree": 3784.53, "unite": "1h"})
+    brancher(_jours([(100, 101, 99, 100)] * 3), {})
+    suivre(racine=tmp_path, maintenant=datetime(2026, 12, 6, tzinfo=UTC), journal_chemin=chemin)
+    journal = _lire(chemin)
     assert journal["lignes"] == []
-    assert journal["derniere_bougie_traitee"].startswith("2026-12-03")
+    assert journal["position"] is None
+    assert journal["unite_papier"] == "1j"
+    assert "lot_onces" not in journal
+    assert journal["archive_1h"]["lignes"] == anciennes
+    assert journal["archive_1h"]["position"]["unite"] == "1h"
+    assert "stop" in journal["archive_1h"]["motif"]
 
 
-def test_suivre_ancre_sans_backfill(tmp_path, monkeypatch):
-    chemin = _journal_ouvert(tmp_path)
-    bougies = _bougies_h(5)
-    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
-    out = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 2, tzinfo=UTC), journal_chemin=chemin)
-    assert out["etat"] == "ancre"
-    assert out["lignes_ajoutees"] == 0
-    journal = json.loads(chemin.read_text(encoding="utf-8"))
-    assert journal["lignes"] == []
-    assert journal["unite_papier"] == "1h"
+def test_journal_live_arrete(tmp_path):
+    chemin = _journal(tmp_path, live=True)
+    with pytest.raises(SystemExit, match="live"):
+        suivre(racine=tmp_path, journal_chemin=chemin)
 
 
-def test_suivre_a_jour_explique_quand_pas_de_nouvelle_heure(tmp_path, monkeypatch):
-    chemin = _journal_ouvert(tmp_path)
-    bougies = _bougies_h(5, "2026-12-03")
-    journal = json.loads(chemin.read_text(encoding="utf-8"))
-    journal["unite_papier"] = "1h"
-    journal["derniere_bougie_traitee"] = "2026-12-03T04:00:00+00:00"
-    chemin.write_text(json.dumps(journal), encoding="utf-8")
-    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
-    out = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 4, tzinfo=UTC), journal_chemin=chemin)
-    assert out["etat"] == "a_jour"
-    assert out["lignes_ajoutees"] == 0
-    assert "pas de nouvelle heure fermée" in out["motif"]
+def test_strategie_suivie_est_celle_du_catalogue_dans_son_unite():
+    from labo.strategies.catalogue import catalogue
 
-
-def test_suivre_ecrit_entree_papier_sans_ordre(tmp_path, monkeypatch):
-    chemin = _journal_ouvert(tmp_path)
-    journal = json.loads(chemin.read_text(encoding="utf-8"))
-    journal["derniere_bougie_traitee"] = "2026-11-01T05:00:00+00:00"
-    journal["unite_papier"] = "1h"
-    chemin.write_text(json.dumps(journal), encoding="utf-8")
-
-    bougies = _bougies_h(40)
-
-    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
-    monkeypatch.setattr(
-        "labo.strategies.pause.Pause.decider",
-        lambda self, bougies, params, en_position: Entree(1, 90.0) if en_position == 0 else None,
-    )
-
-    out = suivre(
-        racine=tmp_path,
-        maintenant=datetime(2026, 12, 2, tzinfo=UTC),
-        journal_chemin=chemin,
-    )
-    assert out["lignes_ajoutees"] >= 1
-    journal = json.loads(chemin.read_text(encoding="utf-8"))
-    assert journal["lignes"]
-    premiere = journal["lignes"][0]
-    assert premiere["evenement"] == "entree"
-    assert premiere["unite"] == "1h"
-    assert premiere["onces"] is not None and premiere["onces"] > 0
-    assert premiere["ordre_reel"]["statut"] == "refusé"
-    assert "interrupteur" in premiere["ordre_reel"]["motif"]
-    assert journal["live"] is False
-    assert journal["ordre_reel"] is False
-    assert journal["position"]["onces"] == premiere["onces"]
-
-
-def test_suivre_ecrit_resultat_usd_sur_sortie(tmp_path, monkeypatch):
-    chemin = _journal_ouvert(tmp_path)
-    journal = json.loads(chemin.read_text(encoding="utf-8"))
-    journal["derniere_bougie_traitee"] = "2026-11-01T05:00:00+00:00"
-    journal["unite_papier"] = "1h"
-    chemin.write_text(json.dumps(journal), encoding="utf-8")
-    bougies = _bougies_h(40)
-    etats = {"n": 0}
-
-    def decider(self, bougies, params, en_position):
-        etats["n"] += 1
-        if en_position == 0:
-            return Entree(1, 90.0)
-        if etats["n"] >= 3:
-            return SORTIE
-        return None
-
-    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
-    monkeypatch.setattr("labo.strategies.pause.Pause.decider", decider)
-
-    out = suivre(
-        racine=tmp_path,
-        maintenant=datetime(2026, 12, 2, tzinfo=UTC),
-        journal_chemin=chemin,
-    )
-    assert out["lignes_ajoutees"] >= 2
-    journal = json.loads(chemin.read_text(encoding="utf-8"))
-    sorties = [l for l in journal["lignes"] if l["evenement"] == "sortie"]
-    assert sorties
-    s = sorties[0]
-    assert s["etat"] == "ferme"
-    assert s["resultat_usd"] == _resultat_usd(s["sens"], s["prix_entree"], s["prix_ref"], s["onces"])
-    assert journal["ordre_reel"] is False
-
-
-def test_enrichir_resultats_complete_les_anciennes_lignes():
-    journal = {
-        "compte_usd": 10_000,
-        "risque_par_trade": 0.01,
-        "lignes": [
-            {
-                "evenement": "entree", "garde_fou": "ok", "sens": -1,
-                "prix_ref": 100.0, "stop": 102.0, "bougie_t": "a",
-                "onces": 38.0,  # ancien lot gonflé
-            },
-            {
-                "evenement": "sortie", "sens": -1, "prix_ref": 98.0,
-                "stop": 102.0, "bougie_t": "b", "onces": 38.0, "resultat_usd": 76.0,
-            },
-        ],
-        "position": None,
-    }
-    assert enrichir_resultats(journal) is True
-    entree, sortie = journal["lignes"]
-    assert entree["onces"] == LOT_PAPIER_ONCES
-    assert sortie["onces"] == LOT_PAPIER_ONCES
-    assert sortie["prix_entree"] == 100.0
-    assert sortie["resultat_usd"] == _resultat_usd(-1, 100.0, 98.0, LOT_PAPIER_ONCES)
-    assert sortie["etat"] == "ferme"
-    assert journal["lot_onces"] == LOT_PAPIER_ONCES
-    assert enrichir_resultats(journal) is False
-
-
-def test_pnl_lot_fixe_correspond_aux_trades_reels():
-    """Les 3 trades Dec 4 : ~+253, −12, −18 avec lot 2,63 oz."""
-    journal = {
-        "lot_onces": 2.63,
-        "lignes": [
-            {"evenement": "entree", "garde_fou": "ok", "sens": -1, "prix_ref": 3741.74, "stop": 3744.37},
-            {"evenement": "sortie", "sens": -1, "prix_ref": 3645.76, "stop": 3744.37},
-            {"evenement": "entree", "garde_fou": "ok", "sens": -1, "prix_ref": 3641.61, "stop": 3653.48},
-            {"evenement": "sortie", "sens": -1, "prix_ref": 3646.02, "stop": 3653.48},
-            {"evenement": "entree", "garde_fou": "ok", "sens": 1, "prix_ref": 3655.74, "stop": 3633.94},
-            {"evenement": "sortie", "sens": 1, "prix_ref": 3648.96, "stop": 3633.94},
-        ],
-    }
-    enrichir_resultats(journal)
-    sorties = [l for l in journal["lignes"] if l["evenement"] == "sortie"]
-    assert sorties[0]["resultat_usd"] == 252.43  # ~+253
-    assert sorties[1]["resultat_usd"] == -11.60  # ~−12
-    assert sorties[2]["resultat_usd"] == -17.83  # ~−18
-    assert round(sum(s["resultat_usd"] for s in sorties), 2) == 223.0
+    pausegain = [s for s in catalogue() if s.id == "pausegain-1j"]
+    assert pausegain and pausegain[0].unite == UNITE_PAPIER == "1j"

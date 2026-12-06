@@ -166,53 +166,53 @@ def test_papier_montre_pnl_usd_et_position_ouverte(tmp_path):
         "id": "suivi-papier", "question": "Suivre ?", "statut": "prise", "reponse": "oui",
         "strategie_id": "pausegain-1j", "params": {"pause": 3}, "date": "2026-12-02",
     })
-    _ecrire(tmp_path / "labo" / "papier" / "journal.json", {
+    entree = {
+        "evenement": "entree", "garde_fou": "ok", "sens": -1, "unite": "1j",
+        "prix_ref": 100.0, "prix_entree": 100.0, "stop": 102.0, "onces": 40.0,
+        "bougie_t": "2026-12-03T23:00:00+00:00", "entree_t": "2026-12-03T23:00:00+00:00",
+        "mode": "papier", "live": False,
+    }
+    sortie = {
+        "evenement": "sortie", "sens": -1, "unite": "1j", "prix_ref": 98.0, "prix_entree": 100.0,
+        "stop": 102.0, "onces": 40.0, "couts_usd": 9.6, "resultat_usd": 70.4, "motif_sortie": "strategie",
+        "bougie_t": "2026-12-05T23:00:00+00:00", "entree_t": "2026-12-03T23:00:00+00:00",
+        "etat": "ferme", "mode": "papier", "live": False,
+    }
+    journal = {
         "etat": "ouvert",
         "strategie_id": "pausegain-1j",
         "params": {"pause": 3, "amplitude": 1.6, "tenue": 5},
         "live": False,
         "ordre_reel": False,
-        "compte_usd": 10_000,
-        "risque_par_trade": 0.01,
-        "lignes": [
-            {
-                "evenement": "entree", "garde_fou": "ok", "sens": -1,
-                "prix_ref": 100.0, "stop": 102.0, "bougie_t": "2026-12-04T00:00:00+00:00",
-                "unite": "1h", "mode": "papier", "live": False,
-            },
-            {
-                "evenement": "sortie", "sens": -1, "prix_ref": 98.0, "stop": 102.0,
-                "bougie_t": "2026-12-04T05:00:00+00:00", "unite": "1h", "mode": "papier", "live": False,
-            },
-            {
-                "evenement": "entree", "garde_fou": "ok", "sens": 1,
-                "prix_ref": 110.0, "stop": 108.0, "bougie_t": "2026-12-04T19:00:00+00:00",
-                "unite": "1h", "mode": "papier", "live": False,
-            },
-        ],
-        "position": {
-            "sens": 1, "prix_entree": 110.0, "stop": 108.0,
-            "bougie_entree": "2026-12-04T19:00:00+00:00", "unite": "1h", "tenues": 1,
-        },
+        "unite_papier": "1j",
+        "lignes": [entree, sortie],
+        "position": {"sens": 1, "prix_entree": 110.0, "stop": 108.0, "onces": 30.0,
+                     "bougie_entree": "2026-12-06T23:00:00+00:00", "unite": "1j"},
+        "archive_1h": {"motif": "stop non lu", "lignes": [{"evenement": "entree"}], "position": None},
         "note": "ouvert",
-    })
+    }
+    _ecrire(tmp_path / "labo" / "papier" / "journal.json", journal)
     ecrire_tout(tmp_path, MAINTENANT)
     papier = _lire(tmp_path, "papier")
     assert papier["etat"] == "ouvert"
     assert len(papier["journal"]) == 1
     trade = papier["journal"][0]
     assert trade["etat"] == "ferme"
-    assert trade["onces"] == 2.63
-    assert trade["lot"] == 2.63
-    assert trade["resultat_usd"] == 5.26  # 2 pts × 2,63 oz
+    assert trade["resultat_usd"] == 70.4  # résultat net du moteur, repris tel quel
+    assert trade["net_de_couts"] is True
     assert trade["titre"] == "Gain"
-    assert trade["montant_usd"] == "+5,26 USD"
-    assert "lot" in trade["texte"]
+    assert trade["montant_usd"] == "+70,4 USD"
+    assert "coûts 9,6 USD" in trade["texte"]
     assert papier["position_ouverte"]["etat"] == "ouverte"
-    assert papier["position_ouverte"]["lot"] == 2.63
+    assert papier["position_ouverte"]["onces"] == 30.0
     assert "pas un résultat fermé" in papier["position_ouverte"]["texte"]
-    assert papier["journal_meta"]["nombre_trades_fermes"] == 1
-    assert papier["journal_meta"]["position_ouverte"] is True
+    meta = papier["journal_meta"]
+    assert meta["nombre_trades_fermes"] == 1
+    assert meta["resultat_net_usd"] == 70.4
+    assert meta["position_ouverte"] is True
+    assert meta["archive_1h"]["lignes"] == 1
+    # rien n'est réécrit dans le journal
+    assert json.loads((tmp_path / "labo" / "papier" / "journal.json").read_text(encoding="utf-8")) == journal
 
 
 def test_verdict_jete_sans_score_ne_casse_pas_le_meilleur():

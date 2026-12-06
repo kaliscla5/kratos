@@ -1195,6 +1195,14 @@
                 classeO
               ));
             }
+            if (meta.en_attente) {
+              corps.appendChild(ligne("En attente", (meta.en_attente.sens === 1 ? "achat" : "vente") +
+                " · stop " + nombre(meta.en_attente.stop) + " — " + (meta.en_attente.texte || ""), "signal", ""));
+            }
+            if (meta.archive_1h) {
+              corps.appendChild(el("p", "vide", "Ancien suivi 1h mis de côté (" + meta.archive_1h.lignes +
+                " lignes, hors résultat) : " + (meta.archive_1h.motif || "")));
+            }
             var fermes = (p.journal || []).filter(function (j) {
               return j.etat === "ferme" || j.resultat_usd != null || j.evenement === "sortie";
             });
@@ -1221,6 +1229,12 @@
                   classe
                 ));
               });
+              if (meta.resultat_net_usd != null) {
+                var tot = Number(meta.resultat_net_usd);
+                var sT = tot > 0 ? "+" : (tot < 0 ? "−" : "");
+                corps.appendChild(ligne("Total", "Somme des trades fermés, nette de tous les coûts du juge.",
+                  sT + nombre(Math.abs(tot)) + " USD", tot > 0 ? "ok" : (tot < 0 ? "no" : "")));
+              }
             } else if (!p.position_ouverte) {
               corps.appendChild(el("p", "vide", "Ouvert, encore aucun trade fermé. Le robot démo écrira les résultats ici. Aucun ordre réel."));
             } else {
