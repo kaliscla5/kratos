@@ -258,3 +258,14 @@ def test_decisions_en_attente_et_prises(tmp_path):
     assert [x["id"] for x in d["en_attente"]] == ["a"]
     assert [x["id"] for x in d["prises"]] == ["b"] and d["prises"][0]["reponse"] == "oui"
     assert d["etape"] == 1
+
+
+def test_decision_mal_formee_signalee_sans_arreter(tmp_path):
+    _depot_complet(tmp_path)
+    dossier = tmp_path / "labo" / "decisions"
+    dossier.mkdir(parents=True, exist_ok=True)
+    (dossier / "cassee.json").write_text("{pas du json", encoding="utf-8")
+    (dossier / "sans-statut.json").write_text(json.dumps({"id": "x"}), encoding="utf-8")
+    ecrire_tout(tmp_path, MAINTENANT)
+    decisions = _lire(tmp_path, "decisions")
+    assert {d["fichier"] for d in decisions["mal_formees"]} == {"cassee.json", "sans-statut.json"}

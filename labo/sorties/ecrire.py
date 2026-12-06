@@ -209,10 +209,22 @@ def _machines(sonde, donnees, passage, racine: Path) -> dict:
 
 
 def _decisions(racine: Path) -> dict:
-    toutes = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((racine / "labo" / "decisions").glob("*.json"))]
+    """Décisions en attente et prises ; un fichier mal formé est signalé sans arrêter l'écriture."""
+    toutes, mal_formees = [], []
+    for chemin in sorted((racine / "labo" / "decisions").glob("*.json")):
+        try:
+            d = json.loads(chemin.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as erreur:
+            mal_formees.append({"fichier": chemin.name, "motif": f"JSON illisible : {erreur.msg}"})
+            continue
+        if not isinstance(d, dict) or d.get("statut") not in ("en_attente", "prise"):
+            mal_formees.append({"fichier": chemin.name, "motif": "statut absent ou inconnu"})
+            continue
+        toutes.append(d)
     return {
         "en_attente": [d for d in toutes if d["statut"] == "en_attente"],
         "prises": [d for d in toutes if d["statut"] == "prise"],
+        "mal_formees": mal_formees,
     }
 
 

@@ -1298,7 +1298,7 @@
           barre.appendChild(jeton);
           corps.appendChild(barre);
           corps.appendChild(statut);
-          corps.appendChild(el("p", "lede", "Oui / Non lance le workflow Actions (ou le déclenche avec un jeton Contents+Actions, gardé seulement dans cette session). Live verrouillé. Barre inchangée."));
+          corps.appendChild(el("p", "lede", "Oui / Non lance le workflow Actions (ou le déclenche avec un jeton à grain fin limité à ce dépôt, droit Actions seulement, gardé dans cette session). Live verrouillé. Barre inchangée."));
           filerDecisions();
         },
         couts: function (corps, d) {
@@ -1381,7 +1381,7 @@
           jetonBtn.addEventListener("click", function () {
             var actuel = sessionStorage.getItem("kratos_gh_token") || "";
             var saisi = window.prompt(
-              "Jeton GitHub (session seulement, jamais dans le dépôt). Droits : Actions + Contents. Laisse vide pour effacer.",
+              "Jeton GitHub à grain fin, limité au dépôt kratos, droit « Actions : écriture » seulement, avec une date d'expiration courte. Gardé pour cette session seulement, jamais dans le dépôt. Laisse vide pour effacer.",
               actuel ? "••••••••" : ""
             );
             if (saisi === null) return;
@@ -1453,6 +1453,7 @@
           if (fichiers.length === 1 && !d[fichiers[0]]) direEtat(corps, null, vue.querySelector("h1").textContent);
           else rendus[id](corps, d);
         } catch (e) {
+          console.error("section " + id + " : " + (e && e.message ? e.message : e));
           corps.textContent = "";
           corps.appendChild(ligne("Fichier", "Fichier illisible pour la page.", "erreur", "no"));
         }
