@@ -13,6 +13,7 @@ Règles dures (en code) :
 - `ordre: false`, `live: false`
 - aucun champ PnL / marché inventé (le juge calcule)
 - saute les `(strategie_id, params)` déjà présents dans `dernier_passage` / `registre/verdicts.json`
+- saute aussi les cousins `pause*` aux **mêmes params** (même logique `Pause` — pas de clone pausestop)
 
 ```bash
 python -m labo.agents

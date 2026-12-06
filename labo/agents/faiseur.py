@@ -81,6 +81,24 @@ def _essais_deja_juges(racine: Path, passage: dict | None) -> set[tuple]:
     return vus
 
 
+def _logique_pause(strategie_id: str) -> bool:
+    """pause / pausegain / pausestop / pauseproche : même decider Pause."""
+    return strategie_id.startswith("pause")
+
+
+def _deja_juge(strategie_id: str, params: dict, deja: set[tuple]) -> bool:
+    """True si cet essai (ou un cousin pause* aux mêmes params) a déjà été jugé."""
+    if _cle_essai(strategie_id, params) in deja:
+        return True
+    if not _logique_pause(strategie_id):
+        return False
+    cible = _cle_essai(strategie_id, params)[1]
+    return any(
+        _logique_pause(autre) and autres_params == cible
+        for autre, autres_params in deja
+    )
+
+
 def _cran_inferieur(cle: str, valeur):
     paliers = PALIERS.get(cle)
     if not paliers:
@@ -119,6 +137,12 @@ def _candidats_delta(params: dict | None, suggestion: str) -> list[dict]:
         if cle in PALIERS:
             inf = _cran_inferieur(cle, courant)
             if inf is not None:
+                # Pas fins avant le milieu catalogue (ex. 1.5 → 1.4 puis 1.25 puis 1.0).
+                if cle == "amplitude":
+                    v = round(float(courant) - 0.1, 2)
+                    while v > float(inf) + 1e-9:
+                        _ajouter_delta(candidats, {cle: v})
+                        v = round(v - 0.1, 2)
                 milieu = round((float(courant) + float(inf)) / 2, 4)
                 if milieu not in (float(courant), float(inf)):
                     _ajouter_delta(candidats, {cle: milieu})
@@ -217,7 +241,7 @@ def construire_depuis_proche(
 
     for delta in _candidats_delta(params, suggestion):
         proposes = _appliquer_delta(params, delta)
-        if _cle_essai(sid, proposes) in deja:
+        if _deja_juge(sid, proposes, deja):
             continue
         motif = suggestion
         if delta:
