@@ -319,11 +319,19 @@ def _agents(passage, racine: Path) -> dict:
     }
 
 
-def _fmt_usd(valeur: float | int | None) -> str:
+def _fmt_usd(valeur: float | int | None, *, signe: bool = False) -> str:
     if valeur is None:
         return "—"
-    texte = f"{float(valeur):.2f}".rstrip("0").rstrip(".")
-    return texte.replace(".", ",")
+    n = float(valeur)
+    texte = f"{abs(n):.2f}".rstrip("0").rstrip(".")
+    texte = texte.replace(".", ",")
+    if not signe:
+        return f"-{texte}" if n < 0 else texte
+    if n > 0:
+        return f"+{texte}"
+    if n < 0:
+        return f"−{texte}"
+    return "0"
 
 
 def _trades_papier(journal: dict) -> tuple[list[dict], dict | None]:
@@ -352,8 +360,16 @@ def _trades_papier(journal: dict) -> tuple[list[dict], dict | None]:
             if resultat is None:
                 resultat = _resultat_usd(sens, prix_entree, prix_sortie, onces)
             sens_txt = "achat" if sens == 1 else "vente"
+            if resultat > 0:
+                titre = "Gain"
+            elif resultat < 0:
+                titre = "Perte"
+            else:
+                titre = "Résultat"
+            montant = _fmt_usd(resultat, signe=True)
             trades.append({
                 "id": f"{ouverte.get('bougie_t', '?')}→{ligne.get('bougie_t', '?')}",
+                "titre": titre,
                 "etat": "ferme",
                 "evenement": "sortie",
                 "sens": sens,
@@ -364,8 +380,9 @@ def _trades_papier(journal: dict) -> tuple[list[dict], dict | None]:
                 "prix_sortie": prix_sortie,
                 "onces": onces,
                 "resultat_usd": resultat,
+                "montant_usd": f"{montant} USD",
                 "texte": (
-                    f"Résultat {_fmt_usd(resultat)} USD · {sens_txt} "
+                    f"{titre} {montant} USD · {sens_txt} "
                     f"({_fmt_usd(prix_entree)} → {_fmt_usd(prix_sortie)})"
                 ),
                 "mode": "papier",

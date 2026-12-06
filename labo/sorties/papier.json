@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-06T11:53:44.371320+00:00",
+  "horodatage": "2026-12-06T11:55:57.672661+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 3, amplitude 1,6, tenue 5). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -48,6 +48,7 @@
   "journal": [
     {
       "id": "2026-12-04T00:00:00+00:00→2026-12-04T05:00:00+00:00",
+      "titre": "Gain",
       "etat": "ferme",
       "evenement": "sortie",
       "sens": -1,
@@ -58,12 +59,14 @@
       "prix_sortie": 3645.76,
       "onces": 38.0228,
       "resultat_usd": 3649.43,
-      "texte": "Résultat 3649,43 USD · vente (3741,74 → 3645,76)",
+      "montant_usd": "+3649,43 USD",
+      "texte": "Gain +3649,43 USD · vente (3741,74 → 3645,76)",
       "mode": "papier",
       "live": false
     },
     {
       "id": "2026-12-04T08:00:00+00:00→2026-12-04T10:00:00+00:00",
+      "titre": "Perte",
       "etat": "ferme",
       "evenement": "sortie",
       "sens": -1,
@@ -74,12 +77,14 @@
       "prix_sortie": 3646.02,
       "onces": 8.4246,
       "resultat_usd": -37.15,
-      "texte": "Résultat -37,15 USD · vente (3641,61 → 3646,02)",
+      "montant_usd": "−37,15 USD",
+      "texte": "Perte −37,15 USD · vente (3641,61 → 3646,02)",
       "mode": "papier",
       "live": false
     },
     {
       "id": "2026-12-04T11:00:00+00:00→2026-12-04T12:00:00+00:00",
+      "titre": "Perte",
       "etat": "ferme",
       "evenement": "sortie",
       "sens": 1,
@@ -90,7 +95,8 @@
       "prix_sortie": 3648.96,
       "onces": 4.5872,
       "resultat_usd": -31.1,
-      "texte": "Résultat -31,1 USD · achat (3655,74 → 3648,96)",
+      "montant_usd": "−31,1 USD",
+      "texte": "Perte −31,1 USD · achat (3655,74 → 3648,96)",
       "mode": "papier",
       "live": false
     }
