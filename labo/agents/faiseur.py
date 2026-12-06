@@ -1,6 +1,7 @@
-"""Faiseur minimal : une seule proposition depuis `prochaines[0]`.
+"""Faiseur minimal : une seule proposition depuis `prochaines`.
 
-Lit le contrat + `dernier_passage.json`, écrit `labo/sorties/proposition.json`.
+Lit le contrat + `dernier_passage.json` (+ registre pour sauter le déjà jugé),
+écrit `labo/sorties/proposition.json`.
 Règles dures : une hypothèse, `ordre`/`live` à false, aucun champ PnL inventé.
 Pas de LLM. Pas d'autopilote merge. Le juge reste la seule porte.
 
@@ -18,6 +19,7 @@ from labo.juge.registre import _ecrire_atomique
 RACINE_DEPOT = Path(__file__).resolve().parents[2]
 CONTRAT = Path("labo") / "strategies" / "CONTRAT.md"
 CHEMIN_PROPOSITION = Path("labo") / "sorties" / "proposition.json"
+CHEMIN_VERDICTS = Path("labo") / "sorties" / "registre" / "verdicts.json"
 
 # Champs de marché / résultat : interdits dans une proposition (le juge les calcule).
 CHAMPS_INTERDITS = frozenset({
@@ -47,6 +49,38 @@ def _famille(strategie_id: str) -> str:
     return strategie_id.rsplit("-", 1)[0] if "-" in strategie_id else strategie_id
 
 
+def _norm_val(valeur):
+    if isinstance(valeur, bool):
+        return valeur
+    if isinstance(valeur, (int, float)):
+        return float(valeur)
+    return valeur
+
+
+def _cle_essai(strategie_id: str, params: dict | None) -> tuple:
+    """Identité logique d'un essai (stratégie + params), sans empreinte fichier."""
+    return (
+        strategie_id,
+        tuple(sorted((k, _norm_val(v)) for k, v in (params or {}).items())),
+    )
+
+
+def _essais_deja_juges(racine: Path, passage: dict | None) -> set[tuple]:
+    """Points (strategie_id, params) déjà vus dans le passage ou le registre cumulatif."""
+    vus: set[tuple] = set()
+    for v in (passage or {}).get("verdicts") or []:
+        if not isinstance(v, dict) or not v.get("strategie_id"):
+            continue
+        vus.add(_cle_essai(v["strategie_id"], v.get("params")))
+    registre = _lire(racine / CHEMIN_VERDICTS)
+    if isinstance(registre, list):
+        for v in registre:
+            if not isinstance(v, dict) or not v.get("strategie_id"):
+                continue
+            vus.add(_cle_essai(v["strategie_id"], v.get("params")))
+    return vus
+
+
 def _cran_inferieur(cle: str, valeur):
     paliers = PALIERS.get(cle)
     if not paliers:
@@ -63,40 +97,63 @@ def _cran_superieur(cle: str, valeur):
     return superieurs[0] if superieurs else None
 
 
-def _delta_un_levier(params: dict | None, suggestion: str) -> dict:
-    """Un seul levier, dérivé de la suggestion — jamais un panier, jamais un PnL."""
+def _ajouter_delta(candidats: list[dict], delta: dict) -> None:
+    if delta and delta not in candidats:
+        candidats.append(delta)
+
+
+def _candidats_delta(params: dict | None, suggestion: str) -> list[dict]:
+    """Deltas à un levier, du plus fin au cran catalogue — jamais un panier."""
     params = dict(params or {})
     texte = (suggestion or "").lower()
+    candidats: list[dict] = []
     if not params:
-        return {}
+        return candidats
 
-    # Perte max / stop plus près → resserrer d'abord ; « moins de trades » seul → pause plus longue.
+    def crans_resserrer(cle: str) -> None:
+        if cle not in params:
+            return
+        courant = params[cle]
+        if not isinstance(courant, (int, float)) or isinstance(courant, bool):
+            return
+        if cle in PALIERS:
+            inf = _cran_inferieur(cle, courant)
+            if inf is not None:
+                milieu = round((float(courant) + float(inf)) / 2, 4)
+                if milieu not in (float(courant), float(inf)):
+                    _ajouter_delta(candidats, {cle: milieu})
+                _ajouter_delta(candidats, {cle: inf})
+        elif isinstance(courant, int) and courant > 1:
+            _ajouter_delta(candidats, {cle: courant - 1})
+        elif isinstance(courant, float) and courant > 0:
+            _ajouter_delta(candidats, {cle: round(courant / 2, 4)})
+
     if "perte max" in texte or "stop plus près" in texte:
         for cle in ("amplitude", "tenue", "pause"):
-            if cle not in params:
-                continue
-            nouveau = _cran_inferieur(cle, params[cle])
-            if nouveau is not None:
-                return {cle: nouveau}
+            crans_resserrer(cle)
 
     if "moins de trades" in texte and "pause" in params:
         suivant = _cran_superieur("pause", params["pause"])
         if suivant is not None:
-            return {"pause": suivant}
+            _ajouter_delta(candidats, {"pause": suivant})
 
+    # Compléter avec d'autres leviers numériques (toujours un seul à la fois).
     for cle, val in params.items():
         if isinstance(val, bool) or not isinstance(val, (int, float)):
             continue
+        crans_resserrer(cle)
         if cle in PALIERS:
-            nouveau = _cran_inferieur(cle, val)
-            if nouveau is not None:
-                return {cle: nouveau}
-        if isinstance(val, int) and val > 1:
-            return {cle: val - 1}
-        if isinstance(val, float) and val > 0:
-            return {cle: round(val / 2, 4)}
-    # Aucun cran numérique : le motif suffit ; delta vide = « reprendre params, un levier à choisir ».
-    return {}
+            suivant = _cran_superieur(cle, val)
+            if suivant is not None:
+                _ajouter_delta(candidats, {cle: suivant})
+
+    return candidats
+
+
+def _appliquer_delta(params: dict, delta: dict) -> dict:
+    out = dict(params)
+    out.update(delta)
+    return out
 
 
 def valider_proposition(donnees: dict) -> dict:
@@ -141,28 +198,49 @@ def valider_proposition(donnees: dict) -> dict:
     return propre
 
 
-def construire_depuis_proche(proche: dict, *, horodatage_passage: str | None, maintenant: datetime) -> dict:
-    """Traduit `prochaines[0]` en une proposition unique."""
+def construire_depuis_proche(
+    proche: dict,
+    *,
+    horodatage_passage: str | None,
+    maintenant: datetime,
+    deja_juges: set[tuple] | None = None,
+) -> dict:
+    """Traduit un élément de `prochaines` en une proposition inédite (un levier)."""
     if not isinstance(proche, dict):
         raise PropositionRefusee("proche invalide")
     sid = proche.get("strategie_id")
     if not sid:
-        raise PropositionRefusee("prochaines[0] sans strategie_id")
+        raise PropositionRefusee("proche sans strategie_id")
+    params = dict(proche.get("params") or {})
     suggestion = proche.get("suggestion") or proche.get("motif") or ""
-    brut = {
-        "strategie_id": sid,
-        "famille": _famille(sid),
-        "params": dict(proche.get("params") or {}),
-        "delta_grille": _delta_un_levier(proche.get("params"), suggestion),
-        "motif": suggestion,
-        "motif_source": proche.get("motif") or "",
-        "source_horodatage_passage": horodatage_passage,
-        "horodatage": maintenant.astimezone(UTC).isoformat(),
-        "identite_source": proche.get("identite"),
-        "ordre": False,
-        "live": False,
-    }
-    return valider_proposition(brut)
+    deja = deja_juges or set()
+
+    for delta in _candidats_delta(params, suggestion):
+        proposes = _appliquer_delta(params, delta)
+        if _cle_essai(sid, proposes) in deja:
+            continue
+        motif = suggestion
+        if delta:
+            cle, val = next(iter(delta.items()))
+            motif = f"{suggestion} — levier {cle}={val} (saute le déjà jugé)."
+        brut = {
+            "strategie_id": sid,
+            "famille": _famille(sid),
+            "params": params,
+            "delta_grille": delta,
+            "motif": motif,
+            "motif_source": proche.get("motif") or "",
+            "source_horodatage_passage": horodatage_passage,
+            "horodatage": maintenant.astimezone(UTC).isoformat(),
+            "identite_source": proche.get("identite"),
+            "ordre": False,
+            "live": False,
+        }
+        return valider_proposition(brut)
+
+    raise PropositionRefusee(
+        f"aucun levier inédit pour {sid} {params} — tous les crans candidats déjà jugés"
+    )
 
 
 def proposer(
@@ -171,7 +249,7 @@ def proposer(
     maintenant: datetime | None = None,
     ecrire: bool = True,
 ) -> dict:
-    """Lit contrat + dernier_passage / prochaines, écrit une proposition.json."""
+    """Lit contrat + dernier_passage / prochaines (+ registre), écrit une proposition.json."""
     racine = Path(racine_depot) if racine_depot else RACINE_DEPOT
     contrat = racine / CONTRAT
     if not contrat.is_file():
@@ -191,11 +269,25 @@ def proposer(
             )
         raise PropositionRefusee("prochaines vide : rien à proposer")
 
-    proposition = construire_depuis_proche(
-        prochaines[0],
-        horodatage_passage=passage.get("horodatage"),
-        maintenant=maintenant or datetime.now(UTC),
-    )
+    deja = _essais_deja_juges(racine, passage)
+    maintenant = maintenant or datetime.now(UTC)
+    erreurs: list[str] = []
+    for proche in prochaines:
+        try:
+            proposition = construire_depuis_proche(
+                proche,
+                horodatage_passage=passage.get("horodatage"),
+                maintenant=maintenant,
+                deja_juges=deja,
+            )
+            break
+        except PropositionRefusee as err:
+            erreurs.append(str(err))
+    else:
+        raise PropositionRefusee(
+            "aucune hypothèse inédite dans prochaines — " + " ; ".join(erreurs[:3])
+        )
+
     if ecrire:
         chemin = racine / CHEMIN_PROPOSITION
         _ecrire_atomique(chemin, json.dumps(proposition, ensure_ascii=False, indent=2) + "\n")
