@@ -209,10 +209,22 @@ def _machines(sonde, donnees, passage, racine: Path) -> dict:
 
 
 def _decisions(racine: Path) -> dict:
-    toutes = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((racine / "labo" / "decisions").glob("*.json"))]
+    """Décisions en attente et prises ; un fichier mal formé est signalé sans arrêter l'écriture."""
+    toutes, mal_formees = [], []
+    for chemin in sorted((racine / "labo" / "decisions").glob("*.json")):
+        try:
+            d = json.loads(chemin.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as erreur:
+            mal_formees.append({"fichier": chemin.name, "motif": f"JSON illisible : {erreur.msg}"})
+            continue
+        if not isinstance(d, dict) or d.get("statut") not in ("en_attente", "prise"):
+            mal_formees.append({"fichier": chemin.name, "motif": "statut absent ou inconnu"})
+            continue
+        toutes.append(d)
     return {
         "en_attente": [d for d in toutes if d["statut"] == "en_attente"],
         "prises": [d for d in toutes if d["statut"] == "prise"],
+        "mal_formees": mal_formees,
     }
 
 
@@ -346,62 +358,64 @@ def _prix_mark_labo(racine: Path) -> float | None:
     return None
 
 
+def _brut_usd(sens: int, prix_entree: float, prix_sortie: float, onces: float) -> float:
+    """Écart de prix × onces, sans aucun coût (pour un latent seulement)."""
+    return round(float(sens) * (float(prix_sortie) - float(prix_entree)) * float(onces), 2)
+
+
 def _trades_papier(journal: dict, racine: Path | None = None) -> tuple[list[dict], dict | None]:
-    """Paires entrée/sortie → trades fermés avec P&L USD + position ouverte séparée."""
-    from labo.papier.suivre import _lot_onces, _resultat_usd, enrichir_resultats
+    """Paires entrée/sortie du journal → trades fermés (résultat net du moteur) + position ouverte.
 
-    if journal.get("lignes") is not None:
-        enrichir_resultats(journal)
-
-    lot = _lot_onces(journal)
+    Les lignes sont lues telles quelles : rien n'est recalculé ni réécrit ici.
+    """
     lignes = journal.get("lignes") or []
+    entrees = {(ligne.get("entree_t") or ligne.get("bougie_t")): ligne
+               for ligne in lignes if ligne.get("evenement") == "entree"}
     trades: list[dict] = []
-    ouverte = None
     for ligne in lignes:
-        if ligne.get("evenement") == "entree" and ligne.get("garde_fou") == "ok":
-            ouverte = ligne
-        elif ligne.get("evenement") == "sortie" and ouverte is not None:
-            sens = int(ligne.get("sens") if ligne.get("sens") is not None else ouverte.get("sens") or 0)
-            prix_entree = float(ligne.get("prix_entree", ouverte["prix_ref"]))
-            prix_sortie = float(ligne["prix_ref"])
-            onces = float(ligne.get("onces") if ligne.get("onces") is not None else lot)
-            resultat = ligne.get("resultat_usd")
-            if resultat is None:
-                resultat = _resultat_usd(sens, prix_entree, prix_sortie, onces)
-            sens_txt = "achat" if sens == 1 else "vente"
-            if resultat > 0:
-                titre = "Gain"
-            elif resultat < 0:
-                titre = "Perte"
-            else:
-                titre = "Résultat"
-            montant = _fmt_usd(resultat, signe=True)
-            trades.append({
-                "id": f"{ouverte.get('bougie_t', '?')}→{ligne.get('bougie_t', '?')}",
-                "titre": titre,
-                "etat": "ferme",
-                "evenement": "sortie",
-                "sens": sens,
-                "unite": ligne.get("unite") or ouverte.get("unite"),
-                "entree_t": ouverte.get("bougie_t"),
-                "sortie_t": ligne.get("bougie_t"),
-                "prix_entree": prix_entree,
-                "prix_sortie": prix_sortie,
-                "onces": onces,
-                "lot": onces,
-                "resultat_usd": resultat,
-                "montant_usd": f"{montant} USD",
-                "texte": (
-                    f"{titre} {montant} USD · {sens_txt} "
-                    f"({_fmt_usd(prix_entree)} → {_fmt_usd(prix_sortie)}) · "
-                    f"lot {_fmt_usd(onces)} onces"
-                ),
-                "mode": "papier",
-                "live": False,
-            })
-            ouverte = None
-        elif ligne.get("evenement") == "sortie":
-            ouverte = None
+        if ligne.get("evenement") != "sortie":
+            continue
+        ouverte = entrees.get(ligne.get("entree_t")) or {}
+        sens = int(ligne.get("sens") if ligne.get("sens") is not None else ouverte.get("sens") or 0)
+        prix_entree = float(ligne.get("prix_entree", ouverte.get("prix_ref")))
+        prix_sortie = float(ligne["prix_ref"])
+        onces = float(ligne.get("onces") if ligne.get("onces") is not None else ouverte.get("onces") or 0)
+        resultat = ligne.get("resultat_usd")
+        net = resultat is not None
+        if resultat is None:
+            resultat = _brut_usd(sens, prix_entree, prix_sortie, onces)
+        sens_txt = "achat" if sens == 1 else "vente"
+        titre = "Gain" if resultat > 0 else "Perte" if resultat < 0 else "Résultat"
+        montant = _fmt_usd(resultat, signe=True)
+        couts = ligne.get("couts_usd")
+        detail_couts = f" · coûts {_fmt_usd(couts)} USD" if couts is not None else ""
+        motif = {"stop": " · stop touché", "objectif": " · objectif"}.get(ligne.get("motif_sortie"), "")
+        trades.append({
+            "id": f"{ligne.get('entree_t', '?')}→{ligne.get('bougie_t', '?')}",
+            "titre": titre,
+            "etat": "ferme",
+            "evenement": "sortie",
+            "sens": sens,
+            "unite": ligne.get("unite") or ouverte.get("unite"),
+            "entree_t": ligne.get("entree_t"),
+            "sortie_t": ligne.get("bougie_t"),
+            "prix_entree": prix_entree,
+            "prix_sortie": prix_sortie,
+            "onces": onces,
+            "lot": onces,
+            "resultat_usd": resultat,
+            "net_de_couts": net,
+            "couts_usd": couts,
+            "motif_sortie": ligne.get("motif_sortie"),
+            "montant_usd": f"{montant} USD",
+            "texte": (
+                f"{titre} {montant} USD{' net' if net else ' brut'} · {sens_txt} "
+                f"({_fmt_usd(prix_entree)} → {_fmt_usd(prix_sortie)}) · "
+                f"{_fmt_usd(onces)} onces{detail_couts}{motif}"
+            ),
+            "mode": "papier",
+            "live": False,
+        })
 
     position = journal.get("position")
     position_ouverte = None
@@ -410,23 +424,23 @@ def _trades_papier(journal: dict, racine: Path | None = None) -> tuple[list[dict
         sens_txt = "achat" if sens == 1 else "vente"
         prix = position.get("prix_entree")
         stop = position.get("stop")
-        onces = float(position["onces"]) if position.get("onces") is not None else lot
+        onces = float(position.get("onces") or 0)
         prix_mark = _prix_mark_labo(racine) if racine is not None else None
         latent = None
-        if prix is not None and prix_mark is not None:
-            latent = _resultat_usd(sens, float(prix), float(prix_mark), onces)
+        if prix is not None and prix_mark is not None and onces:
+            latent = _brut_usd(sens, float(prix), float(prix_mark), onces)
         if latent is None:
             montant_txt = None
             texte = (
-                f"Ouverte · {sens_txt} @ {_fmt_usd(prix)} · lot {_fmt_usd(onces)} onces · "
+                f"Ouverte · {sens_txt} @ {_fmt_usd(prix)} · {_fmt_usd(onces)} onces · "
                 f"stop {_fmt_usd(stop)} — pas un résultat fermé"
             )
         else:
             montant = _fmt_usd(latent, signe=True)
             montant_txt = f"{montant} USD"
             texte = (
-                f"Latent {montant} USD · {sens_txt} @ {_fmt_usd(prix)} → mark {_fmt_usd(prix_mark)} · "
-                f"lot {_fmt_usd(onces)} onces — pas un résultat fermé"
+                f"Latent {montant} USD brut · {sens_txt} @ {_fmt_usd(prix)} → mark {_fmt_usd(prix_mark)} · "
+                f"{_fmt_usd(onces)} onces · stop {_fmt_usd(stop)} — pas un résultat fermé, avant coûts de sortie"
             )
         position_ouverte = {
             "etat": "ouverte",
@@ -438,7 +452,6 @@ def _trades_papier(journal: dict, racine: Path | None = None) -> tuple[list[dict
             "lot": onces,
             "bougie_entree": position.get("bougie_entree"),
             "unite": position.get("unite"),
-            "tenues": position.get("tenues"),
             "prix_mark": prix_mark,
             "resultat_latent_usd": latent,
             "montant_usd": montant_txt,
@@ -514,7 +527,14 @@ def _papier(passage, racine: Path) -> dict:
             "note": journal.get("note"),
             "nombre_lignes": len(lignes_brutes),
             "nombre_trades_fermes": len(trades),
+            "resultat_net_usd": round(sum(t["resultat_usd"] for t in trades if t["net_de_couts"]), 2),
             "position_ouverte": bool(position_ouverte),
+            "en_attente": journal.get("en_attente"),
+            "unite": journal.get("unite_papier"),
+            "archive_1h": (
+                {"lignes": len(journal["archive_1h"].get("lignes") or []), "motif": journal["archive_1h"].get("motif")}
+                if journal.get("archive_1h") else None
+            ),
         },
         "live": {
             "etat": "verrouillé",

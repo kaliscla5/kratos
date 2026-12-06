@@ -35,35 +35,25 @@ jobs:
       - name: Installer
         run: pip install -r requirements.txt
       - name: Tourner en continu (aucun ordre réel)
-        env:
-          # Lecture seule TradeLocker démo — mêmes secrets que donnees.yml (pas dans le dépôt).
-          TL_EMAIL: ${{ secrets.TL_EMAIL }}
-          TL_MOT_DE_PASSE: ${{ secrets.TL_MOT_DE_PASSE }}
-          TL_SERVEUR: ${{ secrets.TL_SERVEUR }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Le robot ne collecte plus : donnees.yml est le seul à écrire les bougies.
+          # Le papier lit le journalier, qui ne bouge qu'une fois par jour.
+          regenerer="python -m labo.robot.tourner && python -m labo.sorties.ecrire"
           fin=$((SECONDS + 50 * 60))
-          tour=0
+          dernier=-3600
           while [ "$SECONDS" -lt "$fin" ]; do
-            tour=$((tour + 1))
-            # Rafraîchir les minutes fermées ~toutes les 5 min pour que le papier 1h avance.
-            if [ $((tour % 5)) -eq 1 ]; then
-              python -m labo.donnees.collecter || echo "collecte minutes indisponible — on continue"
-            fi
-            python -m labo.robot.tourner
-            python -m labo.sorties.ecrire
-            git add labo/robot/config.json labo/sorties labo/papier
-            if [ -d donnees ]; then
-              git add -A -- donnees
-            fi
-            if git diff --staged --quiet; then
-              echo "rien de neuf"
-            else
-              git commit -m "Battement robot démo (aucun ordre réel)."
-              git pull --rebase --autostash
-              git push
+            # Repartir de la branche distante : les fichiers locaux sont tous produits, rien ne se perd.
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            git reset -q --hard FETCH_HEAD
+            bash -c "$regenerer"
+            # Un commit si le journal papier ou la config change, sinon un battement par heure au plus.
+            if ! git diff --quiet -- labo/papier labo/robot || [ $((SECONDS - dernier)) -ge 3600 ]; then
+              bash .github/scripts/publier.sh "Battement robot démo (aucun ordre réel)." "$regenerer" \
+                labo/robot/config.json labo/papier labo/sorties
+              dernier=$SECONDS
             fi
             reste=$((fin - SECONDS))
             if [ "$reste" -le 0 ]; then

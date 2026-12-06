@@ -402,7 +402,8 @@ def test_spread_vide_refuse():
 
 
 def _fichier_couts(tmp_path, **valeurs):
-    contenu = {"spread_par_heure": {}, "glissement": None, "swap_long": None, "swap_court": None, "source": "test"}
+    contenu = {"spread_par_heure": {}, "glissement": None, "swap_long": None, "swap_court": None,
+               "frais_ouverture_par_once": 0.0, "source": "test"}
     contenu.update(valeurs)
     chemin = tmp_path / "couts.json"
     chemin.write_text(json.dumps(contenu), encoding="utf-8")
@@ -426,7 +427,7 @@ def test_depuis_sonde_lit_le_fichier_si_la_sonde_n_a_pas_de_spread(tmp_path):
     assert c.glissement == 0.05
 
 
-@pytest.mark.parametrize("manquant", ["spread_par_heure", "swap_long", "swap_court"])
+@pytest.mark.parametrize("manquant", ["spread_par_heure", "swap_long", "swap_court", "frais_ouverture_par_once"])
 def test_depuis_sonde_refuse_un_cout_inconnu(tmp_path, manquant):
     valeurs = {"spread_par_heure": {"5": 0.3}, "swap_long": -0.2, "swap_court": 0.1}
     valeurs[manquant] = {} if manquant == "spread_par_heure" else None
@@ -444,3 +445,59 @@ def test_fichier_couts_versionne_vient_de_la_fiche():
     assert contenu["glissement"] == 0.055
     assert contenu["swap_long"] == -0.6369 and contenu["swap_court"] == 0.2561
     assert "fiche" in contenu["source"].lower()
+
+
+def test_frais_d_ouverture_preleves_une_fois_par_trade():
+    b = _bougies([(100, 101, 99, 100), (102, 103, 101.5, 102.5), (102.5, 103, 102, 102.8)])
+    sans = simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts())[0]
+    avec_couts = Couts({h: SPREAD for h in range(24)}, GLISSEMENT, 0.0, 0.0, frais_ouverture=0.5)
+    avec = simuler(b, Script({0: Entree(+1, stop=95)}), {}, avec_couts)[0]
+    # taille un peu plus petite (frais dans le dénominateur), et frais retirés du résultat
+    assert avec.onces < sans.onces
+    brut = (avec.prix_sortie - avec.prix_entree) * avec.onces
+    assert avec.resultat_usd == pytest.approx(brut - 0.5 * avec.onces)
+    assert avec.couts_usd == pytest.approx(avec.onces * (0.2 + 0.2 + 2 * GLISSEMENT + 0.5))
+
+
+def test_objectif_du_mauvais_cote_refuse():
+    b = _bougies([(100, 101, 99, 100), (100, 100.5, 99.5, 100)])
+    with pytest.raises(StrategieSansStop, match="objectif"):
+        simuler(b, Script({0: Entree(+1, stop=95, objectif=99)}), {}, _couts())
+
+
+def test_trade_garde_stop_et_motif_de_sortie():
+    b = _bougies([(100, 101, 99, 100), (100, 100.5, 99.5, 100), (100, 100.5, 90, 92)])
+    tr = simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts())[0]
+    assert tr.stop == 95
+    assert tr.sortie == "stop"
+
+
+def test_simuler_detail_laisse_la_position_ouverte():
+    from labo.moteur.execution import simuler_detail
+
+    b = _bougies([(100, 101, 99, 100), (102, 103, 101.5, 102.5), (102.5, 103, 102, 102.8)])
+    detail = simuler_detail(b, Script({0: Entree(+1, stop=95)}), {}, _couts(), fermer_en_fin=False)
+    assert detail.trades == []
+    assert detail.position.entree_t == b["t"][1]
+    assert detail.position.stop == 95
+    assert detail.position.prix_entree == pytest.approx(102 + 0.2 + 0.1)
+
+
+def test_simuler_detail_rend_l_entree_en_attente():
+    from labo.moteur.execution import simuler_detail
+
+    b = _bougies([(100, 101, 99, 100), (100, 101, 99, 100)])
+    detail = simuler_detail(b, Script({1: Entree(-1, stop=105)}), {}, _couts(), fermer_en_fin=False)
+    assert detail.position is None
+    assert detail.en_attente == Entree(-1, stop=105)
+
+
+def test_simuler_detail_n_entre_pas_avant_debut():
+    from labo.moteur.execution import simuler_detail
+
+    b = _bougies([(100, 101, 99, 100), (100, 101, 99, 100), (100, 101, 99, 100), (100, 101, 99, 100)])
+    actions = {0: Entree(+1, stop=95), 2: Entree(+1, stop=95)}
+    debut = b["t"][1] + pd.Timedelta(minutes=30)  # la bougie 1 clôt après, la bougie 0 avant
+    actions = {0: Entree(+1, stop=95), 1: Entree(+1, stop=95)}
+    detail = simuler_detail(b, Script(actions), {}, _couts(), debut=debut, fermer_en_fin=False)
+    assert detail.position.entree_t == b["t"][2]  # la décision en 0 est ignorée, celle en 1 passe

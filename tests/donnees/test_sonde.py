@@ -63,3 +63,19 @@ def test_sonde_sans_aucune_bougie():
     assert rapport["plus_ancienne"] == {"1m": None, "5m": None, "1H": None, "1D": None}
     assert rapport["verdict_historique_long"] == "necessaire"
     assert len(rapport["heures_sans_bougie"]["heures"]) == 7 * 24
+
+
+class _RefuseLeTresAncien(FauxClient):
+    """Répond par une erreur, et non par zéro bougie, avant la première bougie."""
+
+    def get_price_history(self, instrument_id, resolution="15m", lookback_period="", start_timestamp=0, end_timestamp=0):
+        if end_timestamp <= self.premiere_ms:
+            raise ValueError("historique indisponible")
+        return super().get_price_history(instrument_id, resolution, lookback_period, start_timestamp, end_timestamp)
+
+
+def test_sonde_tolere_une_erreur_sur_une_date_ancienne():
+    rapport = sonder(SourceTradeLocker(_RefuseLeTresAncien(premiere_bougie="2023-03-15 08:00", max_lignes=5000)),
+                     MAINTENANT)
+    assert rapport["plus_ancienne"]["1m"] == "2023-03-15T08:00:00+00:00"
+    assert rapport["refus_dates_anciennes"]

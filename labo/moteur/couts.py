@@ -1,4 +1,4 @@
-"""Coûts d'exécution : spread par heure UTC, glissement, frais de nuit.
+"""Coûts d'exécution : spread par heure UTC, glissement, frais de nuit, frais d'ouverture.
 
 Aucun coût n'est inventé : une valeur absente arrête le calcul.
 """
@@ -20,6 +20,7 @@ class Couts:
     swap_long: float  # USD par once et par nuit (négatif = coût)
     swap_court: float
     heure_bascule_ny: str = "17:00"
+    frais_ouverture: float = 0.0  # USD par once, prélevé une fois par trade (commission d'ouverture)
 
     def demi_spread(self, t: pd.Timestamp) -> float:
         """Demi-spread de l'heure UTC de t ; heure absente : le spread le plus large connu."""
@@ -57,7 +58,15 @@ class Couts:
             glissement = statistics.median(spread_par_heure.values()) / 2
         glissement = float(glissement)
         _rejeter_si_negatif_ou_infini("glissement", glissement)
-        return cls(spread_par_heure, glissement, **valeurs)
+
+        frais = sonde.get("frais_ouverture_par_once")
+        if frais is None:
+            frais = fichier.get("frais_ouverture_par_once")
+        if frais is None:
+            raise ValueError("coût inconnu : frais_ouverture_par_once")
+        frais = float(frais)
+        _rejeter_si_negatif_ou_infini("frais_ouverture_par_once", frais)
+        return cls(spread_par_heure, glissement, **valeurs, frais_ouverture=frais)
 
 
 def _rejeter_si_negatif_ou_infini(nom: str, valeur: float) -> None:

@@ -7,7 +7,8 @@ from labo.juge import barre
 
 def test_barre_initiale_copiee_de_la_spec():
     contenu = json.loads(barre.CHEMIN_BARRE.read_text(encoding="utf-8"))
-    assert contenu["version"] == 2
+    assert contenu["version"] == 3
+    assert contenu["perte_max_pct_coffre"] == 10
     assert contenu["compte"] == 10_000
     assert contenu["risque"] == 0.01
     assert contenu["perte_max_pct"] == 10

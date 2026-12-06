@@ -54,6 +54,7 @@ async function principal() {
     // L'API GitHub n'est pas joignable depuis le test : la page doit se replier sur le chemin relatif.
     await page.route("https://api.github.com/**", (route) => route.abort());
     page.on("pageerror", (e) => echecs.push("erreur JavaScript : " + e.message));
+    page.on("console", (m) => { if (m.type() === "error" && m.text().startsWith("section ")) echecs.push("erreur de rendu : " + m.text()); });
     await page.goto(base + "index.html#lab", { waitUntil: "networkidle" });
 
     for (const id of SECTIONS) {

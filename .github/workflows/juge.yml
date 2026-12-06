@@ -33,40 +33,20 @@ jobs:
       - name: Enregistrer les essais avant calcul
         run: |
           python -m labo.juge.passage enregistrer
-          git add labo/sorties/registre labo/juge/barres
-          if git diff --staged --quiet; then
-            echo "registre inchangé"
-          else
-            git commit -m "Enregistrer les essais avant calcul."
-            git pull --rebase --autostash
-            git push
-          fi
+          bash .github/scripts/publier.sh "Enregistrer les essais avant calcul." "" \
+            labo/sorties/registre labo/juge/barres
       - name: Juger
         run: |
           python -m labo.juge.passage juger
+          # D'abord ce que seul le juge écrit (aucun conflit possible), puis les sorties de la page.
+          bash .github/scripts/publier.sh "Rendre le verdict du juge." "" \
+            labo/sorties/registre labo/sorties/dernier_passage.json labo/juge/ancres.json
           python -m labo.sorties.ecrire
-          git add labo/sorties labo/juge/ancres.json
-          if git diff --staged --quiet; then
-            echo "rien de neuf"
-          else
-            git commit -m "Rendre le verdict du juge."
-            git pull --rebase --autostash
-            git push
-          fi
+          bash .github/scripts/publier.sh "Rafraîchir les sorties après le verdict." \
+            "python -m labo.sorties.ecrire" labo/sorties
       - name: Garder la trace des coffres ouverts
         if: always()
         run: |
-          coffre=labo/sorties/registre/coffre.json
-          if [ -f "$coffre" ]; then
-            git add -- "$coffre"
-            if ! git diff --cached --quiet -- "$coffre"; then
-              git commit -m "Garder la trace des coffres ouverts." -- "$coffre"
-            fi
-          fi
-          # Pousse aussi un commit resté local si le push d'une étape précédente a échoué.
-          if [ -n "$(git rev-list "origin/${GITHUB_REF_NAME}..HEAD")" ]; then
-            git pull --rebase --autostash
-            git push
-          else
-            echo "aucun coffre ouvert à garder"
-          fi
+          # Pousse aussi un commit resté local si une étape précédente a échoué.
+          bash .github/scripts/publier.sh "Garder la trace des coffres ouverts." "" \
+            labo/sorties/registre/coffre.json

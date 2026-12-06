@@ -13,6 +13,10 @@ concurrency:
 jobs:
   sonde:
     runs-on: ubuntu-latest
+    env:
+      TL_EMAIL: ${{ secrets.TL_EMAIL }}
+      TL_MOT_DE_PASSE: ${{ secrets.TL_MOT_DE_PASSE }}
+      TL_SERVEUR: ${{ secrets.TL_SERVEUR }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,10 +25,6 @@ jobs:
       - name: Installer
         run: pip install -r requirements.txt
       - name: Sonder le compte démo
-        env:
-          TL_EMAIL: ${{ secrets.TL_EMAIL }}
-          TL_MOT_DE_PASSE: ${{ secrets.TL_MOT_DE_PASSE }}
-          TL_SERVEUR: ${{ secrets.TL_SERVEUR }}
         run: |
           python -m labo.donnees.sonde
           python -m labo.sorties.ecrire
@@ -32,11 +32,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add labo/sorties
-          if git diff --staged --quiet; then
-            echo "rien de neuf"
-          else
-            git commit -m "Mesurer le compte démo TradeLocker."
-            git pull --rebase --autostash
-            git push
-          fi
+          bash .github/scripts/publier.sh "Mesurer le compte démo TradeLocker." \
+            "python -m labo.donnees.sonde && python -m labo.sorties.ecrire" \
+            labo/sorties

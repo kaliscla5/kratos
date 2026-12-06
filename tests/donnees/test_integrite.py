@@ -135,3 +135,19 @@ def test_jour_vide_signale_en_entier():
     assert len(rapport["trous"]) == 1
     assert rapport["trous"][0]["minutes"] == len(ouvertes) == 1380
     assert rapport["trous"][0]["debut"] == "2025-01-14T00:00:00+00:00"
+
+
+def test_index_non_unique_ne_melange_pas_les_lignes():
+    from datetime import datetime, timezone
+
+    import pandas as pd
+
+    from labo.donnees.calendrier import charger_calendrier
+    from labo.donnees.integrite import controler
+
+    t = pd.date_range("2025-01-07 10:00", periods=3, freq="1min", tz="UTC")
+    bougies = pd.DataFrame({"t": t, "o": [1.0, 2.0, 3.0], "h": [1.5, 2.5, 3.5], "l": [0.5, 1.5, 2.5],
+                            "c": [1.2, 2.2, 3.2], "bid_c": [float("nan")] * 3, "ask_c": [float("nan")] * 3},
+                           index=[0, 0, 1])
+    retenues, _ = controler(bougies, datetime(2025, 1, 7, 11, 0, tzinfo=timezone.utc), charger_calendrier())
+    assert list(retenues["o"]) == [1.0, 2.0, 3.0]

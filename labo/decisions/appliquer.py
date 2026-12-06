@@ -38,13 +38,14 @@ def ouvrir_journal(decision: dict, existant: dict | None = None) -> dict:
         "mode": "papier",
         "live": False,
         "ordre_reel": False,
-        "lot_onces": float(deja.get("lot_onces") or 2.63),
         "compte_usd": float(deja.get("compte_usd") or 10_000),
         "risque_par_trade": float(deja.get("risque_par_trade") or 0.01),
         "lignes": deja.get("lignes") or [],
+        **({"archive_1h": deja["archive_1h"]} if deja.get("archive_1h") else {}),
+        **({"unite_papier": deja["unite_papier"]} if deja.get("unite_papier") else {}),
         "note": (
-            "Journal ouvert après le oui de Kalis. Lot papier fixe 2,63 onces. "
-            "Aucune ligne encore sauf celles déjà notées. Aucun ordre réel."
+            "Journal ouvert après le oui de Kalis. La stratégie est rejouée par le moteur du juge, "
+            "taille au risque du compte. Aucun ordre réel."
         ),
     }
 

@@ -67,3 +67,18 @@ def test_coffre_refuse_trop_peu_de_trades_ou_strategie_qui_plante(tmp_path):
     assert plante["passe"] is False
     assert plante["motif"].startswith("la stratégie a planté")
     assert [e["identite"] for e in json.loads(chemin.read_text(encoding="utf-8"))] == ["peu", "plante"]
+
+
+def test_coffre_note_la_cle_et_applique_la_perte_max(tmp_path):
+    chemin = tmp_path / "coffre.json"
+    barre = {**BARRE, "perte_max_pct_coffre": 10}
+    resultat = coffre.ouvrir("abc", _bougies(), Monte("1h"), {}, COUTS, barre, chemin=chemin, source="tradelocker")
+    assert resultat["passe"] is True
+    enregistre = json.loads(chemin.read_text(encoding="utf-8"))[0]
+    assert (enregistre["strategie_id"], enregistre["params"], enregistre["source"]) == ("monte", {}, "tradelocker")
+
+    pire = {**resultat, "mesures": {**resultat["mesures"], "perte_max_pct": 12.5}}
+    rejuge = coffre.rejuger(pire, barre)
+    assert rejuge["passe"] is False
+    assert rejuge["motif"] == "perte max 12,5 % > 10 % au coffre"
+    assert coffre.rejuger({"passe": False, "mesures": None, "motif": "plantée"}, barre)["motif"] == "plantée"

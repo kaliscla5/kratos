@@ -9,5 +9,5 @@
   "swap_long": -0.6369,
   "swap_court": 0.2561,
   "frais_ouverture_par_once": 0.04,
-  "source": "Fiche TradeLocker XAUUSD, 2 déc. 2026, 13:29 Paris. Offre 3637,56, demande 3637,67, écart 11 = 0,11 USD par once. Une seule lecture, recopiée sur chaque heure. Lot de 100 onces : swap achat -63,69 USD et swap vente 25,61 USD, ramenés à l'once. Glissement = demi-écart, règle déjà écrite. Frais d'ouverture 4 USD par lot = 0,04 par once : noté, pas encore prélevé par le moteur."
+  "source": "Fiche TradeLocker XAUUSD, 2 déc. 2026, 13:29 Paris. Offre 3637,56, demande 3637,67, écart 11 = 0,11 USD par once. Une seule lecture, recopiée sur chaque heure. Lot de 100 onces : swap achat -63,69 USD et swap vente 25,61 USD, ramenés à l'once. Glissement = demi-écart, règle déjà écrite. Frais d'ouverture 4 USD par lot = 0,04 par once, prélevés par le moteur une fois par trade."
 }

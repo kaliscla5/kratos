@@ -7,11 +7,12 @@ mesure la part de hasard des gardés, ouvre le coffre de ceux qui la passent et 
 
 Un verdict rendu ne change plus (spec § 5.5) : il est gardé dans `labo/sorties/registre/verdicts.json`
 (une entrée par identité et version de barre, on ne fait qu'ajouter) et repris tel quel aux passages
-suivants de la même version ; seuls les essais sans verdict sur cette version sont jugés, mais le test
-du hasard rejoue les essais **actifs du passage** (catalogue courant) sur les **mêmes unités** que
-les gardés — pas les vieilles copies orphelines du registre ni les autres timeframes (juge rapide).
-Le coffre, lui, ne s'ouvre qu'une fois par identité : une ouverture déjà enregistrée dans
-`coffre.json` est reprise telle quelle.
+suivants de la même version ; seuls les essais sans verdict sur cette version sont jugés. Le test
+du hasard rejoue **tout le registre de la version** (copies comprises, même une stratégie retirée du
+catalogue) sur les unités des gardés : retirer une stratégie ne rend pas le test plus facile.
+Le coffre ne s'ouvre qu'une fois par identité, et une seule fois par (stratégie, paramètres, source) :
+une retouche du fichier ne le rouvre pas. Une ouverture déjà enregistrée est reprise avec ses mesures
+et rejugée avec la barre en vigueur.
 
 Les bougies de chaque zone sont lues en minutes, puis rééchantillonnées à l'unité de chaque essai
 (le test du hasard construit ses séries de contrôle sur ces mêmes minutes).
@@ -106,6 +107,23 @@ def _bougies_zone(chemins: _Chemins, barre: dict, zone: str) -> pd.DataFrame:
     return bougies
 
 
+def _cles_ouvertes(chemins: "_Chemins", ouvertures: list[dict]) -> dict[str, str]:
+    """Clé (stratégie, paramètres, source) -> identité, pour chaque coffre déjà ouvert.
+
+    Les ouvertures d'avant la barre v3 n'ont que l'identité : on la retrouve dans les registres.
+    """
+    connues = {}
+    for fichier in sorted(chemins.registre.glob("v*.json")):
+        for e in json.loads(fichier.read_text(encoding="utf-8")):
+            connues.setdefault(e["identite"], e)
+    cles = {}
+    for o in ouvertures:
+        info = o if "strategie_id" in o else connues.get(o["identite"])
+        if info is not None:
+            cles.setdefault(coffre.cle(info["strategie_id"], info["params"], info["source"]), o["identite"])
+    return cles
+
+
 def _lire_liste(chemin: Path) -> list[dict]:
     return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else []
 
@@ -176,15 +194,16 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
 
     gardes = [v for v in verdicts if v["identite"] in nouveaux and v["verdict"] == "gardee"]
     if gardes:
-        # Hasard rapide : catalogue courant seulement, mêmes unités que les gardés
-        # (évite de rejouer sweep/pullback 15m quand le gardé est du 1j).
+        # Tout le registre de la version (orphelins compris), sur les unités des gardés.
         unites_hasard = {nouveaux[v["identite"]][1] for v in gardes}
-        essais_hasard = [e for e in entrees if e["unite"] in unites_hasard]
+        essais_hasard = [e for e in tout_le_registre if e["unite"] in unites_hasard]
         meilleurs = meilleurs_par_serie(
             essais_hasard, {z: minutes[z] for z in ZONES_JUGEES}, couts, barre,
             racine=chemins.registre, cal=cal, processus=processus,
         )
-        ouverts = {o["identite"]: o["resultat"] for o in coffre.ouvertures(chemins.coffre)}
+        ouvertures = coffre.ouvertures(chemins.coffre)
+        ouverts = {o["identite"]: o["resultat"] for o in ouvertures}
+        cles_ouvertes = _cles_ouvertes(chemins, ouvertures)
         for v in sorted(gardes, key=lambda v: v["score"], reverse=True):
             a, b = sum(m >= v["score"] for m in meilleurs), len(meilleurs)
             v["part_de_hasard"] = f"{a}/{b}"
@@ -195,12 +214,19 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
             # Le coffre ne s'ouvre qu'une fois par identité, toutes versions confondues :
             # une ouverture déjà enregistrée donne son résultat, sans rouvrir.
             resultat = ouverts.get(v["identite"])
+            source = barre["source_recherche_validation"]
+            deja = cles_ouvertes.get(coffre.cle(v["strategie_id"], v["params"], source))
+            if resultat is None and deja is not None and deja != v["identite"]:
+                v["motif"] = "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)"
+                continue
             if resultat is None:
                 famille, unite = nouveaux[v["identite"]]
                 resultat = coffre.ouvrir(
                     v["identite"], par_unite[unite]["coffre"], famille(unite), v["params"], couts, barre,
-                    chemin=chemins.coffre,
+                    chemin=chemins.coffre, source=source,
                 )
+            else:
+                resultat = coffre.rejuger(resultat, barre)
             v["coffre"] = resultat
             v["motif"] = resultat["motif"]
             if resultat["passe"]:

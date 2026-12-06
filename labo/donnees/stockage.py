@@ -1,7 +1,7 @@
 """Stockage des bougies minute XAUUSD : un parquet par jour UTC.
 
-Les jours **clos** ne sont pas réécrits. Le jour UTC **encore ouvert** peut être
-rafraîchi (`remplacer=True`) pour le suivi papier intraday.
+Les jours **clos** ne sont pas réécrits, sauf un dernier jour incomplet que la collecte
+complète (`remplacer=True`). Le fichier est écrit à côté, synchronisé sur disque, puis renommé.
 """
 
 import os
@@ -27,7 +27,7 @@ def ecrire_jour(
     """Écrit les bougies du jour.
 
     Par défaut ne touche pas un fichier déjà là (jours clos immuables).
-    `remplacer=True` : réservé au jour UTC encore ouvert (collecte intraday papier).
+    `remplacer=True` : réservé au dernier jour stocké resté incomplet, que la collecte complète.
     """
     if list(bougies.columns) != COLONNES:
         raise ValueError(f"colonnes attendues {COLONNES}, reçues {list(bougies.columns)}")
@@ -43,6 +43,8 @@ def ecrire_jour(
     temporaire = fichier.with_suffix(".parquet.tmp")
     try:
         donnees.to_parquet(temporaire, index=False)
+        with open(temporaire, "rb") as f:
+            os.fsync(f.fileno())
         os.replace(temporaire, fichier)
     except BaseException:
         temporaire.unlink(missing_ok=True)

@@ -47,7 +47,7 @@ def controler(
     maint = pd.Timestamp(maintenant)
     maint = maint.tz_localize("UTC") if maint.tzinfo is None else maint.tz_convert("UTC")
 
-    donnees = bougies.copy()
+    donnees = bougies.reset_index(drop=True)  # un index non unique ferait choisir de mauvaises lignes
     donnees["t"] = pd.to_datetime(donnees["t"], utc=True)
     rapport = {"ecartees": [], "trous": [], "ouverte_exclue": False}
 

@@ -120,14 +120,17 @@ def tourner(maintenant: datetime | None = None) -> dict:
 
     papier = suivre_papier(racine=RACINE, maintenant=now)
 
+    # La config ne change que si l'état change : le battement va dans robot.json, pas ici.
+    avant = dict(config)
+    config.pop("dernier_battement", None)
     config["etat"] = "en_marche"
     config["demarre_le"] = config.get("demarre_le") or datetime.now(UTC).date().isoformat()
-    config["dernier_battement"] = now.astimezone(UTC).isoformat()
     config["note"] = (
         "Robot démo en marche en continu. Interrupteur réel éteint. Live verrouillé. "
         "Stop avec l'ordre. Aucune clé. Aucun envoi."
     )
-    _ecrire_atomique(CONFIG, json.dumps(config, ensure_ascii=False, indent=2) + "\n")
+    if config != avant:
+        _ecrire_atomique(CONFIG, json.dumps(config, ensure_ascii=False, indent=2) + "\n")
 
     rapport = {
         "etat": "en_marche",

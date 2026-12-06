@@ -1,7 +1,14 @@
 """Coffre : la zone la plus récente, ouverte une seule fois par identité d'essai (spec § 5.5).
 
 Les ouvertures sont enregistrées dans `labo/sorties/registre/coffre.json` (liste de
-`{"identite", "ouvert_le", "resultat"}`), écrites avant que le résultat ne soit rendu.
+`{"identite", "ouvert_le", "resultat"}`, plus `strategie_id`, `params`, `source` depuis la barre v3),
+écrites avant que le résultat ne soit rendu.
+
+Une retouche du fichier d'une stratégie change son identité. Pour qu'elle ne rouvre pas le coffre,
+le passage compare aussi la clé (stratégie, paramètres, source) : voir `cle`.
+
+Un résultat déjà enregistré est repris tel quel (mêmes mesures), puis rejugé avec la barre en vigueur
+(`rejuger`) : une barre plus stricte s'applique sans rouvrir le coffre.
 """
 
 import json
@@ -25,20 +32,44 @@ def ouvertures(chemin: Path = CHEMIN_COFFRE) -> list[dict]:
     return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else []
 
 
+def cle(strategie_id: str, params: dict, source: str) -> str:
+    """Stratégie, paramètres et source, sans l'empreinte du fichier."""
+    return json.dumps({"strategie_id": strategie_id, "params": params, "source": source}, sort_keys=True)
+
+
+def _seuil(x: float) -> str:
+    return str(int(x)) if float(x).is_integer() else str(x).replace(".", ",")
+
+
+def _verdict(mesures: dict, barre: dict) -> dict:
+    """Conditions du coffre : assez de trades, gain après coûts, et perte max si la barre la fixe."""
+    plafond = barre.get("perte_max_pct_coffre")
+    if mesures["trades"] < barre["trades_min"]:
+        motif = f"moins de {barre['trades_min']} trades au coffre"
+    elif mesures["resultat_usd"] <= 0:
+        motif = "coffre en perte"
+    elif plafond is not None and mesures["perte_max_pct"] > plafond:
+        perte = f"{mesures['perte_max_pct']:.1f}".replace(".", ",")
+        motif = f"perte max {perte} % > {_seuil(plafond)} % au coffre"
+    else:
+        motif = "coffre en gain"
+    return {"passe": motif == "coffre en gain", "mesures": mesures, "motif": motif}
+
+
+def rejuger(resultat: dict, barre: dict) -> dict:
+    """Résultat enregistré, jugé avec la barre en vigueur ; sans mesures (stratégie plantée) : inchangé."""
+    if not resultat.get("mesures"):
+        return resultat
+    return _verdict(resultat["mesures"], barre)
+
+
 def _juger(bougies: pd.DataFrame, strategie: Strategie, params: dict, couts: Couts, barre: dict) -> dict:
     try:
         trades = simuler(bougies, strategie, params, couts, barre["compte"], barre["risque"])
     except Exception as erreur:  # noqa: BLE001 — une stratégie qui plante échoue au coffre
         return {"passe": False, "mesures": None,
                 "motif": f"la stratégie a planté : {str(erreur) or type(erreur).__name__}"}
-    mesures = mesurer(trades, barre["compte"])
-    if mesures["trades"] < barre["trades_min"]:
-        motif = f"moins de {barre['trades_min']} trades au coffre"
-    elif mesures["resultat_usd"] <= 0:
-        motif = "coffre en perte"
-    else:
-        motif = "coffre en gain"
-    return {"passe": motif == "coffre en gain", "mesures": mesures, "motif": motif}
+    return _verdict(mesurer(trades, barre["compte"]), barre)
 
 
 def ouvrir(
@@ -50,6 +81,7 @@ def ouvrir(
     barre: dict,
     *,
     chemin: Path = CHEMIN_COFFRE,
+    source: str | None = None,
 ) -> dict | None:
     """Juge l'essai sur le coffre (bougies à l'unité de la stratégie) ; None s'il a déjà été ouvert.
 
@@ -60,10 +92,13 @@ def ouvrir(
     if any(o["identite"] == identite for o in deja):
         return None
     resultat = _juger(bougies, strategie, params, couts, barre)
-    deja.append({
+    ouverture = {
         "identite": identite,
         "ouvert_le": datetime.now(UTC).isoformat(timespec="seconds"),
         "resultat": resultat,
-    })
+    }
+    if source is not None:
+        ouverture.update({"strategie_id": strategie.id, "params": params, "source": source})
+    deja.append(ouverture)
     _ecrire_atomique(chemin, json.dumps(deja, ensure_ascii=False, indent=2) + "\n")
     return resultat

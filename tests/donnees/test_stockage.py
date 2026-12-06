@@ -45,7 +45,7 @@ def test_ecrire_jour_existant_retourne_false_et_ne_touche_pas_le_fichier(tmp_pat
     assert fichier.read_bytes() == avant
 
 
-def test_ecrire_jour_remplacer_autorise_pour_jour_ouvert(tmp_path):
+def test_ecrire_jour_remplacer_autorise_pour_completer_un_jour(tmp_path):
     jour = date(2026, 3, 2)
     ecrire_jour(tmp_path, "tl", jour, _bougies(jour, [0, 1]))
     fichier = tmp_path / "xauusd" / "tl" / "2026" / "2026-03-02.parquet"

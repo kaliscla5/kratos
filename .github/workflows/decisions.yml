@@ -26,20 +26,31 @@ concurrency:
 jobs:
   ecrire:
     runs-on: ubuntu-latest
+    # Les entrées passent par l'environnement, jamais collées dans le script.
+    env:
+      DECISION_ID: ${{ inputs.id }}
+      DECISION_REPONSE: ${{ inputs.reponse }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Installer
+        run: pip install -r requirements.txt
+      - name: Vérifier l'identifiant
+        run: |
+          if ! printf '%s' "$DECISION_ID" | grep -Eq '^[a-z0-9-]{1,64}$'; then
+            echo "identifiant refusé : lettres minuscules, chiffres et tirets seulement"
+            exit 1
+          fi
       - name: Enregistrer la réponse
-        run: python -m labo.decisions.ecrire_reponse "${{ inputs.id }}" "${{ inputs.reponse }}"
-      - name: Rafraîchir les sorties de la page
-        run: python -m labo.sorties.ecrire
+        run: |
+          python -m labo.decisions.ecrire_reponse "$DECISION_ID" "$DECISION_REPONSE"
+          python -m labo.sorties.ecrire
       - name: Publier
         run: |
           git config user.name "kratos-bot"
           git config user.email "kratos-bot@users.noreply.github.com"
-          git add labo/decisions labo/papier labo/sorties
-          git diff --cached --quiet && echo "rien à publier" && exit 0
-          git commit -m "Décision ${{ inputs.id }} : ${{ inputs.reponse }}."
-          git push
+          bash .github/scripts/publier.sh "Décision $DECISION_ID : $DECISION_REPONSE." \
+            'python -m labo.decisions.ecrire_reponse "$DECISION_ID" "$DECISION_REPONSE" && python -m labo.sorties.ecrire' \
+            labo/decisions labo/papier labo/sorties

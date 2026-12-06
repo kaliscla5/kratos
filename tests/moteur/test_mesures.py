@@ -27,3 +27,10 @@ def test_perte_max_depuis_un_sommet():
     assert m["resultat_pct"] == 5.0
     assert abs(m["perte_max_pct"] - 10.0) < 1e-9
     assert abs(m["gagnants_pct"] - 200 / 3) < 1e-9
+
+
+def test_compte_initial_nul_refuse():
+    import pytest
+
+    with pytest.raises(ValueError, match="compte initial"):
+        mesurer([], 0)

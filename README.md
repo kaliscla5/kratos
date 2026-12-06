@@ -1,6 +1,6 @@
 # Kratos
 
-Kratos est le labo de recherche papier sur l'or, instrument XAUUSD, lu sur un compte démo TradeLocker. Il ne passe aucun ordre, même en démo. Le juge teste des stratégies contre une barre écrite d'avance. La page à la racine affiche seulement des fichiers produits par le labo.
+Kratos est le labo de recherche papier sur l'or, instrument XAUUSD, lu sur un compte démo TradeLocker. Il ne passe aucun ordre, même en démo : le robot démo prépare des demandes avec stop, les fait contrôler par le garde-fou, et l'interrupteur d'ordre réel (éteint) les refuse toutes. Le juge teste des stratégies contre une barre écrite d'avance. La page à la racine affiche seulement des fichiers produits par le labo.
 
 Le dépôt est la seule référence. Ce qui n'y est pas n'existe pas pour le système.
 
@@ -12,28 +12,34 @@ Le dépôt est la seule référence. Ce qui n'y est pas n'existe pas pour le sys
 - `labo/juge` : barre, zones, registre, test du hasard, coffre, ancres.
 - `labo/sorties` : JSON lus par la page.
 - `labo/decisions` : décisions écrites par un commit, pas par la page.
+- `labo/papier` : journal papier de la stratégie choisie, rejouée par le moteur du juge sur ses bougies fermées.
+- `labo/robot` : robot démo, garde-fou, interrupteur d'ordre réel éteint.
 - `donnees/xauusd/` : bougies minute, un fichier Parquet par jour et par source. Créé par la collecte.
 - `ancien/` : l'ancien labo GC=F. Il ne tourne plus.
 
 ## Lancer
 
-Les trois workflows sont dans `.github/workflows/`. Ils partagent le groupe `kratos` et ne tournent pas en même temps. Ils ne partent que depuis la branche principale, une fois la branche fusionnée.
+Les cinq workflows sont dans `.github/workflows/`. Ils ne partent que depuis la branche principale. Sonde, collecte et juge partagent le groupe `kratos` et ne tournent pas en même temps. Tous publient par `.github/scripts/publier.sh` : sur un conflit avec un autre workflow, le script repart de la branche distante, régénère les fichiers produits et réessaie.
 
 - Sonde : `sonde.yml`, à la main (Run workflow). Commande : `python -m labo.donnees.sonde`. Écrit `labo/sorties/sonde.json`.
-- Collecte : `donnees.yml`, chaque jour à 22:30 UTC, ou à la main. Commande : `python -m labo.donnees.collecter`.
-- Juge : `juge.yml`, quand une stratégie ou la barre change sur la branche principale, ou à la main. Commande : `python -m labo.juge.passage`.
+- Collecte : `donnees.yml`, chaque jour à 00:35 UTC, ou à la main. Commande : `python -m labo.donnees.collecter`. Seul ce workflow écrit les bougies.
+- Juge : `juge.yml`, quand une stratégie ou la barre change sur la branche principale, ou à la main. Commandes : `python -m labo.juge.passage enregistrer`, puis `python -m labo.juge.passage juger`.
+- Robot démo : `robot-demo.yml`, en continu (relance automatique et filet horaire). Commande : `python -m labo.robot.tourner`. Il avance le journal papier et committe seulement quand le journal change, ou une fois par heure.
+- Décision : `decisions.yml`, à la main ou depuis la page. Commande : `python -m labo.decisions.ecrire_reponse <id> oui|non`.
 
 En local, les identifiants se lisent dans l'environnement. Sans eux, la sonde et la collecte s'arrêtent.
 
 ## Secrets
 
-Uniquement dans GitHub : dépôt, Settings, Secrets and variables, Actions. Trois secrets, pour le compte démo :
+Uniquement dans GitHub : dépôt, Settings, Secrets and variables, Actions. Trois secrets, pour le compte démo (sonde et collecte seulement) :
 
 - `TL_EMAIL`
 - `TL_MOT_DE_PASSE`
 - `TL_SERVEUR`
 
 Jamais dans un fichier versionné, jamais dans une conversation.
+
+Le bouton « Jeton GitHub » de la page sert seulement à lancer `decisions.yml`. Utiliser un jeton à grain fin, limité à ce dépôt, droit « Actions : écriture » seulement, avec une expiration courte. Il reste dans la session du navigateur.
 
 ## Tests
 
