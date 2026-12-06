@@ -4,8 +4,10 @@ from datetime import date, datetime, timezone
 import pytest
 
 from labo.donnees.calendrier import charger_calendrier
-from labo.donnees.collecter import choisir_depuis, collecter, collecter_jour_ouvert, resumer
-from labo.donnees.stockage import jours_stockes, lire
+from labo.donnees.collecter import choisir_depuis, collecter, resumer
+import pandas as pd
+
+from labo.donnees.stockage import ecrire_jour, jours_stockes, lire
 from labo.donnees.tradelocker_source import SourceTradeLocker
 from tests.donnees.faux_client import FauxClient
 
@@ -26,22 +28,23 @@ def test_jour_non_clos_pas_ecrit(tmp_path):
     assert rapport["jours"][0]["bougies"] > 1000
 
 
-def test_collecter_jour_ouvert_ecrit_minutes_du_jour_en_cours(tmp_path):
+def test_dernier_jour_incomplet_est_complete(tmp_path):
     source = SourceTradeLocker(FauxClient())
-    maintenant = datetime(2025, 1, 8, 12, 0, tzinfo=UTC)
-    assert collecter(source, tmp_path, "tl", maintenant, CAL, date(2025, 1, 7))
-    ouvert = collecter_jour_ouvert(source, tmp_path, "tl", maintenant, CAL)
-    assert ouvert is not None
-    assert ouvert["jour"] == "2025-01-08"
-    assert ouvert["ouvert"] is True
-    assert ouvert["ecrit"] is True
-    assert ouvert["bougies"] > 100
-    assert date(2025, 1, 8) in jours_stockes(tmp_path, "tl")
-    # Relance : remplace encore (rafraîchissement), jours clos inchangés.
-    second = collecter_jour_ouvert(source, tmp_path, "tl", maintenant, CAL)
-    assert second and second["ecrit"] is True
-    # Samedi : pas de minute ouverte → rien.
-    assert collecter_jour_ouvert(source, tmp_path, "tl", datetime(2025, 1, 11, 12, 0, tzinfo=UTC), CAL) is None
+    collecter(source, tmp_path, "tl", datetime(2025, 1, 8, 12, 0, tzinfo=UTC), CAL, date(2025, 1, 7))
+    jour = date(2025, 1, 7)
+    complet = lire(tmp_path, "tl", pd.Timestamp(jour, tz="UTC"), pd.Timestamp(jour, tz="UTC") + pd.Timedelta(days=1))
+    # Fichier écrit avant la fin du jour (ancien rafraîchissement intraday).
+    assert ecrire_jour(tmp_path, "tl", jour, complet.iloc[:600], remplacer=True)
+
+    rapport = collecter(source, tmp_path, "tl", datetime(2025, 1, 9, 1, 0, tzinfo=UTC), CAL, date(2025, 1, 8))
+    assert [j["jour"] for j in rapport["jours"]] == ["2025-01-07", "2025-01-08"]
+    assert rapport["jours"][0]["ecrit"] is True
+    relu = lire(tmp_path, "tl", pd.Timestamp(jour, tz="UTC"), pd.Timestamp(jour, tz="UTC") + pd.Timedelta(days=1))
+    assert len(relu) == len(complet)
+
+    # Le jour complet n'est plus repris.
+    rapport = collecter(source, tmp_path, "tl", datetime(2025, 1, 9, 2, 0, tzinfo=UTC), CAL, date(2025, 1, 9))
+    assert rapport["jours"] == []
 
 
 def test_relance_ne_duplique_rien(tmp_path):

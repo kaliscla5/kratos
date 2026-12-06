@@ -62,6 +62,8 @@ def _ecrire_atomique(chemin: Path, texte: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(texte)
+            f.flush()
+            os.fsync(f.fileno())
         os.replace(temporaire, chemin)
     except BaseException:
         Path(temporaire).unlink(missing_ok=True)

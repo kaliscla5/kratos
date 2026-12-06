@@ -2,7 +2,8 @@ name: Collecte quotidienne
 
 on:
   schedule:
-    - cron: "30 22 * * *"
+    # Juste après minuit UTC : le jour UTC qui vient de finir est clos et collecté tout de suite.
+    - cron: "35 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,6 +16,10 @@ concurrency:
 jobs:
   collecte:
     runs-on: ubuntu-latest
+    env:
+      TL_EMAIL: ${{ secrets.TL_EMAIL }}
+      TL_MOT_DE_PASSE: ${{ secrets.TL_MOT_DE_PASSE }}
+      TL_SERVEUR: ${{ secrets.TL_SERVEUR }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,10 +28,6 @@ jobs:
       - name: Installer
         run: pip install -r requirements.txt
       - name: Collecter les bougies closes
-        env:
-          TL_EMAIL: ${{ secrets.TL_EMAIL }}
-          TL_MOT_DE_PASSE: ${{ secrets.TL_MOT_DE_PASSE }}
-          TL_SERVEUR: ${{ secrets.TL_SERVEUR }}
         run: |
           python -m labo.donnees.collecter
           python -m labo.sorties.ecrire
@@ -34,15 +35,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -d donnees ]; then
-            git add -A -- donnees labo/sorties
-          else
-            git add -A -- labo/sorties
-          fi
-          if git diff --staged --quiet; then
-            echo "rien de neuf"
-          else
-            git commit -m "Collecter les bougies closes."
-            git pull --rebase --autostash
-            git push
-          fi
+          bash .github/scripts/publier.sh "Collecter les bougies closes." \
+            "python -m labo.donnees.collecter && python -m labo.sorties.ecrire" \
+            donnees labo/sorties
