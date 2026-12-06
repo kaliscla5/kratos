@@ -27,7 +27,8 @@ def _decision(identifiant: str) -> dict | None:
     return _lire(chemin)
 
 
-def ouvrir_journal(decision: dict) -> dict:
+def ouvrir_journal(decision: dict, existant: dict | None = None) -> dict:
+    deja = existant or {}
     return {
         "etat": "ouvert",
         "decision_id": decision["id"],
@@ -37,10 +38,13 @@ def ouvrir_journal(decision: dict) -> dict:
         "mode": "papier",
         "live": False,
         "ordre_reel": False,
-        "lignes": (_lire(JOURNAL) or {}).get("lignes") or [],
+        "lot_onces": float(deja.get("lot_onces") or 2.63),
+        "compte_usd": float(deja.get("compte_usd") or 10_000),
+        "risque_par_trade": float(deja.get("risque_par_trade") or 0.01),
+        "lignes": deja.get("lignes") or [],
         "note": (
-            "Journal ouvert après le oui de Kalis. Aucune ligne encore sauf celles déjà notées. "
-            "Aucun ordre réel."
+            "Journal ouvert après le oui de Kalis. Lot papier fixe 2,63 onces. "
+            "Aucune ligne encore sauf celles déjà notées. Aucun ordre réel."
         ),
     }
 
@@ -73,7 +77,7 @@ def appliquer(racine: Path | None = None) -> dict:
     reponse = (decision.get("reponse") or "").strip().lower()
     journal_chemin.parent.mkdir(parents=True, exist_ok=True)
     if reponse == "oui":
-        contenu = ouvrir_journal(decision)
+        contenu = ouvrir_journal(decision, _lire(journal_chemin))
     elif reponse == "non":
         contenu = fermer_journal(decision)
     else:

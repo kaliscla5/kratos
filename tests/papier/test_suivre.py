@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from labo.papier.suivre import UNITE_PAPIER, _resultat_usd, enrichir_resultats, suivre
+from labo.papier.suivre import LOT_PAPIER_ONCES, UNITE_PAPIER, _resultat_usd, enrichir_resultats, suivre
 from labo.strategies.base import SORTIE, Entree
 
 
@@ -166,19 +166,42 @@ def test_enrichir_resultats_complete_les_anciennes_lignes():
             {
                 "evenement": "entree", "garde_fou": "ok", "sens": -1,
                 "prix_ref": 100.0, "stop": 102.0, "bougie_t": "a",
+                "onces": 38.0,  # ancien lot gonflé
             },
             {
                 "evenement": "sortie", "sens": -1, "prix_ref": 98.0,
-                "stop": 102.0, "bougie_t": "b",
+                "stop": 102.0, "bougie_t": "b", "onces": 38.0, "resultat_usd": 76.0,
             },
         ],
         "position": None,
     }
     assert enrichir_resultats(journal) is True
     entree, sortie = journal["lignes"]
-    assert entree["onces"] == 50.0
-    assert sortie["onces"] == 50.0
+    assert entree["onces"] == LOT_PAPIER_ONCES
+    assert sortie["onces"] == LOT_PAPIER_ONCES
     assert sortie["prix_entree"] == 100.0
-    assert sortie["resultat_usd"] == 100.0
+    assert sortie["resultat_usd"] == _resultat_usd(-1, 100.0, 98.0, LOT_PAPIER_ONCES)
     assert sortie["etat"] == "ferme"
+    assert journal["lot_onces"] == LOT_PAPIER_ONCES
     assert enrichir_resultats(journal) is False
+
+
+def test_pnl_lot_fixe_correspond_aux_trades_reels():
+    """Les 3 trades Dec 4 : ~+253, −12, −18 avec lot 2,63 oz."""
+    journal = {
+        "lot_onces": 2.63,
+        "lignes": [
+            {"evenement": "entree", "garde_fou": "ok", "sens": -1, "prix_ref": 3741.74, "stop": 3744.37},
+            {"evenement": "sortie", "sens": -1, "prix_ref": 3645.76, "stop": 3744.37},
+            {"evenement": "entree", "garde_fou": "ok", "sens": -1, "prix_ref": 3641.61, "stop": 3653.48},
+            {"evenement": "sortie", "sens": -1, "prix_ref": 3646.02, "stop": 3653.48},
+            {"evenement": "entree", "garde_fou": "ok", "sens": 1, "prix_ref": 3655.74, "stop": 3633.94},
+            {"evenement": "sortie", "sens": 1, "prix_ref": 3648.96, "stop": 3633.94},
+        ],
+    }
+    enrichir_resultats(journal)
+    sorties = [l for l in journal["lignes"] if l["evenement"] == "sortie"]
+    assert sorties[0]["resultat_usd"] == 252.43  # ~+253
+    assert sorties[1]["resultat_usd"] == -11.60  # ~−12
+    assert sorties[2]["resultat_usd"] == -17.83  # ~−18
+    assert round(sum(s["resultat_usd"] for s in sorties), 2) == 223.0

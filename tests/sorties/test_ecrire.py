@@ -201,11 +201,14 @@ def test_papier_montre_pnl_usd_et_position_ouverte(tmp_path):
     assert len(papier["journal"]) == 1
     trade = papier["journal"][0]
     assert trade["etat"] == "ferme"
-    assert trade["resultat_usd"] == 100.0
+    assert trade["onces"] == 2.63
+    assert trade["lot"] == 2.63
+    assert trade["resultat_usd"] == 5.26  # 2 pts × 2,63 oz
     assert trade["titre"] == "Gain"
-    assert trade["montant_usd"] == "+100 USD"
-    assert trade["texte"].startswith("Gain +100 USD")
+    assert trade["montant_usd"] == "+5,26 USD"
+    assert "lot" in trade["texte"]
     assert papier["position_ouverte"]["etat"] == "ouverte"
+    assert papier["position_ouverte"]["lot"] == 2.63
     assert "pas un résultat fermé" in papier["position_ouverte"]["texte"]
     assert papier["journal_meta"]["nombre_trades_fermes"] == 1
     assert papier["journal_meta"]["position_ouverte"] is True
