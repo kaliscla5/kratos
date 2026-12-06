@@ -1,5 +1,6 @@
 """Lecture des bougies XAUUSD sur le compte démo TradeLocker. Lecture seule : aucun ordre."""
 
+import math
 import os
 from datetime import datetime
 
@@ -135,7 +136,8 @@ class SourceTradeLocker:
         if "bp" not in brut or "ap" not in brut:
             raise ValueError("cotation sans bid ou ask")
         bid, ask = float(brut["bp"]), float(brut["ap"])
-        if bid != bid or ask != ask or bid == float("inf") or ask == float("inf"):
+        # math.isfinite couvre NaN, +inf et -inf (bid != bid rate -inf ; == inf rate -inf).
+        if not math.isfinite(bid) or not math.isfinite(ask):
             raise ValueError("cotation bid/ask non valable")
         if ask < bid:
             raise ValueError("cotation ask < bid")

@@ -56,6 +56,24 @@ def test_cotation_refuse_sans_bp_ap():
         SourceTradeLocker(client).cotation()
 
 
+@pytest.mark.parametrize(
+    "bp, ap",
+    [
+        (float("-inf"), float("-inf")),
+        (float("-inf"), 2000.0),
+        (2000.0, float("-inf")),
+        (float("inf"), float("inf")),
+        (float("nan"), 2000.0),
+        (2000.0, float("nan")),
+    ],
+)
+def test_cotation_refuse_non_finis(bp, ap):
+    client = FauxClient()
+    client.quotes = {"bp": bp, "ap": ap}
+    with pytest.raises(ValueError, match="non valable"):
+        SourceTradeLocker(client).cotation()
+
+
 def test_profil_median_par_heure_sans_inventer():
     echantillons = [
         _echantillon(10, 0.10),
