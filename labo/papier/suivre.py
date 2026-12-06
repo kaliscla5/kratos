@@ -50,6 +50,18 @@ def _bougies_fermees(racine: Path, maintenant: datetime, unite: str = UNITE_PAPI
     return reechantillonner(minutes, unite, charger_calendrier())
 
 
+def _onces(compte: float, risque: float, prix_ref: float, stop: float) -> float:
+    distance = abs(float(prix_ref) - float(stop))
+    if distance <= 0:
+        return 0.0
+    return round((risque * compte) / distance, 4)
+
+
+def _resultat_usd(sens: int, prix_entree: float, prix_sortie: float, onces: float) -> float:
+    """P&L papier brut (sans coûts) : sens × (sortie − entrée) × onces."""
+    return round(float(sens) * (float(prix_sortie) - float(prix_entree)) * float(onces), 2)
+
+
 def _ligne(
     *,
     evenement: str,
@@ -61,8 +73,12 @@ def _ligne(
     motif_ordre: str,
     maintenant: datetime,
     unite: str,
+    onces: float | None = None,
+    prix_entree: float | None = None,
+    resultat_usd: float | None = None,
+    etat: str | None = None,
 ) -> dict:
-    return {
+    ligne = {
         "evenement": evenement,
         "unite": unite,
         "bougie_t": bougie_t,
@@ -75,6 +91,81 @@ def _ligne(
         "live": False,
         "horodatage": maintenant.astimezone(UTC).isoformat(),
     }
+    if onces is not None:
+        ligne["onces"] = onces
+    if prix_entree is not None:
+        ligne["prix_entree"] = prix_entree
+    if resultat_usd is not None:
+        ligne["resultat_usd"] = resultat_usd
+    if etat is not None:
+        ligne["etat"] = etat
+    return ligne
+
+
+def enrichir_resultats(journal: dict) -> bool:
+    """Complète onces / resultat_usd sur les paires entrée→sortie déjà écrites.
+
+    Retourne True si le journal a été modifié (pour réécrire le fichier).
+    """
+    compte = float(journal.get("compte_usd", 10_000))
+    risque = float(journal.get("risque_par_trade", 0.01))
+    lignes = list(journal.get("lignes") or [])
+    change = False
+    ouverte = None
+    for ligne in lignes:
+        if ligne.get("evenement") == "entree" and ligne.get("garde_fou") == "ok":
+            if ligne.get("onces") is None and ligne.get("prix_ref") is not None and ligne.get("stop") is not None:
+                ligne["onces"] = _onces(compte, risque, ligne["prix_ref"], ligne["stop"])
+                change = True
+            ouverte = ligne
+        elif ligne.get("evenement") == "sortie" and ouverte is not None:
+            onces = ligne.get("onces")
+            if onces is None:
+                onces = ouverte.get("onces")
+            if onces is None and ouverte.get("prix_ref") is not None and ouverte.get("stop") is not None:
+                onces = _onces(compte, risque, ouverte["prix_ref"], ouverte["stop"])
+            prix_entree = ligne.get("prix_entree", ouverte.get("prix_ref"))
+            prix_sortie = ligne.get("prix_ref")
+            sens = int(ligne.get("sens") if ligne.get("sens") is not None else ouverte.get("sens") or 0)
+            if onces is not None and prix_entree is not None and prix_sortie is not None:
+                if ligne.get("onces") != onces:
+                    ligne["onces"] = onces
+                    change = True
+                if ligne.get("prix_entree") != prix_entree:
+                    ligne["prix_entree"] = prix_entree
+                    change = True
+                resultat = _resultat_usd(sens, prix_entree, prix_sortie, onces)
+                if ligne.get("resultat_usd") != resultat:
+                    ligne["resultat_usd"] = resultat
+                    change = True
+                if ligne.get("etat") != "ferme":
+                    ligne["etat"] = "ferme"
+                    change = True
+            ouverte = None
+        elif ligne.get("evenement") == "sortie":
+            ouverte = None
+    journal["lignes"] = lignes
+
+    position = journal.get("position")
+    if position and position.get("onces") is None:
+        # Dernière entrée non fermée = position ouverte.
+        derniere = None
+        for ligne in lignes:
+            if ligne.get("evenement") == "entree" and ligne.get("garde_fou") == "ok":
+                derniere = ligne
+            elif ligne.get("evenement") == "sortie":
+                derniere = None
+        if derniere is not None and derniere.get("onces") is not None:
+            position = dict(position)
+            position["onces"] = derniere["onces"]
+            journal["position"] = position
+            change = True
+        elif position.get("prix_entree") is not None and position.get("stop") is not None:
+            position = dict(position)
+            position["onces"] = _onces(compte, risque, position["prix_entree"], position["stop"])
+            journal["position"] = position
+            change = True
+    return change
 
 
 def _refuser_ordre(demande: DemandeOrdre) -> str:
@@ -126,6 +217,11 @@ def suivre(
 
     now = (maintenant or datetime.now(UTC)).astimezone(UTC)
     unite = UNITE_PAPIER
+    # Complète P&L manquants sur les lignes déjà présentes (affichage salle).
+    if enrichir_resultats(journal):
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        _ecrire_atomique(chemin, json.dumps(journal, ensure_ascii=False, indent=2) + "\n")
+
     bougies = _bougies_fermees(root, now, unite)
     if bougies.empty:
         return {"etat": "sans_bougie", "unite": unite, "lignes_ajoutees": 0}
@@ -176,8 +272,7 @@ def suivre(
 
         if isinstance(decision, Entree):
             prix_ref = float(bougie["c"])
-            distance = abs(prix_ref - float(decision.stop))
-            onces = round((risque * compte) / distance, 4) if distance > 0 else 0.0
+            onces = _onces(compte, risque, prix_ref, float(decision.stop))
             demande = DemandeOrdre(
                 symbole="XAUUSD",
                 sens=decision.sens,
@@ -190,6 +285,7 @@ def suivre(
                 propre = verifier(demande, limites, compte=compte)
                 garde = "ok"
                 motif = _refuser_ordre(propre)
+                onces = float(propre.onces)
             except GardeFouRefuse as exc:
                 garde = "refusé"
                 motif = str(exc)
@@ -205,6 +301,7 @@ def suivre(
                     motif_ordre=motif,
                     maintenant=now,
                     unite=unite,
+                    onces=onces if garde == "ok" else None,
                 )
             )
             if garde == "ok":
@@ -215,21 +312,33 @@ def suivre(
                     "bougie_entree": bougie_t,
                     "unite": unite,
                     "tenues": 0,
+                    "onces": onces,
                 }
                 strategie._suivi = {"entree": prix_ref, "tenues": 0}
             ajoutees += 1
         elif decision == SORTIE and position:
+            prix_sortie = float(bougie["c"])
+            prix_entree = float(position["prix_entree"])
+            sens = int(position["sens"])
+            onces = float(position["onces"]) if position.get("onces") is not None else _onces(
+                compte, risque, prix_entree, float(position.get("stop") or prix_sortie)
+            )
+            resultat = _resultat_usd(sens, prix_entree, prix_sortie, onces)
             lignes.append(
                 _ligne(
                     evenement="sortie",
                     bougie_t=bougie_t,
-                    sens=int(position["sens"]),
-                    prix_ref=float(bougie["c"]),
-                    stop=float(position.get("stop") or bougie["c"]),
+                    sens=sens,
+                    prix_ref=prix_sortie,
+                    stop=float(position.get("stop") or prix_sortie),
                     garde="ok",
                     motif_ordre="interrupteur éteint : aucun ordre envoyé",
                     maintenant=now,
                     unite=unite,
+                    onces=onces,
+                    prix_entree=prix_entree,
+                    resultat_usd=resultat,
+                    etat="ferme",
                 )
             )
             position = None
@@ -246,8 +355,10 @@ def suivre(
     journal["unite_papier"] = unite
     journal["note"] = (
         f"Journal ouvert. Lignes sur bougies {unite} fermées (Pause / params pausegain-1j). "
-        "Juge historique 1j inchangé. Mode papier. Live verrouillé. Aucun ordre réel."
+        "Résultat USD sur chaque sortie fermée. Juge historique 1j inchangé. "
+        "Mode papier. Live verrouillé. Aucun ordre réel."
     )
+    enrichir_resultats(journal)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     _ecrire_atomique(chemin, json.dumps(journal, ensure_ascii=False, indent=2) + "\n")
     return {

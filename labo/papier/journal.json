@@ -26,7 +26,8 @@
         "motif": "interrupteur éteint : aucun ordre envoyé"
       },
       "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+      "horodatage": "2026-12-05T00:01:01.850523+00:00",
+      "onces": 38.0228
     },
     {
       "evenement": "sortie",
@@ -42,7 +43,11 @@
         "motif": "interrupteur éteint : aucun ordre envoyé"
       },
       "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+      "horodatage": "2026-12-05T00:01:01.850523+00:00",
+      "onces": 38.0228,
+      "prix_entree": 3741.74,
+      "resultat_usd": 3649.43,
+      "etat": "ferme"
     },
     {
       "evenement": "entree",
@@ -58,7 +63,8 @@
         "motif": "interrupteur éteint : aucun ordre envoyé"
       },
       "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+      "horodatage": "2026-12-05T00:01:01.850523+00:00",
+      "onces": 8.4246
     },
     {
       "evenement": "sortie",
@@ -74,7 +80,11 @@
         "motif": "interrupteur éteint : aucun ordre envoyé"
       },
       "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+      "horodatage": "2026-12-05T00:01:01.850523+00:00",
+      "onces": 8.4246,
+      "prix_entree": 3641.61,
+      "resultat_usd": -37.15,
+      "etat": "ferme"
     },
     {
       "evenement": "entree",
@@ -90,7 +100,8 @@
         "motif": "interrupteur éteint : aucun ordre envoyé"
       },
       "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+      "horodatage": "2026-12-05T00:01:01.850523+00:00",
+      "onces": 4.5872
     },
     {
       "evenement": "sortie",
@@ -106,7 +117,11 @@
         "motif": "interrupteur éteint : aucun ordre envoyé"
       },
       "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+      "horodatage": "2026-12-05T00:01:01.850523+00:00",
+      "onces": 4.5872,
+      "prix_entree": 3655.74,
+      "resultat_usd": -31.1,
+      "etat": "ferme"
     },
     {
       "evenement": "entree",
@@ -122,7 +137,8 @@
         "motif": "interrupteur éteint : aucun ordre envoyé"
       },
       "live": false,
-      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+      "horodatage": "2026-12-05T00:01:01.850523+00:00",
+      "onces": 3.399
     }
   ],
   "note": "Journal ouvert. Lignes sur bougies 1h fermées (Pause / params pausegain-1j). Juge historique 1j inchangé. Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -133,7 +149,8 @@
     "stop": 3755.11,
     "bougie_entree": "2026-12-04T19:00:00+00:00",
     "unite": "1h",
-    "tenues": 2
+    "tenues": 2,
+    "onces": 3.399
   },
   "unite_papier": "1h"
 }

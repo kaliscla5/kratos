@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from labo.papier.suivre import UNITE_PAPIER, suivre
-from labo.strategies.base import Entree
+from labo.papier.suivre import UNITE_PAPIER, _resultat_usd, enrichir_resultats, suivre
+from labo.strategies.base import SORTIE, Entree
 
 
 def _journal_ouvert(tmp_path: Path) -> Path:
@@ -115,7 +115,70 @@ def test_suivre_ecrit_entree_papier_sans_ordre(tmp_path, monkeypatch):
     premiere = journal["lignes"][0]
     assert premiere["evenement"] == "entree"
     assert premiere["unite"] == "1h"
+    assert premiere["onces"] is not None and premiere["onces"] > 0
     assert premiere["ordre_reel"]["statut"] == "refusé"
     assert "interrupteur" in premiere["ordre_reel"]["motif"]
     assert journal["live"] is False
     assert journal["ordre_reel"] is False
+    assert journal["position"]["onces"] == premiere["onces"]
+
+
+def test_suivre_ecrit_resultat_usd_sur_sortie(tmp_path, monkeypatch):
+    chemin = _journal_ouvert(tmp_path)
+    journal = json.loads(chemin.read_text(encoding="utf-8"))
+    journal["derniere_bougie_traitee"] = "2026-11-01T05:00:00+00:00"
+    journal["unite_papier"] = "1h"
+    chemin.write_text(json.dumps(journal), encoding="utf-8")
+    bougies = _bougies_h(40)
+    etats = {"n": 0}
+
+    def decider(self, bougies, params, en_position):
+        etats["n"] += 1
+        if en_position == 0:
+            return Entree(1, 90.0)
+        if etats["n"] >= 3:
+            return SORTIE
+        return None
+
+    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
+    monkeypatch.setattr("labo.strategies.pause.Pause.decider", decider)
+
+    out = suivre(
+        racine=tmp_path,
+        maintenant=datetime(2026, 12, 2, tzinfo=UTC),
+        journal_chemin=chemin,
+    )
+    assert out["lignes_ajoutees"] >= 2
+    journal = json.loads(chemin.read_text(encoding="utf-8"))
+    sorties = [l for l in journal["lignes"] if l["evenement"] == "sortie"]
+    assert sorties
+    s = sorties[0]
+    assert s["etat"] == "ferme"
+    assert s["resultat_usd"] == _resultat_usd(s["sens"], s["prix_entree"], s["prix_ref"], s["onces"])
+    assert journal["ordre_reel"] is False
+
+
+def test_enrichir_resultats_complete_les_anciennes_lignes():
+    journal = {
+        "compte_usd": 10_000,
+        "risque_par_trade": 0.01,
+        "lignes": [
+            {
+                "evenement": "entree", "garde_fou": "ok", "sens": -1,
+                "prix_ref": 100.0, "stop": 102.0, "bougie_t": "a",
+            },
+            {
+                "evenement": "sortie", "sens": -1, "prix_ref": 98.0,
+                "stop": 102.0, "bougie_t": "b",
+            },
+        ],
+        "position": None,
+    }
+    assert enrichir_resultats(journal) is True
+    entree, sortie = journal["lignes"]
+    assert entree["onces"] == 50.0
+    assert sortie["onces"] == 50.0
+    assert sortie["prix_entree"] == 100.0
+    assert sortie["resultat_usd"] == 100.0
+    assert sortie["etat"] == "ferme"
+    assert enrichir_resultats(journal) is False

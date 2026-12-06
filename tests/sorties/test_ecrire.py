@@ -148,6 +148,7 @@ def test_papier_ouvert_apres_oui_et_robot(tmp_path):
     assert papier["etat"] == "ouvert"
     assert papier["suivi"]["strategie_id"] == "pausegain-1j"
     assert papier["live"]["etat"] == "verrouillé"
+    assert papier["position_ouverte"] is None
     agents = _lire(tmp_path, "agents")
     assert agents["etapes"][1]["etat"] == "fait"
     assert agents["etapes"][2]["etat"] == "fait"
@@ -156,6 +157,56 @@ def test_papier_ouvert_apres_oui_et_robot(tmp_path):
     recherche = _lire(tmp_path, "recherche")
     assert recherche["sources"]["tradelocker"]["etat"]
     assert recherche["comparaison"]
+
+
+def test_papier_montre_pnl_usd_et_position_ouverte(tmp_path):
+    _depot_complet(tmp_path)
+    _ecrire(tmp_path / "labo" / "decisions" / "suivi-papier.json", {
+        "id": "suivi-papier", "question": "Suivre ?", "statut": "prise", "reponse": "oui",
+        "strategie_id": "pausegain-1j", "params": {"pause": 3}, "date": "2026-12-02",
+    })
+    _ecrire(tmp_path / "labo" / "papier" / "journal.json", {
+        "etat": "ouvert",
+        "strategie_id": "pausegain-1j",
+        "params": {"pause": 3, "amplitude": 1.6, "tenue": 5},
+        "live": False,
+        "ordre_reel": False,
+        "compte_usd": 10_000,
+        "risque_par_trade": 0.01,
+        "lignes": [
+            {
+                "evenement": "entree", "garde_fou": "ok", "sens": -1,
+                "prix_ref": 100.0, "stop": 102.0, "bougie_t": "2026-12-04T00:00:00+00:00",
+                "unite": "1h", "mode": "papier", "live": False,
+            },
+            {
+                "evenement": "sortie", "sens": -1, "prix_ref": 98.0, "stop": 102.0,
+                "bougie_t": "2026-12-04T05:00:00+00:00", "unite": "1h", "mode": "papier", "live": False,
+            },
+            {
+                "evenement": "entree", "garde_fou": "ok", "sens": 1,
+                "prix_ref": 110.0, "stop": 108.0, "bougie_t": "2026-12-04T19:00:00+00:00",
+                "unite": "1h", "mode": "papier", "live": False,
+            },
+        ],
+        "position": {
+            "sens": 1, "prix_entree": 110.0, "stop": 108.0,
+            "bougie_entree": "2026-12-04T19:00:00+00:00", "unite": "1h", "tenues": 1,
+        },
+        "note": "ouvert",
+    })
+    ecrire_tout(tmp_path, MAINTENANT)
+    papier = _lire(tmp_path, "papier")
+    assert papier["etat"] == "ouvert"
+    assert len(papier["journal"]) == 1
+    trade = papier["journal"][0]
+    assert trade["etat"] == "ferme"
+    assert trade["resultat_usd"] == 100.0
+    assert "100" in trade["texte"] and "USD" in trade["texte"]
+    assert papier["position_ouverte"]["etat"] == "ouverte"
+    assert "pas un résultat fermé" in papier["position_ouverte"]["texte"]
+    assert papier["journal_meta"]["nombre_trades_fermes"] == 1
+    assert papier["journal_meta"]["position_ouverte"] is True
 
 
 def test_verdict_jete_sans_score_ne_casse_pas_le_meilleur():
