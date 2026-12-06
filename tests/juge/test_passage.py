@@ -369,3 +369,18 @@ def test_resultat_de_coffre_repris_est_rejuge_avec_la_nouvelle_barre(depot):
     tendance = next(v for v in deuxieme["verdicts"] if v["strategie_id"] == "tendance-1h")
     assert tendance["verdict"] == "retenue"
     assert "au coffre" in tendance["motif"]
+
+
+def test_jugement_en_parallele_identique_au_jugement_en_serie(depot, monkeypatch, tmp_path):
+    # Les processus de calcul doivent pouvoir importer le module de test.
+    monkeypatch.syspath_prepend(str(tmp_path))
+    passage.enregistrer_essais(depot)
+    en_serie = passage.executer(depot, verifier_commit=False, processus=1)
+    (depot / "labo" / "sorties" / "registre" / "verdicts.json").unlink()
+    (depot / "labo" / "sorties" / "registre" / "coffre.json").unlink()
+    en_parallele = passage.executer(depot, verifier_commit=False, processus=2)
+
+    def sans_dates(verdicts):
+        return [{k: v for k, v in x.items() if k != "juge_le"} for x in verdicts]
+
+    assert sans_dates(en_parallele["verdicts"]) == sans_dates(en_serie["verdicts"])
