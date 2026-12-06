@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-06T17:36:24.435765+00:00",
+  "horodatage": "2026-12-06T17:51:35.649325+00:00",
   "etape": 1,
   "etat": "complet",
   "spread_par_heure": {
@@ -45,13 +45,13 @@
   },
   "mesure_live": {
     "heures_couvertes": 2,
-    "echantillons": 2,
+    "echantillons": 3,
     "spread_median_par_heure_utc": {
       "16": 2.049999999999727,
       "17": 2.049999999999727
     },
     "dernier_echantillon": {
-      "t": "2026-12-06T17:03:37.335289+00:00",
+      "t": "2026-12-06T17:51:33.065772+00:00",
       "heure_utc": 17,
       "bid": 3793.55,
       "ask": 3795.6,
