@@ -1,0 +1,35 @@
+# Agents chercheurs (étape 4)
+
+L'IA propose, le code juge. Premier branchement = **Faiseur** minimal, sans LLM.
+
+## Faiseur
+
+Lit `labo/strategies/CONTRAT.md` + `labo/sorties/dernier_passage.json` (`prochaines`),
+écrit **une** `labo/sorties/proposition.json`.
+
+Règles dures (en code) :
+
+- une seule hypothèse (`strategie_id` / `famille` + au plus un levier dans `delta_grille`)
+- `ordre: false`, `live: false`
+- aucun champ PnL / marché inventé (le juge calcule)
+
+```bash
+python -m labo.agents
+# équivalent :
+python -m labo.agents.faiseur
+```
+
+Puis rafraîchir la page labo :
+
+```bash
+python -m labo.sorties.ecrire
+```
+
+`agents.json` passe à `proposition_prete` si la proposition est valide. **Pas** d'autopilote merge : un humain (ou PR suivant) matérialise la grille dans `labo/strategies/*.py`, puis `juge.yml`.
+
+## Hors scope (PR suivants)
+
+- LLM / secret API
+- Éclaireur web, Lecteur, Résumeur
+- `agents.yml`, merge automatique
+- toucher `INTERRUPTEUR`, barre, coûts

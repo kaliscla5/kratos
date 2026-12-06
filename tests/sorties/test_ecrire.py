@@ -72,7 +72,8 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     assert papier["confirmees"][0]["strategie_id"] == "pause-1j"
     assert papier["live"]["etat"] == "verrouillé"
     agents = _lire(tmp_path, "agents")
-    assert agents["etat"] == "pas encore branché"
+    assert agents["etat"] == "faiseur_pret"
+    assert agents["proposition"] is None
     assert agents["contrat"] == "labo/strategies/CONTRAT.md"
     assert [r["id"] for r in agents["roles"]] == [
         "eclaireur", "lecteur", "resumeur", "faiseur", "moteur", "filtre",
@@ -83,6 +84,7 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     assert agents["etapes"][1]["etat"] == "suivant"
     assert agents["etapes"][2]["etat"] == "attend_decision"
     assert agents["etapes"][-1]["nom"] == "agents_recherche"
+    assert agents["etapes"][-1]["etat"] == "faiseur_pret"
 
     apercu = _lire(tmp_path, "apercu")
     assert apercu["interrupteur"] == "éteint"
@@ -269,3 +271,46 @@ def test_decision_mal_formee_signalee_sans_arreter(tmp_path):
     ecrire_tout(tmp_path, MAINTENANT)
     decisions = _lire(tmp_path, "decisions")
     assert {d["fichier"] for d in decisions["mal_formees"]} == {"cassee.json", "sans-statut.json"}
+
+
+def test_agents_proposition_prete_sans_autopilote(tmp_path):
+    _depot_complet(tmp_path)
+    _ecrire(tmp_path / "labo" / "sorties" / "proposition.json", {
+        "strategie_id": "pause-1j",
+        "famille": "pause",
+        "params": {"amplitude": 1.5, "pause": 3, "tenue": 3},
+        "delta_grille": {"amplitude": 1.0},
+        "motif": "stop plus près pour la perte max",
+        "motif_source": "perte max 10,6 %",
+        "source_horodatage_passage": "2026-12-02T23:00:00+00:00",
+        "horodatage": "2026-12-03T08:00:00+00:00",
+        "role": "faiseur",
+        "ordre": False,
+        "live": False,
+    })
+    ecrire_tout(tmp_path, MAINTENANT)
+    agents = _lire(tmp_path, "agents")
+    assert agents["etat"] == "proposition_prete"
+    assert agents["etapes"][-1]["etat"] == "proposition_prete"
+    assert "autopilote" in agents["etapes"][-1]["fait"]
+    assert agents["proposition"]["strategie_id"] == "pause-1j"
+    assert agents["proposition"]["delta_grille"] == {"amplitude": 1.0}
+    assert agents["proposition"]["ordre"] is False
+    assert agents["proposition"]["live"] is False
+
+
+def test_agents_ignore_proposition_live(tmp_path):
+    _depot_complet(tmp_path)
+    _ecrire(tmp_path / "labo" / "sorties" / "proposition.json", {
+        "strategie_id": "pause-1j",
+        "famille": "pause",
+        "params": {},
+        "delta_grille": {},
+        "motif": "x",
+        "ordre": False,
+        "live": True,
+    })
+    ecrire_tout(tmp_path, MAINTENANT)
+    agents = _lire(tmp_path, "agents")
+    assert agents["etat"] == "faiseur_pret"
+    assert agents["proposition"] is None

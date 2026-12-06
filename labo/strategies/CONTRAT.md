@@ -52,8 +52,8 @@ Après un passage juge, sans rouvrir les CSV, on doit pouvoir lire dans
 4. **Pas d’agents trop tôt** — ordre : labo utile → robot démo → journal papier → agents
 5. **Critère utile** — `labo_utile` : idées testées, proches, mortes, prochaine hypothèse
 
-Voir `labo/juge/proximite.py`, `labo/juge/iteration.py`, et la section `agents`
-écrite par `labo/sorties/ecrire.py` (étapes documentées, agents encore éteints).
+Voir `labo/juge/proximite.py`, `labo/juge/iteration.py`, `labo/agents/` (Faiseur →
+`proposition.json`), et la section `agents` écrite par `labo/sorties/ecrire.py`.
 
 ## Exemple
 
