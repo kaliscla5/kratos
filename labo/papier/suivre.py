@@ -28,6 +28,9 @@ RACINE = Path(__file__).resolve().parents[2]
 JOURNAL = RACINE / "labo" / "papier" / "journal.json"
 # Unité live du journal : heures fermées (Pause les lit). Le juge reste sur pausegain-1j.
 UNITE_PAPIER = "1h"
+# Lot papier fixe (onces). Le dimensionnement risque/stop gonflait les P&L
+# quand le stop Pause était trop serré (ex. 38 oz → +3649 USD au lieu de ~+253).
+LOT_PAPIER_ONCES = 2.63
 
 
 def _lire(chemin: Path) -> dict | None:
@@ -50,7 +53,15 @@ def _bougies_fermees(racine: Path, maintenant: datetime, unite: str = UNITE_PAPI
     return reechantillonner(minutes, unite, charger_calendrier())
 
 
+def _lot_onces(journal: dict | None = None) -> float:
+    """Taille papier en onces : fixe, pas risque/distance au stop."""
+    if journal and journal.get("lot_onces") is not None:
+        return round(float(journal["lot_onces"]), 4)
+    return LOT_PAPIER_ONCES
+
+
 def _onces(compte: float, risque: float, prix_ref: float, stop: float) -> float:
+    """Ancien dimensionnement risque/stop — conservé pour compat tests ; préférer _lot_onces."""
     distance = abs(float(prix_ref) - float(stop))
     if distance <= 0:
         return 0.0
@@ -103,38 +114,36 @@ def _ligne(
 
 
 def enrichir_resultats(journal: dict) -> bool:
-    """Complète onces / resultat_usd sur les paires entrée→sortie déjà écrites.
+    """Applique le lot papier fixe et recalcule resultat_usd sur les paires fermées.
 
     Retourne True si le journal a été modifié (pour réécrire le fichier).
     """
-    compte = float(journal.get("compte_usd", 10_000))
-    risque = float(journal.get("risque_par_trade", 0.01))
+    lot = _lot_onces(journal)
+    if journal.get("lot_onces") != lot:
+        journal["lot_onces"] = lot
+        change = True
+    else:
+        change = False
     lignes = list(journal.get("lignes") or [])
-    change = False
     ouverte = None
     for ligne in lignes:
         if ligne.get("evenement") == "entree" and ligne.get("garde_fou") == "ok":
-            if ligne.get("onces") is None and ligne.get("prix_ref") is not None and ligne.get("stop") is not None:
-                ligne["onces"] = _onces(compte, risque, ligne["prix_ref"], ligne["stop"])
+            if ligne.get("onces") != lot:
+                ligne["onces"] = lot
                 change = True
             ouverte = ligne
         elif ligne.get("evenement") == "sortie" and ouverte is not None:
-            onces = ligne.get("onces")
-            if onces is None:
-                onces = ouverte.get("onces")
-            if onces is None and ouverte.get("prix_ref") is not None and ouverte.get("stop") is not None:
-                onces = _onces(compte, risque, ouverte["prix_ref"], ouverte["stop"])
             prix_entree = ligne.get("prix_entree", ouverte.get("prix_ref"))
             prix_sortie = ligne.get("prix_ref")
             sens = int(ligne.get("sens") if ligne.get("sens") is not None else ouverte.get("sens") or 0)
-            if onces is not None and prix_entree is not None and prix_sortie is not None:
-                if ligne.get("onces") != onces:
-                    ligne["onces"] = onces
+            if prix_entree is not None and prix_sortie is not None:
+                if ligne.get("onces") != lot:
+                    ligne["onces"] = lot
                     change = True
                 if ligne.get("prix_entree") != prix_entree:
                     ligne["prix_entree"] = prix_entree
                     change = True
-                resultat = _resultat_usd(sens, prix_entree, prix_sortie, onces)
+                resultat = _resultat_usd(sens, prix_entree, prix_sortie, lot)
                 if ligne.get("resultat_usd") != resultat:
                     ligne["resultat_usd"] = resultat
                     change = True
@@ -147,22 +156,10 @@ def enrichir_resultats(journal: dict) -> bool:
     journal["lignes"] = lignes
 
     position = journal.get("position")
-    if position and position.get("onces") is None:
-        # Dernière entrée non fermée = position ouverte.
-        derniere = None
-        for ligne in lignes:
-            if ligne.get("evenement") == "entree" and ligne.get("garde_fou") == "ok":
-                derniere = ligne
-            elif ligne.get("evenement") == "sortie":
-                derniere = None
-        if derniere is not None and derniere.get("onces") is not None:
+    if position:
+        if position.get("onces") != lot:
             position = dict(position)
-            position["onces"] = derniere["onces"]
-            journal["position"] = position
-            change = True
-        elif position.get("prix_entree") is not None and position.get("stop") is not None:
-            position = dict(position)
-            position["onces"] = _onces(compte, risque, position["prix_entree"], position["stop"])
+            position["onces"] = lot
             journal["position"] = position
             change = True
     return change
@@ -262,6 +259,8 @@ def suivre(
     ajoutees = 0
     compte = float(journal.get("compte_usd", 10_000))
     risque = float(journal.get("risque_par_trade", 0.01))
+    lot = _lot_onces(journal)
+    journal["lot_onces"] = lot
     limites = Limites(risque_max_par_trade=risque, live_autorise=False)
 
     for _, bougie in nouvelles.iterrows():
@@ -272,7 +271,7 @@ def suivre(
 
         if isinstance(decision, Entree):
             prix_ref = float(bougie["c"])
-            onces = _onces(compte, risque, prix_ref, float(decision.stop))
+            onces = lot
             demande = DemandeOrdre(
                 symbole="XAUUSD",
                 sens=decision.sens,
@@ -320,9 +319,7 @@ def suivre(
             prix_sortie = float(bougie["c"])
             prix_entree = float(position["prix_entree"])
             sens = int(position["sens"])
-            onces = float(position["onces"]) if position.get("onces") is not None else _onces(
-                compte, risque, prix_entree, float(position.get("stop") or prix_sortie)
-            )
+            onces = lot
             resultat = _resultat_usd(sens, prix_entree, prix_sortie, onces)
             lignes.append(
                 _ligne(

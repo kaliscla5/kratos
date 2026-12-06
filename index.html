@@ -1173,15 +1173,26 @@
             corps.appendChild(ligne("Journal", meta.note || "Ouvert.", "ouvert", "ok"));
             if (p.position_ouverte) {
               var po = p.position_ouverte;
+              var latent = po.resultat_latent_usd;
+              if (latent == null && coursEtat.ok && po.prix_entree != null && po.onces != null) {
+                latent = Number(po.sens) * (Number(coursEtat.prix) - Number(po.prix_entree)) * Number(po.onces);
+              }
+              var montantO = po.montant_usd;
+              if (!montantO && latent != null) {
+                var sO = latent > 0 ? "+" : (latent < 0 ? "−" : "");
+                montantO = sO + nombre(Math.abs(latent)) + " USD";
+              }
+              var lotO = po.lot != null ? po.lot : po.onces;
+              var detailO = (po.sens === 1 ? "achat" : "vente") + " @ " + nombre(po.prix_entree);
+              if (lotO != null) detailO += " · lot " + nombre(lotO, 2) + " onces";
+              if (po.stop != null) detailO += " · stop " + nombre(po.stop);
+              detailO += " — pas un résultat fermé";
+              var classeO = latent > 0 ? "ok" : (latent < 0 ? "no" : "ok");
               corps.appendChild(ligne(
-                "Position ouverte",
-                po.texte || (
-                  "Position ouverte · " + (po.sens === 1 ? "achat" : "vente") +
-                  " @ " + nombre(po.prix_entree) + " · stop " + nombre(po.stop) +
-                  " — pas un résultat fermé"
-                ),
-                "ouverte",
-                "ok"
+                "Ouverte",
+                po.texte || ("Latent " + (montantO || "—") + " · " + detailO),
+                montantO || (lotO != null ? ("lot " + nombre(lotO, 2)) : "ouverte"),
+                classeO
               ));
             }
             var fermes = (p.journal || []).filter(function (j) {
@@ -1189,12 +1200,25 @@
             });
             if (fermes.length) {
               fermes.forEach(function (j) {
-                var tag = j.resultat_usd > 0 ? "ok" : (j.resultat_usd < 0 ? "no" : "");
+                var r = j.resultat_usd;
+                var classe = r > 0 ? "ok" : (r < 0 ? "no" : "");
+                var titre = j.titre || (r > 0 ? "Gain" : (r < 0 ? "Perte" : "Résultat"));
+                var montant = j.montant_usd;
+                if (!montant && r != null) {
+                  var signe = r > 0 ? "+" : (r < 0 ? "−" : "");
+                  montant = signe + nombre(Math.abs(r)) + " USD";
+                }
+                var lot = j.lot != null ? j.lot : j.onces;
+                var detail = (j.sens === 1 ? "achat" : "vente");
+                if (j.prix_entree != null && j.prix_sortie != null) {
+                  detail += " · " + nombre(j.prix_entree) + " → " + nombre(j.prix_sortie);
+                }
+                if (lot != null) detail += " · lot " + nombre(lot, 2) + " onces";
                 corps.appendChild(ligne(
-                  j.id || j.sortie_t || j.entree_t || "trade fermé",
-                  j.texte || ("Résultat " + nombre(j.resultat_usd) + " USD · " + (j.sens === 1 ? "achat" : "vente")),
-                  j.resultat_usd != null ? (nombre(j.resultat_usd) + " USD") : "fermé",
-                  tag
+                  titre,
+                  j.texte || (titre + " " + (montant || "—") + " · " + detail),
+                  montant || "fermé",
+                  classe
                 ));
               });
             } else if (!p.position_ouverte) {
