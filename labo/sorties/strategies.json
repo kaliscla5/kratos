@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-06T17:03:40.113615+00:00",
+  "horodatage": "2026-12-06T17:10:09.946773+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -355,6 +355,47 @@
       }
     },
     {
+      "id": "pauseproche",
+      "description": "Même idée que pause, en journalier seulement : amplitude un peu sous le quasi-miss, plus serrée que 1.5 mais moins que le 1.25 déjà jeté.",
+      "unites": {
+        "1j": {
+          "params": {
+            "amplitude": 1.4,
+            "pause": 3,
+            "tenue": 3
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 104,
+            "resultat_usd": 787.8140429923782,
+            "resultat_pct": 7.878140429923781,
+            "perte_max_pct": 10.887157610903262,
+            "gagnants_pct": 31.73076923076923
+          },
+          "validation": {
+            "trades": 32,
+            "resultat_usd": 53.37530105377385,
+            "resultat_pct": 0.5337530105377386,
+            "perte_max_pct": 3.5442918871771076,
+            "gagnants_pct": 34.375
+          },
+          "motif": "perte max 10,9 % > 10 % en recherche"
+        }
+      },
+      "grille": {
+        "pause": [
+          3
+        ],
+        "amplitude": [
+          1.4
+        ],
+        "tenue": [
+          3
+        ]
+      }
+    },
+    {
       "id": "pausestop",
       "description": "Même idée que pause, en journalier seulement : un cran d'amplitude sous le quasi-miss pour tenir la perte max sans retomber sous les trades min.",
       "unites": {
@@ -581,5 +622,5 @@
       }
     }
   ],
-  "source_horodatage": "2026-12-06T16:47:44+00:00"
+  "source_horodatage": "2026-12-06T17:10:07+00:00"
 }

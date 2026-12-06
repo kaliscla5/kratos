@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-06T17:03:40.113615+00:00",
+  "horodatage": "2026-12-06T17:10:09.946773+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -71,9 +71,9 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 145,
+    "essais": 146,
     "par_rang": {
-      "proche": 6,
+      "proche": 7,
       "loin": 33,
       "mort": 104,
       "garde": 2
@@ -105,6 +105,11 @@
         "motif": "perte max 24,1 % > 10 % en recherche"
       },
       {
+        "strategie_id": "pauseproche-1j",
+        "note": 0.9911,
+        "motif": "perte max 10,9 % > 10 % en recherche"
+      },
+      {
         "strategie_id": "tjr-15min",
         "note": 0.8083,
         "motif": "recherche en perte"
@@ -125,6 +130,19 @@
       "rang": "proche",
       "note": 0.9941,
       "suggestion": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
+      "strategie_id": "pauseproche-1j",
+      "identite": "b6892da511253792309bdb99391b9cbd8e079d89eea5c0a5ed8a5c9c7a818144",
+      "params": {
+        "amplitude": 1.4,
+        "pause": 3,
+        "tenue": 3
+      },
+      "motif": "perte max 10,9 % > 10 % en recherche",
+      "rang": "proche",
+      "note": 0.9911,
+      "suggestion": "Variante de pauseproche : stop plus près ou moins de trades pour tenir la perte max en recherche."
     },
     {
       "strategie_id": "pause-1h",
@@ -166,31 +184,18 @@
       "rang": "proche",
       "note": 0.8083,
       "suggestion": "Variante de tjr : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
-    },
-    {
-      "strategie_id": "pause-1h",
-      "identite": "7e92e8b3f8797a41f14e3906e7d4b0717bc87a96e0a0e2b56d73427705d808d7",
-      "params": {
-        "amplitude": 1.5,
-        "pause": 10,
-        "tenue": 3
-      },
-      "motif": "recherche en perte",
-      "rang": "proche",
-      "note": 0.7202,
-      "suggestion": "Variante de pause : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
     }
   ],
   "proposition": {
-    "strategie_id": "pause-1j",
-    "famille": "pause",
+    "strategie_id": "pauseproche-1j",
+    "famille": "pauseproche",
     "delta_grille": {
-      "amplitude": 1.25
+      "amplitude": 1.4
     },
-    "motif": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier amplitude=1.25 (saute le déjà jugé).",
-    "horodatage": "2026-12-06T17:03:04.277345+00:00",
+    "motif": "Cran fin sous le quasi-miss (1.5). 1.25 déjà jugé via pausestop — on ne reclône pas.",
+    "horodatage": "2026-12-06T17:10:00+00:00",
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-06T16:47:44+00:00"
+  "source_horodatage": "2026-12-06T17:10:07+00:00"
 }

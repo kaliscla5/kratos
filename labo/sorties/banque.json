@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-06T17:03:40.113615+00:00",
+  "horodatage": "2026-12-06T17:10:09.946773+00:00",
   "etape": 1,
   "jetees": [
     {
@@ -1495,6 +1495,17 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "pauseproche-1j",
+      "params": {
+        "amplitude": 1.4,
+        "pause": 3,
+        "tenue": 3
+      },
+      "motif": "perte max 10,9 % > 10 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "pausestop-1j",
       "params": {
         "amplitude": 1.25,
@@ -1588,5 +1599,5 @@
       "part_de_hasard": "8/100"
     }
   ],
-  "source_horodatage": "2026-12-06T16:47:44+00:00"
+  "source_horodatage": "2026-12-06T17:10:07+00:00"
 }
