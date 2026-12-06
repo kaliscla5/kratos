@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-06T18:56:05.288144+00:00",
+  "horodatage": "2026-12-06T19:26:35.145713+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -197,5 +197,6 @@
     "ordre": false,
     "live": false
   },
+  "lecture": null,
   "source_horodatage": "2026-12-06T17:10:07+00:00"
 }
