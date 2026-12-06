@@ -29,7 +29,7 @@ Les workflows sont dans `.github/workflows/`. Ils ne partent que depuis la branc
 - Juge : `juge.yml`, quand une stratégie ou la barre change sur la branche principale, ou à la main. Commandes : `python -m labo.juge.passage enregistrer`, puis `python -m labo.juge.passage juger`.
 - Robot démo : `robot-demo.yml`, en continu (relance automatique et filet horaire). Commande : `python -m labo.robot.tourner`. Il avance le journal papier et committe seulement quand le journal change, ou une fois par heure.
 - Décision : `decisions.yml`, à la main ou depuis la page. Commande : `python -m labo.decisions.ecrire_reponse <id> oui|non`.
-- Agents (Faiseur) : à la main. Commande : `python -m labo.agents` puis `python -m labo.sorties.ecrire`. Écrit `proposition.json` ; pas de merge auto.
+- Agents (Faiseur) : `agents.yml`, à la main (Run workflow), ou local : `python -m labo.agents` puis `python -m labo.sorties.ecrire`. Écrit `proposition.json` ; pas de merge auto.
 
 En local, les identifiants se lisent dans l'environnement. Sans eux, la sonde et la collecte s'arrêtent.
 

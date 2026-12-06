@@ -27,9 +27,13 @@ python -m labo.sorties.ecrire
 
 `agents.json` passe à `proposition_prete` si la proposition est valide. **Pas** d'autopilote merge : un humain (ou PR suivant) matérialise la grille dans `labo/strategies/*.py`, puis `juge.yml`.
 
+## Workflow GitHub
+
+`agents.yml` — **à la main seulement** (`workflow_dispatch`). Groupe concurrency `kratos` (ne chevauche pas juge/collecte). Publie `proposition.json` + sorties via `publier.sh`. **Ne merge pas**, n'ouvre pas de PR stratégie, ne touche ni barre ni interrupteur.
+
 ## Hors scope (PR suivants)
 
 - LLM / secret API
 - Éclaireur web, Lecteur, Résumeur
-- `agents.yml`, merge automatique
+- ouverture auto d'un PR stratégie / merge automatique
 - toucher `INTERRUPTEUR`, barre, coûts
