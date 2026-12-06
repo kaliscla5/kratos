@@ -1,5 +1,5 @@
 def test_paquet_importable():
-    import labo, labo.donnees, labo.moteur, labo.strategies, labo.juge, labo.sorties
+    import labo, labo.agents, labo.donnees, labo.moteur, labo.strategies, labo.juge, labo.sorties
 
 
 def test_ancien_labo_archive():

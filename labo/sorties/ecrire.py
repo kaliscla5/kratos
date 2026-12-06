@@ -259,8 +259,22 @@ def _journal(racine: Path) -> dict | None:
     return _lire(racine / "labo" / "papier" / "journal.json")
 
 
+def _proposition_valide(racine: Path) -> dict | None:
+    """Proposition Faiseur si présente et valide (sinon None — pas d'autopilote)."""
+    try:
+        from labo.agents.faiseur import lire_proposition
+    except ImportError:
+        return None
+    return lire_proposition(racine)
+
+
 def _etapes_agents(
-    labo_utile, confirmees: list, journal: dict | None, robot_prep: bool, robot_marche: bool
+    labo_utile,
+    confirmees: list,
+    journal: dict | None,
+    robot_prep: bool,
+    robot_marche: bool,
+    proposition: dict | None = None,
 ) -> list[dict]:
     journal_ouvert = bool(journal and journal.get("etat") == "ouvert")
     if robot_marche:
@@ -293,6 +307,17 @@ def _etapes_agents(
             "Journal papier des trades suivis — pas encore branché."
         )
 
+    if proposition:
+        agents_etat, agents_fait = "proposition_prete", (
+            "Faiseur : une proposition prête (labo/sorties/proposition.json). "
+            "À matérialiser en stratégie puis juge — pas d'autopilote merge."
+        )
+    else:
+        agents_etat, agents_fait = "faiseur_pret", (
+            "Faiseur branché : lit contrat + prochaines, écrit une proposition. "
+            "Lancer `python -m labo.agents` — pas d'autopilote merge."
+        )
+
     return [
         {
             "id": 1,
@@ -308,17 +333,14 @@ def _etapes_agents(
         {
             "id": 4,
             "nom": "agents_recherche",
-            "etat": "pas encore branché",
-            "fait": (
-                "Agents qui lisent le contrat + verdicts et proposent une seule "
-                "nouvelle hypothèse — pas encore branché."
-            ),
+            "etat": agents_etat,
+            "fait": agents_fait,
         },
     ]
 
 
 def _agents(passage, racine: Path) -> dict:
-    """Section agents : rôles Jesse + étapes ; agents chercheurs encore éteints."""
+    """Section agents : rôles Jesse + étapes ; Faiseur lit prochaines → proposition."""
     labo = (passage or {}).get("labo_utile")
     prochaines = (passage or {}).get("prochaines") or []
     confirmees = [v for v in (passage or {}).get("verdicts", []) if v.get("verdict") == "confirmee"]
@@ -328,17 +350,34 @@ def _agents(passage, racine: Path) -> dict:
     robot_marche = config.get("etat") == "en_marche" or (
         (_lire(racine / "labo" / "sorties" / "robot.json") or {}).get("etat") == "en_marche"
     )
+    proposition = _proposition_valide(racine)
+    etat = "proposition_prete" if proposition else "faiseur_pret"
     return {
-        "etat": "pas encore branché",
+        "etat": etat,
         "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
         "prerequis": (
             "labo utile (mémoire + itération) → robot démo → journal papier → agents"
         ),
         "contrat": "labo/strategies/CONTRAT.md",
         "roles": ROLES_JESSE,
-        "etapes": _etapes_agents(labo, confirmees, journal, robot_prep, robot_marche),
+        "etapes": _etapes_agents(
+            labo, confirmees, journal, robot_prep, robot_marche, proposition
+        ),
         "labo_utile": labo,
         "prochaines": prochaines,
+        "proposition": (
+            {
+                "strategie_id": proposition.get("strategie_id"),
+                "famille": proposition.get("famille"),
+                "delta_grille": proposition.get("delta_grille"),
+                "motif": proposition.get("motif"),
+                "horodatage": proposition.get("horodatage"),
+                "ordre": False,
+                "live": False,
+            }
+            if proposition
+            else None
+        ),
         "source_horodatage": (passage or {}).get("horodatage"),
     }
 
