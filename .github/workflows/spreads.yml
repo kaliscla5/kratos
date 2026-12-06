@@ -1,0 +1,44 @@
+name: Mesure spread live
+
+# Cotation TradeLocker get_quotes (bp/ap). Pas d'historique bid/ask.
+# N'écrit pas couts.json : accumule labo/sorties/spreads.json seulement.
+# Après assez d'heures UTC couvertes, Kalis lance --appliquer (voir labo/moteur/README.md).
+
+on:
+  schedule:
+    # Une fois par heure UTC : construit le profil sans inventer d'heure.
+    - cron: "12 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kratos-spreads
+  cancel-in-progress: false
+
+jobs:
+  spreads:
+    runs-on: ubuntu-latest
+    env:
+      TL_EMAIL: ${{ secrets.TL_EMAIL }}
+      TL_MOT_DE_PASSE: ${{ secrets.TL_MOT_DE_PASSE }}
+      TL_SERVEUR: ${{ secrets.TL_SERVEUR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer
+        run: pip install -r requirements.txt
+      - name: Échantillonner bid/ask live
+        run: |
+          python -m labo.donnees.mesurer_spread
+          python -m labo.sorties.ecrire
+      - name: Enregistrer le journal
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash .github/scripts/publier.sh "Échantillonner le spread live TradeLocker." \
+            "python -m labo.donnees.mesurer_spread && python -m labo.sorties.ecrire" \
+            labo/sorties

@@ -118,6 +118,13 @@ def sonder(source: SourceTradeLocker, maintenant: datetime, attente=_attendre) -
     bid_ask = any("bid" in c.lower() or "ask" in c.lower() for c in colonnes)
     fuseau = charger_calendrier()["fuseau"]
 
+    # Historique sans bid/ask : une cotation live (get_quotes) confirme la voie de mesure.
+    cotation_live = None
+    try:
+        cotation_live = source.cotation(m.to_pydatetime())
+    except Exception as erreur:
+        lecteur.erreurs_debit.append(f"cotation : {erreur}")
+
     premiere_1m = plus_anciennes["1m"]
     assez_long = premiere_1m is not None and premiere_1m <= m - pd.DateOffset(years=2)
     return {
@@ -127,6 +134,7 @@ def sonder(source: SourceTradeLocker, maintenant: datetime, attente=_attendre) -
         "bougies_par_requete": source.bougies_par_requete,
         "colonnes_recues": colonnes,
         "bid_ask": bid_ask,
+        "cotation_live": cotation_live,
         "spread_median_par_heure_utc": _spread_par_heure(recentes) if bid_ask else None,
         "heures_sans_bougie": {
             "fuseau": fuseau,
