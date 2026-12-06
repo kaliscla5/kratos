@@ -38,6 +38,7 @@ class _Lecteur:
         self.source = source
         self.attente = attente
         self.erreurs_debit: list[str] = []
+        self.refus_anciens: list[str] = []
 
     def bougies(self, debut, fin, resolution):
         for essai in range(ESSAIS):
@@ -54,12 +55,20 @@ def _plus_ancienne(lecteur: _Lecteur, resolution: str, maintenant: pd.Timestamp)
     """Plus ancienne bougie, par dichotomie sur le jour de début d'une fenêtre de 7 jours."""
     origine = maintenant.floor("D") - pd.Timedelta(days=HORIZON_JOURS)
 
-    def fenetre(k: int) -> pd.DataFrame:
+    def fenetre(k: int, tolerer: bool = True) -> pd.DataFrame:
+        """Fenêtre au jour k. Une erreur (hors débit) sur une date ancienne compte comme « pas de
+        données » : certains serveurs répondent par une erreur plutôt que par zéro bougie. Elle est notée."""
         debut = origine + pd.Timedelta(days=k)
-        return lecteur.bougies(debut, min(debut + FENETRE, maintenant), resolution)
+        try:
+            return lecteur.bougies(debut, min(debut + FENETRE, maintenant), resolution)
+        except Exception as erreur:
+            if not tolerer or _est_erreur_debit(erreur):
+                raise
+            lecteur.refus_anciens.append(f"{resolution} {debut.date().isoformat()} : {erreur}")
+            return pd.DataFrame()
 
     haut = HORIZON_JOURS - FENETRE.days
-    trouve = fenetre(haut)
+    trouve = fenetre(haut, tolerer=False)  # la fenêtre récente doit répondre
     if trouve.empty:
         return None
     au_plus_loin = fenetre(0)
@@ -125,6 +134,7 @@ def sonder(source: SourceTradeLocker, maintenant: datetime, attente=_attendre) -
             "heures": _heures_sans_bougie(recentes, debut_recent, m, fuseau),
         },
         "erreurs_debit": lecteur.erreurs_debit,
+        "refus_dates_anciennes": lecteur.refus_anciens,
         "verdict_historique_long": "inutile" if assez_long else "necessaire",
     }
 
