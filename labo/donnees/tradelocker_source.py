@@ -53,9 +53,13 @@ class SourceTradeLocker:
       "4H", "1H", "30m", "15m", "5m", "1m". Colonnes rendues : `t` (int64,
       millisecondes depuis l'époque, début de bougie), `o`, `h`, `l`, `c`, `v`
       (float). Réponse `no_data` : tableau vide avec ces colonnes.
-    - Prix : la requête ne précise aucun type de prix et la réponse n'a aucune
-      colonne bid ou ask. Le code ne dit pas si `o/h/l/c` sont bid, ask ou
-      milieu. Ici `bid_c` et `ask_c` restent donc vides (NaN), jamais inventés.
+    - Prix historique : la requête ne précise aucun type de prix et la réponse
+      n'a aucune colonne bid ou ask. Le code ne dit pas si `o/h/l/c` sont bid,
+      ask ou milieu. Ici `bid_c` et `ask_c` restent donc vides (NaN), jamais
+      inventés.
+    - Cotation live : `get_quotes(instrument_id)` (route QUOTES) rend
+      `bp` (bid), `ap` (ask), `bs`/`as` (tailles). C'est la seule source bid/ask
+      déjà câblée dans la bibliothèque pour mesurer un spread réel.
     - Taille : si (fin - début) / durée de bougie dépasse
       `max_price_history_rows()` (limite `QUOTES_HISTORY_BARS` de `/trade/config`),
       la bibliothèque lève `ValueError` sans rien demander. D'où le découpage.
@@ -118,6 +122,31 @@ class SourceTradeLocker:
         garde = (df["t"] >= d) & (df["t"] < f) & (df["t"] + duree <= _maintenant())
         df = df[garde].drop_duplicates(subset="t").sort_values("t").reset_index(drop=True)
         return df[COLONNES]
+
+    def cotation(self, maintenant: datetime | None = None) -> dict:
+        """Cotation live XAUUSD via `get_quotes` : bid (`bp`), ask (`ap`), spread.
+
+        Lève ValueError si bid/ask absents, non finis, ou ask < bid. N'invente rien.
+        """
+        lire = getattr(self.client, "get_quotes", None)
+        if lire is None:
+            raise ValueError("client sans get_quotes")
+        brut = lire(self.instrument_id) or {}
+        if "bp" not in brut or "ap" not in brut:
+            raise ValueError("cotation sans bid ou ask")
+        bid, ask = float(brut["bp"]), float(brut["ap"])
+        if bid != bid or ask != ask or bid == float("inf") or ask == float("inf"):
+            raise ValueError("cotation bid/ask non valable")
+        if ask < bid:
+            raise ValueError("cotation ask < bid")
+        t = _utc(maintenant) if maintenant is not None else _maintenant()
+        return {
+            "t": t.isoformat(),
+            "heure_utc": int(t.hour),
+            "bid": bid,
+            "ask": ask,
+            "spread": ask - bid,
+        }
 
 
 def client_depuis_environnement():

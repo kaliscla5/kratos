@@ -2,6 +2,7 @@ import json
 from datetime import datetime, timezone
 
 import pandas as pd
+import pytest
 
 from labo.donnees.sonde import sonder
 from labo.donnees.tradelocker_source import SourceTradeLocker
@@ -21,6 +22,8 @@ def test_sonde_trouve_la_date_la_plus_ancienne():
     assert rapport["colonnes_recues"] == ["t", "o", "h", "l", "c", "v"]
     assert rapport["bid_ask"] is False
     assert rapport["spread_median_par_heure_utc"] is None
+    assert rapport["cotation_live"] is not None
+    assert rapport["cotation_live"]["spread"] == pytest.approx(0.11)
     assert rapport["erreurs_debit"] == []
     json.dumps(rapport)
 

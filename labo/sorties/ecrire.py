@@ -141,14 +141,19 @@ def _couts(racine: Path, sonde) -> dict:
     if fichier is None:
         return dict(ABSENT)
     sonde = sonde or {}
+    spreads = _lire(racine / "labo" / "sorties" / "spreads.json") or {}
     origine_spread = "sonde" if (sonde.get("spread_median_par_heure") or sonde.get("spread_median_par_heure_utc")) else "couts.json"
-    horodatage = sonde.get("mesure_le")
+    horodatage = sonde.get("mesure_le") or (spreads.get("dernier_echantillon") or {}).get("t")
     try:
         couts = Couts.depuis_sonde(sonde, chemin)
     except ValueError as erreur:
         return {
             "etat": "incomplet", "erreur": str(erreur),
             "valeurs": {k: fichier.get(k) for k in ("spread_par_heure", "glissement", "swap_long", "swap_court")},
+            "mesure_live": {
+                "heures_couvertes": spreads.get("heures_couvertes"),
+                "spread_median_par_heure_utc": spreads.get("spread_median_par_heure_utc"),
+            },
             "source_horodatage": horodatage,
         }
 
@@ -163,7 +168,14 @@ def _couts(racine: Path, sonde) -> dict:
                        "origine": "couts.json" if fichier.get("glissement") is not None else "calculé : moitié du spread médian"},
         "swap_long": {"valeur": couts.swap_long, "origine": origine_swap("swap_long")},
         "swap_court": {"valeur": couts.swap_court, "origine": origine_swap("swap_court")},
+        "mesure_live": {
+            "heures_couvertes": spreads.get("heures_couvertes"),
+            "echantillons": len(spreads.get("echantillons") or []),
+            "spread_median_par_heure_utc": spreads.get("spread_median_par_heure_utc"),
+            "dernier_echantillon": spreads.get("dernier_echantillon"),
+        },
         "source_horodatage": horodatage,
+        "source": fichier.get("source"),
     }
 
 

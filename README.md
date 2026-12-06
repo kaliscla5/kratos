@@ -20,9 +20,10 @@ Le dépôt est la seule référence. Ce qui n'y est pas n'existe pas pour le sys
 
 ## Lancer
 
-Les cinq workflows sont dans `.github/workflows/`. Ils ne partent que depuis la branche principale. Sonde, collecte et juge partagent le groupe `kratos` et ne tournent pas en même temps. Tous publient par `.github/scripts/publier.sh` : sur un conflit avec un autre workflow, le script repart de la branche distante, régénère les fichiers produits et réessaie.
+Les workflows sont dans `.github/workflows/`. Ils ne partent que depuis la branche principale. Sonde, collecte et juge partagent le groupe `kratos` et ne tournent pas en même temps. La mesure de spread a son groupe `kratos-spreads`. Tous publient par `.github/scripts/publier.sh` : sur un conflit avec un autre workflow, le script repart de la branche distante, régénère les fichiers produits et réessaie.
 
-- Sonde : `sonde.yml`, à la main (Run workflow). Commande : `python -m labo.donnees.sonde`. Écrit `labo/sorties/sonde.json`.
+- Sonde : `sonde.yml`, à la main (Run workflow). Commande : `python -m labo.donnees.sonde`. Écrit `labo/sorties/sonde.json` (historique + une cotation live `get_quotes` si dispo).
+- Spread live : `spreads.yml`, cron horaire UTC + à la main. Commande : `python -m labo.donnees.mesurer_spread`. Accumule `labo/sorties/spreads.json` ; **ne touche pas** `couts.json` tant qu'on n'a pas lancé `--appliquer` (voir `labo/moteur/README.md`).
 - Collecte : `donnees.yml`, chaque jour à 00:35 UTC, ou à la main. Commande : `python -m labo.donnees.collecter`. Seul ce workflow écrit les bougies.
 - Juge : `juge.yml`, quand une stratégie ou la barre change sur la branche principale, ou à la main. Commandes : `python -m labo.juge.passage enregistrer`, puis `python -m labo.juge.passage juger`.
 - Robot démo : `robot-demo.yml`, en continu (relance automatique et filet horaire). Commande : `python -m labo.robot.tourner`. Il avance le journal papier et committe seulement quand le journal change, ou une fois par heure.

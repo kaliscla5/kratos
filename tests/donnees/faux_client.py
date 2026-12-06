@@ -34,3 +34,12 @@ class FauxClient:
             t = [x for x, h in zip(t, heures) if h != self.trou_heure_ny]
         prix = [2000.0 + (x // pas) % 7 for x in t]
         return pd.DataFrame({"t": t, "o": prix, "h": [p + 1 for p in prix], "l": [p - 1 for p in prix], "c": [p + 0.5 for p in prix], "v": [3.0] * len(t)})
+
+    def get_quotes(self, instrument_id: int) -> dict:
+        """Cotation live factice : bp/ap comme TradeLocker QUOTES. Bid/ask jamais inventés côté source réelle."""
+        assert instrument_id == 42
+        self.requetes.append(("quotes", instrument_id))
+        quotes = getattr(self, "quotes", None)
+        if quotes is None:
+            return {"bp": 2000.0, "ap": 2000.11, "bs": 1.0, "as": 1.0}
+        return dict(quotes)
