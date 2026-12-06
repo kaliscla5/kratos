@@ -74,6 +74,7 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     agents = _lire(tmp_path, "agents")
     assert agents["etat"] == "faiseur_pret"
     assert agents["proposition"] is None
+    assert agents["lecture"] is None
     assert agents["contrat"] == "labo/strategies/CONTRAT.md"
     assert [r["id"] for r in agents["roles"]] == [
         "eclaireur", "lecteur", "resumeur", "faiseur", "moteur", "filtre",
@@ -313,4 +314,25 @@ def test_agents_ignore_proposition_live(tmp_path):
     ecrire_tout(tmp_path, MAINTENANT)
     agents = _lire(tmp_path, "agents")
     assert agents["etat"] == "faiseur_pret"
+    assert agents["proposition"] is None
+
+
+def test_agents_lecture_prete_sans_chiffre(tmp_path):
+    _depot_complet(tmp_path)
+    _ecrire(tmp_path / "labo" / "sorties" / "lecture.json", {
+        "role": "lecteur",
+        "source": "labo/agents/sources/exemple-lecteur.md",
+        "idees": ["Après une pause étroite, le sens se poursuit souvent"],
+        "motif": "extrait",
+        "horodatage": "2026-12-03T08:00:00+00:00",
+        "ordre": False,
+        "live": False,
+    })
+    ecrire_tout(tmp_path, MAINTENANT)
+    agents = _lire(tmp_path, "agents")
+    assert agents["etat"] == "lecture_prete"
+    assert agents["etapes"][-1]["etat"] == "lecture_prete"
+    assert agents["lecture"]["idees"]
+    assert agents["lecture"]["ordre"] is False
+    assert agents["lecture"]["live"] is False
     assert agents["proposition"] is None
