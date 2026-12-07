@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-07T00:44:24.010617+00:00",
+  "horodatage": "2026-12-07T01:18:25.748277+00:00",
   "etape": 1,
   "etat": "complet",
   "spread_par_heure": {
@@ -44,9 +44,10 @@
     "origine": "couts.json"
   },
   "mesure_live": {
-    "heures_couvertes": 8,
-    "echantillons": 9,
+    "heures_couvertes": 9,
+    "echantillons": 10,
     "spread_median_par_heure_utc": {
+      "01": 0.20000000000027285,
       "16": 2.049999999999727,
       "17": 2.049999999999727,
       "18": 2.049999999999727,
@@ -57,11 +58,11 @@
       "23": 0.1999999999998181
     },
     "dernier_echantillon": {
-      "t": "2026-12-06T23:50:35.489730+00:00",
-      "heure_utc": 23,
-      "bid": 3808.05,
-      "ask": 3808.25,
-      "spread": 0.1999999999998181
+      "t": "2026-12-07T01:18:23.043803+00:00",
+      "heure_utc": 1,
+      "bid": 3771.87,
+      "ask": 3772.07,
+      "spread": 0.20000000000027285
     }
   },
   "source_horodatage": "2026-12-02T12:07:24.202452+00:00",
