@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-07T19:46:59.843542+00:00",
+  "horodatage": "2026-12-07T19:55:14.709663+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -21,6 +21,10 @@
     {
       "id": "pause",
       "idee": "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède."
+    },
+    {
+      "id": "pausecran",
+      "idee": "Un cran d'amplitude entre deux morts peut encore limiter la plus mauvaise descente sans trop couper les entrées."
     },
     {
       "id": "pausegain",
