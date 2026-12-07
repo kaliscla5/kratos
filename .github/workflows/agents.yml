@@ -1,18 +1,19 @@
-name: Agents (Faiseur / Lecteur)
+name: Agents (Faiseur / Lecteur / Résumeur)
 
-# Faiseur : proposition depuis prochaines. Lecteur : idées depuis une source fournie.
+# Faiseur : proposition. Lecteur : idées source. Résumeur : synthèse lecture+contrat.
 # Pas de LLM, pas de merge, pas d'ordre.
 on:
   workflow_dispatch:
     inputs:
       role:
-        description: Faiseur (prochaines → proposition) ou Lecteur (source → idées)
+        description: Faiseur, Lecteur ou Résumeur
         required: true
         type: choice
         default: faiseur
         options:
           - faiseur
           - lecteur
+          - resumeur
       source:
         description: Chemin source pour le Lecteur (ex. labo/agents/sources/exemple-lecteur.md)
         required: false
@@ -43,6 +44,8 @@ jobs:
         run: |
           if [ "$AGENT_ROLE" = "lecteur" ]; then
             python -m labo.agents.lecteur "$AGENT_SOURCE"
+          elif [ "$AGENT_ROLE" = "resumeur" ]; then
+            python -m labo.agents.resumeur
           else
             python -m labo.agents
           fi
@@ -54,6 +57,9 @@ jobs:
           if [ "$AGENT_ROLE" = "lecteur" ]; then
             msg="Lecture Lecteur (pas d'ordre, pas de merge)."
             regen="python -m labo.agents.lecteur \"$AGENT_SOURCE\" && python -m labo.sorties.ecrire"
+          elif [ "$AGENT_ROLE" = "resumeur" ]; then
+            msg="Résumé Résumeur (pas d'ordre, pas de merge)."
+            regen="python -m labo.agents.resumeur && python -m labo.sorties.ecrire"
           else
             msg="Proposition Faiseur (pas d'ordre, pas de merge)."
             regen="python -m labo.agents && python -m labo.sorties.ecrire"

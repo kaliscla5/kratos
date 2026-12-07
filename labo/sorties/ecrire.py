@@ -277,6 +277,15 @@ def _lecture_valide(racine: Path) -> dict | None:
     return lire_lecture(racine)
 
 
+def _resume_valide(racine: Path) -> dict | None:
+    """Résumé Résumeur si présent et valide (idées sans chiffre marché)."""
+    try:
+        from labo.agents.resumeur import lire_resume
+    except ImportError:
+        return None
+    return lire_resume(racine)
+
+
 def _etapes_agents(
     labo_utile,
     confirmees: list,
@@ -285,6 +294,7 @@ def _etapes_agents(
     robot_marche: bool,
     proposition: dict | None = None,
     lecture: dict | None = None,
+    resume: dict | None = None,
 ) -> list[dict]:
     journal_ouvert = bool(journal and journal.get("etat") == "ouvert")
     if robot_marche:
@@ -322,15 +332,20 @@ def _etapes_agents(
             "Faiseur : une proposition prête (labo/sorties/proposition.json). "
             "À matérialiser en stratégie puis juge — pas d'autopilote merge."
         )
+    elif resume:
+        agents_etat, agents_fait = "resume_pret", (
+            "Résumeur : idées synthétisées (labo/sorties/resume.json). "
+            "À nourrir le Faiseur — pas d'autopilote merge."
+        )
     elif lecture:
         agents_etat, agents_fait = "lecture_prete", (
             "Lecteur : idées qualitatives prêtes (labo/sorties/lecture.json). "
-            "À nourrir le Faiseur / une stratégie — pas d'autopilote merge."
+            "À nourrir le Résumeur / Faiseur — pas d'autopilote merge."
         )
     else:
         agents_etat, agents_fait = "faiseur_pret", (
-            "Faiseur + Lecteur branchés. "
-            "`python -m labo.agents` ou `python -m labo.agents.lecteur <source>` "
+            "Faiseur + Lecteur + Résumeur branchés. "
+            "`python -m labo.agents` / `.lecteur` / `.resumeur` "
             "— pas d'autopilote merge."
         )
 
@@ -356,7 +371,7 @@ def _etapes_agents(
 
 
 def _agents(passage, racine: Path) -> dict:
-    """Section agents : rôles Jesse + Faiseur / Lecteur (propose, ne juge pas)."""
+    """Section agents : rôles Jesse + Faiseur / Lecteur / Résumeur (propose, ne juge pas)."""
     labo = (passage or {}).get("labo_utile")
     prochaines = (passage or {}).get("prochaines") or []
     confirmees = [v for v in (passage or {}).get("verdicts", []) if v.get("verdict") == "confirmee"]
@@ -368,8 +383,11 @@ def _agents(passage, racine: Path) -> dict:
     )
     proposition = _proposition_valide(racine)
     lecture = _lecture_valide(racine)
+    resume = _resume_valide(racine)
     if proposition:
         etat = "proposition_prete"
+    elif resume:
+        etat = "resume_pret"
     elif lecture:
         etat = "lecture_prete"
     else:
@@ -383,7 +401,8 @@ def _agents(passage, racine: Path) -> dict:
         "contrat": "labo/strategies/CONTRAT.md",
         "roles": ROLES_JESSE,
         "etapes": _etapes_agents(
-            labo, confirmees, journal, robot_prep, robot_marche, proposition, lecture
+            labo, confirmees, journal, robot_prep, robot_marche,
+            proposition, lecture, resume,
         ),
         "labo_utile": labo,
         "prochaines": prochaines,
@@ -409,6 +428,17 @@ def _agents(passage, racine: Path) -> dict:
                 "live": False,
             }
             if lecture
+            else None
+        ),
+        "resume": (
+            {
+                "sources": resume.get("sources"),
+                "idees": resume.get("idees"),
+                "horodatage": resume.get("horodatage"),
+                "ordre": False,
+                "live": False,
+            }
+            if resume
             else None
         ),
         "source_horodatage": (passage or {}).get("horodatage"),

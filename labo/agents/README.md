@@ -1,6 +1,6 @@
 # Agents chercheurs (étape 4)
 
-L'IA propose, le code juge. Branchés : **Faiseur** + **Lecteur**. Pas de LLM.
+L'IA propose, le code juge. Branchés : **Faiseur** + **Lecteur** + **Résumeur**. Pas de LLM.
 
 ## Faiseur
 
@@ -30,22 +30,31 @@ idées qualitatives **sans aucun chiffre**. Pas de réseau, pas d'invention.
 python -m labo.agents.lecteur labo/agents/sources/exemple-lecteur.md
 ```
 
+## Résumeur
+
+Lit `lecture.json` + `CONTRAT.md`, écrit `labo/sorties/resume.json` :
+synthèse qualitative **sans chiffre de marché**. Alimente le Faiseur plus tard.
+
+```bash
+python -m labo.agents.resumeur
+```
+
 ## Après coup
 
 ```bash
 python -m labo.sorties.ecrire
 ```
 
-`agents.json` : `proposition_prete` ou `lecture_prete`. **Pas** d'autopilote merge.
+`agents.json` : `proposition_prete` / `resume_pret` / `lecture_prete`. **Pas** d'autopilote merge.
 
 ## Workflow GitHub
 
-`agents.yml` — **à la main** (`workflow_dispatch`) : choisir `faiseur` ou `lecteur` (+ chemin source).
+`agents.yml` — **à la main** (`workflow_dispatch`) : `faiseur` | `lecteur` | `resumeur`.
 Groupe concurrency `kratos`. Publie seulement `labo/sorties`.
 
 ## Hors scope (plus tard)
 
-- Éclaireur web, Résumeur
+- Éclaireur web
 - secret LLM
 - ouverture auto d'un PR stratégie / merge automatique
 - toucher `INTERRUPTEUR`, barre, coûts
