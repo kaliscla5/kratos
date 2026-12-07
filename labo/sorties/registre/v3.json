@@ -2041,5 +2041,19 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-07T19:55:06+00:00"
+  },
+  {
+    "identite": "6dfff4b427fb27eaca89e7d3599055dbd09ebf4245abcd5f8772a20e5b8da5e0",
+    "strategie_id": "pauseserre-1j",
+    "famille": "Pauseserre",
+    "module_source": "sources/86ad7e687449eec1c3f497548af972f6301d9e89e668e1160c497ca42877fb99.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.2,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-07T20:30:08+00:00"
   }
 ]
