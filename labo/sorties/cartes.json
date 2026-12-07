@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-07T20:26:35.730514+00:00",
+  "horodatage": "2026-12-07T20:30:17.815203+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -33,6 +33,10 @@
     {
       "id": "pauseproche",
       "idee": "Un cran d'amplitude juste sous le quasi-miss peut tenir la perte max sans trop couper les entrées."
+    },
+    {
+      "id": "pauseserre",
+      "idee": "Une amplitude un peu plus serrée que les crans déjà morts peut encore limiter la plus mauvaise descente sans trop couper les entrées."
     },
     {
       "id": "pausestop",

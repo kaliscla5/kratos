@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-07T20:26:35.730514+00:00",
+  "horodatage": "2026-12-07T20:30:17.815203+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -71,10 +71,10 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 147,
+    "essais": 148,
     "par_rang": {
       "proche": 8,
-      "loin": 33,
+      "loin": 34,
       "mort": 104,
       "garde": 2
     },
@@ -190,13 +190,13 @@
     }
   ],
   "proposition": {
-    "strategie_id": "pause-1j",
-    "famille": "pause",
+    "strategie_id": "pauseserre-1j",
+    "famille": "pauseserre",
     "delta_grille": {
       "amplitude": 1.2
     },
-    "motif": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier amplitude=1.2 (saute le déjà jugé).",
-    "horodatage": "2026-12-07T20:22:40.067430+00:00",
+    "motif": "Cran sous 1.25 (pausestop jeté). 1.3/1.4 déjà jetés. pausegain papier (1.6) inchangé.",
+    "horodatage": "2026-12-07T20:22:40+00:00",
     "ordre": false,
     "live": false
   },
@@ -230,5 +230,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-07T19:55:12+00:00"
+  "source_horodatage": "2026-12-07T20:30:15+00:00"
 }

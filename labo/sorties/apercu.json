@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-07T20:26:35.730514+00:00",
+  "horodatage": "2026-12-07T20:30:17.815203+00:00",
   "etape": 1,
   "donnees": {
     "derniere_mise_a_jour": "2026-12-07T01:56:42.403050+00:00",
@@ -15,13 +15,13 @@
     "bougies": 1333826
   },
   "source_horodatage": "2026-12-07T01:56:42.403050+00:00",
-  "strategies": 12,
+  "strategies": 13,
   "verdicts": {
-    "jetee": 145,
+    "jetee": 146,
     "gardee": 0,
     "retenue": 1,
     "confirmee": 1
   },
-  "passage_horodatage": "2026-12-07T19:55:12+00:00",
+  "passage_horodatage": "2026-12-07T20:30:15+00:00",
   "interrupteur": "éteint"
 }
