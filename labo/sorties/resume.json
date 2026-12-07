@@ -1,0 +1,20 @@
+{
+  "role": "resumeur",
+  "sources": [
+    "labo/agents/sources/exemple-lecteur.md",
+    "labo/sorties/lecture.json",
+    "labo/strategies/CONTRAT.md"
+  ],
+  "idees": [
+    "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède",
+    "Une tenue trop longue laisse filer la plus mauvaise descente",
+    "Filtrer les séances calmes évite d'empiler les petites pertes",
+    "Une confirmation de reprise après la pause réduit les fausses entrées",
+    "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge",
+    "Pas de look-ahead : décider seulement avec les bougies déjà closes"
+  ],
+  "motif": "synthèse lecture + contrat, sans chiffre marché",
+  "horodatage": "2026-12-07T20:25:47.071689+00:00",
+  "ordre": false,
+  "live": false
+}
