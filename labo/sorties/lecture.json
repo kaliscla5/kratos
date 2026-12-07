@@ -1,0 +1,14 @@
+{
+  "role": "lecteur",
+  "source": "labo/agents/sources/exemple-lecteur.md",
+  "idees": [
+    "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède",
+    "Une tenue trop longue laisse filer la plus mauvaise descente",
+    "Filtrer les séances calmes évite d'empiler les petites pertes",
+    "Une confirmation de reprise après la pause réduit les fausses entrées"
+  ],
+  "motif": "extrait de la source fournie, sans chiffre",
+  "horodatage": "2026-12-07T19:51:20+00:00",
+  "ordre": false,
+  "live": false
+}
