@@ -23,6 +23,7 @@ UNITES_FAMILLES = {
     "pausestop": ("1j",),
     "pauseproche": ("1j",),
     "pausecran": ("1j",),
+    "pauseserre": ("1j",),
 }
 PAS = {"1j": "1D", "1h": "1h", "15min": "15min"}
 
