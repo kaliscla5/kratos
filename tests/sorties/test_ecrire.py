@@ -336,3 +336,38 @@ def test_agents_lecture_prete_sans_chiffre(tmp_path):
     assert agents["lecture"]["ordre"] is False
     assert agents["lecture"]["live"] is False
     assert agents["proposition"] is None
+    assert agents["resume"] is None
+
+
+def test_agents_resume_pret_sans_chiffre(tmp_path):
+    _depot_complet(tmp_path)
+    _ecrire(tmp_path / "labo" / "sorties" / "lecture.json", {
+        "role": "lecteur",
+        "source": "note.md",
+        "idees": ["Après une pause étroite, le sens se poursuit souvent"],
+        "motif": "extrait",
+        "horodatage": "2026-12-03T08:00:00+00:00",
+        "ordre": False,
+        "live": False,
+    })
+    _ecrire(tmp_path / "labo" / "sorties" / "resume.json", {
+        "role": "resumeur",
+        "sources": ["note.md", "labo/sorties/lecture.json", "labo/strategies/CONTRAT.md"],
+        "idees": [
+            "Après une pause étroite, le sens se poursuit souvent",
+            "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge",
+        ],
+        "motif": "synthèse",
+        "horodatage": "2026-12-07T20:00:00+00:00",
+        "ordre": False,
+        "live": False,
+    })
+    ecrire_tout(tmp_path, MAINTENANT)
+    agents = _lire(tmp_path, "agents")
+    assert agents["etat"] == "resume_pret"
+    assert agents["etapes"][-1]["etat"] == "resume_pret"
+    assert agents["resume"]["idees"]
+    assert agents["resume"]["ordre"] is False
+    assert agents["resume"]["live"] is False
+    assert agents["proposition"] is None
+
