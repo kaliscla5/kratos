@@ -1,11 +1,11 @@
 {
-  "horodatage": "2026-12-07T19:55:12+00:00",
+  "horodatage": "2026-12-07T20:30:15+00:00",
   "barre_version": 3,
-  "essais": 147,
+  "essais": 148,
   "gardes": 0,
   "retenus": 1,
   "confirmes": 1,
-  "jetes": 145,
+  "jetes": 146,
   "verdicts": [
     {
       "identite": "616bd54c8cce8f395322c6592e013872bb1c78f36649eaf8b66f57ba5596269f",
@@ -7528,6 +7528,59 @@
       }
     },
     {
+      "identite": "6dfff4b427fb27eaca89e7d3599055dbd09ebf4245abcd5f8772a20e5b8da5e0",
+      "strategie_id": "pauseserre-1j",
+      "params": {
+        "amplitude": 1.2,
+        "pause": 3,
+        "tenue": 3
+      },
+      "barre_version": 3,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 69,
+        "resultat_usd": -425.7716382043057,
+        "resultat_pct": -4.257716382043057,
+        "perte_max_pct": 8.805570776253772,
+        "gagnants_pct": 27.536231884057973
+      },
+      "validation": {
+        "trades": 26,
+        "resultat_usd": 250.49782490867537,
+        "resultat_pct": 2.504978249086754,
+        "perte_max_pct": 4.5282769706553,
+        "gagnants_pct": 38.46153846153847
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-07T20:30:15+00:00",
+      "proximite": {
+        "note": 0.4693,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -425.7716382043057,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 4,
+          "gain_usd": 250.49782490867537,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
+    },
+    {
       "identite": "059ffc3999f99611bdd0ddd6f054587da007872409e5eac67cf920f1e426084d",
       "strategie_id": "pausestop-1j",
       "params": {
@@ -7873,10 +7926,10 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 147,
+    "essais": 148,
     "par_rang": {
       "proche": 8,
-      "loin": 33,
+      "loin": 34,
       "mort": 104,
       "garde": 2
     },
@@ -7924,5 +7977,5 @@
     ],
     "prochaine_hypothese": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
   },
-  "texte": "147 essais sur la barre v3 : 1 confirmée, 1 retenue, 0 gardée, 145 jetées (proches 8, loin 33, morts 104)."
+  "texte": "148 essais sur la barre v3 : 1 confirmée, 1 retenue, 0 gardée, 146 jetées (proches 8, loin 34, morts 104)."
 }
