@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-08T16:16:53.086089+00:00",
+  "horodatage": "2026-12-08T16:24:26.358808+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -515,6 +515,24 @@
         ],
         "tenue": [
           3
+        ]
+      }
+    },
+    {
+      "id": "pausetenue",
+      "description": "Même idée que pause, en journalier seulement : tenue un cran au-dessus du quasi-miss, sans retoucher l'amplitude déjà explorée.",
+      "unites": {
+        "1j": null
+      },
+      "grille": {
+        "pause": [
+          3
+        ],
+        "amplitude": [
+          1.5
+        ],
+        "tenue": [
+          5
         ]
       }
     },
