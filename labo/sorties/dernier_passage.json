@@ -1,10 +1,10 @@
 {
-  "horodatage": "2026-12-07T20:30:15+00:00",
+  "horodatage": "2026-12-08T16:33:55+00:00",
   "barre_version": 3,
-  "essais": 148,
+  "essais": 149,
   "gardes": 0,
   "retenus": 1,
-  "confirmes": 1,
+  "confirmes": 2,
   "jetes": 146,
   "verdicts": [
     {
@@ -7634,6 +7634,69 @@
       }
     },
     {
+      "identite": "ffad67faec0d085dbce3bdddd0c607c7c46cb58ed5b6d3067841a384db3d3322",
+      "strategie_id": "pausetenue-1j",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 3,
+        "tenue": 5
+      },
+      "barre_version": 3,
+      "verdict": "confirmee",
+      "motif": "coffre en gain",
+      "recherche": {
+        "trades": 108,
+        "resultat_usd": 2286.9031923070393,
+        "resultat_pct": 22.869031923070395,
+        "perte_max_pct": 9.17122143642428,
+        "gagnants_pct": 25.925925925925924
+      },
+      "validation": {
+        "trades": 30,
+        "resultat_usd": 374.9519507207459,
+        "resultat_pct": 3.749519507207459,
+        "perte_max_pct": 3.5050469412356873,
+        "gagnants_pct": 26.666666666666668
+      },
+      "score": 374.9519507207459,
+      "part_de_hasard": "14/100",
+      "coffre": {
+        "passe": true,
+        "mesures": {
+          "trades": 40,
+          "resultat_usd": 10.771559132959474,
+          "resultat_pct": 0.10771559132959475,
+          "perte_max_pct": 7.710328044114917,
+          "gagnants_pct": 25.0
+        },
+        "motif": "coffre en gain"
+      },
+      "juge_le": "2026-12-08T16:33:55+00:00",
+      "proximite": {
+        "note": 1.0,
+        "rang": "garde",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 2286.9031923070393,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 374.9519507207459,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "coffre en gain"
+      }
+    },
+    {
       "identite": "bf3a057e24ab2d97d98d7f28ccc1615b1d55a40c06e816e5259a6ccfaeaceb99",
       "strategie_id": "pullback-15min",
       "params": {
@@ -7926,12 +7989,12 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 148,
+    "essais": 149,
     "par_rang": {
       "proche": 8,
       "loin": 34,
       "mort": 104,
-      "garde": 2
+      "garde": 3
     },
     "proches": [
       {
@@ -7977,5 +8040,5 @@
     ],
     "prochaine_hypothese": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
   },
-  "texte": "148 essais sur la barre v3 : 1 confirmée, 1 retenue, 0 gardée, 146 jetées (proches 8, loin 34, morts 104)."
+  "texte": "149 essais sur la barre v3 : 2 confirmées, 1 retenue, 0 gardée, 146 jetées (proches 8, loin 34, morts 104)."
 }

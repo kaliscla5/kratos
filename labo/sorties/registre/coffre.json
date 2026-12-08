@@ -28,5 +28,27 @@
       },
       "motif": "coffre en gain"
     }
+  },
+  {
+    "identite": "ffad67faec0d085dbce3bdddd0c607c7c46cb58ed5b6d3067841a384db3d3322",
+    "ouvert_le": "2026-12-08T16:33:55+00:00",
+    "resultat": {
+      "passe": true,
+      "mesures": {
+        "trades": 40,
+        "resultat_usd": 10.771559132959474,
+        "resultat_pct": 0.10771559132959475,
+        "perte_max_pct": 7.710328044114917,
+        "gagnants_pct": 25.0
+      },
+      "motif": "coffre en gain"
+    },
+    "strategie_id": "pausetenue-1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker"
   }
 ]
