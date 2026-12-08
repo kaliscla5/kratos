@@ -66,7 +66,7 @@ def _vues(racine: Path) -> dict[str, dict]:
 
 
 def _titre_qualitatif(texte: str, chemin: Path) -> str:
-    """Premier titre / puce sans chiffre ; sinon nom de fichier sans extension."""
+    """Premier titre / puce sans chiffre ; sinon libellé sûr (jamais de chiffre)."""
     for brut in texte.splitlines():
         ligne = brut.strip()
         if not ligne:
@@ -79,7 +79,10 @@ def _titre_qualitatif(texte: str, chemin: Path) -> str:
             continue
         if cand and _sans_chiffre(cand):
             return cand
-    return chemin.stem.replace("-", " ").replace("_", " ")
+    # Un stem du type « note-2 » ne doit pas faire échouer tout le scan.
+    brut = chemin.stem.replace("-", " ").replace("_", " ")
+    sans = _CHIFFRE.sub("", brut).strip()
+    return sans or "source locale"
 
 
 def lister_sources(racine: Path) -> list[Path]:
