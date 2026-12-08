@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-08T11:04:33.537190+00:00",
+  "horodatage": "2026-12-08T11:16:52.874929+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -230,6 +230,30 @@
     "ordre": false,
     "live": false
   },
-  "eclaireur": null,
+  "eclaireur": {
+    "nouvelles": [
+      {
+        "chemin": "labo/agents/sources/exemple-lecteur.md",
+        "titre": "Source d'exemple pour le Lecteur",
+        "empreinte": "a1779f30952232f239eb35b985c748086f9a4d54f28b8dd94d1b4083e5a20183"
+      },
+      {
+        "chemin": "labo/agents/sources/note-tenue.md",
+        "titre": "Note qualitative sur la tenue",
+        "empreinte": "c59c8e47f014f7aa319bc8b6c5b5d7709e2166fb4c72e09a6f6b790a63cde6e5"
+      },
+      {
+        "chemin": "labo/agents/sources/web-example-com.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "9af8d18cee5008985983efd8132863a18b6bef95508e1d781e9d40a727ba47f8",
+        "url": "https://example.com/",
+        "empreinte_texte": "1ed28570e7280731af597cdd85b659b82fe399f9bd4831318c62cea9a05bf137"
+      }
+    ],
+    "sautees": [],
+    "horodatage": "2026-12-08T11:16:52.403143+00:00",
+    "ordre": false,
+    "live": false
+  },
   "source_horodatage": "2026-12-07T20:30:15+00:00"
 }
