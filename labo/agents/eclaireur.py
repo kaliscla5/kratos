@@ -1,10 +1,12 @@
-"""Éclaireur minimal : propose des sources locales inédites, saute le déjà vu.
+"""Éclaireur minimal : propose des sources inédites, saute le déjà vu.
 
-Pas de réseau. Pas de LLM. Pas d'ordre. Pas de live.
-Parcourt `labo/agents/sources/`, écrit `labo/sorties/eclaireur.json`.
-Les empreintes déjà vues sont dans `labo/sorties/registre/sources_vues.json`.
+Local par défaut. Option `--web` : fetch allowlist → HTML→texte →
+`labo/agents/sources/`, puis scan. Pas de LLM. Pas d'ordre. Pas de live.
+Empreintes / URLs dans `labo/sorties/registre/sources_vues.json`.
 
-Usage : `python -m labo.agents.eclaireur`
+Usage :
+  python -m labo.agents.eclaireur
+  python -m labo.agents.eclaireur --web
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from labo.agents.eclaireur_web import fetcher_allowlist
 from labo.juge.registre import _ecrire_atomique
 
 RACINE_DEPOT = Path(__file__).resolve().parents[2]
@@ -126,21 +129,37 @@ def valider_eclaireur(donnees: dict) -> dict:
             raise EclaireurRefuse(f"titre avec chiffre refusé : {titre!r}")
         if not isinstance(empreinte, str) or len(empreinte) < 16:
             raise EclaireurRefuse("empreinte manquante")
-        propres.append({
+        propre = {
             "chemin": chemin.strip(),
             "titre": titre.strip(),
             "empreinte": empreinte,
-        })
-    return {
+        }
+        url = item.get("url")
+        if isinstance(url, str) and url.strip():
+            propre["url"] = url.strip()
+        emp_texte = item.get("empreinte_texte")
+        if isinstance(emp_texte, str) and len(emp_texte) >= 16:
+            propre["empreinte_texte"] = emp_texte
+        propres.append(propre)
+    motif = donnees.get("motif") or "sources locales inédites ; déjà vu sauté"
+    out = {
         "role": "eclaireur",
         "dossier": donnees.get("dossier") or str(DOSSIER_SOURCES),
         "nouvelles": propres[:MAX_NOUVELLES],
         "sautees": [str(s) for s in sautees if isinstance(s, str)],
-        "motif": donnees.get("motif") or "sources locales inédites ; déjà vu sauté",
+        "motif": motif,
         "horodatage": donnees.get("horodatage"),
         "ordre": False,
         "live": False,
     }
+    web = donnees.get("web")
+    if isinstance(web, dict):
+        out["web"] = {
+            "sautees": [str(s) for s in web.get("sautees", []) if isinstance(s, str)],
+            "refusees": [str(s) for s in web.get("refusees", []) if isinstance(s, str)],
+            "domaines": [str(d) for d in web.get("domaines", []) if isinstance(d, str)],
+        }
+    return out
 
 
 def explorer(
@@ -148,19 +167,39 @@ def explorer(
     racine_depot: Path | None = None,
     maintenant: datetime | None = None,
     ecrire: bool = True,
+    fetch_web: bool = False,
+    ouvrir_http=None,
 ) -> dict:
-    """Parcourt les sources locales, propose les inédites, mémorise les vues."""
+    """Parcourt les sources locales (après fetch optionnel), propose les inédites."""
     racine = Path(racine_depot) if racine_depot else RACINE_DEPOT
+    deja = _vues(racine)
+    horodatage = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
+    rapport_web = None
+
+    if fetch_web:
+        rapport_web = fetcher_allowlist(
+            racine_depot=racine,
+            enregistrements_vues=deja,
+            ecrire=ecrire,
+            ouvrir=ouvrir_http,
+        )
+
     fichiers = lister_sources(racine)
     if not fichiers:
         raise EclaireurRefuse(
-            f"aucune source dans {DOSSIER_SOURCES} — ajouter des .md / .txt locaux"
+            f"aucune source dans {DOSSIER_SOURCES} — ajouter des .md / .txt "
+            "locaux ou lancer avec --web (allowlist)"
         )
-    deja = _vues(racine)
     nouvelles: list[dict] = []
     sautees: list[str] = []
     a_memoriser: list[dict] = []
-    horodatage = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
+
+    # Index URL déjà vues (dédup web même si empreinte change).
+    urls_vues: set[str] = set()
+    for meta in deja.values():
+        u = meta.get("url")
+        if isinstance(u, str) and u.strip():
+            urls_vues.add(u.strip())
 
     for chemin in fichiers:
         brut = chemin.read_bytes()
@@ -173,30 +212,60 @@ def explorer(
             sautees.append(relatif)
             continue
         texte = brut.decode("utf-8", errors="replace")
+        url_meta = None
+        for ligne in texte.splitlines()[:8]:
+            if ligne.startswith("URL : https://"):
+                url_meta = ligne[len("URL : "):].strip()
+                break
+        if url_meta and url_meta in urls_vues:
+            sautees.append(relatif)
+            continue
+        # Empreinte du corps utile (après en-tête URL) pour dédup web croisée.
+        emp_texte = None
+        if url_meta:
+            apres = texte.split("\n\n", 2)
+            corps_utile = apres[-1] if len(apres) >= 2 else texte
+            emp_texte = hashlib.sha256(corps_utile.encode("utf-8")).hexdigest()
         item = {
             "chemin": relatif,
             "titre": _titre_qualitatif(texte, chemin),
             "empreinte": emp,
         }
+        if url_meta:
+            item["url"] = url_meta
+        if emp_texte:
+            item["empreinte_texte"] = emp_texte
         if len(nouvelles) < MAX_NOUVELLES:
             nouvelles.append(item)
-            a_memoriser.append({
-                **item,
-                "vu_le": horodatage,
-            })
+            mem = {**item, "vu_le": horodatage}
+            a_memoriser.append(mem)
+            if url_meta:
+                urls_vues.add(url_meta)
         else:
             # trop de nouvelles d'un coup : on ne marque pas encore les suivantes
             pass
 
-    rapport = valider_eclaireur({
+    motif = "sources locales inédites ; déjà vu sauté"
+    if fetch_web:
+        motif = "fetch allowlist + sources locales ; déjà vu / URL sauté"
+
+    payload = {
         "dossier": str(DOSSIER_SOURCES),
         "nouvelles": nouvelles,
         "sautees": sautees,
-        "motif": "sources locales inédites ; déjà vu sauté",
+        "motif": motif,
         "horodatage": horodatage,
         "ordre": False,
         "live": False,
-    })
+    }
+    if rapport_web is not None:
+        payload["web"] = {
+            "sautees": list(rapport_web.get("sautees") or []),
+            "refusees": list(rapport_web.get("refusees") or []),
+            "domaines": list(rapport_web.get("domaines") or []),
+        }
+
+    rapport = valider_eclaireur(payload)
 
     if ecrire:
         _ecrire_atomique(
@@ -230,9 +299,13 @@ def lire_eclaireur(racine_depot: Path | None = None) -> dict | None:
 
 def main(argv: list[str] | None = None) -> None:
     args = list(argv if argv is not None else sys.argv[1:])
+    fetch_web = False
+    if "--web" in args:
+        fetch_web = True
+        args = [a for a in args if a != "--web"]
     if args:
-        raise SystemExit("usage : python -m labo.agents.eclaireur")
-    rapport = explorer()
+        raise SystemExit("usage : python -m labo.agents.eclaireur [--web]")
+    rapport = explorer(fetch_web=fetch_web)
     print(json.dumps(rapport, ensure_ascii=False, indent=2))
     print(
         "écrit : labo/sorties/eclaireur.json — "

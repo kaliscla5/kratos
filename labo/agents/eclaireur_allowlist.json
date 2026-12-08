@@ -1,0 +1,15 @@
+{
+  "domaines": [
+    "example.com",
+    "www.example.com"
+  ],
+  "urls": [
+    "https://example.com/"
+  ],
+  "timeout_s": 15,
+  "taille_max_octets": 524288,
+  "pourquoi": {
+    "example.com": "Cible smoke-test stable (IANA) — pas de secret, HTML court, adapté CI.",
+    "www.example.com": "Variante www du même hôte IANA ; refus hors liste reste strict (égalité d'hôte)."
+  }
+}

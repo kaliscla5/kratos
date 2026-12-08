@@ -1,6 +1,6 @@
 name: Agents (Éclaireur / Lecteur / Résumeur / Faiseur)
 
-# Propose seulement. Pas de LLM, pas de merge, pas d'ordre.
+# Propose seulement. Pas de LLM, pas de merge, pas d'ordre. Aucun secret LLM.
 on:
   workflow_dispatch:
     inputs:
@@ -47,7 +47,8 @@ jobs:
           elif [ "$AGENT_ROLE" = "resumeur" ]; then
             python -m labo.agents.resumeur
           elif [ "$AGENT_ROLE" = "eclaireur" ]; then
-            python -m labo.agents.eclaireur
+            # Fetch allowlist (HTTPS) → dump local sources/ puis scan. Pas de secret LLM.
+            python -m labo.agents.eclaireur --web
           else
             python -m labo.agents
           fi
@@ -59,14 +60,18 @@ jobs:
           if [ "$AGENT_ROLE" = "lecteur" ]; then
             msg="Lecture Lecteur (pas d'ordre, pas de merge)."
             regen="python -m labo.agents.lecteur \"$AGENT_SOURCE\" && python -m labo.sorties.ecrire"
+            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
           elif [ "$AGENT_ROLE" = "resumeur" ]; then
             msg="Résumé Résumeur (pas d'ordre, pas de merge)."
             regen="python -m labo.agents.resumeur && python -m labo.sorties.ecrire"
+            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
           elif [ "$AGENT_ROLE" = "eclaireur" ]; then
-            msg="Sources Éclaireur (pas d'ordre, pas de merge)."
-            regen="python -m labo.agents.eclaireur && python -m labo.sorties.ecrire"
+            msg="Sources Éclaireur web allowlist (pas d'ordre, pas de merge, pas de LLM)."
+            regen="python -m labo.agents.eclaireur --web && python -m labo.sorties.ecrire"
+            # sorties + dumps locaux pour que le Lecteur reste fichier-local.
+            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties labo/agents/sources
           else
             msg="Proposition Faiseur (pas d'ordre, pas de merge)."
             regen="python -m labo.agents && python -m labo.sorties.ecrire"
+            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
           fi
-          bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
