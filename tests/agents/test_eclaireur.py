@@ -76,3 +76,15 @@ def test_dossier_sources_depot():
     dossier = racine / "labo" / "agents" / "sources"
     assert dossier.is_dir()
     assert any(dossier.glob("*.md"))
+
+
+def test_fichier_numerote_ne_casse_pas_le_scan(tmp_path):
+    """Un stem avec chiffre (note-2) ne doit pas faire échouer explorer()."""
+    src = tmp_path / "labo" / "agents" / "sources"
+    # Pas de titre / puce sans chiffre → fallback stem « note 2 »
+    _ecrire(src / "note-2.md", "Texte sans puce qualitative.\n")
+    (tmp_path / "labo" / "sorties").mkdir(parents=True)
+    rapport = explorer(racine_depot=tmp_path, maintenant=MAINTENANT)
+    assert len(rapport["nouvelles"]) == 1
+    assert rapport["nouvelles"][0]["chemin"].endswith("note-2.md")
+    assert not any(ch.isdigit() for ch in rapport["nouvelles"][0]["titre"])
