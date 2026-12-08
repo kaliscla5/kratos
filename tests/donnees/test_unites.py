@@ -3,7 +3,7 @@ import pytest
 
 from labo.donnees.calendrier import charger_calendrier
 from labo.donnees.stockage import COLONNES
-from labo.donnees.unites import UNITES, reechantillonner
+from labo.donnees.unites import UNITES, reechantillonner, seance_courante_1j
 
 
 def _bougies(debut, n, pas=1):
@@ -71,3 +71,24 @@ def test_1min_et_unite_inconnue():
     assert reechantillonner(df, "1min", charger_calendrier()).equals(df)
     with pytest.raises(ValueError):
         reechantillonner(df, "2h", charger_calendrier())
+
+
+def test_seance_courante_1j_sans_inventer_la_cloture():
+    cal = charger_calendrier()
+    # Séance close complète + début de la suivante (incomplète).
+    close = pd.date_range("2025-01-05 23:00", "2025-01-06 21:59", freq="min", tz="UTC")
+    ouverte = pd.date_range("2025-01-06 23:00", periods=60, freq="min", tz="UTC")
+    df = pd.DataFrame({
+        "t": close.append(ouverte),
+        "o": 1.0, "h": 2.0, "l": 0.5, "c": 1.5, "bid_c": 1.4, "ask_c": 1.6,
+    })[COLONNES]
+    assert list(reechantillonner(df, "1j", cal)["t"]) == [
+        pd.Timestamp("2025-01-05 23:00", tz="UTC"),
+    ]
+    courante = seance_courante_1j(df, cal)
+    assert list(courante["t"]) == [pd.Timestamp("2025-01-06 23:00", tz="UTC")]
+    assert courante.iloc[0]["o"] == 1.0
+    assert seance_courante_1j(
+        pd.DataFrame({"t": close, "o": 1.0, "h": 2.0, "l": 0.5, "c": 1.5, "bid_c": 1.4, "ask_c": 1.6})[COLONNES],
+        cal,
+    ).empty

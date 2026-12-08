@@ -58,9 +58,14 @@ class Script(Strategie):
 
 @pytest.fixture
 def brancher(monkeypatch):
-    def faire(bougies, actions):
+    def faire(bougies, actions, decisions_jusqua_index=None):
         Script.actions = actions
-        monkeypatch.setattr(module, "_bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
+        idx = len(bougies) - 1 if decisions_jusqua_index is None else decisions_jusqua_index
+        monkeypatch.setattr(
+            module,
+            "_bougies_papier",
+            lambda racine, maintenant: (bougies, idx if len(bougies) else None),
+        )
         monkeypatch.setattr(module, "_couts", lambda racine: COUTS)
         monkeypatch.setattr(module, "catalogue", lambda: [Script()])
     return faire
@@ -175,3 +180,22 @@ def test_strategie_suivie_est_celle_du_catalogue_dans_son_unite():
 
     pausegain = [s for s in catalogue() if s.id == "pausegain-1j"]
     assert pausegain and pausegain[0].unite == UNITE_PAPIER == "1j"
+
+
+def test_sortie_executee_a_l_ouverture_de_la_seance_courante(tmp_path, brancher):
+    """Décision SORTIE sur la dernière close ; fill à l'open de la séance en cours."""
+    chemin = _journal(tmp_path)
+    bougies = _jours([
+        (100, 101, 99, 100),
+        (100, 101, 99, 100.5),
+        (100.5, 101, 100, 100.8),  # séance courante (pas de décision dessus)
+    ])
+    brancher(bougies, {0: Entree(+1, stop=95), 1: SORTIE}, decisions_jusqua_index=1)
+    out = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 8, tzinfo=UTC), journal_chemin=chemin)
+    assert out["lignes_ajoutees"] == 2
+    assert out["seance_courante"].startswith("2026-11-04")
+    assert out["derniere_bougie_fermee"].startswith("2026-11-03")
+    journal = _lire(chemin)
+    assert [l["evenement"] for l in journal["lignes"]] == ["entree", "sortie"]
+    assert journal["lignes"][1]["motif_sortie"] == "strategie"
+    assert journal["position"] is None

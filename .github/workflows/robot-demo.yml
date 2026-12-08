@@ -40,7 +40,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Le robot ne collecte plus : donnees.yml est le seul à écrire les bougies.
-          # Le papier lit le journalier, qui ne bouge qu'une fois par jour.
+          # Papier : décisions sur closes 1j ; fills/stops aussi sur la séance courante.
           regenerer="python -m labo.robot.tourner && python -m labo.sorties.ecrire"
           fin=$((SECONDS + 50 * 60))
           dernier=-3600

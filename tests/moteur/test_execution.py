@@ -501,3 +501,21 @@ def test_simuler_detail_n_entre_pas_avant_debut():
     actions = {0: Entree(+1, stop=95), 1: Entree(+1, stop=95)}
     detail = simuler_detail(b, Script(actions), {}, _couts(), debut=debut, fermer_en_fin=False)
     assert detail.position.entree_t == b["t"][2]  # la décision en 0 est ignorée, celle en 1 passe
+
+
+def test_simuler_detail_ignore_decision_apres_index_mais_execute_stop():
+    from labo.moteur.execution import simuler_detail
+
+    # Décision entrée à la bougie 0 ; bougie 1 = séance courante (pas de décision) qui touche le stop.
+    b = _bougies([(100, 101, 99, 100), (100.5, 101, 90, 91)])
+    detail = simuler_detail(
+        b,
+        Script({0: Entree(+1, stop=95), 1: Entree(+1, stop=50)}),
+        {},
+        _couts(),
+        fermer_en_fin=False,
+        decisions_jusqua_index=0,
+    )
+    assert len(detail.trades) == 1
+    assert detail.trades[0].sortie == "stop"
+    assert detail.position is None

@@ -197,7 +197,13 @@ def simuler_detail(
     *,
     debut: pd.Timestamp | None = None,
     fermer_en_fin: bool = True,
+    decisions_jusqua_index: int | None = None,
 ) -> Detail:
+    """`decisions_jusqua_index` : dernier index où la stratégie décide (clôture close).
+
+    Au-delà : fills (entrée/sortie en attente) et stops seulement — pour le papier
+    qui ajoute la séance 1j courante sans décider sur une clôture inventée.
+    """
     bougies = bougies.reset_index(drop=True)
     pas = _pas_serie(bougies) if len(bougies) >= 2 else None
     g = couts.glissement
@@ -252,7 +258,11 @@ def simuler_detail(
             else:
                 _armer_breakeven(position, bougie)
 
-        decision = strategie.decider(bougies.iloc[: i + 1], params, position.entree.sens if position else 0)
+        decision = None
+        if decisions_jusqua_index is None or i <= decisions_jusqua_index:
+            decision = strategie.decider(
+                bougies.iloc[: i + 1], params, position.entree.sens if position else 0
+            )
         if isinstance(decision, Entree):
             _verifier_stop(decision, bougie.c)
             if position is None and (debut is None or _cloture(bougie.t, pas) > debut):
