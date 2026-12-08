@@ -107,10 +107,13 @@ def valider_eclaireur(donnees: dict) -> dict:
         raise EclaireurRefuse("live doit rester false")
     nouvelles = donnees.get("nouvelles")
     sautees = donnees.get("sautees")
+    ignorees = donnees.get("ignorees") or []
     if not isinstance(nouvelles, list):
         raise EclaireurRefuse("nouvelles : liste requise")
     if not isinstance(sautees, list):
         raise EclaireurRefuse("sautees : liste requise")
+    if not isinstance(ignorees, list):
+        raise EclaireurRefuse("ignorees : liste requise")
     propres = []
     for item in nouvelles:
         if not isinstance(item, dict):
@@ -131,11 +134,20 @@ def valider_eclaireur(donnees: dict) -> dict:
             "titre": titre.strip(),
             "empreinte": empreinte,
         })
+    ignores_propres = []
+    for item in ignorees:
+        if not isinstance(item, dict):
+            continue
+        chemin = item.get("chemin")
+        motif = item.get("motif")
+        if isinstance(chemin, str) and chemin.strip() and isinstance(motif, str) and motif.strip():
+            ignores_propres.append({"chemin": chemin.strip(), "motif": motif.strip()})
     return {
         "role": "eclaireur",
         "dossier": donnees.get("dossier") or str(DOSSIER_SOURCES),
         "nouvelles": propres[:MAX_NOUVELLES],
         "sautees": [str(s) for s in sautees if isinstance(s, str)],
+        "ignorees": ignores_propres,
         "motif": donnees.get("motif") or "sources locales inédites ; déjà vu sauté",
         "horodatage": donnees.get("horodatage"),
         "ordre": False,
@@ -159,25 +171,41 @@ def explorer(
     deja = _vues(racine)
     nouvelles: list[dict] = []
     sautees: list[str] = []
+    ignorees: list[dict] = []
     a_memoriser: list[dict] = []
     horodatage = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
 
     for chemin in fichiers:
-        brut = chemin.read_bytes()
-        emp = _empreinte(brut)
         try:
             relatif = str(chemin.resolve().relative_to(racine.resolve()))
         except ValueError:
             relatif = str(chemin)
-        if emp in deja:
-            sautees.append(relatif)
+        try:
+            brut = chemin.read_bytes()
+            emp = _empreinte(brut)
+            if emp in deja:
+                sautees.append(relatif)
+                continue
+            texte = brut.decode("utf-8", errors="replace")
+            item = {
+                "chemin": relatif,
+                "titre": _titre_qualitatif(texte, chemin),
+                "empreinte": emp,
+            }
+            # Valider seul : un fichier pourri n'arrête pas les autres.
+            valider_eclaireur({
+                "nouvelles": [item],
+                "sautees": [],
+                "ignorees": [],
+                "ordre": False,
+                "live": False,
+            })
+        except (OSError, UnicodeError, EclaireurRefuse, ValueError) as err:
+            ignorees.append({
+                "chemin": relatif,
+                "motif": f"ignoré : {err}",
+            })
             continue
-        texte = brut.decode("utf-8", errors="replace")
-        item = {
-            "chemin": relatif,
-            "titre": _titre_qualitatif(texte, chemin),
-            "empreinte": emp,
-        }
         if len(nouvelles) < MAX_NOUVELLES:
             nouvelles.append(item)
             a_memoriser.append({
@@ -192,6 +220,7 @@ def explorer(
         "dossier": str(DOSSIER_SOURCES),
         "nouvelles": nouvelles,
         "sautees": sautees,
+        "ignorees": ignorees,
         "motif": "sources locales inédites ; déjà vu sauté",
         "horodatage": horodatage,
         "ordre": False,

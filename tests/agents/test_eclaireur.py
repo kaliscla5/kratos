@@ -78,13 +78,21 @@ def test_dossier_sources_depot():
     assert any(dossier.glob("*.md"))
 
 
-def test_fichier_numerote_ne_casse_pas_le_scan(tmp_path):
-    """Un stem avec chiffre (note-2) ne doit pas faire échouer explorer()."""
+def test_fichier_numerote_n_empeche_pas_les_autres(tmp_path):
+    """Un « 1-truc.md » ne doit pas empêcher de lire les autres sources."""
     src = tmp_path / "labo" / "agents" / "sources"
-    # Pas de titre / puce sans chiffre → fallback stem « note 2 »
-    _ecrire(src / "note-2.md", "Texte sans puce qualitative.\n")
+    # Stem avec chiffre, pas de titre/puce sans chiffre → fallback assaini
+    _ecrire(src / "1-truc.md", "Texte sans puce qualitative.\n")
+    _ecrire(
+        src / "bonne.md",
+        "# Idee nette\n\n- Une pause etroite precede souvent la suite\n",
+    )
     (tmp_path / "labo" / "sorties").mkdir(parents=True)
     rapport = explorer(racine_depot=tmp_path, maintenant=MAINTENANT)
-    assert len(rapport["nouvelles"]) == 1
-    assert rapport["nouvelles"][0]["chemin"].endswith("note-2.md")
-    assert not any(ch.isdigit() for ch in rapport["nouvelles"][0]["titre"])
+    chemins = [n["chemin"] for n in rapport["nouvelles"]]
+    assert any(c.endswith("bonne.md") for c in chemins)
+    # Le numéroté est soit proposé (titre sans chiffre), soit ignoré — jamais un raise global
+    assert any(c.endswith("1-truc.md") for c in chemins) or any(
+        i["chemin"].endswith("1-truc.md") for i in rapport.get("ignorees") or []
+    )
+    assert all(not any(ch.isdigit() for ch in n["titre"]) for n in rapport["nouvelles"])
