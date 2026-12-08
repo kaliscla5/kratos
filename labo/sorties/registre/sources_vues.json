@@ -18,5 +18,29 @@
     "url": "https://example.com/",
     "empreinte_texte": "1ed28570e7280731af597cdd85b659b82fe399f9bd4831318c62cea9a05bf137",
     "vu_le": "2026-12-08T11:16:52.403143+00:00"
+  },
+  {
+    "chemin": "labo/agents/sources/web-andramarkets-com-dashboards-commodities.md",
+    "titre": "Source web (Éclaireur)",
+    "empreinte": "41a022b2d9ef62339dc2fdd4fd4505b3246de6127863b2e0aff8fd748f9c7f78",
+    "url": "https://andramarkets.com/dashboards/commodities",
+    "empreinte_texte": "772aa08c6255c14169b89de0b2bdbf249304f9af2aadbbf8640360d7e4b437c9",
+    "vu_le": "2026-12-08T12:01:46.026874+00:00"
+  },
+  {
+    "chemin": "labo/agents/sources/web-andramarkets-com.md",
+    "titre": "Source web (Éclaireur)",
+    "empreinte": "230f8928e5fa37c1d7727d3df488ef6526acbb12cea2ae6e5440c717e3dd42a3",
+    "url": "https://andramarkets.com/",
+    "empreinte_texte": "f72d58a98dda08c62ae9e22060de185a212e7ec99508bad358e7f629fd824dc9",
+    "vu_le": "2026-12-08T12:01:46.026874+00:00"
+  },
+  {
+    "chemin": "labo/agents/sources/web-www-gold-org-goldhub.md",
+    "titre": "Source web (Éclaireur)",
+    "empreinte": "0275f6ce214d848214f1bd04e817427a7591d08c63cd9a34ad26d77517659ada",
+    "url": "https://www.gold.org/goldhub",
+    "empreinte_texte": "548cdc11a0d115afbc717808aed4ccdd032b2a012cae63ee02bd16a9ab06463d",
+    "vu_le": "2026-12-08T12:01:46.026874+00:00"
   }
 ]

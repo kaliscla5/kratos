@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-08T12:09:14.891121+00:00",
+  "horodatage": "2026-12-08T12:16:40.435171+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -233,25 +233,33 @@
   "eclaireur": {
     "nouvelles": [
       {
-        "chemin": "labo/agents/sources/exemple-lecteur.md",
-        "titre": "Source d'exemple pour le Lecteur",
-        "empreinte": "a1779f30952232f239eb35b985c748086f9a4d54f28b8dd94d1b4083e5a20183"
-      },
-      {
-        "chemin": "labo/agents/sources/note-tenue.md",
-        "titre": "Note qualitative sur la tenue",
-        "empreinte": "c59c8e47f014f7aa319bc8b6c5b5d7709e2166fb4c72e09a6f6b790a63cde6e5"
-      },
-      {
-        "chemin": "labo/agents/sources/web-example-com.md",
+        "chemin": "labo/agents/sources/web-andramarkets-com-dashboards-commodities.md",
         "titre": "Source web (Éclaireur)",
-        "empreinte": "9af8d18cee5008985983efd8132863a18b6bef95508e1d781e9d40a727ba47f8",
-        "url": "https://example.com/",
-        "empreinte_texte": "1ed28570e7280731af597cdd85b659b82fe399f9bd4831318c62cea9a05bf137"
+        "empreinte": "41a022b2d9ef62339dc2fdd4fd4505b3246de6127863b2e0aff8fd748f9c7f78",
+        "url": "https://andramarkets.com/dashboards/commodities",
+        "empreinte_texte": "772aa08c6255c14169b89de0b2bdbf249304f9af2aadbbf8640360d7e4b437c9"
+      },
+      {
+        "chemin": "labo/agents/sources/web-andramarkets-com.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "230f8928e5fa37c1d7727d3df488ef6526acbb12cea2ae6e5440c717e3dd42a3",
+        "url": "https://andramarkets.com/",
+        "empreinte_texte": "f72d58a98dda08c62ae9e22060de185a212e7ec99508bad358e7f629fd824dc9"
+      },
+      {
+        "chemin": "labo/agents/sources/web-www-gold-org-goldhub.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "0275f6ce214d848214f1bd04e817427a7591d08c63cd9a34ad26d77517659ada",
+        "url": "https://www.gold.org/goldhub",
+        "empreinte_texte": "548cdc11a0d115afbc717808aed4ccdd032b2a012cae63ee02bd16a9ab06463d"
       }
     ],
-    "sautees": [],
-    "horodatage": "2026-12-08T11:16:52.403143+00:00",
+    "sautees": [
+      "labo/agents/sources/exemple-lecteur.md",
+      "labo/agents/sources/note-tenue.md",
+      "labo/agents/sources/web-example-com.md"
+    ],
+    "horodatage": "2026-12-08T12:01:46.026874+00:00",
     "ordre": false,
     "live": false
   },
