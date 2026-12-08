@@ -7,6 +7,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import urlparse
 
 import pytest
 
@@ -65,8 +66,12 @@ def _allowlist(tmp_path: Path, **kwargs) -> dict:
 
 
 def test_hote_autorise_strict():
+    # Exact + sous-domaine (suffixe `.domaine`) ; refuse les faux amis substring.
     assert hote_autorise("https://example.com/a", ["example.com"])
-    assert not hote_autorise("https://evil.example.com/a", ["example.com"])
+    assert hote_autorise("https://www.example.com/a", ["example.com"])
+    assert hote_autorise("https://evil.example.com/a", ["example.com"])
+    assert not hote_autorise("https://notexample.com/", ["example.com"])
+    assert not hote_autorise("https://example.com.evil.test/", ["example.com"])
     assert not hote_autorise("https://example.org/", ["example.com"])
 
 
@@ -182,19 +187,21 @@ def test_explorer_web_propose_et_dedup(tmp_path):
 def test_charger_allowlist_depot():
     racine = Path(__file__).resolve().parents[2]
     cfg = charger_allowlist(racine)
-    # Prod : domaines utiles — plus de smoke IANA.
+    # Prod : domaines utiles qui fetchent — plus de smoke IANA / investing (403).
     assert "example.com" not in cfg["domaines"]
-    assert "www.example.com" not in cfg["domaines"]
-    for domaine in (
-        "www.investing.com",
-        "andramarkets.com",
-        "www.gold.org",
-        "www.kitco.com",
-    ):
+    assert "investing.com" not in cfg["domaines"]
+    assert "www.investing.com" not in cfg["domaines"]
+    for domaine in ("andramarkets.com", "gold.org", "kitco.com"):
         assert domaine in cfg["domaines"]
     assert all(u.startswith("https://") for u in cfg["urls"])
-    assert any("investing.com" in u for u in cfg["urls"])
-    assert any("andramarkets.com" in u for u in cfg["urls"])
+    hotes_seed = {(urlparse(u).hostname or "").lower() for u in cfg["urls"]}
+    assert "andramarkets.com" in hotes_seed
+    assert "www.gold.org" in hotes_seed
+    assert "www.kitco.com" in hotes_seed
+    assert "investing.com" not in hotes_seed
+    assert "www.investing.com" not in hotes_seed
+    for url in cfg["urls"]:
+        assert hote_autorise(url, cfg["domaines"])
 
 
 def test_ouvrir_reseau_erreur_propre(tmp_path):
