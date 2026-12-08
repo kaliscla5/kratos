@@ -463,6 +463,7 @@ def _agents(passage, racine: Path) -> dict:
             {
                 "nouvelles": eclaireur.get("nouvelles"),
                 "sautees": eclaireur.get("sautees"),
+                "ignorees": eclaireur.get("ignorees"),
                 "horodatage": eclaireur.get("horodatage"),
                 "ordre": False,
                 "live": False,
