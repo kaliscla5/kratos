@@ -371,3 +371,29 @@ def test_agents_resume_pret_sans_chiffre(tmp_path):
     assert agents["resume"]["live"] is False
     assert agents["proposition"] is None
 
+
+def test_agents_eclaireur_pret(tmp_path):
+    _depot_complet(tmp_path)
+    _ecrire(tmp_path / "labo" / "sorties" / "eclaireur.json", {
+        "role": "eclaireur",
+        "dossier": "labo/agents/sources",
+        "nouvelles": [{
+            "chemin": "labo/agents/sources/note-tenue.md",
+            "titre": "Note qualitative sur la tenue",
+            "empreinte": "b" * 64,
+        }],
+        "sautees": [],
+        "motif": "sources locales",
+        "horodatage": "2026-12-08T10:00:00+00:00",
+        "ordre": False,
+        "live": False,
+    })
+    ecrire_tout(tmp_path, MAINTENANT)
+    agents = _lire(tmp_path, "agents")
+    assert agents["etat"] == "eclaireur_pret"
+    assert agents["etapes"][-1]["etat"] == "eclaireur_pret"
+    assert agents["eclaireur"]["nouvelles"]
+    assert agents["eclaireur"]["ordre"] is False
+    assert agents["eclaireur"]["live"] is False
+    assert agents["proposition"] is None
+
