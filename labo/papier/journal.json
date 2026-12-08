@@ -37,11 +37,11 @@
   "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
   "position": {
     "sens": 1,
-    "prix_entree": 3663.16,
+    "prix_entree": 3663.25,
     "stop": 3570.74,
     "bougie_entree": "2026-12-02T23:00:00+00:00",
     "unite": "1j",
-    "onces": 1.1181
+    "onces": 1.1164
   },
   "unite_papier": "1j",
   "archive_1h": {
