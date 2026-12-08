@@ -15,6 +15,15 @@ const SECTIONS = ["apercu", "lab", "recherche", "cartes", "strategies", "banque"
 const INTERDITS = ["GC=F", "Yahoo", "demo-xauusd", "live/", "Salle", "salle"];
 const LARGEUR = 375;
 
+function lireAgentsJson() {
+  const chemin = path.join(RACINE, "labo", "sorties", "agents.json");
+  try {
+    return JSON.parse(fs.readFileSync(chemin, "utf8"));
+  } catch (_) {
+    return null;
+  }
+}
+
 function portLibre() {
   return new Promise((ok, ko) => {
     const s = net.createServer();
@@ -56,6 +65,7 @@ async function principal() {
     page.on("pageerror", (e) => echecs.push("erreur JavaScript : " + e.message));
     page.on("console", (m) => { if (m.type() === "error" && m.text().startsWith("section ")) echecs.push("erreur de rendu : " + m.text()); });
     await page.goto(base + "index.html#lab", { waitUntil: "networkidle" });
+    const agentsJson = lireAgentsJson();
 
     for (const id of SECTIONS) {
       await page.click('[data-nav="' + id + '"]');
@@ -64,6 +74,22 @@ async function principal() {
       if (!(await vue.isVisible())) echecs.push(id + " : section non affichée");
       const texte = await vue.innerText();
       if (/Lecture en cours/.test(texte)) echecs.push(id + " : lecture restée en cours");
+      if (id === "agents" && agentsJson && agentsJson.eclaireur) {
+        if (!/Dernier run/.test(texte)) echecs.push("agents : bloc Éclaireur (dernier run) absent");
+        const nouvelles = agentsJson.eclaireur.nouvelles || [];
+        if (nouvelles.length) {
+          for (const n of nouvelles) {
+            if (n.url && !texte.includes(n.url)) {
+              echecs.push("agents : URL Éclaireur absente — " + n.url);
+            }
+            if (!n.url && n.chemin && !texte.includes(n.chemin)) {
+              echecs.push("agents : chemin Éclaireur absent — " + n.chemin);
+            }
+          }
+        } else if (!/Rien de neuf/.test(texte)) {
+          echecs.push("agents : statut « rien de neuf » attendu sans piste");
+        }
+      }
       const html = await page.content();
       for (const mot of INTERDITS) {
         if (html.includes(mot)) echecs.push(id + " : la page contient « " + mot + " »");
