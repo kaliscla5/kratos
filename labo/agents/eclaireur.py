@@ -1,0 +1,242 @@
+"""Éclaireur minimal : propose des sources locales inédites, saute le déjà vu.
+
+Pas de réseau. Pas de LLM. Pas d'ordre. Pas de live.
+Parcourt `labo/agents/sources/`, écrit `labo/sorties/eclaireur.json`.
+Les empreintes déjà vues sont dans `labo/sorties/registre/sources_vues.json`.
+
+Usage : `python -m labo.agents.eclaireur`
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+from labo.juge.registre import _ecrire_atomique
+
+RACINE_DEPOT = Path(__file__).resolve().parents[2]
+DOSSIER_SOURCES = Path("labo") / "agents" / "sources"
+CHEMIN_ECLAIREUR = Path("labo") / "sorties" / "eclaireur.json"
+CHEMIN_VUES = Path("labo") / "sorties" / "registre" / "sources_vues.json"
+MAX_NOUVELLES = 3
+_CHIFFRE = re.compile(r"\d")
+
+CHAMPS_INTERDITS = frozenset({
+    "resultat_usd", "resultat_pct", "perte_max_pct", "gagnants_pct",
+    "score", "sharpe", "pnl", "prix", "spread", "bid", "ask",
+    "recherche", "validation", "trades",
+})
+
+
+class EclaireurRefuse(ValueError):
+    """Dossier vide, champs interdits, ou live/ordre."""
+
+
+def _sans_chiffre(texte: str) -> bool:
+    return not _CHIFFRE.search(texte or "")
+
+
+def _empreinte(contenu: bytes) -> str:
+    return hashlib.sha256(contenu).hexdigest()
+
+
+def _lire_json(chemin: Path):
+    if not chemin.is_file():
+        return None
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+
+
+def _vues(racine: Path) -> dict[str, dict]:
+    """empreinte → métadonnées."""
+    brut = _lire_json(racine / CHEMIN_VUES)
+    if not isinstance(brut, list):
+        return {}
+    out: dict[str, dict] = {}
+    for item in brut:
+        if isinstance(item, dict) and item.get("empreinte"):
+            out[str(item["empreinte"])] = item
+    return out
+
+
+def _titre_qualitatif(texte: str, chemin: Path) -> str:
+    """Premier titre / puce sans chiffre ; sinon nom de fichier sans extension."""
+    for brut in texte.splitlines():
+        ligne = brut.strip()
+        if not ligne:
+            continue
+        if ligne.startswith("#"):
+            cand = ligne.lstrip("#").strip()
+        elif ligne.startswith(("- ", "* ", "• ")):
+            cand = ligne[2:].strip()
+        else:
+            continue
+        if cand and _sans_chiffre(cand):
+            return cand
+    return chemin.stem.replace("-", " ").replace("_", " ")
+
+
+def lister_sources(racine: Path) -> list[Path]:
+    dossier = racine / DOSSIER_SOURCES
+    if not dossier.is_dir():
+        return []
+    return sorted(
+        p for p in dossier.iterdir()
+        if p.is_file() and p.suffix.lower() in {".md", ".txt"} and not p.name.startswith(".")
+    )
+
+
+def valider_eclaireur(donnees: dict) -> dict:
+    if not isinstance(donnees, dict):
+        raise EclaireurRefuse("eclaireur : objet JSON attendu")
+    interdits = sorted(CHAMPS_INTERDITS & set(donnees))
+    if interdits:
+        raise EclaireurRefuse(f"champs marché / PnL interdits : {', '.join(interdits)}")
+    if donnees.get("ordre") is True:
+        raise EclaireurRefuse("ordre doit rester false")
+    if donnees.get("live") is True:
+        raise EclaireurRefuse("live doit rester false")
+    nouvelles = donnees.get("nouvelles")
+    sautees = donnees.get("sautees")
+    if not isinstance(nouvelles, list):
+        raise EclaireurRefuse("nouvelles : liste requise")
+    if not isinstance(sautees, list):
+        raise EclaireurRefuse("sautees : liste requise")
+    propres = []
+    for item in nouvelles:
+        if not isinstance(item, dict):
+            raise EclaireurRefuse("nouvelle source invalide")
+        chemin = item.get("chemin")
+        titre = item.get("titre")
+        empreinte = item.get("empreinte")
+        if not isinstance(chemin, str) or not chemin.strip():
+            raise EclaireurRefuse("chemin source requis")
+        if not isinstance(titre, str) or not titre.strip():
+            raise EclaireurRefuse("titre qualitatif requis")
+        if not _sans_chiffre(titre):
+            raise EclaireurRefuse(f"titre avec chiffre refusé : {titre!r}")
+        if not isinstance(empreinte, str) or len(empreinte) < 16:
+            raise EclaireurRefuse("empreinte manquante")
+        propres.append({
+            "chemin": chemin.strip(),
+            "titre": titre.strip(),
+            "empreinte": empreinte,
+        })
+    return {
+        "role": "eclaireur",
+        "dossier": donnees.get("dossier") or str(DOSSIER_SOURCES),
+        "nouvelles": propres[:MAX_NOUVELLES],
+        "sautees": [str(s) for s in sautees if isinstance(s, str)],
+        "motif": donnees.get("motif") or "sources locales inédites ; déjà vu sauté",
+        "horodatage": donnees.get("horodatage"),
+        "ordre": False,
+        "live": False,
+    }
+
+
+def explorer(
+    *,
+    racine_depot: Path | None = None,
+    maintenant: datetime | None = None,
+    ecrire: bool = True,
+) -> dict:
+    """Parcourt les sources locales, propose les inédites, mémorise les vues."""
+    racine = Path(racine_depot) if racine_depot else RACINE_DEPOT
+    fichiers = lister_sources(racine)
+    if not fichiers:
+        raise EclaireurRefuse(
+            f"aucune source dans {DOSSIER_SOURCES} — ajouter des .md / .txt locaux"
+        )
+    deja = _vues(racine)
+    nouvelles: list[dict] = []
+    sautees: list[str] = []
+    a_memoriser: list[dict] = []
+    horodatage = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
+
+    for chemin in fichiers:
+        brut = chemin.read_bytes()
+        emp = _empreinte(brut)
+        try:
+            relatif = str(chemin.resolve().relative_to(racine.resolve()))
+        except ValueError:
+            relatif = str(chemin)
+        if emp in deja:
+            sautees.append(relatif)
+            continue
+        texte = brut.decode("utf-8", errors="replace")
+        item = {
+            "chemin": relatif,
+            "titre": _titre_qualitatif(texte, chemin),
+            "empreinte": emp,
+        }
+        if len(nouvelles) < MAX_NOUVELLES:
+            nouvelles.append(item)
+            a_memoriser.append({
+                **item,
+                "vu_le": horodatage,
+            })
+        else:
+            # trop de nouvelles d'un coup : on ne marque pas encore les suivantes
+            pass
+
+    rapport = valider_eclaireur({
+        "dossier": str(DOSSIER_SOURCES),
+        "nouvelles": nouvelles,
+        "sautees": sautees,
+        "motif": "sources locales inédites ; déjà vu sauté",
+        "horodatage": horodatage,
+        "ordre": False,
+        "live": False,
+    })
+
+    if ecrire:
+        _ecrire_atomique(
+            racine / CHEMIN_ECLAIREUR,
+            json.dumps(rapport, ensure_ascii=False, indent=2) + "\n",
+        )
+        if a_memoriser:
+            brut_vues = _lire_json(racine / CHEMIN_VUES)
+            anciennes = brut_vues if isinstance(brut_vues, list) else []
+            vus = {str(x.get("empreinte")): x for x in anciennes if isinstance(x, dict)}
+            for item in a_memoriser:
+                vus[item["empreinte"]] = item
+            liste = sorted(vus.values(), key=lambda x: str(x.get("vu_le") or ""))
+            _ecrire_atomique(
+                racine / CHEMIN_VUES,
+                json.dumps(liste, ensure_ascii=False, indent=2) + "\n",
+            )
+    return rapport
+
+
+def lire_eclaireur(racine_depot: Path | None = None) -> dict | None:
+    racine = Path(racine_depot) if racine_depot else RACINE_DEPOT
+    chemin = racine / CHEMIN_ECLAIREUR
+    if not chemin.is_file():
+        return None
+    try:
+        return valider_eclaireur(json.loads(chemin.read_text(encoding="utf-8")))
+    except (json.JSONDecodeError, EclaireurRefuse):
+        return None
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = list(argv if argv is not None else sys.argv[1:])
+    if args:
+        raise SystemExit("usage : python -m labo.agents.eclaireur")
+    rapport = explorer()
+    print(json.dumps(rapport, ensure_ascii=False, indent=2))
+    print(
+        "écrit : labo/sorties/eclaireur.json — "
+        "relancer `python -m labo.sorties.ecrire` pour agents.json. "
+        "Pas d'autopilote merge."
+    )
+
+
+if __name__ == "__main__":
+    main()

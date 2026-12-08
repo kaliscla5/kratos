@@ -14,7 +14,7 @@ Le dépôt est la seule référence. Ce qui n'y est pas n'existe pas pour le sys
 - `labo/decisions` : décisions écrites par un commit, pas par la page.
 - `labo/papier` : journal papier de la stratégie choisie, rejouée par le moteur du juge sur ses bougies fermées.
 - `labo/robot` : robot démo, garde-fou, interrupteur d'ordre réel éteint.
-- `labo/agents` : Faiseur + Lecteur + Résumeur (étape 4) — propose, pas d'ordre / pas de live.
+- `labo/agents` : Éclaireur + Lecteur + Résumeur + Faiseur (étape 4) — propose, pas d'ordre / pas de live.
 - `labo/ops` : règles ops écrites (garde-fou vs juge, tailles, spread).
 - `donnees/xauusd/` : bougies minute, un fichier Parquet par jour et par source. Créé par la collecte.
 - `ancien/` : l'ancien labo GC=F. Il ne tourne plus.
@@ -29,7 +29,7 @@ Les workflows sont dans `.github/workflows/`. Ils ne partent que depuis la branc
 - Juge : `juge.yml`, quand une stratégie ou la barre change sur la branche principale, ou à la main. Commandes : `python -m labo.juge.passage enregistrer`, puis `python -m labo.juge.passage juger`.
 - Robot démo : `robot-demo.yml`, en continu (relance automatique et filet horaire). Commande : `python -m labo.robot.tourner`. Il avance le journal papier et committe seulement quand le journal change, ou une fois par heure.
 - Décision : `decisions.yml`, à la main ou depuis la page. Commande : `python -m labo.decisions.ecrire_reponse <id> oui|non`.
-- Agents (Faiseur / Lecteur / Résumeur) : `agents.yml`, à la main (Run workflow). Local : `python -m labo.agents` / `.lecteur <source>` / `.resumeur` puis `python -m labo.sorties.ecrire`. Pas de merge auto.
+- Agents (Éclaireur / Lecteur / Résumeur / Faiseur) : `agents.yml`, à la main (Run workflow). Local : `python -m labo.agents` / `.eclaireur` / `.lecteur <source>` / `.resumeur` puis `python -m labo.sorties.ecrire`. Pas de merge auto.
 
 En local, les identifiants se lisent dans l'environnement. Sans eux, la sonde et la collecte s'arrêtent.
 

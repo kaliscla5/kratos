@@ -286,6 +286,15 @@ def _resume_valide(racine: Path) -> dict | None:
     return lire_resume(racine)
 
 
+def _eclaireur_valide(racine: Path) -> dict | None:
+    """Rapport Éclaireur si présent et valide (sources locales)."""
+    try:
+        from labo.agents.eclaireur import lire_eclaireur
+    except ImportError:
+        return None
+    return lire_eclaireur(racine)
+
+
 def _etapes_agents(
     labo_utile,
     confirmees: list,
@@ -295,6 +304,7 @@ def _etapes_agents(
     proposition: dict | None = None,
     lecture: dict | None = None,
     resume: dict | None = None,
+    eclaireur: dict | None = None,
 ) -> list[dict]:
     journal_ouvert = bool(journal and journal.get("etat") == "ouvert")
     if robot_marche:
@@ -342,10 +352,15 @@ def _etapes_agents(
             "Lecteur : idées qualitatives prêtes (labo/sorties/lecture.json). "
             "À nourrir le Résumeur / Faiseur — pas d'autopilote merge."
         )
+    elif eclaireur:
+        agents_etat, agents_fait = "eclaireur_pret", (
+            "Éclaireur : sources locales proposées (labo/sorties/eclaireur.json). "
+            "À passer au Lecteur — pas d'autopilote merge."
+        )
     else:
         agents_etat, agents_fait = "faiseur_pret", (
-            "Faiseur + Lecteur + Résumeur branchés. "
-            "`python -m labo.agents` / `.lecteur` / `.resumeur` "
+            "Faiseur + Lecteur + Résumeur + Éclaireur branchés. "
+            "`python -m labo.agents` / `.lecteur` / `.resumeur` / `.eclaireur` "
             "— pas d'autopilote merge."
         )
 
@@ -371,7 +386,7 @@ def _etapes_agents(
 
 
 def _agents(passage, racine: Path) -> dict:
-    """Section agents : rôles Jesse + Faiseur / Lecteur / Résumeur (propose, ne juge pas)."""
+    """Section agents : rôles Jesse + proposeurs (ne jugent pas)."""
     labo = (passage or {}).get("labo_utile")
     prochaines = (passage or {}).get("prochaines") or []
     confirmees = [v for v in (passage or {}).get("verdicts", []) if v.get("verdict") == "confirmee"]
@@ -384,12 +399,15 @@ def _agents(passage, racine: Path) -> dict:
     proposition = _proposition_valide(racine)
     lecture = _lecture_valide(racine)
     resume = _resume_valide(racine)
+    eclaireur = _eclaireur_valide(racine)
     if proposition:
         etat = "proposition_prete"
     elif resume:
         etat = "resume_pret"
     elif lecture:
         etat = "lecture_prete"
+    elif eclaireur:
+        etat = "eclaireur_pret"
     else:
         etat = "faiseur_pret"
     return {
@@ -402,7 +420,7 @@ def _agents(passage, racine: Path) -> dict:
         "roles": ROLES_JESSE,
         "etapes": _etapes_agents(
             labo, confirmees, journal, robot_prep, robot_marche,
-            proposition, lecture, resume,
+            proposition, lecture, resume, eclaireur,
         ),
         "labo_utile": labo,
         "prochaines": prochaines,
@@ -439,6 +457,17 @@ def _agents(passage, racine: Path) -> dict:
                 "live": False,
             }
             if resume
+            else None
+        ),
+        "eclaireur": (
+            {
+                "nouvelles": eclaireur.get("nouvelles"),
+                "sautees": eclaireur.get("sautees"),
+                "horodatage": eclaireur.get("horodatage"),
+                "ordre": False,
+                "live": False,
+            }
+            if eclaireur
             else None
         ),
         "source_horodatage": (passage or {}).get("horodatage"),
