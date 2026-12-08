@@ -4,22 +4,23 @@ Simulation pessimiste partagée par le juge et le journal papier. Aucun coût in
 
 ## Spread actuel
 
-`couts.json` porte encore une **photo unique** (fiche TradeLocker XAUUSD, 2 déc. 2026, 13:29 Paris) : offre/demande → écart **0,11 USD/once**, recopié sur chaque heure UTC. `glissement` = demi-écart. Swaps et frais d'ouverture viennent de la même fiche, ramenés à l'once.
+`couts.json` porte un **profil mesuré** (TradeLocker `get_quotes` bp/ap, compte démo) : médiane ask−bid par heure UTC réellement échantillonnée. Heures absentes **non inventées** (le moteur prend le max connu). `glissement` = moitié de la médiane des spreads mesurés. Swaps et frais d'ouverture restent ceux de la fiche TradeLocker (2 déc. 2026), ramenés à l'once.
 
-L'historique de bougies (`get_price_history`) n'a **ni bid ni ask** (`bid_ask: false` dans la sonde ; Parquet `bid_c`/`ask_c` vides). La voie mesurable déjà dans la bibliothèque `tradelocker` est la cotation live : `get_quotes` → `bp` / `ap`.
+L'historique de bougies (`get_price_history`) n'a **ni bid ni ask** (`bid_ask: false` dans la sonde ; Parquet `bid_c`/`ask_c` vides). La voie mesurable est la cotation live : `get_quotes` → `bp` / `ap`.
 
 ## Pipeline de mesure (câblé)
 
 1. Journal : `labo/sorties/spreads.json` — échantillons `{t, heure_utc, bid, ask, spread}` + médiane **seulement** pour les heures UTC réellement vues.
 2. Module : `python -m labo.donnees.mesurer_spread` (secrets `TL_*`, comme la sonde).
-3. Workflow : `.github/workflows/spreads.yml` — cron horaire UTC + `workflow_dispatch`. **N'écrit pas** `couts.json` (pas de faux profil).
+3. Workflow : `.github/workflows/spreads.yml` — cron horaire UTC + `workflow_dispatch`. **N'écrit pas** `couts.json` (accumulation seule).
+4. Application manuelle / PR : `python -m labo.donnees.mesurer_spread --sans-echantillon --appliquer` quand `heures_couvertes` ≥ 12.
 
-### Côté Kalis — lancer la mesure
+### Re-mesurer / réappliquer
 
 1. Vérifier les secrets Actions `TL_EMAIL`, `TL_MOT_DE_PASSE`, `TL_SERVEUR`.
 2. GitHub → Actions → **Mesure spread live** → **Run workflow** (branche `main`), ou laisser le cron `12 * * * *`.
 3. Suivre `labo/sorties/spreads.json` (`heures_couvertes`). Week-end / pause marché : certaines heures resteront vides — **ne pas les inventer**.
-4. Quand ≥ 12 heures UTC distinctes ont au moins un échantillon (réglable) :
+4. Pour remplacer le profil dans `couts.json` (≥ 12 h UTC distinctes, réglable) :
 
 ```bash
 python -m labo.donnees.mesurer_spread --sans-echantillon --appliquer
@@ -27,4 +28,4 @@ python -m labo.donnees.mesurer_spread --sans-echantillon --appliquer
 python -m labo.donnees.mesurer_spread --appliquer
 ```
 
-`--appliquer` refuse si la couverture est insuffisante ; écrit dans `couts.json` uniquement les heures mesurées (le moteur utilise le max connu pour une heure absente). Swaps / frais d'ouverture restent ceux de la fiche.
+`--appliquer` refuse si la couverture est insuffisante ; écrit dans `couts.json` uniquement les heures mesurées. Swaps / frais d'ouverture restent ceux de la fiche.

@@ -1,13 +1,31 @@
 {
   "spread_par_heure": {
-    "0": 0.11, "1": 0.11, "2": 0.11, "3": 0.11, "4": 0.11, "5": 0.11,
-    "6": 0.11, "7": 0.11, "8": 0.11, "9": 0.11, "10": 0.11, "11": 0.11,
-    "12": 0.11, "13": 0.11, "14": 0.11, "15": 0.11, "16": 0.11, "17": 0.11,
-    "18": 0.11, "19": 0.11, "20": 0.11, "21": 0.11, "22": 0.11, "23": 0.11
+    "0": 0.1999999999998181,
+    "1": 0.20000000000004547,
+    "3": 0.17000000000007276,
+    "4": 0.1899999999998272,
+    "5": 0.1999999999998181,
+    "6": 0.1999999999998181,
+    "7": 0.11000000000012733,
+    "8": 0.13000000000010914,
+    "9": 0.17000000000007276,
+    "10": 0.17000000000007276,
+    "11": 0.17000000000007276,
+    "12": 0.1550000000002001,
+    "13": 0.16499999999996362,
+    "15": 0.16499999999996362,
+    "16": 1.1049999999997908,
+    "17": 2.049999999999727,
+    "18": 1.084999999999809,
+    "19": 2.049999999999727,
+    "20": 2.049999999999727,
+    "21": 1.099999999999909,
+    "22": 1.125,
+    "23": 0.1999999999998181
   },
-  "glissement": 0.055,
+  "glissement": 0.09999999999990905,
   "swap_long": -0.6369,
   "swap_court": 0.2561,
   "frais_ouverture_par_once": 0.04,
-  "source": "Photo unique — pas un profil mesuré. Fiche TradeLocker XAUUSD, 2 déc. 2026, 13:29 Paris. Offre 3637,56, demande 3637,67, écart 11 = 0,11 USD par once, recopié sur chaque heure UTC. Lot de 100 onces : swap achat -63,69 USD et swap vente 25,61 USD, ramenés à l'once. Glissement = demi-écart. Frais d'ouverture 4 USD par lot = 0,04 par once. Historique bougies sans bid/ask ; mesure live via get_quotes → labo/sorties/spreads.json (workflow Mesure spread live). Remplacer seulement avec python -m labo.donnees.mesurer_spread --appliquer quand assez d'heures sont couvertes — ne pas inventer (voir labo/moteur/README.md)."
+  "source": "Profil mesuré — TradeLocker get_quotes (bp/ap) — compte démo. 35 échantillon(s), 22 heure(s) UTC (2026-12-06T16:33:05.826077+00:00 → 2026-12-08T16:16:50.224364+00:00). Médiane ask−bid par heure mesurée ; heures absentes non inventées (moteur : max connu). Glissement = moitié de la médiane des spreads mesurés (0.09999999999990905). Swaps et frais d'ouverture inchangés (fiche)."
 }
