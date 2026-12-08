@@ -1,15 +1,20 @@
 {
   "domaines": [
-    "example.com",
-    "www.example.com"
+    "andramarkets.com",
+    "gold.org",
+    "kitco.com"
   ],
   "urls": [
-    "https://example.com/"
+    "https://andramarkets.com/",
+    "https://andramarkets.com/dashboards/commodities/",
+    "https://www.gold.org/goldhub",
+    "https://www.kitco.com/news"
   ],
   "timeout_s": 15,
   "taille_max_octets": 524288,
   "pourquoi": {
-    "example.com": "Cible smoke-test stable (IANA) — pas de secret, HTML court, adapté CI.",
-    "www.example.com": "Variante www du même hôte IANA ; refus hors liste reste strict (égalité d'hôte)."
+    "andramarkets.com": "Andra Markets (pas « Andra Market ») — notes de clôture / dashboards ; fetch HTML OK.",
+    "gold.org": "World Gold Council Goldhub — recherche or publique ; fetch HTML OK (www couvert par suffixe).",
+    "kitco.com": "KITCO News — news / analyses métaux précieux ; fetch HTML OK (www couvert par suffixe)."
   }
 }

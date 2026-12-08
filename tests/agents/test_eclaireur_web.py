@@ -7,6 +7,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import urlparse
 
 import pytest
 
@@ -65,8 +66,12 @@ def _allowlist(tmp_path: Path, **kwargs) -> dict:
 
 
 def test_hote_autorise_strict():
+    # Exact + sous-domaine (suffixe `.domaine`) ; refuse les faux amis substring.
     assert hote_autorise("https://example.com/a", ["example.com"])
-    assert not hote_autorise("https://evil.example.com/a", ["example.com"])
+    assert hote_autorise("https://www.example.com/a", ["example.com"])
+    assert hote_autorise("https://evil.example.com/a", ["example.com"])
+    assert not hote_autorise("https://notexample.com/", ["example.com"])
+    assert not hote_autorise("https://example.com.evil.test/", ["example.com"])
     assert not hote_autorise("https://example.org/", ["example.com"])
 
 
@@ -182,8 +187,14 @@ def test_explorer_web_propose_et_dedup(tmp_path):
 def test_charger_allowlist_depot():
     racine = Path(__file__).resolve().parents[2]
     cfg = charger_allowlist(racine)
-    assert "example.com" in cfg["domaines"]
+    # Prod : domaines utiles qui fetchent — plus de smoke IANA / investing (403).
+    # Comparaisons d'égalité sur hostname parseé — jamais « domaine in url ».
+    assert set(cfg["domaines"]) == {"andramarkets.com", "gold.org", "kitco.com"}
     assert all(u.startswith("https://") for u in cfg["urls"])
+    hotes_seed = {(urlparse(u).hostname or "").lower() for u in cfg["urls"]}
+    assert hotes_seed == {"andramarkets.com", "www.gold.org", "www.kitco.com"}
+    for url in cfg["urls"]:
+        assert hote_autorise(url, cfg["domaines"])
 
 
 def test_ouvrir_reseau_erreur_propre(tmp_path):

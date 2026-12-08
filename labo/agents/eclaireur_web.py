@@ -108,10 +108,16 @@ def url_canonique(url: str) -> str:
 
 
 def hote_autorise(url: str, domaines: list[str] | set[str] | tuple[str, ...]) -> bool:
+    """Autorise l'hôte exact ou un sous-domaine (suffixe `.domaine`), jamais une substring."""
     parse = urlparse(url_canonique(url))
     hote = (parse.hostname or "").lower()
+    if not hote:
+        return False
     autorises = {d.strip().lower().rstrip(".") for d in domaines if isinstance(d, str) and d.strip()}
-    return hote in autorises
+    for domaine in autorises:
+        if hote == domaine or hote.endswith("." + domaine):
+            return True
+    return False
 
 
 def charger_allowlist(racine: Path, chemin: Path | None = None) -> dict:

@@ -16,7 +16,17 @@ python -m labo.agents.eclaireur
 python -m labo.agents.eclaireur --web
 ```
 
-Allowlist courte (documentée dans le JSON `pourquoi`) : `example.com` / `www.example.com` — smoke-test IANA.
+Allowlist prod (motifs aussi dans le JSON `pourquoi`) — **pas** `example.com` :
+
+| Domaine | Motif |
+| --- | --- |
+| `andramarkets.com` | **Andra Markets** (URL publique exacte ; pas « Andra Market ») — notes de clôture / dashboards. |
+| `gold.org` | World Gold Council Goldhub — recherche or publique. |
+| `kitco.com` | KITCO News — news / analyses métaux précieux. |
+
+Matching : hôte **exact** ou **suffixe de domaine** (ex. `www.gold.org` si `gold.org` listé) — pas de substring naïve.  
+`investing.com` retiré des seeds (HTTP 403 systématique au fetch).  
+`example.com` reste **uniquement** dans les fixtures de test (`tests/agents/test_eclaireur_web.py`), pas en prod.
 
 ## Lecteur
 
