@@ -3,38 +3,32 @@
   "dossier": "labo/agents/sources",
   "nouvelles": [
     {
-      "chemin": "labo/agents/sources/web-andramarkets-com-dashboards-commodities.md",
+      "chemin": "labo/agents/sources/web-www-kitco-com-news-b91d02d7.md",
       "titre": "Source web (Éclaireur)",
-      "empreinte": "41a022b2d9ef62339dc2fdd4fd4505b3246de6127863b2e0aff8fd748f9c7f78",
-      "url": "https://andramarkets.com/dashboards/commodities",
-      "empreinte_texte": "772aa08c6255c14169b89de0b2bdbf249304f9af2aadbbf8640360d7e4b437c9"
-    },
-    {
-      "chemin": "labo/agents/sources/web-andramarkets-com.md",
-      "titre": "Source web (Éclaireur)",
-      "empreinte": "230f8928e5fa37c1d7727d3df488ef6526acbb12cea2ae6e5440c717e3dd42a3",
-      "url": "https://andramarkets.com/",
-      "empreinte_texte": "f72d58a98dda08c62ae9e22060de185a212e7ec99508bad358e7f629fd824dc9"
-    },
-    {
-      "chemin": "labo/agents/sources/web-www-gold-org-goldhub.md",
-      "titre": "Source web (Éclaireur)",
-      "empreinte": "0275f6ce214d848214f1bd04e817427a7591d08c63cd9a34ad26d77517659ada",
-      "url": "https://www.gold.org/goldhub",
-      "empreinte_texte": "548cdc11a0d115afbc717808aed4ccdd032b2a012cae63ee02bd16a9ab06463d"
+      "empreinte": "b91d02d7e800ec0b5ac0e424723d4c51a9b89af532c608942704ccb844d83d64",
+      "url": "https://www.kitco.com/news",
+      "empreinte_texte": "63ce9cd44edfb245552fa7cb4b679c4582625829e47b08210393bb6383fdba1a"
     }
   ],
   "sautees": [
     "labo/agents/sources/exemple-lecteur.md",
     "labo/agents/sources/note-tenue.md",
-    "labo/agents/sources/web-example-com.md"
+    "labo/agents/sources/web-andramarkets-com-dashboards-commodities.md",
+    "labo/agents/sources/web-andramarkets-com.md",
+    "labo/agents/sources/web-example-com.md",
+    "labo/agents/sources/web-www-gold-org-goldhub.md",
+    "labo/agents/sources/web-www-kitco-com-news.md"
   ],
   "motif": "fetch allowlist + sources locales ; déjà vu / URL sauté",
-  "horodatage": "2026-12-08T12:01:46.026874+00:00",
+  "horodatage": "2026-12-08T12:36:27.194557+00:00",
   "ordre": false,
   "live": false,
   "web": {
-    "sautees": [],
+    "sautees": [
+      "https://andramarkets.com/",
+      "https://andramarkets.com/dashboards/commodities",
+      "https://www.gold.org/goldhub"
+    ],
     "refusees": [],
     "domaines": [
       "andramarkets.com",

@@ -42,5 +42,13 @@
     "url": "https://www.gold.org/goldhub",
     "empreinte_texte": "548cdc11a0d115afbc717808aed4ccdd032b2a012cae63ee02bd16a9ab06463d",
     "vu_le": "2026-12-08T12:01:46.026874+00:00"
+  },
+  {
+    "chemin": "labo/agents/sources/web-www-kitco-com-news-b91d02d7.md",
+    "titre": "Source web (Éclaireur)",
+    "empreinte": "b91d02d7e800ec0b5ac0e424723d4c51a9b89af532c608942704ccb844d83d64",
+    "url": "https://www.kitco.com/news",
+    "empreinte_texte": "63ce9cd44edfb245552fa7cb4b679c4582625829e47b08210393bb6383fdba1a",
+    "vu_le": "2026-12-08T12:36:27.194557+00:00"
   }
 ]
