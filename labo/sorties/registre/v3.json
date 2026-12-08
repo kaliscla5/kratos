@@ -2055,5 +2055,19 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-07T20:30:08+00:00"
+  },
+  {
+    "identite": "ffad67faec0d085dbce3bdddd0c607c7c46cb58ed5b6d3067841a384db3d3322",
+    "strategie_id": "pausetenue-1j",
+    "famille": "Pausetenue",
+    "module_source": "sources/7a6a7f3afface74b3a4bc5f9066dab347e94a0a291c832219a5b2a5f88bda203.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-08T16:28:48+00:00"
   }
 ]
