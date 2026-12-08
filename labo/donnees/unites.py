@@ -37,6 +37,33 @@ def reechantillonner(bougies_1min: pd.DataFrame, unite: str, cal: dict) -> pd.Da
     return agrege[COLONNES]
 
 
+def seance_courante_1j(bougies_1min: pd.DataFrame, cal: dict) -> pd.DataFrame:
+    """0 ou 1 bougie : séance 1j commencée mais pas encore close dans les minutes.
+
+    Prix réels seulement (agrégat des minutes présentes). Sert au papier pour
+    exécuter un fill à l'ouverture / lire un stop pendant la séance en cours,
+    sans inventer la clôture.
+    """
+    if bougies_1min.empty:
+        return bougies_1min.iloc[0:0].copy()
+    t = bougies_1min["t"]
+    debut, fin = _debut_fin_seance(t, cal)
+    fin_donnees = t.max() + pd.Timedelta(minutes=1)
+    df = bougies_1min.assign(_debut=debut.to_numpy(), _fin=fin.to_numpy())
+    ouverte = df[df["_fin"] > fin_donnees]
+    if ouverte.empty:
+        return bougies_1min.iloc[0:0].copy()
+    # Une seule séance courante : la plus récente commencée.
+    dernier = ouverte["_debut"].max()
+    ouverte = ouverte[ouverte["_debut"] == dernier]
+    return (
+        ouverte.groupby("_debut", sort=True)
+        .agg(_AGREGATS)
+        .rename_axis("t")
+        .reset_index()[COLONNES]
+    )
+
+
 def _debut_fin_seance(t: pd.Series, cal: dict) -> tuple[pd.Series, pd.Series]:
     """Ouverture et fin (UTC) de la séance de cotation de chaque minute."""
     fuseau = cal["fuseau"]

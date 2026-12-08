@@ -1,9 +1,10 @@
-"""Suit en papier la stratégie confirmée, avec le moteur du juge, sur ses bougies **fermées**.
+"""Suit en papier la stratégie confirmée, avec le moteur du juge, séance après séance.
 
 Kalis a dit oui à « Suivre pausegain-1j en papier » : le journal rejoue donc la stratégie jugée,
 dans son unité (1j), avec `simuler_detail` — mêmes règles et mêmes coûts que le juge :
-décision à la clôture, exécution à l'ouverture suivante au bid/ask, stop lu sur le haut et le bas
-de chaque bougie, spread, glissement, frais de nuit et d'ouverture, taille au risque du compte.
+décision à la clôture **close**, exécution à l'ouverture suivante au bid/ask, stop lu sur le haut
+et le bas (y compris la séance courante dès que des minutes existent), spread, glissement,
+frais de nuit et d'ouverture, taille au risque du compte.
 
 Aucune entrée n'est décidée avant l'ouverture du journal (`ouvert_le`). Les lignes déjà écrites ne
 sont jamais réécrites : on n'ajoute que les entrées et sorties nouvelles.
@@ -24,7 +25,7 @@ import pandas as pd
 
 from labo.donnees.calendrier import charger_calendrier
 from labo.donnees.stockage import lire
-from labo.donnees.unites import reechantillonner
+from labo.donnees.unites import reechantillonner, seance_courante_1j
 from labo.juge.registre import _ecrire_atomique
 from labo.moteur.couts import Couts
 from labo.moteur.execution import simuler_detail
@@ -57,13 +58,38 @@ def _iso(ts) -> str:
     return t.tz_convert("UTC").isoformat()
 
 
+def _minutes(racine: Path, maintenant: datetime) -> pd.DataFrame:
+    debut = maintenant - timedelta(days=HISTORIQUE_JOURS)
+    return lire(Path(racine) / "donnees", "tradelocker", debut, maintenant)
+
+
 def _bougies_fermees(racine: Path, maintenant: datetime, unite: str = UNITE_PAPIER) -> pd.DataFrame:
     """Bougies déjà fermées de l'unité demandée, depuis les minutes TradeLocker stockées."""
-    debut = maintenant - timedelta(days=HISTORIQUE_JOURS)
-    minutes = lire(Path(racine) / "donnees", "tradelocker", debut, maintenant)
+    minutes = _minutes(racine, maintenant)
     if minutes.empty:
         return minutes
     return reechantillonner(minutes, unite, charger_calendrier())
+
+
+def _bougies_papier(racine: Path, maintenant: datetime) -> tuple[pd.DataFrame, int | None]:
+    """Bougies 1j closes + séance courante (minutes réelles) pour fills/stops.
+
+    Retourne `(bougies, decisions_jusqua_index)` : la stratégie ne décide que sur les
+    closes ; la dernière barre peut être la séance en cours (pas encore close).
+    """
+    minutes = _minutes(racine, maintenant)
+    if minutes.empty:
+        return minutes, None
+    cal = charger_calendrier()
+    fermees = reechantillonner(minutes, UNITE_PAPIER, cal)
+    courante = seance_courante_1j(minutes, cal)
+    if courante.empty:
+        return fermees, None if fermees.empty else len(fermees) - 1
+    if fermees.empty:
+        # Séance commencée seulement : fills/stops possibles, aucune décision de clôture.
+        return courante, -1
+    bougies = pd.concat([fermees, courante], ignore_index=True)
+    return bougies, len(fermees) - 1
 
 
 def _couts(racine: Path) -> Couts:
@@ -182,7 +208,7 @@ def suivre(
     now = (maintenant or datetime.now(UTC)).astimezone(UTC)
     change = _archiver_1h(journal)
 
-    bougies = _bougies_fermees(root, now)
+    bougies, decisions_jusqua = _bougies_papier(root, now)
     if bougies.empty:
         if change:
             _ecrire_atomique(chemin, json.dumps(journal, ensure_ascii=False, indent=2) + "\n")
@@ -196,7 +222,7 @@ def suivre(
     debut = pd.Timestamp(journal.get("ouvert_le") or now.date().isoformat(), tz="UTC")
     detail = simuler_detail(
         bougies, _strategie(journal["strategie_id"]), params, _couts(root), compte, risque,
-        debut=debut, fermer_en_fin=False,
+        debut=debut, fermer_en_fin=False, decisions_jusqua_index=decisions_jusqua,
     )
 
     lignes = list(journal.get("lignes") or [])
@@ -237,16 +263,22 @@ def suivre(
                    "texte": "entrée décidée à la dernière clôture, exécutée à l'ouverture suivante"}
 
     derniere = _iso(bougies["t"].iloc[-1])
+    n_fermees = (decisions_jusqua + 1) if decisions_jusqua is not None and decisions_jusqua >= 0 else 0
+    derniere_fermee = _iso(bougies["t"].iloc[n_fermees - 1]) if n_fermees else None
+    seance_ouverte = bool(decisions_jusqua is not None and decisions_jusqua < len(bougies) - 1)
     avant = (journal.get("derniere_bougie_traitee"), journal.get("position"), journal.get("en_attente"))
     journal["lignes"] = lignes
     journal["position"] = position
     journal["en_attente"] = attente
     journal["unite_papier"] = UNITE_PAPIER
     journal["derniere_bougie_traitee"] = derniere
+    journal["derniere_bougie_fermee"] = derniere_fermee
+    journal["seance_courante"] = derniere if seance_ouverte else None
     journal["note"] = (
         f"Journal ouvert. {journal['strategie_id']} rejouée par le moteur du juge sur les bougies "
-        f"{UNITE_PAPIER} fermées : stop lu dans chaque bougie, coûts du juge (spread, glissement, "
-        "frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel."
+        f"{UNITE_PAPIER} : décisions sur closes seulement, fills/stops aussi sur la séance courante "
+        "(minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). "
+        "Mode papier. Live verrouillé. Aucun ordre réel."
     )
     if ajoutees or change or avant != (derniere, position, attente):
         chemin.parent.mkdir(parents=True, exist_ok=True)
@@ -257,8 +289,13 @@ def suivre(
         "lignes_ajoutees": ajoutees,
         "derniere_bougie_traitee": derniere,
         "derniere_bougie_dispo": derniere,
+        "derniere_bougie_fermee": derniere_fermee,
+        "seance_courante": derniere if seance_ouverte else None,
         "position": position,
-        "motif": None if ajoutees else f"aucune entrée ni sortie nouvelle jusqu'à la bougie {derniere}",
+        "motif": None if ajoutees else (
+            f"aucune entrée ni sortie nouvelle jusqu'à la bougie {derniere}"
+            + (" (séance courante, décisions sur closes)" if seance_ouverte else "")
+        ),
     }
 
 

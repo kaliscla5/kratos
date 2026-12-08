@@ -3,11 +3,12 @@
 Ouvert seulement après un **oui** de Kalis dans `labo/decisions/` (écran Décisions). La décision est « Suivre pausegain-1j en papier ». Produit **Artémis**, dépôt lab **Kratos**.
 
 - `journal.json` : stratégie suivie (`pausegain-1j`), paramètres, date d'ouverture, lignes de trades, position ouverte.
-- `suivre.py` : rejoue la stratégie avec le **moteur du juge** (`simuler_detail`) sur ses bougies **1j déjà fermées** :
-  - décision à la clôture, exécution à l'ouverture suivante, achat au ask, vente au bid ;
-  - **stop lu sur le haut et le bas de chaque bougie** ;
-  - coûts du juge : spread, glissement, frais de nuit, frais d'ouverture ;
+- `suivre.py` : rejoue la stratégie avec le **moteur du juge** (`simuler_detail`) séance après séance :
+  - **décision** seulement sur les bougies **1j closes** (calendrier NY / pause 17:00–18:00) ;
+  - **exécution** (fill à l'ouverture, stop sur H/L) aussi sur la **séance courante** dès que des minutes TradeLocker existent — pas de clôture inventée ;
+  - achat au ask, vente au bid ; coûts du juge : spread, glissement, frais de nuit, frais d'ouverture ;
   - taille au risque du compte (1 %), comme au juge (~1,12 oz sur l'entrée ouverte — pas les ~2,63 oz du battement robot).
+- Fraîcheur quotidienne : `donnees.yml` collecte chaque jour UTC clos (`35 0 * * *`) ; `robot-demo.yml` rejoue le papier chaque heure (`2 * * * *`). Dès qu'une nouvelle close 1j est dans les minutes, le prochain tour robot l'applique ; la séance en cours sert aux stops/fills.
 - Aucune entrée n'est décidée par une bougie close avant `ouvert_le`.
 - Les lignes déjà écrites ne sont **jamais réécrites** : chaque passage n'ajoute que les entrées et sorties nouvelles.
 - `garde_fou` sur une entrée dit ce que le garde-fou du robot aurait répondu. **Règle actuelle :** le trade est compté comme au juge même si le garde-fou l'aurait refusé ; la ligne le note. Règle écrite et implication réel futur : `labo/ops/README.md`.
