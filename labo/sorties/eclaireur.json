@@ -1,15 +1,7 @@
 {
   "role": "eclaireur",
   "dossier": "labo/agents/sources",
-  "nouvelles": [
-    {
-      "chemin": "labo/agents/sources/web-www-kitco-com-news-b91d02d7.md",
-      "titre": "Source web (Éclaireur)",
-      "empreinte": "b91d02d7e800ec0b5ac0e424723d4c51a9b89af532c608942704ccb844d83d64",
-      "url": "https://www.kitco.com/news",
-      "empreinte_texte": "63ce9cd44edfb245552fa7cb4b679c4582625829e47b08210393bb6383fdba1a"
-    }
-  ],
+  "nouvelles": [],
   "sautees": [
     "labo/agents/sources/exemple-lecteur.md",
     "labo/agents/sources/note-tenue.md",
@@ -17,17 +9,19 @@
     "labo/agents/sources/web-andramarkets-com.md",
     "labo/agents/sources/web-example-com.md",
     "labo/agents/sources/web-www-gold-org-goldhub.md",
+    "labo/agents/sources/web-www-kitco-com-news-b91d02d7.md",
     "labo/agents/sources/web-www-kitco-com-news.md"
   ],
   "motif": "fetch allowlist + sources locales ; déjà vu / URL sauté",
-  "horodatage": "2026-12-08T12:36:27.194557+00:00",
+  "horodatage": "2026-12-08T14:43:42.332647+00:00",
   "ordre": false,
   "live": false,
   "web": {
     "sautees": [
       "https://andramarkets.com/",
       "https://andramarkets.com/dashboards/commodities",
-      "https://www.gold.org/goldhub"
+      "https://www.gold.org/goldhub",
+      "https://www.kitco.com/news"
     ],
     "refusees": [],
     "domaines": [
