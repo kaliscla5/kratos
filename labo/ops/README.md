@@ -15,4 +15,4 @@ Papier only. `INTERRUPTEUR = False`. Pas de secrets dans le dépôt. Pas de prix
 
 ## Spread / coûts
 
-`labo/moteur/couts.json` : encore la photo unique (fiche TradeLocker, 2 déc. 2026), 0,11 USD/once × 24 h. Historique bougies sans bid/ask ; mesure live via `get_quotes` (workflow **Mesure spread live** / `python -m labo.donnees.mesurer_spread`). Journal : `labo/sorties/spreads.json`. Remplacer la photo seulement avec `--appliquer` quand assez d'heures sont couvertes — **pas d'heures inventées**. Un coût inconnu arrête le moteur. Détail : `labo/moteur/README.md`.
+`labo/moteur/couts.json` : profil mesuré (médiane ask−bid par heure UTC via `get_quotes` / workflow **Mesure spread live**). Journal : `labo/sorties/spreads.json`. Heures absentes non inventées ; réappliquer avec `python -m labo.donnees.mesurer_spread --sans-echantillon --appliquer` quand la couverture le justifie. Swaps / frais d'ouverture = fiche. Un coût inconnu arrête le moteur. Détail : `labo/moteur/README.md`.

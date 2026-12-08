@@ -436,15 +436,25 @@ def test_depuis_sonde_refuse_un_cout_inconnu(tmp_path, manquant):
         Couts.depuis_sonde({}, chemin)
 
 
-def test_fichier_couts_versionne_vient_de_la_fiche():
+def test_fichier_couts_versionne_vient_du_profil_mesure():
+    """couts.json = médianes live mesurées ; heures absentes non inventées ; swaps fiche."""
+    import statistics
+
     from labo.moteur.couts import CHEMIN_COUTS
 
     contenu = json.loads(CHEMIN_COUTS.read_text(encoding="utf-8"))
-    assert set(contenu["spread_par_heure"]) == {str(h) for h in range(24)}
-    assert set(contenu["spread_par_heure"].values()) == {0.11}
-    assert contenu["glissement"] == 0.055
+    heures = set(contenu["spread_par_heure"])
+    assert len(heures) >= 12
+    assert heures <= {str(h) for h in range(24)}
+    # heures non mesurées dans le journal actuel : absentes, pas inventées
+    assert "2" not in heures and "14" not in heures
+    assert all(float(v) >= 0 for v in contenu["spread_par_heure"].values())
+    assert contenu["glissement"] == pytest.approx(
+        statistics.median(float(v) for v in contenu["spread_par_heure"].values()) / 2
+    )
     assert contenu["swap_long"] == -0.6369 and contenu["swap_court"] == 0.2561
-    assert "fiche" in contenu["source"].lower()
+    assert contenu["frais_ouverture_par_once"] == 0.04
+    assert "mesuré" in contenu["source"].lower()
 
 
 def test_frais_d_ouverture_preleves_une_fois_par_trade():
