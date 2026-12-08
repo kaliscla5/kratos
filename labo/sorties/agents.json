@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-08T16:24:26.358808+00:00",
+  "horodatage": "2026-12-08T16:33:58.372133+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -71,12 +71,12 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 148,
+    "essais": 149,
     "par_rang": {
       "proche": 8,
       "loin": 34,
       "mort": 104,
-      "garde": 2
+      "garde": 3
     },
     "proches": [
       {
@@ -246,5 +246,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-07T20:30:15+00:00"
+  "source_horodatage": "2026-12-08T16:33:55+00:00"
 }

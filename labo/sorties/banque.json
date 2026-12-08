@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-08T16:24:26.358808+00:00",
+  "horodatage": "2026-12-08T16:33:58.372133+00:00",
   "etape": 1,
   "jetees": [
     {
@@ -1619,7 +1619,18 @@
       "motif": "coffre en gain",
       "score": 739.1646803449465,
       "part_de_hasard": "8/100"
+    },
+    {
+      "strategie_id": "pausetenue-1j",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 3,
+        "tenue": 5
+      },
+      "motif": "coffre en gain",
+      "score": 374.9519507207459,
+      "part_de_hasard": "14/100"
     }
   ],
-  "source_horodatage": "2026-12-07T20:30:15+00:00"
+  "source_horodatage": "2026-12-08T16:33:55+00:00"
 }

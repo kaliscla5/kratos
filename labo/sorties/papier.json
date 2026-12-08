@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-08T16:24:26.358808+00:00",
+  "horodatage": "2026-12-08T16:33:58.372133+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 3, amplitude 1,6, tenue 5). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -20,6 +20,24 @@
         "resultat_pct": 1.955953105107802,
         "perte_max_pct": 8.942038648266859,
         "gagnants_pct": 24.390243902439025
+      }
+    },
+    {
+      "strategie_id": "pausetenue-1j",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 3,
+        "tenue": 5
+      },
+      "score": 374.9519507207459,
+      "part_de_hasard": "14/100",
+      "motif": "coffre en gain",
+      "coffre": {
+        "trades": 40,
+        "resultat_usd": 10.771559132959474,
+        "resultat_pct": 0.10771559132959475,
+        "perte_max_pct": 7.710328044114917,
+        "gagnants_pct": 25.0
       }
     }
   ],
@@ -82,5 +100,5 @@
     "etat": "verrouillé",
     "texte": "pas branché — aucun courtier, aucune clé, aucun ordre"
   },
-  "source_horodatage": "2026-12-07T20:30:15+00:00"
+  "source_horodatage": "2026-12-08T16:33:55+00:00"
 }
