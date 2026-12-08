@@ -34,7 +34,7 @@
       "note": "Trade compté comme au juge (taille calculée à la clôture de décision) ; le garde-fou du robot aurait refusé cette demande."
     }
   ],
-  "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j fermées : stop lu dans chaque bougie, coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
+  "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
   "position": {
     "sens": 1,
     "prix_entree": 3663.16,
@@ -187,5 +187,7 @@
     }
   },
   "en_attente": null,
-  "derniere_bougie_traitee": "2026-12-06T23:00:00+00:00"
+  "derniere_bougie_traitee": "2026-12-07T23:00:00+00:00",
+  "derniere_bougie_fermee": "2026-12-06T23:00:00+00:00",
+  "seance_courante": "2026-12-07T23:00:00+00:00"
 }
