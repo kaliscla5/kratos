@@ -6,11 +6,17 @@ L'IA propose, le code juge. Branchés : **Éclaireur** + **Lecteur** + **Résume
 
 Parcourt `labo/agents/sources/` (fichiers locaux), propose les **inédits**, saute le déjà vu
 (`labo/sorties/registre/sources_vues.json`). Écrit `labo/sorties/eclaireur.json`.
-Pas de réseau.
+
+Avec `--web` : fetch HTTPS **allowlist** (`labo/agents/eclaireur_allowlist.json`) → HTML→texte →
+fichier sous `sources/` → même scan. Timeout + taille max. Dédup URL **ou** empreinte.
+Domaines hors liste refusés. Pas de secret LLM.
 
 ```bash
 python -m labo.agents.eclaireur
+python -m labo.agents.eclaireur --web
 ```
+
+Allowlist courte (documentée dans le JSON `pourquoi`) : `example.com` / `www.example.com` — smoke-test IANA.
 
 ## Lecteur
 
@@ -60,11 +66,11 @@ python -m labo.sorties.ecrire
 ## Workflow GitHub
 
 `agents.yml` — **à la main** (`workflow_dispatch`) : `eclaireur` | `lecteur` | `resumeur` | `faiseur`.
-Groupe concurrency `kratos`. Publie seulement `labo/sorties`.
+Éclaireur lance `--web` (allowlist). Groupe concurrency `kratos`. Publie `labo/sorties`
+(+ `labo/agents/sources` pour l'Éclaireur). Aucun secret LLM.
 
 ## Hors scope (plus tard)
 
-- Éclaireur web (HTTP)
-- secret LLM
+- secret LLM / triage qualitatif LLM
 - ouverture auto d'un PR stratégie / merge automatique
 - toucher `INTERRUPTEUR`, barre, coûts
