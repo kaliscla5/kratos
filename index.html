@@ -1113,6 +1113,40 @@
           (a.etapes || []).forEach(function (e) {
             corps.appendChild(ligne(e.nom, e.fait, e.etat || "", e.etat === "fait" ? "ok" : (e.etat === "suivant" || e.etat === "attend_decision" ? "" : "no")));
           });
+          var ec = a.eclaireur;
+          if (ec) {
+            corps.appendChild(bloc("Éclaireur"));
+            var nouvellesEc = ec.nouvelles || [];
+            var sauteesEc = ec.sautees || [];
+            var statutEc = nouvellesEc.length ? "ok" : "rien de neuf";
+            var classeEc = nouvellesEc.length ? "ok" : "";
+            if (ec.horodatage) {
+              corps.appendChild(ligne(
+                "Dernier run",
+                "Scan du " + quand(ec.horodatage) + ".",
+                statutEc,
+                classeEc
+              ));
+            }
+            if (nouvellesEc.length) {
+              nouvellesEc.forEach(function (n) {
+                var detail = [];
+                if (n.url) detail.push(n.url);
+                if (n.chemin) detail.push(n.chemin);
+                if (!detail.length) detail.push("Source proposée.");
+                corps.appendChild(ligne(n.titre || "Piste", detail, "nouvelle", "ok"));
+              });
+            } else {
+              corps.appendChild(ligne("Pistes", "Rien de neuf — aucune source inédite sur ce run.", "rien de neuf", ""));
+            }
+            if (sauteesEc.length) {
+              corps.appendChild(ligne(
+                "Déjà vues",
+                pluriel(sauteesEc.length, "source") + " sautée" + (sauteesEc.length > 1 ? "s" : "") + " (registre).",
+                "sauté"
+              ));
+            }
+          }
           var labo = a.labo_utile;
           if (labo) {
             corps.appendChild(bloc("Labo utile (mémoire)"));
