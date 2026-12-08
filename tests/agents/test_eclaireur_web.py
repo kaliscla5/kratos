@@ -188,18 +188,11 @@ def test_charger_allowlist_depot():
     racine = Path(__file__).resolve().parents[2]
     cfg = charger_allowlist(racine)
     # Prod : domaines utiles qui fetchent — plus de smoke IANA / investing (403).
-    assert "example.com" not in cfg["domaines"]
-    assert "investing.com" not in cfg["domaines"]
-    assert "www.investing.com" not in cfg["domaines"]
-    for domaine in ("andramarkets.com", "gold.org", "kitco.com"):
-        assert domaine in cfg["domaines"]
+    # Comparaisons d'égalité sur hostname parseé — jamais « domaine in url ».
+    assert set(cfg["domaines"]) == {"andramarkets.com", "gold.org", "kitco.com"}
     assert all(u.startswith("https://") for u in cfg["urls"])
     hotes_seed = {(urlparse(u).hostname or "").lower() for u in cfg["urls"]}
-    assert "andramarkets.com" in hotes_seed
-    assert "www.gold.org" in hotes_seed
-    assert "www.kitco.com" in hotes_seed
-    assert "investing.com" not in hotes_seed
-    assert "www.investing.com" not in hotes_seed
+    assert hotes_seed == {"andramarkets.com", "www.gold.org", "www.kitco.com"}
     for url in cfg["urls"]:
         assert hote_autorise(url, cfg["domaines"])
 
