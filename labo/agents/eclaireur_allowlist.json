@@ -1,15 +1,31 @@
 {
   "domaines": [
-    "example.com",
-    "www.example.com"
+    "investing.com",
+    "www.investing.com",
+    "andramarkets.com",
+    "www.andramarkets.com",
+    "gold.org",
+    "www.gold.org",
+    "kitco.com",
+    "www.kitco.com"
   ],
   "urls": [
-    "https://example.com/"
+    "https://www.investing.com/news/commodities-news",
+    "https://andramarkets.com/",
+    "https://andramarkets.com/dashboards/commodities/",
+    "https://www.gold.org/goldhub",
+    "https://www.kitco.com/news"
   ],
   "timeout_s": 15,
   "taille_max_octets": 524288,
   "pourquoi": {
-    "example.com": "Cible smoke-test stable (IANA) — pas de secret, HTML court, adapté CI.",
-    "www.example.com": "Variante www du même hôte IANA ; refus hors liste reste strict (égalité d'hôte)."
+    "investing.com": "Demandé ops — news marchés / matières ; apex.",
+    "www.investing.com": "Hôte public usuel Investing.com (égalité d'hôte stricte).",
+    "andramarkets.com": "Andra Markets (pas « Andra Market ») — plateforme publique de notes de clôture / dashboards (or, FX).",
+    "www.andramarkets.com": "Variante www → redirige vers apex ; listée pour égalité d'hôte.",
+    "gold.org": "World Gold Council — recherche or publique (Goldhub) ; apex redirige vers www.",
+    "www.gold.org": "Hôte servi pour Goldhub / insights or WGC.",
+    "kitco.com": "KITCO News — flux public news / analyses métaux précieux ; apex redirige vers www.",
+    "www.kitco.com": "Hôte servi pour KITCO News."
   }
 }

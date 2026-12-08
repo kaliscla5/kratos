@@ -182,8 +182,19 @@ def test_explorer_web_propose_et_dedup(tmp_path):
 def test_charger_allowlist_depot():
     racine = Path(__file__).resolve().parents[2]
     cfg = charger_allowlist(racine)
-    assert "example.com" in cfg["domaines"]
+    # Prod : domaines utiles — plus de smoke IANA.
+    assert "example.com" not in cfg["domaines"]
+    assert "www.example.com" not in cfg["domaines"]
+    for domaine in (
+        "www.investing.com",
+        "andramarkets.com",
+        "www.gold.org",
+        "www.kitco.com",
+    ):
+        assert domaine in cfg["domaines"]
     assert all(u.startswith("https://") for u in cfg["urls"])
+    assert any("investing.com" in u for u in cfg["urls"])
+    assert any("andramarkets.com" in u for u in cfg["urls"])
 
 
 def test_ouvrir_reseau_erreur_propre(tmp_path):
