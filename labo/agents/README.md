@@ -58,6 +58,8 @@ Règles dures (en code) :
 - aucun champ PnL / marché inventé (le juge calcule)
 - saute les `(strategie_id, params)` déjà présents dans `dernier_passage` / `registre/verdicts.json`
 - saute aussi les cousins `pause*` aux **mêmes params** (même logique `Pause`)
+- priorise **tenue** puis **pause** avant **amplitude** (serrage amp 1j déjà skip / morts)
+- palier `tenue` : 3, **5** (cran pausegain), 8, 13
 
 ```bash
 python -m labo.agents

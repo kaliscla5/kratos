@@ -30,11 +30,15 @@ CHAMPS_INTERDITS = frozenset({
 })
 
 # Paliers connus (famille pause) pour un levier unique sans inventer de chiffre marché.
+# tenue 5 = cran déjà validé côté backtest (pausegain confirmée), entre 3 et 8 catalogue.
 PALIERS = {
     "amplitude": [0.5, 1.0, 1.5],
     "pause": [3, 5, 10, 20],
-    "tenue": [3, 8, 13],
+    "tenue": [3, 5, 8, 13],
 }
+
+# Après serrage amplitude 1j (crans morts / skip jugée) : prioriser tenue puis pause.
+LEVIERS_AVANT_AMPLITUDE = ("tenue", "pause")
 
 
 class PropositionRefusee(ValueError):
@@ -82,7 +86,7 @@ def _essais_deja_juges(racine: Path, passage: dict | None) -> set[tuple]:
 
 
 def _logique_pause(strategie_id: str) -> bool:
-    """pause / pausegain / pausestop / pauseproche / pausecran / pauseserre : même decider Pause."""
+    """pause / pausegain / pausestop / … / pausetenue : même decider Pause."""
     return strategie_id.startswith("pause")
 
 
@@ -153,7 +157,8 @@ def _candidats_delta(params: dict | None, suggestion: str) -> list[dict]:
             _ajouter_delta(candidats, {cle: round(courant / 2, 4)})
 
     if "perte max" in texte or "stop plus près" in texte:
-        for cle in ("amplitude", "tenue", "pause"):
+        # Tenue / pause avant amplitude : ne pas rejouer le levier amp déjà skippé.
+        for cle in (*LEVIERS_AVANT_AMPLITUDE, "amplitude"):
             crans_resserrer(cle)
 
     if "moins de trades" in texte and "pause" in params:
@@ -162,7 +167,12 @@ def _candidats_delta(params: dict | None, suggestion: str) -> list[dict]:
             _ajouter_delta(candidats, {"pause": suivant})
 
     # Compléter avec d'autres leviers numériques (toujours un seul à la fois).
-    for cle, val in params.items():
+    # Ordre : tenue → pause → reste (amplitude en dernier).
+    cles = list(params)
+    priorite = [c for c in LEVIERS_AVANT_AMPLITUDE if c in params]
+    reste = [c for c in cles if c not in priorite]
+    for cle in priorite + reste:
+        val = params[cle]
         if isinstance(val, bool) or not isinstance(val, (int, float)):
             continue
         crans_resserrer(cle)
@@ -171,7 +181,15 @@ def _candidats_delta(params: dict | None, suggestion: str) -> list[dict]:
             if suivant is not None:
                 _ajouter_delta(candidats, {cle: suivant})
 
-    return candidats
+    # Tenue puis pause avant amplitude (levier amp 1j déjà skip / morts).
+    tenue = [d for d in candidats if "tenue" in d]
+    pause = [d for d in candidats if "pause" in d]
+    amp = [d for d in candidats if "amplitude" in d]
+    autres = [
+        d for d in candidats
+        if "tenue" not in d and "pause" not in d and "amplitude" not in d
+    ]
+    return tenue + pause + autres + amp
 
 
 def _appliquer_delta(params: dict, delta: dict) -> dict:

@@ -57,8 +57,8 @@ def test_proposition_unique_depuis_prochaines(tmp_path):
     assert prop["strategie_id"] == "pause-1j"
     assert prop["famille"] == "pause"
     assert prop["params"] == {"amplitude": 1.5, "pause": 3, "tenue": 3}
-    # Cran fin avant le milieu catalogue (1.5 → 1.4 puis 1.25…).
-    assert prop["delta_grille"] == {"amplitude": 1.4}
+    # Tenue avant amplitude : cran 5 (pausegain) entre 3 et 8 catalogue.
+    assert prop["delta_grille"] == {"tenue": 5}
     assert prop["ordre"] is False and prop["live"] is False
     assert prop["role"] == "faiseur"
     assert "perte max" in prop["motif_source"]
@@ -84,10 +84,11 @@ def test_saute_amplitude_deja_jugee(tmp_path):
     })
     racine = _depot(tmp_path, verdicts=juges)
     prop = proposer(racine, maintenant=MAINTENANT)
-    assert prop["delta_grille"] != {"amplitude": 1.0}
-    assert prop["delta_grille"] != {"amplitude": 1.25}
+    # Leviers tenue/pause avant amp : cran tenue 5 inédit même si amp morts.
+    assert prop["delta_grille"] == {"tenue": 5}
     proposes = {**prop["params"], **prop["delta_grille"]}
-    assert proposes["amplitude"] not in (1.0, 1.25, 1.4)
+    assert proposes["amplitude"] == 1.5
+    assert proposes["tenue"] == 5
 
 
 def test_saute_cousin_pausestop_meme_params(tmp_path):
@@ -102,7 +103,15 @@ def test_saute_cousin_pausestop_meme_params(tmp_path):
         },
     ])
     prop = proposer(racine, maintenant=MAINTENANT)
-    assert prop["delta_grille"] == {"amplitude": 1.4}
+    assert prop["delta_grille"] == {"tenue": 5}
+
+
+def test_priorite_tenue_avant_amplitude(tmp_path):
+    """Ne pas rejouer amp tant qu'un cran tenue/pause inédit existe."""
+    racine = _depot(tmp_path)
+    prop = proposer(racine, maintenant=MAINTENANT)
+    assert "amplitude" not in prop["delta_grille"]
+    assert prop["delta_grille"] == {"tenue": 5}
 
 
 def test_refuse_live_et_ordre():
@@ -170,11 +179,12 @@ def test_passe_a_la_prochaine_si_tous_crans_epuises(tmp_path):
         {"strategie_id": "pause-1j", "params": {**params, "amplitude": amp}, "verdict": "jetee"}
         for amp in (1.4, 1.3, 1.2, 1.1, 1.25, 1.0, 0.5)
     ]
-    # Candidats restants typiques : pause plus longue / tenue plus haute.
+    # Candidats restants typiques : pause plus longue / tenue plus haute (dont cran 5).
     juges += [
         {"strategie_id": "pause-1j", "params": {**params, "pause": 5}, "verdict": "jetee"},
         {"strategie_id": "pause-1j", "params": {**params, "pause": 10}, "verdict": "jetee"},
         {"strategie_id": "pause-1j", "params": {**params, "pause": 20}, "verdict": "jetee"},
+        {"strategie_id": "pause-1j", "params": {**params, "tenue": 5}, "verdict": "jetee"},
         {"strategie_id": "pause-1j", "params": {**params, "tenue": 8}, "verdict": "jetee"},
         {"strategie_id": "pause-1j", "params": {**params, "tenue": 13}, "verdict": "jetee"},
         {"strategie_id": "pause-1j", "params": {**params, "amplitude": 1.5}, "verdict": "jetee"},
