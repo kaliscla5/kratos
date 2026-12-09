@@ -2514,11 +2514,11 @@
                 yeux(2);
             }
             if (forme === "lecteur") {
-              // capsule haute étroite — lecture
+              // losange — lecture (plus de capsule)
               return pied +
-                '<rect x="48" y="50" width="12" height="16" rx="6" fill="' + corps + '"/>' +
-                '<rect x="45" y="16" width="18" height="38" rx="9" fill="' + tete + '" stroke="' + bord + '" stroke-width="1"/>' +
-                yeux(-2);
+                '<path d="M48 66 L54 50 L60 66 Z" fill="' + corps + '"/>' +
+                '<path d="M54 16 L72 36 L54 56 L36 36 Z" fill="' + tete + '" stroke="' + bord + '" stroke-width="1"/>' +
+                yeux(0);
             }
             if (forme === "resumeur") {
               // carré / squircle large — résumé
