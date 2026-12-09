@@ -229,13 +229,15 @@
     .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 4px 16px 8px; }
     .key {
       display: inline-flex; align-items: center; gap: 6px; cursor: default;
-      padding: 2px 4px; border-radius: 3px; transition: background 140ms var(--ease-out), color 140ms var(--ease-out);
+      min-height: 28px; padding: 4px 8px; border-radius: 3px;
+      transition: background 140ms var(--ease-out), color 140ms var(--ease-out), transform 120ms var(--ease-out);
     }
     .key[aria-pressed="true"] { background: #12161c; color: var(--text); }
     @media (hover: hover) and (pointer: fine) {
       .key:hover { background: #12161c; color: var(--text); }
     }
     .key[data-filter] { cursor: pointer; }
+    .key[data-filter]:active { transform: scale(0.97); }
     .swatch { width: 16px; height: 2px; border-radius: 2px; background: #e7ebf0; }
     .swatch.passe { background: #b7f0c8; box-shadow: 0 0 6px rgba(183, 240, 200, 0.35); }
     .swatch.or { background: var(--gold); box-shadow: 0 0 6px rgba(230, 212, 138, 0.3); }
@@ -274,9 +276,26 @@
       border: 1px solid var(--line); border-radius: 2px; padding: 6px 18px 18px;
     }
     #view-lab .lab-liste {
-      max-height: 160px; flex: 0 0 auto; border-radius: 2px; opacity: 0.92;
+      max-height: 0; flex: 0 0 auto; border-radius: 2px;
+      opacity: 0; transform: translateY(4px);
+      overflow: hidden; pointer-events: none; visibility: hidden; margin: 0;
+      transition:
+        opacity 180ms var(--ease-out),
+        transform 180ms var(--ease-out),
+        max-height 220ms var(--ease-out),
+        visibility 0s linear 180ms,
+        margin 180ms var(--ease-out);
     }
-    #view-lab .lab-liste[data-collapsed="true"] { display: none; }
+    #view-lab .lab-liste.is-open {
+      max-height: 200px; opacity: 0.95; transform: none;
+      pointer-events: auto; visibility: visible; margin: 0 0 4px;
+      transition:
+        opacity 180ms var(--ease-out),
+        transform 180ms var(--ease-out),
+        max-height 220ms var(--ease-out),
+        visibility 0s,
+        margin 180ms var(--ease-out);
+    }
     .lab-more {
       align-self: flex-start; border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
       border-radius: 2px; padding: 4px 10px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
@@ -294,7 +313,8 @@
       transition: background 140ms var(--ease-out), transform 140ms var(--ease-out);
     }
     @media (hover: hover) and (pointer: fine) {
-      .row:hover { background: rgba(16, 21, 27, 0.65); transform: translateX(4px); }
+      .row:hover:not(.row-choix) { background: rgba(16, 21, 27, 0.65); transform: translateX(4px); }
+      .row-choix:hover { background: rgba(16, 21, 27, 0.65); }
     }
     .row b { font-weight: 620; }
     .row p { margin: 3px 0 0; color: var(--muted); }
@@ -307,7 +327,11 @@
     .cols h2 { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
     .card {
       border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 0 0 10px;
-      overflow-wrap: anywhere;
+      overflow-wrap: anywhere; background: #090b0e;
+      transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover { border-color: #3a4652; background: #0c1015; }
     }
     .card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 620; }
     .card p { margin: 0 0 6px; color: #d5dbe2; }
@@ -639,11 +663,20 @@
     .strat {
       display: grid; grid-template-columns: minmax(120px, 180px) 88px 1fr; gap: 14px; align-items: center;
       border: 1px solid var(--line); background: #090b0e; border-radius: 2px; padding: 10px 12px;
-      transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out);
+      opacity: 1; transform: translateY(0);
+      transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out),
+        opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .strat.strat-enter {
+      opacity: 0; transform: translateY(6px);
     }
     @media (hover: hover) and (pointer: fine) {
       .strat:hover { border-color: #3a4652; background: #0c1015; }
     }
+    #banque-zone {
+      transition: opacity 140ms var(--ease-out);
+    }
+    #banque-zone.is-fading { opacity: 0.35; }
     .strat h3 { margin: 0; font-size: 14px; font-weight: 620; color: #fff; }
     .strat .desc { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
     .spark {
@@ -766,15 +799,19 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .view, .desk, .item, .toggle, .menu-btn, .agent-menu, .agent-menu.is-open,
-      .tile .micro i, .lab-nom, .wf-btn, .station, .noyau-chip, .plus, .btn-oui, .btn-non, .btn-jeton, .row {
+      .tile .micro i, .lab-nom, .wf-btn, .station, .noyau-chip, .plus, .btn-oui, .btn-non, .btn-jeton, .row,
+      .key, .card, .strat, #banque-zone, #view-lab .lab-liste, #view-lab .lab-liste.is-open {
         transition-duration: 0.01ms !important;
       }
       .view.view-enter { opacity: 1; transform: none; }
+      .strat.strat-enter { opacity: 1; transform: none; }
       .desk-bot, .desk-bot.actif { animation: none !important; }
       .dot, .desk-status.on { animation: none !important; }
       .agents-ticker .tk-inner { animation: none !important; }
       .agent-menu { filter: none; transform: none; }
       .agent-menu.is-open { filter: none; transform: none; }
+      #view-lab .lab-liste { transform: none; }
+      #view-lab .lab-liste.is-open { transform: none; }
     }
     @media (prefers-reduced-transparency: reduce) {
       .agent-menu {
@@ -875,7 +912,7 @@
                 <button class="toggle" type="button" id="par-resultat" aria-pressed="true">Couleur par résultat</button>
                 <button class="toggle" type="button" id="par-type" aria-pressed="false">Couleur par type d’idée</button>
                 <button class="toggle" type="button" id="sans-couts" aria-pressed="false">Sans coûts</button>
-                <button class="toggle" type="button" id="recharger">Recharger</button>
+                <button class="menu-btn" type="button" id="recharger">Recharger</button>
               </div>
             </div>
             <div class="plot">
@@ -1033,12 +1070,20 @@
       });
       document.getElementById("lab-more").addEventListener("click", function () {
         var detail = document.getElementById("lab-detail");
-        var open = this.getAttribute("aria-expanded") === "true";
-        open = !open;
+        var open = this.getAttribute("aria-expanded") !== "true";
         this.setAttribute("aria-expanded", open ? "true" : "false");
         this.textContent = open ? "Masquer le détail" : "Détail du passage";
-        detail.hidden = !open;
         detail.setAttribute("data-collapsed", open ? "false" : "true");
+        if (open) {
+          detail.hidden = false;
+          void detail.offsetWidth;
+          detail.classList.add("is-open");
+        } else {
+          detail.classList.remove("is-open");
+          window.setTimeout(function () {
+            if (!detail.classList.contains("is-open")) detail.hidden = true;
+          }, 200);
+        }
       });
 
       var DOSSIER = "labo/sorties/";
@@ -2146,10 +2191,12 @@
           if (etatVide(s)) return direEtat(corps, s, "Stratégies");
           corps.appendChild(el("p", "rule", "Grille figée avant les résultats. Sparkline = IS → nœud → OOS (USD réels). Première stratégie à la main avant tout autopilote."));
           var liste = el("div", "strat-list");
-          (s.strategies || []).forEach(function (x) {
+          var reduceStrat = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          (s.strategies || []).forEach(function (x, si) {
             var unites = Object.keys(x.unites || {});
             var premiere = unites.length ? x.unites[unites[0]] : null;
             var row = el("article", "strat");
+            if (!reduceStrat) row.classList.add("strat-enter");
             var gauche = el("div");
             gauche.appendChild(el("h3", null, x.id));
             gauche.appendChild(el("p", "desc", x.description || ""));
@@ -2189,6 +2236,13 @@
             }
             row.appendChild(droite);
             liste.appendChild(row);
+            if (!reduceStrat) {
+              var delay = Math.min(si, 8) * 40;
+              window.setTimeout(function () {
+                void row.offsetWidth;
+                row.classList.remove("strat-enter");
+              }, delay);
+            }
           });
           corps.appendChild(liste);
         },
@@ -2208,11 +2262,12 @@
           });
           var motifsTries = Object.keys(motifs).sort(function (a, c) { return motifs[c] - motifs[a]; });
           var menus = el("div", "menus");
-          menus.setAttribute("role", "tablist");
+          menus.setAttribute("role", "toolbar");
           menus.setAttribute("aria-label", "Filtres banque");
           var etatMenu = { cle: "jetees", motif: null };
           var zone = el("div");
           zone.id = "banque-zone";
+          var reduceBanque = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
           function rendListe(items, limite) {
             zone.textContent = "";
@@ -2243,9 +2298,7 @@
           }
           function appliquer() {
             menus.querySelectorAll(".menu-btn").forEach(function (btn) {
-              var pressed = btn.getAttribute("data-cle") === etatMenu.cle &&
-                (etatMenu.motif ? btn.getAttribute("data-motif") === etatMenu.motif : !btn.getAttribute("data-motif"));
-              // Motif buttons: pressed when motif matches; verdict buttons when cle matches and no motif filter
+              var pressed;
               if (btn.getAttribute("data-motif")) {
                 pressed = etatMenu.motif === btn.getAttribute("data-motif");
               } else {
@@ -2257,7 +2310,18 @@
             if (etatMenu.motif) {
               items = items.filter(function (v) { return (v.motif || "sans motif").trim() === etatMenu.motif; });
             }
-            rendListe(items, etatMenu.cle === "jetees" ? 40 : 30);
+            var limite = etatMenu.cle === "jetees" ? 40 : 30;
+            if (reduceBanque) {
+              rendListe(items, limite);
+              return;
+            }
+            zone.classList.add("is-fading");
+            window.setTimeout(function () {
+              rendListe(items, limite);
+              requestAnimationFrame(function () {
+                zone.classList.remove("is-fading");
+              });
+            }, 120);
           }
           function bouton(label, cle, motif, count) {
             var b = el("button", "menu-btn", label);
@@ -3234,7 +3298,7 @@
           var attente = x.en_attente || [];
           if (!attente.length) corps.appendChild(el("p", "vide", "Aucune."));
           attente.forEach(function (q) {
-            var r = el("div", "row");
+            var r = el("div", "row row-choix");
             r.appendChild(el("b", null, q.id));
             var corpsQ = el("div");
             corpsQ.appendChild(el("p", null, q.question));
