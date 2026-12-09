@@ -25,7 +25,6 @@ RACINE_DEPOT = Path(__file__).resolve().parents[2]
 DOSSIER_SOURCES = Path("labo") / "agents" / "sources"
 SOURCES_FIABLES = (
     Path("labo") / "agents" / "sources" / "note-tenue.md",
-    Path("labo") / "agents" / "sources" / "exemple-lecteur.md",
 )
 
 

@@ -1,11 +1,5 @@
 [
   {
-    "chemin": "labo/agents/sources/exemple-lecteur.md",
-    "titre": "Source d'exemple pour le Lecteur",
-    "empreinte": "a1779f30952232f239eb35b985c748086f9a4d54f28b8dd94d1b4083e5a20183",
-    "vu_le": "2026-12-08T11:16:52.403143+00:00"
-  },
-  {
     "chemin": "labo/agents/sources/note-tenue.md",
     "titre": "Note qualitative sur la tenue",
     "empreinte": "c59c8e47f014f7aa319bc8b6c5b5d7709e2166fb4c72e09a6f6b790a63cde6e5",

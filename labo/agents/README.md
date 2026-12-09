@@ -34,7 +34,7 @@ Lit une **source fournie** (fichier local), écrit `labo/sorties/lecture.json` :
 idées qualitatives **sans aucun chiffre**. Pas de réseau, pas d'invention.
 
 ```bash
-python -m labo.agents.lecteur labo/agents/sources/exemple-lecteur.md
+python -m labo.agents.lecteur labo/agents/sources/note-tenue.md
 ```
 
 ## Résumeur

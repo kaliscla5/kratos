@@ -72,9 +72,9 @@ def test_source_sans_idee_qualitative(tmp_path):
         lire(source, racine_depot=tmp_path, maintenant=MAINTENANT)
 
 
-def test_source_exemple_depot():
+def test_source_note_tenue_depot():
     racine = Path(__file__).resolve().parents[2]
-    source = racine / "labo" / "agents" / "sources" / "exemple-lecteur.md"
+    source = racine / "labo" / "agents" / "sources" / "note-tenue.md"
     assert source.is_file()
     lecture = lire(source, racine_depot=racine, maintenant=MAINTENANT, ecrire=False)
     assert len(lecture["idees"]) >= 3

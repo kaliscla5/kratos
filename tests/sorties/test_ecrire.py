@@ -321,7 +321,7 @@ def test_agents_lecture_prete_sans_chiffre(tmp_path):
     _depot_complet(tmp_path)
     _ecrire(tmp_path / "labo" / "sorties" / "lecture.json", {
         "role": "lecteur",
-        "source": "labo/agents/sources/exemple-lecteur.md",
+        "source": "labo/agents/sources/note-tenue.md",
         "idees": ["Après une pause étroite, le sens se poursuit souvent"],
         "motif": "extrait",
         "horodatage": "2026-12-03T08:00:00+00:00",
