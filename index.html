@@ -423,11 +423,59 @@
       margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--faint); font-weight: 600;
     }
+    .noyau {
+      position: relative; margin: 10px 0 14px; border: 1px solid var(--line); background: #06080b;
+      border-radius: 2px; min-height: 280px; overflow: hidden;
+    }
+    .noyau-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      padding: 10px 14px 0; position: relative; z-index: 2;
+    }
+    .noyau-head h2 {
+      margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 500;
+      letter-spacing: -0.02em; color: #fff;
+    }
+    .noyau-head p { margin: 0; color: var(--faint); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .noyau-grid {
+      display: grid; grid-template-columns: minmax(140px, 200px) 1fr minmax(140px, 200px);
+      gap: 8px; align-items: center; padding: 8px 12px 12px; position: relative; z-index: 2;
+      min-height: 240px;
+    }
+    .noyau-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .noyau-col.out { align-items: flex-end; text-align: right; }
+    .noyau-chip {
+      border: 1px solid var(--line); background: rgba(9, 11, 14, 0.88); border-radius: 2px;
+      padding: 8px 10px; width: 100%; transition: border-color 160ms ease, background 160ms ease;
+    }
+    .noyau-chip:hover { border-color: #3a4652; background: #0c1015; }
+    .noyau-chip .lab {
+      display: block; color: var(--faint); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .noyau-chip .num {
+      display: block; margin-top: 2px; font-size: 18px; font-weight: 560;
+      font-variant-numeric: tabular-nums; color: #fff; letter-spacing: -0.02em;
+    }
+    .noyau-chip .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.3; }
+    .noyau-centre {
+      position: relative; height: 220px; display: flex; align-items: center; justify-content: center;
+    }
+    .noyau-centre canvas {
+      width: 100%; height: 220px; display: block; max-width: 420px;
+    }
+    .noyau-band {
+      position: relative; z-index: 2; border-top: 1px solid var(--line-soft);
+      padding: 8px 14px 10px; color: var(--muted); font-size: 12px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .noyau-band em { font-style: normal; color: var(--green); letter-spacing: 0.06em; }
+    .noyau-band .sep { color: var(--faint); margin: 0 8px; }
     @media (max-width: 980px) {
       .app { grid-template-columns: 1fr; height: auto; }
       .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
       .tiles, .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cols, .row, .plot-labels, .flux, .postes-grid, .split-apercu, .strat { grid-template-columns: 1fr; }
+      .cols, .row, .plot-labels, .flux, .postes-grid, .split-apercu, .strat, .noyau-grid { grid-template-columns: 1fr; }
+      .noyau-col.out { align-items: stretch; text-align: left; }
+      .noyau-centre { height: 200px; }
       .chart-head { flex-direction: column; }
       .topbar { gap: 12px; }
       .dense-list li { grid-template-columns: 1fr; }
@@ -1155,8 +1203,243 @@
         corps.appendChild(barre);
       }
 
+      var noyauAnim = null;
+      function arreterNoyau() {
+        if (!noyauAnim) return;
+        if (noyauAnim.stop) noyauAnim.stop();
+        if (noyauAnim.raf) cancelAnimationFrame(noyauAnim.raf);
+        if (noyauAnim.ro) noyauAnim.ro.disconnect();
+        if (noyauAnim.mo) noyauAnim.mo.disconnect();
+        noyauAnim = null;
+      }
+      function pointsSphere(n) {
+        var pts = [];
+        var golden = Math.PI * (3 - Math.sqrt(5));
+        for (var i = 0; i < n; i++) {
+          var y = 1 - (i / (n - 1)) * 2;
+          var r = Math.sqrt(Math.max(0, 1 - y * y));
+          var theta = golden * i;
+          pts.push({ x: Math.cos(theta) * r, y: y, z: Math.sin(theta) * r });
+        }
+        return pts;
+      }
+      function demarrerNoyau(canvas, opts) {
+        arreterNoyau();
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext("2d");
+        var pts = pointsSphere(420);
+        var pulses = [];
+        var t0 = performance.now();
+        var running = true;
+        var inCount = (opts.entrees || []).filter(function (e) { return e.actif; }).length;
+        var outCount = (opts.sorties || []).filter(function (e) { return e.actif; }).length;
+
+        function resize() {
+          var rect = canvas.getBoundingClientRect();
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+
+        function spawn() {
+          var now = performance.now();
+          if (inCount) {
+            for (var i = 0; i < inCount; i++) {
+              if (Math.random() < 0.035) {
+                pulses.push({
+                  sens: 1,
+                  lane: i / Math.max(1, inCount - 1 || 1),
+                  t: now,
+                  dur: 1400 + Math.random() * 900
+                });
+              }
+            }
+          }
+          if (outCount) {
+            for (var j = 0; j < outCount; j++) {
+              if (Math.random() < 0.028) {
+                pulses.push({
+                  sens: -1,
+                  lane: j / Math.max(1, outCount - 1 || 1),
+                  t: now,
+                  dur: 1500 + Math.random() * 900
+                });
+              }
+            }
+          }
+          if (pulses.length > 48) pulses = pulses.slice(-48);
+        }
+
+        function draw(now) {
+          if (!running) return;
+          var w = canvas.clientWidth;
+          var h = canvas.clientHeight;
+          ctx.clearRect(0, 0, w, h);
+          var cx = w * 0.5;
+          var cy = h * 0.52;
+          var R = Math.min(w, h) * 0.38;
+          var rotY = (now - t0) * 0.00022;
+          var rotX = 0.35;
+
+          // soft halo
+          var g = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.35);
+          g.addColorStop(0, "rgba(120, 180, 220, 0.10)");
+          g.addColorStop(0.55, "rgba(80, 130, 180, 0.04)");
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 1.35, 0, Math.PI * 2);
+          ctx.fill();
+
+          var projected = [];
+          for (var i = 0; i < pts.length; i++) {
+            var p = pts[i];
+            var x1 = p.x * Math.cos(rotY) - p.z * Math.sin(rotY);
+            var z1 = p.x * Math.sin(rotY) + p.z * Math.cos(rotY);
+            var y1 = p.y * Math.cos(rotX) - z1 * Math.sin(rotX);
+            var z2 = p.y * Math.sin(rotX) + z1 * Math.cos(rotX);
+            projected.push({
+              x: cx + x1 * R,
+              y: cy + y1 * R,
+              z: z2,
+              a: 0.18 + (z2 + 1) * 0.28
+            });
+          }
+          projected.sort(function (a, b) { return a.z - b.z; });
+          for (var k = 0; k < projected.length; k++) {
+            var q = projected[k];
+            var size = 0.7 + (q.z + 1) * 0.7;
+            ctx.fillStyle = "rgba(170, 210, 235," + q.a.toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.arc(q.x, q.y, size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // equator ring hint
+          ctx.strokeStyle = "rgba(140, 190, 230, 0.18)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, R * 0.92, R * 0.28, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          spawn();
+          var leftX = 8;
+          var rightX = w - 8;
+          pulses = pulses.filter(function (pu) {
+            var u = (now - pu.t) / pu.dur;
+            if (u >= 1) return false;
+            var y0 = h * (0.22 + pu.lane * 0.56);
+            var x0 = pu.sens > 0 ? leftX : rightX;
+            var x1 = cx + (pu.sens > 0 ? -R * 0.55 : R * 0.55);
+            var y1 = cy;
+            var cpx = (x0 + x1) / 2;
+            var cpy = y0 + (pu.sens > 0 ? -18 : 18);
+            var omu = 1 - u;
+            var px = omu * omu * x0 + 2 * omu * u * cpx + u * u * x1;
+            var py = omu * omu * y0 + 2 * omu * u * cpy + u * u * y1;
+            var alpha = u < 0.15 ? u / 0.15 : (u > 0.85 ? (1 - u) / 0.15 : 1);
+            ctx.fillStyle = pu.sens > 0
+              ? "rgba(150, 210, 255," + (0.75 * alpha).toFixed(3) + ")"
+              : "rgba(183, 240, 200," + (0.7 * alpha).toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            // faint trail
+            ctx.strokeStyle = pu.sens > 0
+              ? "rgba(120, 180, 230," + (0.12 * alpha).toFixed(3) + ")"
+              : "rgba(183, 240, 200," + (0.1 * alpha).toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.quadraticCurveTo(cpx, cpy, px, py);
+            ctx.stroke();
+            return true;
+          });
+
+          noyauAnim.raf = requestAnimationFrame(draw);
+        }
+
+        var ro = null;
+        if (typeof ResizeObserver !== "undefined") {
+          ro = new ResizeObserver(function () { resize(); });
+          ro.observe(canvas);
+        }
+        noyauAnim = { raf: requestAnimationFrame(draw), ro: ro, stop: function () { running = false; } };
+        // Pause when Aperçu leaves the DOM / is hidden
+        var vue = document.getElementById("view-apercu");
+        if (vue) {
+          var mo = new MutationObserver(function () {
+            if (vue.hidden || !canvas.isConnected) {
+              running = false;
+              arreterNoyau();
+            }
+          });
+          mo.observe(vue, { attributes: true, attributeFilter: ["hidden"] });
+          if (noyauAnim) noyauAnim.mo = mo;
+        }
+      }
+      function chipNoyau(lab, num, sub) {
+        var c = el("div", "noyau-chip");
+        c.appendChild(el("span", "lab", lab));
+        c.appendChild(el("span", "num", num));
+        if (sub) c.appendChild(el("span", "sub", sub));
+        return c;
+      }
+      function monterNoyau(corps, meta) {
+        var wrap = el("div", "noyau");
+        var head = el("div", "noyau-head");
+        head.appendChild(el("h2", null, "Noyau Artémis"));
+        head.appendChild(el("p", null, "Flux labo · pas d’ordre"));
+        wrap.appendChild(head);
+
+        var grid = el("div", "noyau-grid");
+        var colIn = el("div", "noyau-col");
+        (meta.entrees || []).forEach(function (e) {
+          colIn.appendChild(chipNoyau(e.lab, e.num, e.sub));
+        });
+        grid.appendChild(colIn);
+
+        var centre = el("div", "noyau-centre");
+        var canvas = document.createElement("canvas");
+        canvas.setAttribute("aria-label", "Sphère de flux Artémis : entrées agents et sorties juge, chiffres JSON seulement.");
+        centre.appendChild(canvas);
+        grid.appendChild(centre);
+
+        var colOut = el("div", "noyau-col out");
+        (meta.sorties || []).forEach(function (e) {
+          colOut.appendChild(chipNoyau(e.lab, e.num, e.sub));
+        });
+        grid.appendChild(colOut);
+        wrap.appendChild(grid);
+
+        var band = el("div", "noyau-band");
+        band.innerHTML = "";
+        (meta.bandes || []).forEach(function (b, i) {
+          if (i) band.appendChild(el("span", "sep", "·"));
+          if (b.em) {
+            var em = document.createElement("em");
+            em.textContent = b.em;
+            band.appendChild(em);
+            band.appendChild(document.createTextNode(" " + (b.texte || "")));
+          } else {
+            band.appendChild(document.createTextNode(b.texte || ""));
+          }
+        });
+        wrap.appendChild(band);
+        corps.appendChild(wrap);
+
+        requestAnimationFrame(function () {
+          demarrerNoyau(canvas, {
+            entrees: meta.entrees || [],
+            sorties: meta.sorties || []
+          });
+        });
+      }
+
       var rendus = {
         apercu: function (corps, d) {
+          arreterNoyau();
           var a = d["apercu.json"] || {};
           var don = a.donnees || {};
           var verdicts = a.verdicts || {};
@@ -1173,6 +1456,14 @@
             return s + ((ban[k] || []).length);
           }, 0);
           var interrupteur = a.interrupteur || (pap.live && pap.live.etat) || "éteint";
+          var ec = ag.eclaireur || {};
+          var ecFichier = d["eclaireur.json"] || {};
+          var web = ec.web || ecFichier.web || {};
+          var domaines = web.domaines || [];
+          var sauteesLoc = (ec.sautees || ecFichier.sautees || []).length;
+          var nouvellesEc = (ec.nouvelles || ecFichier.nouvelles || []).length;
+          var webSautees = web.sautees || [];
+          if (!ec.horodatage && ecFichier.horodatage) ec = Object.assign({}, ecFichier, ec);
 
           corps.appendChild(tuiles([
             ["Bougies M1", don.bougies != null ? nombre(don.bougies, 0) : "—"],
@@ -1181,6 +1472,64 @@
             ["Survivants banque", nombre(banqueOk, 0)],
             ["Interrupteur", interrupteur]
           ]));
+
+          monterNoyau(corps, {
+            entrees: [
+              {
+                lab: "Web allowlist",
+                num: domaines.length ? nombre(domaines.length, 0) : "—",
+                sub: domaines.length ? domaines.join(" · ") : "pas encore scanné",
+                actif: !!domaines.length
+              },
+              {
+                lab: "Sources locales",
+                num: sauteesLoc || nouvellesEc ? nombre(sauteesLoc + nouvellesEc, 0) : "—",
+                sub: pluriel(nouvellesEc, "nouvelle") + " · " + pluriel(sauteesLoc, "sautée"),
+                actif: !!(sauteesLoc || nouvellesEc)
+              },
+              {
+                lab: "Cartes / idées",
+                num: cartes.length ? nombre(cartes.length, 0) : "—",
+                sub: "banque d’idées",
+                actif: !!cartes.length
+              },
+              {
+                lab: "Bougies M1",
+                num: don.bougies != null ? nombre(don.bougies, 0) : "—",
+                sub: don.jours != null ? (pluriel(don.jours, "jour") + " stockés") : "XAUUSD labo",
+                actif: don.bougies != null
+              }
+            ],
+            sorties: [
+              {
+                lab: "File agents",
+                num: file ? nombre(file, 0) : "—",
+                sub: "hypothèses",
+                actif: !!file
+              },
+              {
+                lab: "Essais juge",
+                num: total ? nombre(total, 0) : "—",
+                sub: pasA.barre_version != null ? ("barre v" + pasA.barre_version) : "barre",
+                actif: !!total
+              },
+              {
+                lab: "Banque",
+                num: nombre(banqueOk, 0),
+                sub: pluriel(verdicts.jetee || 0, "jetée"),
+                actif: true
+              }
+            ],
+            bandes: [
+              ec.horodatage
+                ? { em: "Éclaireur", texte: "scan " + quand(ec.horodatage) + (webSautees.length ? (" · " + webSautees.length + " URL web déjà vues") : "") }
+                : { texte: "Éclaireur : pas encore de run" },
+              ag.proposition && ag.proposition.strategie_id
+                ? { em: "Faiseur", texte: ag.proposition.strategie_id + " · " + quand(ag.proposition.horodatage) }
+                : { texte: "Faiseur : pas de proposition" },
+              { em: "Interrupteur", texte: String(interrupteur) + " · live verrouillé" }
+            ]
+          });
 
           corps.appendChild(bloc("Le flux"));
           var flux = el("div", "flux");
@@ -1924,7 +2273,7 @@
         });
       }
       var FICHIERS = {
-        apercu: ["apercu.json", "cartes.json", "agents.json", "banque.json", "papier.json", "decisions.json", "dernier_passage.json"],
+        apercu: ["apercu.json", "cartes.json", "agents.json", "eclaireur.json", "banque.json", "papier.json", "decisions.json", "dernier_passage.json"],
         lab: ["donnees.json", "dernier_passage.json"], recherche: ["recherche.json"],
         cartes: ["cartes.json"], strategies: ["strategies.json"], banque: ["banque.json"], agents: ["agents.json"],
         papier: ["papier.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json", "robot.json"]
