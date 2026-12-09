@@ -387,6 +387,11 @@ def test_agents_eclaireur_pret(tmp_path):
         "horodatage": "2026-12-08T10:00:00+00:00",
         "ordre": False,
         "live": False,
+        "llm": {
+            "etat": "skip",
+            "resume": None,
+            "motif": "clé absente (XAI_API_KEY) — allowlist seule",
+        },
     })
     ecrire_tout(tmp_path, MAINTENANT)
     agents = _lire(tmp_path, "agents")
@@ -395,5 +400,7 @@ def test_agents_eclaireur_pret(tmp_path):
     assert agents["eclaireur"]["nouvelles"]
     assert agents["eclaireur"]["ordre"] is False
     assert agents["eclaireur"]["live"] is False
+    assert agents["eclaireur"]["llm"]["etat"] == "skip"
+    assert agents["eclaireur"]["llm"]["resume"] is None
     assert agents["proposition"] is None
 

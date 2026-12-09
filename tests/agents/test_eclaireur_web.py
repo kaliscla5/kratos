@@ -177,16 +177,19 @@ def test_explorer_web_propose_et_dedup(tmp_path):
         maintenant=MAINTENANT,
         fetch_web=True,
         ouvrir_http=_ouvrir_ok(),
+        environ_llm={},
     )
     assert premier["ordre"] is False and premier["live"] is False
     assert premier["nouvelles"]
     assert premier["nouvelles"][0].get("url") == URL_SEED
     assert "web" in premier
+    assert premier["llm"]["etat"] == "skip"
     second = explorer(
         racine_depot=tmp_path,
         maintenant=MAINTENANT,
         fetch_web=True,
         ouvrir_http=_ouvrir_ok(),
+        environ_llm={},
     )
     assert second["nouvelles"] == []
     assert second["web"]["sautees"] or second["sautees"]

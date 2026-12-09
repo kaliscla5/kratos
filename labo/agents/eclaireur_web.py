@@ -1,6 +1,7 @@
 """Fetch allowlist pour l'Éclaireur : HTTP → HTML→texte → fichier local.
 
-Pas de LLM. Pas d'ordre. Pas de live. Pas de secret.
+Fetch seul (pas d'appel LLM ici). Pas d'ordre. Pas de live. Pas de secret.
+Le résumé LLM optionnel vit dans `eclaireur_llm.py` / `eclaireur.py`.
 Lecteur reste sur des chemins fichier sous `labo/agents/sources/`.
 """
 

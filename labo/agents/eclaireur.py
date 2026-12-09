@@ -1,7 +1,8 @@
 """Éclaireur minimal : propose des sources inédites, saute le déjà vu.
 
 Local par défaut. Option `--web` : fetch allowlist → HTML→texte →
-`labo/agents/sources/`, puis scan. Pas de LLM. Pas d'ordre. Pas de live.
+`labo/agents/sources/`, puis scan. Résumé LLM **optionnel** si `XAI_API_KEY`
+est défini (sinon soft-skip, allowlist seule). Pas d'ordre. Pas de live.
 Empreintes / URLs dans `labo/sorties/registre/sources_vues.json`.
 
 Usage :
@@ -18,6 +19,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from labo.agents.eclaireur_llm import LlmRefuse, resumer_sources, valider_bloc_llm
 from labo.agents.eclaireur_web import fetcher_allowlist
 from labo.juge.registre import _ecrire_atomique
 
@@ -159,6 +161,14 @@ def valider_eclaireur(donnees: dict) -> dict:
             "refusees": [str(s) for s in web.get("refusees", []) if isinstance(s, str)],
             "domaines": [str(d) for d in web.get("domaines", []) if isinstance(d, str)],
         }
+    llm = donnees.get("llm")
+    if llm is not None:
+        try:
+            bloc = valider_bloc_llm(llm)
+        except LlmRefuse as exc:
+            raise EclaireurRefuse(str(exc)) from exc
+        if bloc is not None:
+            out["llm"] = bloc
     return out
 
 
@@ -169,8 +179,15 @@ def explorer(
     ecrire: bool = True,
     fetch_web: bool = False,
     ouvrir_http=None,
+    llm: bool = True,
+    ouvrir_llm=None,
+    environ_llm: dict[str, str] | None = None,
 ) -> dict:
-    """Parcourt les sources locales (après fetch optionnel), propose les inédites."""
+    """Parcourt les sources locales (après fetch optionnel), propose les inédites.
+
+    `llm=True` (défaut) : tente un résumé si `XAI_API_KEY` est présent ;
+    sinon soft-skip. `llm=False` force l'absence de bloc LLM (tests locaux).
+    """
     racine = Path(racine_depot) if racine_depot else RACINE_DEPOT
     deja = _vues(racine)
     horodatage = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
@@ -264,6 +281,14 @@ def explorer(
             "refusees": list(rapport_web.get("refusees") or []),
             "domaines": list(rapport_web.get("domaines") or []),
         }
+
+    if llm:
+        payload["llm"] = resumer_sources(
+            nouvelles,
+            racine_depot=racine,
+            environ=environ_llm,
+            ouvrir=ouvrir_llm,
+        )
 
     rapport = valider_eclaireur(payload)
 
