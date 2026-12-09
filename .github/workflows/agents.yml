@@ -27,9 +27,9 @@ on:
           - faiseur
           - boucle
       source:
-        description: Chemin source pour le Lecteur (ex. labo/agents/sources/exemple-lecteur.md)
+        description: Chemin source pour le Lecteur (ex. labo/agents/sources/note-tenue.md)
         required: false
-        default: labo/agents/sources/exemple-lecteur.md
+        default: labo/agents/sources/note-tenue.md
         type: string
 
 permissions:
@@ -74,7 +74,7 @@ jobs:
             echo "déclencheur=cron → Boucle"
           else
             echo "role=${INPUT_ROLE:-faiseur}" >> "$GITHUB_OUTPUT"
-            echo "source=${INPUT_SOURCE:-labo/agents/sources/exemple-lecteur.md}" >> "$GITHUB_OUTPUT"
+            echo "source=${INPUT_SOURCE:-labo/agents/sources/note-tenue.md}" >> "$GITHUB_OUTPUT"
             echo "déclencheur=manuel → ${INPUT_ROLE:-faiseur}"
           fi
       - name: Lancer le rôle

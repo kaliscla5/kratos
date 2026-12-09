@@ -1,14 +1,14 @@
 {
   "role": "lecteur",
-  "source": "labo/agents/sources/exemple-lecteur.md",
+  "source": "labo/agents/sources/note-tenue.md",
   "idees": [
-    "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède",
     "Une tenue trop longue laisse filer la plus mauvaise descente",
-    "Filtrer les séances calmes évite d'empiler les petites pertes",
-    "Une confirmation de reprise après la pause réduit les fausses entrées"
+    "Sortir quand le sens de la pause s'inverse évite de rendre le gain",
+    "Filtrer les séances sans mouvement net réduit le bruit",
+    "Une confirmation après la pause limite les fausses reprises"
   ],
   "motif": "extrait de la source fournie, sans chiffre",
-  "horodatage": "2026-12-07T20:23:00.076161+00:00",
+  "horodatage": "2026-12-09T10:36:46.478400+00:00",
   "ordre": false,
   "live": false
 }
