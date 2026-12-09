@@ -23,6 +23,9 @@
       --hover: #10151b;
       --locked: #3a424c;
       --serif: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -65,12 +68,12 @@
     .item {
       width: 100%; display: flex; align-items: center; gap: 8px;
       height: 30px; padding: 0 8px; border-radius: 4px; color: #c5ccd4;
-      position: relative; transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+      position: relative; transition: background 140ms var(--ease-out), color 140ms var(--ease-out), transform 120ms var(--ease-out);
     }
-    .item svg { flex: none; opacity: 0.8; transition: opacity 140ms ease; }
+    .item svg { flex: none; opacity: 0.8; transition: opacity 140ms var(--ease-out); }
     .item:hover { background: var(--hover); color: var(--text); }
     .item:hover svg { opacity: 1; }
-    .item:active { transform: scale(0.99); }
+    .item:active { transform: scale(0.97); }
     .item[aria-current="page"] { background: var(--sel); color: var(--text); }
     .item[aria-current="page"]::before {
       content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px;
@@ -121,15 +124,18 @@
     body.sans-couts .couts-hint { display: block; }
     body.sans-couts .curve { filter: grayscale(1) brightness(1.35); }
     .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px; }
-    .view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; animation: rise 280ms ease-out; }
+    .view {
+      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px;
+      opacity: 1; transform: translateY(0);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
     .view[hidden] { display: none; }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .view.view-enter {
+      opacity: 0; transform: translateY(4px);
     }
     .item[aria-current="page"] .name { color: #fff; }
     .toggle {
-      transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
+      transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out), box-shadow 160ms var(--ease-out);
     }
     .toggle:hover { border-color: #4a5560; color: #fff; }
     .toggle:active { transform: scale(0.97); }
@@ -244,8 +250,9 @@
       display: block; margin-top: 8px; height: 2px; background: #151a20; border-radius: 1px; overflow: hidden;
     }
     .tile .micro i {
-      display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--gold));
-      transition: width 480ms ease;
+      display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--green), var(--gold));
+      transform-origin: left center; transform: scaleX(0);
+      transition: transform 240ms var(--ease-out);
     }
     .foot { margin: 0; padding: 0 2px; }
     .sheet {
@@ -436,11 +443,25 @@
     }
     .desk {
       position: absolute; z-index: 3; width: 124px; padding: 0; border: 0; background: none;
-      cursor: pointer; text-align: center; color: inherit;
-      transition: transform 180ms ease, filter 180ms ease;
+      cursor: grab; text-align: center; color: inherit; touch-action: none;
+      transition: transform 180ms var(--ease-out), filter 160ms var(--ease-out);
       transform: translate(-50%, -50%);
+      will-change: transform;
     }
-    .desk:hover { transform: translate(-50%, calc(-50% - 5px)); filter: brightness(1.08); }
+    .desk.is-dragging {
+      cursor: grabbing; z-index: 6;
+      transition: none;
+    }
+    .desk.is-pressing:not(.is-dragging) {
+      transform: translate(-50%, -50%) scale(0.97);
+      transition: transform 110ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .desk:hover:not(.is-dragging):not(.is-pressing) {
+        transform: translate(-50%, calc(-50% - 5px));
+        filter: brightness(1.08);
+      }
+    }
     .desk:focus-visible { outline: 1px solid var(--green); outline-offset: 4px; }
     .desk[aria-pressed="true"] .desk-pad {
       filter: drop-shadow(0 0 10px rgba(140, 190, 220, 0.28));
@@ -452,7 +473,7 @@
       margin-left: -43px; margin-top: -15px; border-radius: 50%;
       border: 1px solid rgba(140, 180, 210, 0.45); opacity: 0;
       box-shadow: 0 0 14px rgba(100, 150, 190, 0.28); pointer-events: none;
-      transition: opacity 160ms ease;
+      transition: opacity 160ms var(--ease-out);
     }
     .desk-pad {
       position: relative; margin: 0 auto; width: 108px; height: 98px;
@@ -493,9 +514,37 @@
     }
     .agent-menu {
       position: absolute; z-index: 8; width: min(320px, calc(100% - 24px));
-      border: 1px solid #3f4a56; border-radius: 2px; background: rgba(8, 10, 13, 0.98);
-      box-shadow: 0 18px 44px rgba(0,0,0,0.6), 0 0 0 1px rgba(140,180,210,0.06);
-      padding: 12px 14px 14px; backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px;
+      background: rgba(12, 14, 18, 0.72);
+      box-shadow:
+        0 18px 44px rgba(0,0,0,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.14);
+      padding: 12px 14px 14px;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      opacity: 0;
+      transform: scale(0.96);
+      transform-origin: top left;
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        opacity 180ms var(--ease-out),
+        transform 180ms var(--ease-out),
+        filter 180ms var(--ease-out),
+        visibility 0s linear 180ms;
+      filter: blur(2px);
+    }
+    .agent-menu.is-open {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+      pointer-events: auto;
+      visibility: visible;
+      transition:
+        opacity 180ms var(--ease-out),
+        transform 180ms var(--ease-out),
+        filter 180ms var(--ease-out),
+        visibility 0s;
     }
     .agent-menu[hidden] { display: none !important; }
     .agent-menu .am-head {
@@ -513,8 +562,10 @@
       position: absolute; top: 8px; right: 8px; width: 24px; height: 24px;
       border: 1px solid #3a4450; border-radius: 2px; color: var(--muted); display: grid; place-items: center;
       font-size: 14px; line-height: 1;
+      transition: transform 120ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out);
     }
     .agent-menu .am-close:hover { color: #fff; border-color: #4a5560; }
+    .agent-menu .am-close:active { transform: scale(0.97); }
     .agent-menu .am-fait { margin: 0 28px 8px 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
     .agent-menu .am-stats {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px;
@@ -550,9 +601,10 @@
     .menu-btn {
       border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
       border-radius: 2px; padding: 5px 10px; font-size: 11px; letter-spacing: 0.04em;
-      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+      transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), background 140ms var(--ease-out), transform 120ms var(--ease-out);
     }
     .menu-btn:hover { border-color: #4a5560; color: #fff; }
+    .menu-btn:active { transform: scale(0.97); }
     .menu-btn[aria-pressed="true"] {
       border-color: #3d4d42; background: #121a16; color: var(--text);
       box-shadow: inset 0 0 0 1px rgba(183, 240, 200, 0.12);
@@ -603,7 +655,7 @@
     }
     .noyau {
       position: relative; margin: 10px 0 14px; border: 1px solid var(--line); background: #06080b;
-      border-radius: 2px; min-height: 280px; overflow: hidden;
+      border-radius: 2px; min-height: 340px; overflow: hidden;
     }
     .noyau-head {
       display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
@@ -615,32 +667,37 @@
     }
     .noyau-head p { margin: 0; color: var(--faint); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
     .noyau-grid {
-      display: grid; grid-template-columns: minmax(140px, 200px) 1fr minmax(140px, 200px);
-      gap: 8px; align-items: center; padding: 8px 12px 12px; position: relative; z-index: 2;
-      min-height: 240px;
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 4px 12px 12px; position: relative; z-index: 2; min-height: 300px;
     }
-    .noyau-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-    .noyau-col.out { align-items: flex-end; text-align: right; }
+    .noyau-col {
+      display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; justify-content: center;
+    }
+    .noyau-col.out { align-items: stretch; text-align: left; }
     .noyau-chip {
-      border: 1px solid var(--line); background: rgba(9, 11, 14, 0.88); border-radius: 2px;
-      padding: 8px 10px; width: 100%; transition: border-color 160ms ease, background 160ms ease;
+      border: 1px solid rgba(255,255,255,0.08); background: rgba(9, 11, 14, 0.55); border-radius: 8px;
+      padding: 7px 10px; width: auto; min-width: 118px; flex: 1 1 118px; max-width: 180px;
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out), transform 140ms var(--ease-out);
     }
-    .noyau-chip:hover { border-color: #3a4652; background: #0c1015; }
+    .noyau-chip:hover { border-color: #3a4652; background: rgba(12, 16, 21, 0.72); }
     .noyau-chip .lab {
       display: block; color: var(--faint); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
     }
     .noyau-chip .num {
-      display: block; margin-top: 2px; font-size: 18px; font-weight: 560;
+      display: block; margin-top: 2px; font-size: 16px; font-weight: 560;
       font-variant-numeric: tabular-nums; color: #fff; letter-spacing: -0.02em;
     }
     .noyau-chip .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.3; }
     .noyau-centre {
-      position: relative; height: 220px; display: flex; align-items: center; justify-content: center;
-      background: #040608;
+      position: relative; height: 300px; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse 55% 50% at 50% 52%, rgba(40, 70, 95, 0.22), #040608 72%);
+      order: -1;
     }
     .noyau-centre canvas {
-      width: 100%; height: 220px; display: block; max-width: 420px;
-      background: #040608;
+      width: 100%; height: 300px; display: block; max-width: none;
+      background: transparent;
     }
     .noyau-band {
       position: relative; z-index: 2; border-top: 1px solid var(--line-soft);
@@ -653,10 +710,10 @@
       .app { grid-template-columns: 1fr; height: auto; }
       .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
       .tiles, .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cols, .row, .plot-labels, .flux, .split-apercu, .strat, .noyau-grid,
+      .cols, .row, .plot-labels, .flux, .split-apercu, .strat,
       .agents-cols, .agent-menu .am-stats { grid-template-columns: 1fr; }
-      .noyau-col.out { align-items: stretch; text-align: left; }
-      .noyau-centre { height: 200px; }
+      .noyau-centre { height: 240px; }
+      .noyau-centre canvas { height: 240px; }
       .chart-head { flex-direction: column; }
       .topbar { gap: 12px; }
       .dense-list li { grid-template-columns: 1fr; }
@@ -665,11 +722,30 @@
       .desk {
         position: relative !important; left: auto !important; top: auto !important;
         width: 46%; margin: 10px 2%; display: inline-block; vertical-align: top;
-        transform: none;
+        transform: none; cursor: pointer; touch-action: manipulation;
       }
-      .desk:hover { transform: translateY(-3px); }
+      .desk.is-pressing:not(.is-dragging) { transform: scale(0.97); }
+      @media (hover: hover) and (pointer: fine) {
+        .desk:hover:not(.is-dragging):not(.is-pressing) { transform: translateY(-3px); }
+      }
       .os-floor-lines { display: none; }
-      .agent-menu { position: relative; left: auto !important; top: auto !important; width: auto; margin: 10px 12px 14px; }
+      .agent-menu {
+        position: relative; left: auto !important; top: auto !important;
+        width: auto; margin: 10px 12px 14px;
+        transform-origin: top center;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .view, .desk, .item, .toggle, .menu-btn, .agent-menu, .agent-menu.is-open,
+      .tile .micro i, .lab-nom, .wf-btn, .station, .noyau-chip {
+        transition-duration: 0.01ms !important;
+      }
+      .view.view-enter { opacity: 1; transform: none; }
+      .desk-bot, .desk-bot.actif { animation: none !important; }
+      .dot, .desk-status.on { animation: none !important; }
+      .agents-ticker .tk-inner { animation: none !important; }
+      .agent-menu { filter: none; transform: none; }
+      .agent-menu.is-open { filter: none; transform: none; }
     }
   </style>
 </head>
@@ -808,7 +884,7 @@
           <div class="sheet lab-liste" id="lab-detail" data-collapsed="true" hidden><div data-corps></div></div>
         </section>
         <section class="view" id="view-apercu" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Aperçu</h1><p class="lede" style="margin:4px 0 0">Pipeline Artémis — de la donnée au papier. Chiffres labo seulement. Live verrouillé.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Aperçu</h1><p class="lede" style="margin:4px 0 0">Noyau vivant — tout ce qui entre pulse vers le centre ; ce qui ressort se lit clairement. Labo seulement, live off.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-recherche" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Recherche</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -823,7 +899,7 @@
           <div class="sheet"><div class="sheet-head"><div><h1>Banque</h1><p class="lede" style="margin:4px 0 0">Menus utiles seulement — filtres sur verdicts et motifs réels.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-agents" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede" style="margin:4px 0 0">Open space Jour 1 — formes distinctes par rôle (Éclaireur→Filtre), couleurs + clic menu JSON.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede" style="margin:4px 0 0">Open space — bureaux Mac dispersés, couleurs distinctes par rôle, clic menu JSON ancré.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-papier" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Papier et live</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -849,13 +925,27 @@
       };
       function show(id) {
         if (ids.indexOf(id) < 0) id = "lab";
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         ids.forEach(function (name) {
           var view = document.getElementById("view-" + name);
           var btn = document.querySelector('[data-nav="' + name + '"]');
           var on = name === id;
+          var wasOn = !view.hidden;
           view.hidden = !on;
-          if (on) btn.setAttribute("aria-current", "page");
-          else btn.removeAttribute("aria-current");
+          if (on) {
+            btn.setAttribute("aria-current", "page");
+            if (!wasOn && !reduceMotion) {
+              view.classList.add("view-enter");
+              // Force layout then open — transition interruptible if user switches again.
+              void view.offsetWidth;
+              requestAnimationFrame(function () { view.classList.remove("view-enter"); });
+            } else {
+              view.classList.remove("view-enter");
+            }
+          } else {
+            btn.removeAttribute("aria-current");
+            view.classList.remove("view-enter");
+          }
         });
         if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
       }
@@ -990,7 +1080,7 @@
             micro.appendChild(i);
             a.appendChild(micro);
             var pct = Math.max(0, Math.min(100, Number(x[2])));
-            requestAnimationFrame(function () { i.style.width = pct + "%"; });
+            requestAnimationFrame(function () { i.style.transform = "scaleX(" + (pct / 100) + ")"; });
           }
           t.appendChild(a);
         });
@@ -1468,8 +1558,8 @@
         function spawn(now) {
           if (now - lastSpawn < 28) return;
           lastSpawn = now;
-          var inRate = 0.05 + densite * 0.08;
-          var outRate = 0.042 + densite * 0.07;
+          var inRate = 0.07 + densite * 0.10;
+          var outRate = 0.06 + densite * 0.09;
           if (inCount) {
             for (var i = 0; i < inWeights.length; i++) {
               var wi = inWeights[i];
@@ -1479,8 +1569,8 @@
                   sens: 1,
                   lane: i / Math.max(1, inWeights.length - 1 || 1),
                   t: now,
-                  dur: 900 + Math.random() * 700,
-                  amp: 1.8 + Math.min(2.6, Math.log10(1 + wi) * 0.95)
+                  dur: 820 + Math.random() * 640,
+                  amp: 2.2 + Math.min(3.2, Math.log10(1 + wi) * 1.15)
                 });
               }
             }
@@ -1494,8 +1584,8 @@
                   sens: -1,
                   lane: j / Math.max(1, outWeights.length - 1 || 1),
                   t: now,
-                  dur: 980 + Math.random() * 720,
-                  amp: 1.7 + Math.min(2.4, Math.log10(1 + wo) * 0.9)
+                  dur: 860 + Math.random() * 660,
+                  amp: 2.1 + Math.min(3.0, Math.log10(1 + wo) * 1.1)
                 });
               }
             }
@@ -1607,14 +1697,14 @@
             var alpha = u < 0.12 ? u / 0.12 : (u > 0.82 ? (1 - u) / 0.18 : 1);
             var rad = (pu.amp || 2) * (0.9 + 0.3 * Math.sin(u * Math.PI));
             ctx.fillStyle = pu.sens > 0
-              ? "rgba(150, 210, 255," + (0.9 * alpha).toFixed(3) + ")"
-              : "rgba(183, 240, 200," + (0.88 * alpha).toFixed(3) + ")";
+              ? "rgba(150, 210, 255," + (0.95 * alpha).toFixed(3) + ")"
+              : "rgba(183, 240, 200," + (0.94 * alpha).toFixed(3) + ")";
             ctx.beginPath();
             ctx.arc(px, py, rad, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = pu.sens > 0
-              ? "rgba(120, 180, 230," + (0.22 * alpha).toFixed(3) + ")"
-              : "rgba(183, 240, 200," + (0.2 * alpha).toFixed(3) + ")";
+              ? "rgba(120, 180, 230," + (0.38 * alpha).toFixed(3) + ")"
+              : "rgba(183, 240, 200," + (0.36 * alpha).toFixed(3) + ")";
             ctx.beginPath();
             ctx.moveTo(xStart, yLane);
             ctx.quadraticCurveTo(cpx, cpy, px, py);
@@ -1655,27 +1745,30 @@
         var wrap = el("div", "noyau");
         var head = el("div", "noyau-head");
         head.appendChild(el("h2", null, "Noyau Artémis"));
-        head.appendChild(el("p", null, "Flux labo · pas d’ordre"));
+        head.appendChild(el("p", null, "Orbe dominante · flux labo · pas d’ordre"));
         wrap.appendChild(head);
 
         var grid = el("div", "noyau-grid");
+        // Orbe d’abord (dominante) — chips en bande organique dessous, pas colonnes ENTRE|orbe|RESSORT.
+        var centre = el("div", "noyau-centre");
+        var canvas = document.createElement("canvas");
+        canvas.width = 720;
+        canvas.height = 300;
+        canvas.setAttribute("width", "720");
+        canvas.setAttribute("height", "300");
+        canvas.setAttribute("aria-label", "Sphère de flux Artémis : entrées agents et sorties juge, chiffres JSON seulement.");
+        centre.appendChild(canvas);
+        grid.appendChild(centre);
+
         var colIn = el("div", "noyau-col");
+        colIn.setAttribute("aria-label", "Entrées");
         (meta.entrees || []).forEach(function (e) {
           colIn.appendChild(chipNoyau(e.lab, e.num, e.sub));
         });
         grid.appendChild(colIn);
 
-        var centre = el("div", "noyau-centre");
-        var canvas = document.createElement("canvas");
-        canvas.width = 420;
-        canvas.height = 220;
-        canvas.setAttribute("width", "420");
-        canvas.setAttribute("height", "220");
-        canvas.setAttribute("aria-label", "Sphère de flux Artémis : entrées agents et sorties juge, chiffres JSON seulement.");
-        centre.appendChild(canvas);
-        grid.appendChild(centre);
-
         var colOut = el("div", "noyau-col out");
+        colOut.setAttribute("aria-label", "Sorties");
         (meta.sorties || []).forEach(function (e) {
           colOut.appendChild(chipNoyau(e.lab, e.num, e.sub));
         });
@@ -2589,11 +2682,58 @@
             );
           }
 
+          var GLOW_BY_KEY = {
+            eclaireur: "#2af07a",
+            lecteur: "#c44dff",
+            resumeur: "#ff7a28",
+            faiseur: "#f0c040",
+            moteur: "#ff3d5a",
+            filtre: "#3d92ef"
+          };
+          var PLACE_BY_KEY = {
+            eclaireur: places[0],
+            lecteur: places[1],
+            resumeur: places[2],
+            faiseur: places[3],
+            moteur: places[4],
+            filtre: places[5]
+          };
+          var menuCloseTimer = null;
+          var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var desktopSpace = window.matchMedia("(min-width: 981px)");
+
+          function ancrerMenu(deskBtn) {
+            if (!deskBtn || !desktopSpace.matches) {
+              menu.style.left = "";
+              menu.style.top = "";
+              menu.style.transformOrigin = "top center";
+              return;
+            }
+            var deskW = deskBtn.offsetWidth || 124;
+            var deskH = deskBtn.offsetHeight || 120;
+            var cx = deskBtn.offsetLeft;
+            var cy = deskBtn.offsetTop;
+            var menuW = Math.min(320, space.clientWidth - 24);
+            var preferRight = cx + deskW / 2 + 8;
+            var left = preferRight;
+            var originX = "0%";
+            if (left + menuW > space.clientWidth - 12) {
+              left = Math.max(12, cx - deskW / 2 - menuW - 8);
+              originX = "100%";
+            }
+            var top = Math.max(12, cy - deskH / 2);
+            if (top + 280 > space.clientHeight) top = Math.max(12, space.clientHeight - 290);
+            var originY = ((cy - top) / Math.max(1, 280)) * 100;
+            originY = Math.max(0, Math.min(100, originY));
+            menu.style.left = left + "px";
+            menu.style.top = top + "px";
+            menu.style.transformOrigin = originX + " " + originY + "%";
+          }
+
           function peindreMenu(i) {
             var f = fiches[i];
             if (!f) return;
             menu.innerHTML = "";
-            menu.hidden = false;
             var close = el("button", "am-close", "×");
             close.type = "button";
             close.setAttribute("aria-label", "Fermer");
@@ -2631,50 +2771,180 @@
             }
             menu.appendChild(ul);
             menu.appendChild(el("div", "am-foot", f.meta + " · interrupteur éteint · live off"));
+          }
 
-            // Ancrer le menu près du bureau (desktop) ; mobile : flux document
-            var deskBtn = space.querySelectorAll(".desk")[i];
-            if (deskBtn && window.matchMedia("(min-width: 981px)").matches) {
-              var left = deskBtn.offsetLeft + deskBtn.offsetWidth + 8;
-              var top = Math.max(12, deskBtn.offsetTop - 8);
-              if (left + 320 > space.clientWidth) left = Math.max(12, deskBtn.offsetLeft - 328);
-              if (top + 280 > space.clientHeight) top = Math.max(12, space.clientHeight - 290);
-              menu.style.left = left + "px";
-              menu.style.top = top + "px";
-            } else {
-              menu.style.left = "";
-              menu.style.top = "";
+          function ouvrirVisuel(deskBtn) {
+            if (menuCloseTimer) {
+              clearTimeout(menuCloseTimer);
+              menuCloseTimer = null;
             }
+            menu.hidden = false;
+            ancrerMenu(deskBtn);
+            // Re-target from current presentation value (interruptible).
+            void menu.offsetWidth;
+            menu.classList.add("is-open");
           }
 
           function fermer() {
             selection = -1;
-            menu.hidden = true;
-            menu.innerHTML = "";
             Array.prototype.forEach.call(space.querySelectorAll(".desk"), function (n) {
               n.setAttribute("aria-pressed", "false");
             });
+            menu.classList.remove("is-open");
+            if (reduceMotion) {
+              menu.hidden = true;
+              menu.innerHTML = "";
+              return;
+            }
+            if (menuCloseTimer) clearTimeout(menuCloseTimer);
+            menuCloseTimer = setTimeout(function () {
+              if (!menu.classList.contains("is-open")) {
+                menu.hidden = true;
+                menu.innerHTML = "";
+              }
+              menuCloseTimer = null;
+            }, 200);
           }
 
           function ouvrir(i) {
-            if (selection === i && !menu.hidden) {
+            var desks = space.querySelectorAll(".desk");
+            if (selection === i && menu.classList.contains("is-open")) {
               fermer();
               return;
             }
             selection = i;
-            Array.prototype.forEach.call(space.querySelectorAll(".desk"), function (n, j) {
+            Array.prototype.forEach.call(desks, function (n, j) {
               n.setAttribute("aria-pressed", j === i ? "true" : "false");
             });
             peindreMenu(i);
+            ouvrirVisuel(desks[i]);
+          }
+
+          function bindDeskDrag(btn, homeLeft, homeTop, deskIndex) {
+            if (!desktopSpace.matches) return;
+            var drag = null;
+            var moved = false;
+            btn.addEventListener("pointerdown", function (ev) {
+              if (ev.button != null && ev.button !== 0) return;
+              if (drag) return;
+              moved = false;
+              btn.classList.add("is-pressing");
+              var rect = space.getBoundingClientRect();
+              var startX = ev.clientX;
+              var startY = ev.clientY;
+              var originLeft = (parseFloat(btn.style.left) / 100) * space.clientWidth;
+              var originTop = (parseFloat(btn.style.top) / 100) * space.clientHeight;
+              if (!isFinite(originLeft)) originLeft = space.clientWidth * 0.5;
+              if (!isFinite(originTop)) originTop = space.clientHeight * 0.5;
+              drag = {
+                pointerId: ev.pointerId,
+                startX: startX,
+                startY: startY,
+                originLeft: originLeft,
+                originTop: originTop,
+                lastX: startX,
+                lastY: startY,
+                lastT: performance.now(),
+                vx: 0,
+                vy: 0
+              };
+              try { btn.setPointerCapture(ev.pointerId); } catch (err) {}
+            });
+            btn.addEventListener("pointermove", function (ev) {
+              if (!drag || ev.pointerId !== drag.pointerId) return;
+              var dx = ev.clientX - drag.startX;
+              var dy = ev.clientY - drag.startY;
+              if (!moved && Math.hypot(dx, dy) < 10) return;
+              if (!moved) {
+                moved = true;
+                btn.classList.add("is-dragging");
+                btn.classList.remove("is-pressing");
+              }
+              var now = performance.now();
+              var dt = Math.max(1, now - drag.lastT);
+              drag.vx = (ev.clientX - drag.lastX) / dt * 1000;
+              drag.vy = (ev.clientY - drag.lastY) / dt * 1000;
+              drag.lastX = ev.clientX;
+              drag.lastY = ev.clientY;
+              drag.lastT = now;
+              var nx = drag.originLeft + dx;
+              var ny = drag.originTop + dy;
+              // Soft rubber-band near edges
+              var minX = 40, maxX = space.clientWidth - 40;
+              var minY = 40, maxY = space.clientHeight - 40;
+              if (nx < minX) nx = minX + (nx - minX) * 0.35;
+              if (nx > maxX) nx = maxX + (nx - maxX) * 0.35;
+              if (ny < minY) ny = minY + (ny - minY) * 0.35;
+              if (ny > maxY) ny = maxY + (ny - maxY) * 0.35;
+              btn.style.left = (nx / space.clientWidth * 100).toFixed(2) + "%";
+              btn.style.top = (ny / space.clientHeight * 100).toFixed(2) + "%";
+              btn.style.transform = "translate(-50%, -50%)";
+              if (selection >= 0 && menu.classList.contains("is-open")) ancrerMenu(btn);
+            });
+            function endDrag(ev) {
+              if (!drag || (ev && ev.pointerId !== drag.pointerId)) return;
+              btn.classList.remove("is-pressing");
+              var wasDrag = moved;
+              var vx = drag.vx, vy = drag.vy;
+              drag = null;
+              try { if (ev) btn.releasePointerCapture(ev.pointerId); } catch (err) {}
+              if (!wasDrag) return;
+              btn.classList.remove("is-dragging");
+              // Spring settle with velocity handoff (WAAPI approx.).
+              var curL = parseFloat(btn.style.left);
+              var curT = parseFloat(btn.style.top);
+              var homeL = parseFloat(homeLeft);
+              var homeT = parseFloat(homeTop);
+              if (reduceMotion || typeof btn.animate !== "function") {
+                btn.style.left = homeLeft;
+                btn.style.top = homeTop;
+                if (selection >= 0) ancrerMenu(btn);
+                return;
+              }
+              var projL = curL + (vx / space.clientWidth * 100) * 0.12;
+              var projT = curT + (vy / space.clientHeight * 100) * 0.12;
+              var targetL = Math.abs(projL - homeL) < 8 && Math.abs(projT - homeT) < 8 ? homeL : Math.max(8, Math.min(92, projL));
+              var targetT = Math.abs(projL - homeL) < 8 && Math.abs(projT - homeT) < 8 ? homeT : Math.max(10, Math.min(88, projT));
+              // Flick home if low momentum toward home cluster
+              if (Math.hypot(vx, vy) < 220) {
+                targetL = homeL;
+                targetT = homeT;
+              }
+              var anim = btn.animate(
+                [
+                  { left: curL + "%", top: curT + "%" },
+                  { left: targetL + "%", top: targetT + "%" }
+                ],
+                { duration: 420, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" }
+              );
+              anim.onfinish = function () {
+                btn.style.left = targetL + "%";
+                btn.style.top = targetT + "%";
+                anim.cancel();
+                if (selection >= 0) ancrerMenu(btn);
+              };
+            }
+            btn.addEventListener("pointerup", endDrag);
+            btn.addEventListener("pointercancel", endDrag);
+            btn.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              if (moved) {
+                ev.preventDefault();
+                moved = false;
+                return;
+              }
+              ouvrir(deskIndex);
+            });
           }
 
           fiches.forEach(function (f, i) {
-            var place = places[i] || { left: "50%", top: "50%" };
-            var glow = glowColors[i] || "#8ec8e8";
+            var place = PLACE_BY_KEY[f.key] || places[i] || { left: "50%", top: "50%" };
+            var glow = GLOW_BY_KEY[f.key] || glowColors[i] || "#8ec8e8";
             var btn = el("button", "desk");
             btn.type = "button";
             btn.style.left = place.left;
             btn.style.top = place.top;
+            btn.setAttribute("data-role", f.key);
             btn.setAttribute("aria-pressed", "false");
             btn.setAttribute("aria-label", f.role + " — " + (f.mode || "poste"));
             btn.appendChild(el("span", "desk-ring", ""));
@@ -2685,10 +2955,16 @@
             btn.appendChild(el("span", "desk-float", f.role));
             btn.appendChild(el("span", "desk-mode" + (f.mode === "juge" ? " juge" : ""), f.mode || ""));
             btn.appendChild(el("span", "desk-val", String(f.val)));
-            btn.addEventListener("click", function (ev) {
-              ev.stopPropagation();
-              ouvrir(i);
-            });
+            bindDeskDrag(btn, place.left, place.top, i);
+            if (!desktopSpace.matches) {
+              btn.addEventListener("pointerdown", function () { btn.classList.add("is-pressing"); });
+              btn.addEventListener("pointerup", function () { btn.classList.remove("is-pressing"); });
+              btn.addEventListener("pointercancel", function () { btn.classList.remove("is-pressing"); });
+              btn.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                ouvrir(i);
+              });
+            }
             space.appendChild(btn);
           });
 
@@ -2700,13 +2976,14 @@
             '<span><i style="background:#f0c040"></i>Faiseur</span>' +
             '<span><i style="background:#ff3d5a"></i>Moteur</span>' +
             '<span><i style="background:#3d92ef"></i>Filtre</span>' +
-            '<span>lampe verte = actif · live off</span>';
+            '<span>lampe verte = actif · live off · glisser un bureau</span>';
           space.appendChild(legend);
 
+          menu.addEventListener("click", function (ev) { ev.stopPropagation(); });
           space.addEventListener("click", function () { fermer(); });
           space.tabIndex = -1;
           space.addEventListener("keydown", function (ev) {
-            if (ev.key === "Escape" && !menu.hidden) fermer();
+            if (ev.key === "Escape" && menu.classList.contains("is-open")) fermer();
           });
 
           corps.appendChild(space);
