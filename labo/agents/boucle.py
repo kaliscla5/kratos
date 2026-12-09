@@ -1,7 +1,7 @@
 """Boucle agents : Éclaireur → Lecteur → Résumeur → Faiseur.
 
-Cadence CI (cron / post-juge) : propose seulement. Pas de LLM, pas de merge,
-pas d'ordre, pas de live. Éclaireur web = allowlist uniquement.
+Cadence CI (cron / post-juge) : propose seulement. Pas de merge,
+pas d'ordre, pas de live. Éclaireur web = allowlist ; LLM résumé si XAI_API_KEY.
 
 Usage :
   python -m labo.agents.boucle

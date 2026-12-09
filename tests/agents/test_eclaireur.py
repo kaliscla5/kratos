@@ -26,12 +26,14 @@ def test_propose_source_inedite(tmp_path):
     src = tmp_path / "labo" / "agents" / "sources"
     _ecrire(src / "alpha.md", "# Idee calme\n\n- Une pause etroite precede souvent la suite\n")
     (tmp_path / "labo" / "sorties").mkdir(parents=True)
-    rapport = explorer(racine_depot=tmp_path, maintenant=MAINTENANT)
+    rapport = explorer(racine_depot=tmp_path, maintenant=MAINTENANT, environ_llm={})
     assert rapport["role"] == "eclaireur"
     assert rapport["ordre"] is False and rapport["live"] is False
     assert len(rapport["nouvelles"]) == 1
     assert rapport["nouvelles"][0]["chemin"].endswith("alpha.md")
     assert all(not any(ch.isdigit() for ch in n["titre"]) for n in rapport["nouvelles"])
+    assert rapport["llm"]["etat"] == "skip"
+    assert rapport["llm"]["resume"] is None
     ecrit = json.loads((tmp_path / "labo" / "sorties" / "eclaireur.json").read_text(encoding="utf-8"))
     assert ecrit == rapport
     assert lire_eclaireur(tmp_path) == rapport
@@ -43,11 +45,14 @@ def test_saute_deja_vu(tmp_path):
     src = tmp_path / "labo" / "agents" / "sources"
     _ecrire(src / "alpha.md", "# Idee calme\n\n- Une pause etroite precede souvent la suite\n")
     (tmp_path / "labo" / "sorties").mkdir(parents=True)
-    premier = explorer(racine_depot=tmp_path, maintenant=MAINTENANT)
+    premier = explorer(racine_depot=tmp_path, maintenant=MAINTENANT, environ_llm={})
     assert premier["nouvelles"]
-    second = explorer(racine_depot=tmp_path, maintenant=MAINTENANT)
+    second = explorer(racine_depot=tmp_path, maintenant=MAINTENANT, environ_llm={})
     assert second["nouvelles"] == []
     assert any(s.endswith("alpha.md") for s in second["sautees"])
+    # Pas de fausse synthèse quand il n'y a rien de neuf.
+    assert second["llm"]["etat"] == "skip"
+    assert second["llm"]["resume"] is None
 
 
 def test_refuse_live_ordre():
@@ -84,7 +89,7 @@ def test_fichier_numerote_ne_casse_pas_le_scan(tmp_path):
     # Pas de titre / puce sans chiffre → fallback stem « note 2 »
     _ecrire(src / "note-2.md", "Texte sans puce qualitative.\n")
     (tmp_path / "labo" / "sorties").mkdir(parents=True)
-    rapport = explorer(racine_depot=tmp_path, maintenant=MAINTENANT)
+    rapport = explorer(racine_depot=tmp_path, maintenant=MAINTENANT, environ_llm={})
     assert len(rapport["nouvelles"]) == 1
     assert rapport["nouvelles"][0]["chemin"].endswith("note-2.md")
     assert not any(ch.isdigit() for ch in rapport["nouvelles"][0]["titre"])

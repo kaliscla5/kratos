@@ -41,6 +41,10 @@ Uniquement dans GitHub : dépôt, Settings, Secrets and variables, Actions. Troi
 - `TL_MOT_DE_PASSE`
 - `TL_SERVEUR`
 
+Optionnel — résumé LLM Éclaireur (`agents.yml`) :
+
+- `XAI_API_KEY` — clé API xAI ([console.x.ai](https://console.x.ai)). Absent ou vide : soft-skip, allowlist seule, aucun faux résumé. Détail : `labo/agents/README.md`.
+
 Jamais dans un fichier versionné, jamais dans une conversation.
 
 Le bouton « Jeton GitHub » de la page sert seulement à lancer `decisions.yml`. Utiliser un jeton à grain fin, limité à ce dépôt, droit « Actions : écriture » seulement, avec une expiration courte. Il reste dans la session du navigateur.

@@ -1,6 +1,8 @@
 name: Agents (Éclaireur / Lecteur / Résumeur / Faiseur)
 
-# Propose seulement. Pas de LLM, pas de merge, pas d'ordre. Aucun secret LLM.
+# Propose seulement. Pas de merge, pas d'ordre.
+# LLM Éclaireur optionnel : secret repo `XAI_API_KEY` (Settings → Secrets → Actions).
+# Absent / vide → soft-skip, allowlist seule (comportement actuel). Ne jamais committer la clé.
 # Cadence :
 #   - cron 3×/jour UTC → rôle `boucle` (Éclaireur web allowlist → Lecteur → Résumeur → Faiseur)
 #   - après juge réussi → Faiseur seul (rafraîchir proposition depuis prochaines, sans spam fetch)
@@ -81,6 +83,9 @@ jobs:
         env:
           AGENT_ROLE: ${{ steps.choix.outputs.role }}
           AGENT_SOURCE: ${{ steps.choix.outputs.source }}
+          # Optionnel : Settings → Secrets and variables → Actions → New repository secret
+          # Nom exact : XAI_API_KEY (valeur = clé console.x.ai). Vide = soft-skip LLM.
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
         run: |
           set -euo pipefail
           if [ "$AGENT_ROLE" = "lecteur" ]; then
@@ -88,10 +93,10 @@ jobs:
           elif [ "$AGENT_ROLE" = "resumeur" ]; then
             python -m labo.agents.resumeur
           elif [ "$AGENT_ROLE" = "eclaireur" ]; then
-            # Fetch allowlist (HTTPS) → dump local sources/ puis scan. Pas de secret LLM.
+            # Fetch allowlist → scan ; résumé LLM si XAI_API_KEY présent.
             python -m labo.agents.eclaireur --web
           elif [ "$AGENT_ROLE" = "boucle" ]; then
-            # Éclaireur web → Lecteur → Résumeur → Faiseur. Soft-fail si rien d'inédit.
+            # Éclaireur web (+ LLM opt.) → Lecteur → Résumeur → Faiseur. Soft-fail si rien d'inédit.
             python -m labo.agents.boucle
           else
             python -m labo.agents
@@ -101,6 +106,7 @@ jobs:
         env:
           AGENT_ROLE: ${{ steps.choix.outputs.role }}
           AGENT_SOURCE: ${{ steps.choix.outputs.source }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -114,7 +120,7 @@ jobs:
             regen="python -m labo.agents.resumeur && python -m labo.sorties.ecrire"
             bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
           elif [ "$AGENT_ROLE" = "eclaireur" ]; then
-            msg="Sources Éclaireur web allowlist (pas d'ordre, pas de merge, pas de LLM)."
+            msg="Sources Éclaireur web allowlist (+ LLM opt. si XAI_API_KEY)."
             regen="python -m labo.agents.eclaireur --web && python -m labo.sorties.ecrire"
             # sorties + dumps locaux pour que le Lecteur reste fichier-local.
             bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties labo/agents/sources

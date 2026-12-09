@@ -1,6 +1,7 @@
 """Agents chercheurs (étape 4) : l'IA propose, le code juge.
 
-Éclaireur + Lecteur + Résumeur + Faiseur (+ boucle). Pas de LLM, pas d'ordre, pas de live.
+Éclaireur + Lecteur + Résumeur + Faiseur (+ boucle).
+LLM Éclaireur optionnel (XAI_API_KEY). Pas d'ordre, pas de live.
 """
 
 from labo.agents.boucle import enchainer

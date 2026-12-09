@@ -1,6 +1,7 @@
 # Agents chercheurs (étape 4)
 
-L'IA propose, le code juge. Branchés : **Éclaireur** + **Lecteur** + **Résumeur** + **Faiseur**. Pas de LLM.
+L'IA propose, le code juge. Branchés : **Éclaireur** + **Lecteur** + **Résumeur** + **Faiseur**.
+LLM Éclaireur **optionnel** (voir secret ci-dessous) ; Lecteur / Résumeur / Faiseur restent déterministes.
 
 ## Éclaireur
 
@@ -9,11 +10,17 @@ Parcourt `labo/agents/sources/` (fichiers locaux), propose les **inédits**, sau
 
 Avec `--web` : fetch HTTPS **allowlist** (`labo/agents/eclaireur_allowlist.json`) → HTML→texte →
 fichier sous `sources/` → même scan. Timeout + taille max. Dédup URL **ou** empreinte.
-Domaines hors liste refusés. Pas de secret LLM.
+Domaines hors liste refusés.
+
+**Résumé LLM optionnel** : si l'env `XAI_API_KEY` est définie (non vide), un résumé qualitatif
+sans chiffre est ajouté dans `eclaireur.json` → `llm` (et `agents.json`). Sans clé : soft-skip
+(`llm.etat=skip`, `resume=null`) — allowlist seule, **aucun faux résumé**. Erreur API = soft-fail
+(`etat=erreur`), le scan continue.
 
 ```bash
 python -m labo.agents.eclaireur
 python -m labo.agents.eclaireur --web
+# optionnel local : export XAI_API_KEY=…  (jamais committer)
 ```
 
 Allowlist prod (motifs aussi dans le JSON `pourquoi`) :
@@ -90,7 +97,7 @@ python -m labo.sorties.ecrire
 ## Workflow GitHub
 
 `agents.yml` — concurrency `kratos` (`cancel-in-progress: false`). Publie `labo/sorties`
-(+ `labo/agents/sources` pour Éclaireur / boucle). Aucun secret LLM. Pas de merge auto.
+(+ `labo/agents/sources` pour Éclaireur / boucle). Pas de merge auto.
 
 | Déclencheur | Rôle | Cadence |
 | --- | --- | --- |
@@ -98,10 +105,24 @@ python -m labo.sorties.ecrire
 | `workflow_run` après **Passage du juge** réussi | `faiseur` | chaînage post-juge (pas de fetch web) |
 | `workflow_dispatch` | `eclaireur` \| `lecteur` \| `resumeur` \| `faiseur` \| `boucle` | manuel |
 
-Éclaireur / boucle : fetch allowlist seulement. Amp `pause*-1j` = morte (Faiseur saute, passe à tenue/pause ou prochaine).
+Éclaireur / boucle : fetch allowlist + résumé LLM si secret présent.
+Amp `pause*-1j` = morte (Faiseur saute, passe à tenue/pause ou prochaine).
+
+### Secret LLM (optionnel)
+
+Nom GitHub Actions attendu : **`XAI_API_KEY`** (même nom que l'env runtime).
+
+Comment Kalis l'ajoute :
+
+1. Créer une clé sur [console.x.ai](https://console.x.ai) (API Keys).
+2. Repo kratos → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
+3. Name : `XAI_API_KEY` — Value : la clé (jamais dans un fichier versionné ni un JSON).
+4. Relancer `agents.yml` (Éclaireur ou Boucle). Sans ce secret, le workflow passe une env vide → soft-skip.
+
+Optionnel : secret / env `XAI_MODEL` (défaut `grok-4.7`) pour forcer un autre modèle chat.
 
 ## Hors scope (plus tard)
 
-- secret LLM / triage qualitatif LLM
 - ouverture auto d'un PR stratégie / merge automatique
 - toucher `INTERRUPTEUR`, barre, coûts
+- LLM sur Lecteur / Résumeur / Faiseur
