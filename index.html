@@ -64,29 +64,49 @@
     .group:first-child { margin-top: 0; }
     .item {
       width: 100%; display: flex; align-items: center; gap: 8px;
-      height: 30px; padding: 0 8px; border-radius: 6px; color: #c5ccd4;
+      height: 30px; padding: 0 8px; border-radius: 4px; color: #c5ccd4;
+      position: relative; transition: background 140ms ease, color 140ms ease, transform 140ms ease;
     }
-    .item svg { flex: none; opacity: 0.8; }
+    .item svg { flex: none; opacity: 0.8; transition: opacity 140ms ease; }
     .item:hover { background: var(--hover); color: var(--text); }
+    .item:hover svg { opacity: 1; }
+    .item:active { transform: scale(0.99); }
     .item[aria-current="page"] { background: var(--sel); color: var(--text); }
+    .item[aria-current="page"]::before {
+      content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px;
+      background: var(--green); border-radius: 1px; box-shadow: 0 0 6px rgba(183, 240, 200, 0.45);
+    }
     .item .name { flex: 1; }
     .dot {
       width: 6px; height: 6px; border-radius: 50%; background: #3dde86; flex: none;
+      box-shadow: 0 0 0 0 rgba(61, 222, 134, 0.55); animation: dot-pulse 2.4s ease-out infinite;
+    }
+    @keyframes dot-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(61, 222, 134, 0.45); }
+      70% { box-shadow: 0 0 0 6px rgba(61, 222, 134, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(61, 222, 134, 0); }
     }
     .badge {
-      min-width: 16px; height: 16px; padding: 0 4px; border-radius: 3px;
+      min-width: 16px; height: 16px; padding: 0 5px; border-radius: 99px;
       background: var(--orange); color: var(--orange-ink); font-size: 10px;
       font-weight: 700; display: grid; place-items: center; flex: none;
+      transition: transform 140ms ease;
     }
+    .item:hover .badge { transform: scale(1.06); }
     .nav-note { margin: 0; padding: 10px 14px 14px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
     .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
     .topbar { justify-content: flex-end; gap: 18px; }
     .stat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
-    .stat b, .clock div { font-weight: 620; font-variant-numeric: tabular-nums; }
-    .stat span, .clock span { color: var(--faint); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .stat b, .clock div {
+      font-weight: 620; font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+      transition: color 180ms ease, opacity 180ms ease;
+    }
+    .stat span, .clock span { color: var(--faint); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; }
+    .clock div.tick { opacity: 0.72; }
     .pill {
       border: 1px solid #2f6a48; background: var(--green-dim); color: var(--green);
       border-radius: 99px; padding: 3px 8px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: border-color 160ms ease, color 160ms ease, opacity 160ms ease;
     }
     .pill.off {
       border-color: #3a4450; background: #0c1015; color: var(--locked);
@@ -108,11 +128,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .item[aria-current="page"] .name { color: #fff; }
-    .toggle { transition: border-color 160ms ease, background 160ms ease, color 160ms ease; }
+    .toggle {
+      transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
+    }
+    .toggle:hover { border-color: #4a5560; color: #fff; }
+    .toggle:active { transform: scale(0.97); }
     .chart {
       flex: 1; min-height: 320px; display: flex; flex-direction: column;
       background: var(--panel); border: 1px solid var(--line); border-radius: 2px;
+      transition: border-color 200ms ease;
     }
+    .chart:focus-within { border-color: #3a4652; }
     #view-lab .chart { min-height: 0; flex: 1.4; }
     .chart-head, .sheet-head {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
@@ -133,42 +159,68 @@
     .toggles { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
     .toggle {
       border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
-      border-radius: 99px; padding: 5px 10px; font-size: 12px; flex: none;
+      border-radius: 99px; padding: 5px 10px; font-size: 11px; flex: none;
     }
-    .toggle[aria-pressed="true"] { border-color: #3d4d42; background: #121a16; color: var(--text); }
+    .toggle[aria-pressed="true"] {
+      border-color: #3d4d42; background: #121a16; color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(183, 240, 200, 0.12);
+    }
     .plot { position: relative; flex: 1; min-height: 220px; display: flex; flex-direction: column; }
+    .plot.dim-siblings .curve:not(.actif) { opacity: 0.14 !important; filter: none; }
+    .plot.dim-siblings .curve.actif {
+      opacity: 1 !important; filter: url(#glow-actif); stroke-width: 2.2 !important;
+    }
     .plot-labels {
       display: grid; grid-template-columns: 51.8% 1fr; padding: 0 12px;
-      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
     }
     .plot-labels em { font-style: normal; color: var(--green); margin-left: 8px; letter-spacing: 0.14em; }
     .plot svg { flex: 1; width: 100%; height: 100%; display: block; min-height: 220px; }
-    .curve { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
-    .curve.actif { stroke-width: 2.6 !important; opacity: 1 !important; filter: brightness(1.15); }
+    .curve {
+      fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+      pointer-events: none; filter: url(#glow-curve);
+      transition: opacity 160ms ease, stroke 220ms ease;
+    }
+    .curve.actif { stroke-width: 2.2 !important; opacity: 1 !important; filter: url(#glow-actif); }
     .curve-hit {
-      fill: none; stroke: transparent; stroke-width: 28; stroke-linecap: round; stroke-linejoin: round;
-      pointer-events: stroke; cursor: pointer; outline: none;
+      fill: none; stroke: transparent; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round;
+      pointer-events: stroke; cursor: crosshair; outline: none;
     }
     .lab-nom {
       position: absolute; z-index: 3; left: 16px; top: 40px; max-width: min(420px, calc(100% - 32px));
-      padding: 6px 10px; border: 1px solid var(--line);
-      background: #08090c; color: #fff; font-family: var(--serif); font-size: 18px;
+      padding: 6px 10px; border: 1px solid #3a4450;
+      background: rgba(8, 9, 12, 0.92); color: #fff; font-family: var(--serif); font-size: 17px;
       letter-spacing: -0.01em; pointer-events: none; opacity: 0;
+      transition: opacity 140ms ease, transform 140ms ease;
+      transform: translateY(4px);
     }
-    .lab-nom.actif { opacity: 1; }
+    .lab-nom.actif { opacity: 1; transform: translateY(0); }
+    .lab-nom .lab-nom-meta {
+      display: block; margin-top: 2px; font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px; color: var(--muted); letter-spacing: 0.04em;
+    }
     body.par-result .curve { stroke: var(--result); }
     body.par-type .curve { stroke: var(--type); }
     .grid, .split, .bar { fill: none; vector-effect: non-scaling-stroke; }
-    .grid { stroke: var(--line-soft); stroke-width: 1; }
-    .split { stroke: #8ef0b4; stroke-width: 1.2; transition: stroke 200ms ease; }
-    .bar { stroke: #5c6770; stroke-width: 1; stroke-dasharray: 3 4; }
-    .knot { fill: #f4fff8; }
+    .grid { stroke: var(--line-soft); stroke-width: 1; opacity: 0.85; }
+    .split { stroke: #8ef0b4; stroke-width: 1.35; filter: url(#glow-split); transition: stroke 200ms ease, opacity 200ms ease; }
+    .bar { stroke: #5c6770; stroke-width: 1; stroke-dasharray: 2 5; }
+    .knot {
+      fill: #f4fff8; filter: url(#glow-knot);
+      transition: r 160ms ease, opacity 160ms ease;
+    }
+    .plot:hover .knot, .plot:focus-within .knot { opacity: 1; }
     .legend, .explain, .foot { color: var(--faint); font-size: 12px; }
     .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 4px 16px 8px; }
-    .key { display: inline-flex; align-items: center; gap: 6px; }
+    .key {
+      display: inline-flex; align-items: center; gap: 6px; cursor: default;
+      padding: 2px 4px; border-radius: 3px; transition: background 140ms ease, color 140ms ease;
+    }
+    .key:hover, .key[aria-pressed="true"] { background: #12161c; color: var(--text); }
+    .key[data-filter] { cursor: pointer; }
     .swatch { width: 16px; height: 2px; border-radius: 2px; background: #e7ebf0; }
-    .swatch.passe { background: #b7f0c8; }
-    .swatch.or { background: var(--gold); }
+    .swatch.passe { background: #b7f0c8; box-shadow: 0 0 6px rgba(183, 240, 200, 0.35); }
+    .swatch.or { background: var(--gold); box-shadow: 0 0 6px rgba(230, 212, 138, 0.3); }
     .swatch.barre { background: repeating-linear-gradient(90deg, #5c6770 0 4px, transparent 4px 7px); }
     .explain { margin: 0; padding: 0 16px 12px; max-width: 920px; }
     .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
@@ -176,16 +228,25 @@
     .tile {
       background: #0a0c0f; border: 1px solid var(--line); border-radius: 2px; padding: 10px 12px 12px;
       min-width: 0; overflow-wrap: anywhere;
+      transition: border-color 160ms ease, background 160ms ease, transform 140ms ease;
     }
+    .tile:hover { border-color: #3a4652; background: #0c1015; transform: translateY(-1px); }
     .tile span {
-      display: block; color: var(--faint); font-size: 10px; letter-spacing: 0.08em;
-      text-transform: uppercase; line-height: 1.3; min-height: 2.6em;
+      display: block; color: var(--faint); font-size: 9px; letter-spacing: 0.1em;
+      text-transform: uppercase; line-height: 1.3; min-height: 2.4em;
     }
     .tile strong {
-      display: block; margin-top: 4px; font-size: 22px; font-weight: 560;
+      display: block; margin-top: 2px; font-size: 24px; font-weight: 560;
       font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
     }
     .tile strong.mot { font-size: 15px; letter-spacing: 0; }
+    .tile .micro {
+      display: block; margin-top: 8px; height: 2px; background: #151a20; border-radius: 1px; overflow: hidden;
+    }
+    .tile .micro i {
+      display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--gold));
+      transition: width 480ms ease;
+    }
     .foot { margin: 0; padding: 0 2px; }
     .sheet {
       flex: 1; min-height: 0; overflow: auto; background: var(--panel);
@@ -198,13 +259,18 @@
     .lab-more {
       align-self: flex-start; border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
       border-radius: 2px; padding: 4px 10px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: border-color 140ms ease, color 140ms ease, transform 120ms ease;
     }
+    .lab-more:hover { border-color: #4a5560; color: var(--text); }
+    .lab-more:active { transform: scale(0.98); }
     .lab-more[aria-expanded="true"] { border-color: #3d4d42; color: var(--text); }
     .row {
       display: grid; grid-template-columns: 168px 1fr auto; gap: 14px;
       align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line-soft);
       overflow-wrap: anywhere;
+      transition: background 140ms ease, padding-left 140ms ease;
     }
+    .row:hover { background: rgba(16, 21, 27, 0.65); padding-left: 4px; }
     .row b { font-weight: 620; }
     .row p { margin: 3px 0 0; color: var(--muted); }
     .tag {
@@ -338,20 +404,38 @@
                 <span>Dans l’échantillon (IS) <em>vu</em></span>
                 <span>Hors échantillon (OOS)</span>
               </div>
-              <svg id="lab-svg" viewBox="0 0 1000 480" preserveAspectRatio="none" role="group" aria-label="Courbes IS vers OOS. Survole ou utilise les flèches pour lire le nom de stratégie." tabindex="0">
+              <svg id="lab-svg" viewBox="0 0 1000 480" preserveAspectRatio="none" role="group" aria-label="Courbes IS vers OOS. Survole, clique pour figer, flèches pour parcourir, Échap pour tout relâcher." tabindex="0">
+                <defs>
+                  <filter id="glow-curve" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="0.9" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                  <filter id="glow-actif" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="1.8" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                  <filter id="glow-split" x="-50%" y="-2%" width="200%" height="104%">
+                    <feGaussianBlur stdDeviation="1.2" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                  <filter id="glow-knot" x="-200%" y="-200%" width="500%" height="500%">
+                    <feGaussianBlur stdDeviation="1.6" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                </defs>
                 <g class="grid"><path d="M0 80 H1000 M0 160 H1000 M0 240 H1000 M0 320 H1000 M0 400 H1000" /></g>
                 <g id="curves"></g>
                 <path class="bar" d="M518 230 H998" />
                 <path class="split" d="M518 24 V462" />
-                <circle class="knot" cx="518" cy="230" r="2.6" />
+                <circle class="knot" cx="518" cy="230" r="3.1" />
               </svg>
               <div class="lab-nom" id="lab-nom" role="status" aria-live="polite"></div>
             </div>
             <p class="couts-hint">Comparaison visuelle sans coûts. Les tuiles restent les chiffres avec coûts.</p>
-            <div class="legend">
-              <span class="key"><i class="swatch passe"></i> Confirmée</span>
-              <span class="key"><i class="swatch or"></i> Retenue / gardée</span>
-              <span class="key"><i class="swatch"></i> Jetée (échantillon)</span>
+            <div class="legend" id="lab-legend" role="group" aria-label="Filtrer l’échantillon affiché">
+              <button class="key" type="button" data-filter="confirmee" aria-pressed="false"><i class="swatch passe"></i> Confirmée</button>
+              <button class="key" type="button" data-filter="retenue" aria-pressed="false"><i class="swatch or"></i> Retenue / gardée</button>
+              <button class="key" type="button" data-filter="jetee" aria-pressed="false"><i class="swatch"></i> Jetée (échantillon)</button>
               <span class="key"><i class="swatch barre"></i> Zéro</span>
             </div>
             <p class="explain" id="lab-explain">Chaque trait est à sa propre échelle, zéro sur le trait vert IS \| OOS. Coûts inclus. Aucun ordre.</p>
@@ -425,9 +509,14 @@
       window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
 
       function tickClock() {
-        document.getElementById("run-clock").textContent = new Intl.DateTimeFormat("fr-FR", {
+        var elClock = document.getElementById("run-clock");
+        elClock.textContent = new Intl.DateTimeFormat("fr-FR", {
           timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
         }).format(new Date());
+        elClock.classList.add("tick");
+        requestAnimationFrame(function () {
+          setTimeout(function () { elClock.classList.remove("tick"); }, 120);
+        });
       }
       tickClock();
       setInterval(tickClock, 1000);
@@ -533,6 +622,14 @@
           a.appendChild(el("span", null, x[0]));
           var valeur = String(x[1]);
           a.appendChild(el("strong", /^[\d\s ,.+−%-]+$/.test(valeur) ? null : "mot", valeur));
+          if (x[2] != null && !isNaN(Number(x[2]))) {
+            var micro = el("span", "micro");
+            var i = document.createElement("i");
+            micro.appendChild(i);
+            a.appendChild(micro);
+            var pct = Math.max(0, Math.min(100, Number(x[2])));
+            requestAnimationFrame(function () { i.style.width = pct + "%"; });
+          }
           t.appendChild(a);
         });
         return t;
@@ -595,6 +692,8 @@
       }
       var labCourbes = [];
       var labCourbeIndex = -1;
+      var labCourbeFixee = false;
+      var labFiltre = null;
       function pointsCourbe(isUsd, oosUsd) {
         var echelle = Math.max(Math.abs(isUsd || 0), Math.abs(oosUsd || 0), 1);
         return [
@@ -603,19 +702,28 @@
           { x: 988, y: yPour(oosUsd || 0, echelle) }
         ];
       }
+      function poserDim() {
+        var plot = document.querySelector("#view-lab .plot");
+        if (!plot) return;
+        plot.classList.toggle("dim-siblings", labCourbeIndex >= 0);
+      }
       function afficherNomCourbe(entree, index, clientX, clientY) {
         labCourbeIndex = index;
         labCourbes.forEach(function (c, i) {
           c.path.classList.toggle("actif", i === index);
         });
+        poserDim();
         var nom = document.getElementById("lab-nom");
         var plot = document.querySelector("#view-lab .plot");
         if (!entree) {
+          labCourbeFixee = false;
           nom.classList.remove("actif");
           nom.textContent = "";
           return;
         }
-        nom.textContent = entree.nom;
+        nom.textContent = "";
+        nom.appendChild(document.createTextNode(entree.nom));
+        if (entree.meta) nom.appendChild(el("span", "lab-nom-meta", entree.meta));
         nom.classList.add("actif");
         if (plot && clientX != null && clientY != null) {
           var rect = plot.getBoundingClientRect();
@@ -626,7 +734,6 @@
           nom.style.left = left + "px";
           nom.style.top = top + "px";
         } else if (plot && entree.points) {
-          // Clavier : ancre visuelle vers le bout OOS de la courbe.
           var ancre = entree.points[2];
           nom.style.left = Math.max(8, Math.min(plot.clientWidth - 220, (ancre.x / 1000) * plot.clientWidth - 40)) + "px";
           nom.style.top = Math.max(8, Math.min(plot.clientHeight - 48, (ancre.y / 480) * plot.clientHeight - 28)) + "px";
@@ -635,6 +742,7 @@
       function courbeLaPlusProche(x, y) {
         var meilleur = null, distMin = Infinity, idx = -1;
         labCourbes.forEach(function (c, i) {
+          if (c.path.style.display === "none") return;
           for (var s = 0; s < c.points.length - 1; s++) {
             var a = c.points[s], b = c.points[s + 1];
             var dx = b.x - a.x, dy = b.y - a.y;
@@ -645,7 +753,6 @@
             if (d < distMin) { distMin = d; meilleur = c; idx = i; }
           }
         });
-        // ~30 px en coords viewBox verticales (viewBox 480 → seuil large)
         if (distMin > 900) return null;
         return { entree: meilleur, index: idx };
       }
@@ -657,13 +764,31 @@
         if (!ctm) return null;
         return pt.matrixTransform(ctm.inverse());
       }
+      function courbesVisibles() {
+        return labCourbes.map(function (c, i) { return { c: c, i: i }; })
+          .filter(function (x) { return x.c.path.style.display !== "none"; });
+      }
       function naviguerCourbe(delta) {
-        if (!labCourbes.length) return;
-        var i = labCourbeIndex < 0 ? (delta > 0 ? 0 : labCourbes.length - 1)
-          : (labCourbeIndex + delta + labCourbes.length) % labCourbes.length;
-        afficherNomCourbe(labCourbes[i], i);
+        var vis = courbesVisibles();
+        if (!vis.length) return;
+        var pos = -1;
+        for (var k = 0; k < vis.length; k++) if (vis[k].i === labCourbeIndex) { pos = k; break; }
+        var next = pos < 0 ? (delta > 0 ? 0 : vis.length - 1) : (pos + delta + vis.length) % vis.length;
+        labCourbeFixee = true;
+        afficherNomCourbe(vis[next].c, vis[next].i);
         var svg = document.getElementById("lab-svg");
         if (svg && document.activeElement !== svg) svg.focus();
+      }
+      function appliquerFiltreLegende() {
+        labCourbes.forEach(function (c) {
+          var ok = !labFiltre || c.filtre === labFiltre ||
+            (labFiltre === "retenue" && (c.filtre === "retenue" || c.filtre === "gardee"));
+          c.path.style.display = ok ? "" : "none";
+          c.hit.style.display = ok ? "" : "none";
+        });
+        if (labCourbeIndex >= 0 && labCourbes[labCourbeIndex] && labCourbes[labCourbeIndex].path.style.display === "none") {
+          afficherNomCourbe(null, -1);
+        }
       }
       function brancherLabNoms() {
         var svg = document.getElementById("lab-svg");
@@ -671,18 +796,37 @@
         if (!svg || !plot || plot._nomsBranches) return;
         plot._nomsBranches = true;
         svg.addEventListener("mousemove", function (evt) {
+          if (labCourbeFixee) return;
           var p = svgPointDepuisEvent(svg, evt);
           if (!p) return;
           var proche = courbeLaPlusProche(p.x, p.y);
           if (proche) afficherNomCourbe(proche.entree, proche.index, evt.clientX, evt.clientY);
-          else if (document.activeElement !== svg) afficherNomCourbe(null, -1);
+          else afficherNomCourbe(null, -1);
         });
         svg.addEventListener("mouseleave", function () {
-          if (document.activeElement === svg && labCourbeIndex >= 0) {
+          if (labCourbeFixee && labCourbeIndex >= 0) {
             afficherNomCourbe(labCourbes[labCourbeIndex], labCourbeIndex);
-          } else {
+          } else if (!labCourbeFixee) {
             afficherNomCourbe(null, -1);
           }
+        });
+        svg.addEventListener("click", function (evt) {
+          svg.focus();
+          var p = svgPointDepuisEvent(svg, evt);
+          if (!p) return;
+          var proche = courbeLaPlusProche(p.x, p.y);
+          if (!proche) {
+            labCourbeFixee = false;
+            afficherNomCourbe(null, -1);
+            return;
+          }
+          if (labCourbeFixee && labCourbeIndex === proche.index) {
+            labCourbeFixee = false;
+            afficherNomCourbe(null, -1);
+            return;
+          }
+          labCourbeFixee = true;
+          afficherNomCourbe(proche.entree, proche.index, evt.clientX, evt.clientY);
         });
         plot.addEventListener("keydown", function (evt) {
           if (!labCourbes.length) return;
@@ -693,19 +837,49 @@
             evt.preventDefault();
             naviguerCourbe(-1);
           } else if (evt.key === "Escape") {
+            labCourbeFixee = false;
             afficherNomCourbe(null, -1);
+          } else if (evt.key === "Enter" || evt.key === " ") {
+            evt.preventDefault();
+            if (labCourbeIndex >= 0) labCourbeFixee = !labCourbeFixee;
           }
         });
         svg.addEventListener("focus", function () {
-          if (labCourbes.length && labCourbeIndex < 0) afficherNomCourbe(labCourbes[0], 0);
+          if (labCourbes.length && labCourbeIndex < 0) {
+            var vis = courbesVisibles();
+            if (vis.length) {
+              labCourbeFixee = true;
+              afficherNomCourbe(vis[0].c, vis[0].i);
+            }
+          }
         });
-        svg.addEventListener("click", function () { svg.focus(); });
+        var legende = document.getElementById("lab-legend");
+        if (legende && !legende._filtreBranche) {
+          legende._filtreBranche = true;
+          legende.querySelectorAll("[data-filter]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var f = btn.getAttribute("data-filter");
+              var on = btn.getAttribute("aria-pressed") !== "true";
+              legende.querySelectorAll("[data-filter]").forEach(function (b) {
+                b.setAttribute("aria-pressed", "false");
+              });
+              if (on) {
+                btn.setAttribute("aria-pressed", "true");
+                labFiltre = f;
+              } else {
+                labFiltre = null;
+              }
+              appliquerFiltreLegende();
+            });
+          });
+        }
       }
       function dessinerCourbes(pas) {
         var g = document.getElementById("curves");
         g.textContent = "";
         labCourbes = [];
         labCourbeIndex = -1;
+        labCourbeFixee = false;
         afficherNomCourbe(null, -1);
         brancherLabNoms();
         if (!pas || !(pas.verdicts || []).length) return;
@@ -713,11 +887,11 @@
         var proches = (pas.verdicts || []).filter(function (v) {
           return v.verdict === "jetee" && v.proximite && (v.proximite.rang === "proche" || v.proximite.rang === "garde");
         });
-        // Fan dense (réf. Jour 12) : échantillon de jetées + tous les proches (chiffres réels).
+        // Fan dense (réf. Jour 12) : large échantillon de jetées + proches (chiffres réels).
         var echantillon = (pas.verdicts || []).filter(function (v) { return v.verdict === "jetee"; })
           .sort(function (a, b) {
             return Math.abs((b.recherche || {}).resultat_usd || 0) - Math.abs((a.recherche || {}).resultat_usd || 0);
-          }).slice(0, 28);
+          }).slice(0, 48);
         var vus = {};
         function ajouter(v, epaisseur, opacite) {
           var cle = v.identite || (v.strategie_id + JSON.stringify(v.params));
@@ -742,24 +916,29 @@
           hit.setAttribute("aria-hidden", "true");
           var indexCourbe = labCourbes.length;
           hit.addEventListener("mouseenter", function (evt) {
+            if (labCourbeFixee) return;
             afficherNomCourbe(labCourbes[indexCourbe], indexCourbe, evt.clientX, evt.clientY);
           });
           g.appendChild(hit);
+          var filtre = v.verdict === "gardee" ? "retenue" : v.verdict;
           labCourbes.push({
             nom: v.strategie_id || "stratégie",
+            meta: "IS " + nombre(isUsd) + " · OOS " + nombre(oosUsd) + " · " + verdict(v.verdict),
+            filtre: filtre,
             path: path,
             hit: hit,
             points: pts
           });
         }
-        echantillon.forEach(function (v) { ajouter(v, 0.85, 0.38); });
-        proches.forEach(function (v) { ajouter(v, 1.05, 0.7); });
+        echantillon.forEach(function (v) { ajouter(v, 0.7, 0.32); });
+        proches.forEach(function (v) { ajouter(v, 0.95, 0.72); });
         nonJet.sort(function (a, b) {
           var ordre = { confirmee: 3, retenue: 2, gardee: 1 };
           return (ordre[a.verdict] || 0) - (ordre[b.verdict] || 0);
         }).forEach(function (v) {
-          ajouter(v, v.verdict === "confirmee" ? 1.6 : 1.25, 1);
+          ajouter(v, v.verdict === "confirmee" ? 1.55 : 1.2, 1);
         });
+        appliquerFiltreLegende();
       }
 
       var rendus = {
@@ -831,12 +1010,18 @@
           var memoire = (rangs.proche != null || rangs.mort != null)
             ? ((rangs.proche || 0) + " / " + (rangs.mort || 0))
             : "—";
+          var essaisN = pas ? (pas.essais || 0) : 0;
+          var microPasse = essaisN ? Math.round(100 * (passeBarre || 0) / essaisN) : null;
+          var microProches = essaisN && rangs.proche != null
+            ? Math.round(100 * (rangs.proche || 0) / essaisN) : null;
+          var microMorts = essaisN && rangs.mort != null
+            ? Math.round(100 * (rangs.mort || 0) / essaisN) : null;
           var wrap = tuiles([
-            ["Essais", pas ? nombre(pas.essais, 0) : "—"],
-            ["Passent la barre OOS", passeBarre == null ? "—" : nombre(passeBarre, 0)],
-            ["IS → OOS", isOos],
-            ["Part de hasard", hasard == null ? "—" : String(hasard).replace(".", ",")],
-            ["Proches / morts", memoire]
+            ["Essais", pas ? nombre(pas.essais, 0) : "—", essaisN ? 100 : null],
+            ["Passent la barre OOS", passeBarre == null ? "—" : nombre(passeBarre, 0), microPasse],
+            ["IS → OOS", isOos, null],
+            ["Part de hasard", hasard == null ? "—" : String(hasard).replace(".", ","), null],
+            ["Proches / morts", memoire, microMorts != null ? microMorts : microProches]
           ]);
           while (wrap.firstChild) tiles.appendChild(wrap.firstChild);
 
