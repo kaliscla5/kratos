@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-09T13:38:42.716493+00:00",
+  "horodatage": "2026-12-09T13:39:11.193961+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -180,13 +180,13 @@
     }
   ],
   "proposition": {
-    "strategie_id": "pause-1j",
-    "famille": "pause",
+    "strategie_id": "pausegain-1j",
+    "famille": "pausegain",
     "delta_grille": {
-      "tenue": 5
+      "tenue": 4.0
     },
-    "motif": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=5 (saute le déjà jugé).",
-    "horodatage": "2026-12-08T16:24:26.048961+00:00",
+    "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=4.0 (saute le déjà jugé).",
+    "horodatage": "2026-12-09T13:39:10.849995+00:00",
     "ordre": false,
     "live": false
   },
