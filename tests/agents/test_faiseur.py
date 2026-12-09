@@ -205,3 +205,48 @@ def test_passe_a_la_prochaine_si_tous_crans_epuises(tmp_path):
     prop = proposer(racine, maintenant=MAINTENANT)
     assert prop["strategie_id"] == "pause-1h"
     assert len(prop["delta_grille"]) == 1
+
+
+def test_amp_morte_1j_passe_a_prochaine_tenue(tmp_path):
+    """pause*-1j : ne pas rejouer amp ; passer à un cousin avec tenue inédite."""
+    params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
+    juges = [
+        {"strategie_id": "pause-1j", "params": {**params, "tenue": t}, "verdict": "jetee"}
+        for t in (5, 8, 13)
+    ] + [
+        {"strategie_id": "pause-1j", "params": {**params, "pause": p}, "verdict": "jetee"}
+        for p in (5, 10, 20)
+    ] + [
+        # Amp déjà serrée / morte — ne doit pas sortir amplitude=1.1.
+        {"strategie_id": "pausestop-1j", "params": {**params, "amplitude": 1.4}, "verdict": "jetee"},
+    ]
+    racine = _depot(
+        tmp_path,
+        prochaines=[
+            _proche(),
+            _proche(
+                strategie_id="pauseproche-1j",
+                identite="xyz",
+                params={"amplitude": 1.4, "pause": 3, "tenue": 3},
+                motif="perte max 10 %",
+            ),
+        ],
+        verdicts=juges,
+    )
+    prop = proposer(racine, maintenant=MAINTENANT)
+    assert prop["strategie_id"] == "pauseproche-1j"
+    assert prop["delta_grille"] == {"tenue": 5}
+    assert "amplitude" not in prop["delta_grille"]
+
+
+def test_tous_crans_tenue_superieurs(tmp_path):
+    """Après tenue=5 jugée, proposer tenue=8 (pas seulement le cran suivant une fois)."""
+    params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
+    racine = _depot(
+        tmp_path,
+        verdicts=[
+            {"strategie_id": "pausetenue-1j", "params": {**params, "tenue": 5}, "verdict": "confirmee"},
+        ],
+    )
+    prop = proposer(racine, maintenant=MAINTENANT)
+    assert prop["delta_grille"] == {"tenue": 8}

@@ -1,11 +1,22 @@
 name: Agents (Éclaireur / Lecteur / Résumeur / Faiseur)
 
 # Propose seulement. Pas de LLM, pas de merge, pas d'ordre. Aucun secret LLM.
+# Cadence :
+#   - cron 3×/jour UTC → rôle `boucle` (Éclaireur web allowlist → Lecteur → Résumeur → Faiseur)
+#   - après juge réussi → Faiseur seul (rafraîchir proposition depuis prochaines, sans spam fetch)
+#   - workflow_dispatch → un rôle au choix
 on:
+  schedule:
+    # 07:17 / 15:17 / 23:17 UTC ≈ 08:17 / 16:17 / 00:17 Europe/Paris (hiver).
+    # 3 fetch allowlist / jour max — pas de spam API.
+    - cron: "17 7,15,23 * * *"
+  workflow_run:
+    workflows: ["Passage du juge"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       role:
-        description: Éclaireur, Lecteur, Résumeur ou Faiseur
+        description: Éclaireur, Lecteur, Résumeur, Faiseur ou Boucle complète
         required: true
         type: choice
         default: faiseur
@@ -14,6 +25,7 @@ on:
           - lecteur
           - resumeur
           - faiseur
+          - boucle
       source:
         description: Chemin source pour le Lecteur (ex. labo/agents/sources/exemple-lecteur.md)
         required: false
@@ -29,19 +41,48 @@ concurrency:
 
 jobs:
   agents:
+    # Post-juge : seulement si le passage a réussi (pas d'échec / cancel).
+    if: >
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    env:
-      AGENT_ROLE: ${{ inputs.role }}
-      AGENT_SOURCE: ${{ inputs.source }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # schedule / workflow_run : travailler sur main à jour (sorties juge).
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Installer
         run: pip install -r requirements.txt
-      - name: Lancer le rôle
+      - name: Choisir le rôle
+        id: choix
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_ROLE: ${{ inputs.role }}
+          INPUT_SOURCE: ${{ inputs.source }}
         run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_run" ]; then
+            echo "role=faiseur" >> "$GITHUB_OUTPUT"
+            echo "source=labo/agents/sources/note-tenue.md" >> "$GITHUB_OUTPUT"
+            echo "déclencheur=post-juge → Faiseur"
+          elif [ "$EVENT_NAME" = "schedule" ]; then
+            echo "role=boucle" >> "$GITHUB_OUTPUT"
+            echo "source=labo/agents/sources/note-tenue.md" >> "$GITHUB_OUTPUT"
+            echo "déclencheur=cron → Boucle"
+          else
+            echo "role=${INPUT_ROLE:-faiseur}" >> "$GITHUB_OUTPUT"
+            echo "source=${INPUT_SOURCE:-labo/agents/sources/exemple-lecteur.md}" >> "$GITHUB_OUTPUT"
+            echo "déclencheur=manuel → ${INPUT_ROLE:-faiseur}"
+          fi
+      - name: Lancer le rôle
+        env:
+          AGENT_ROLE: ${{ steps.choix.outputs.role }}
+          AGENT_SOURCE: ${{ steps.choix.outputs.source }}
+        run: |
+          set -euo pipefail
           if [ "$AGENT_ROLE" = "lecteur" ]; then
             python -m labo.agents.lecteur "$AGENT_SOURCE"
           elif [ "$AGENT_ROLE" = "resumeur" ]; then
@@ -49,12 +90,19 @@ jobs:
           elif [ "$AGENT_ROLE" = "eclaireur" ]; then
             # Fetch allowlist (HTTPS) → dump local sources/ puis scan. Pas de secret LLM.
             python -m labo.agents.eclaireur --web
+          elif [ "$AGENT_ROLE" = "boucle" ]; then
+            # Éclaireur web → Lecteur → Résumeur → Faiseur. Soft-fail si rien d'inédit.
+            python -m labo.agents.boucle
           else
             python -m labo.agents
           fi
           python -m labo.sorties.ecrire
       - name: Publier
+        env:
+          AGENT_ROLE: ${{ steps.choix.outputs.role }}
+          AGENT_SOURCE: ${{ steps.choix.outputs.source }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$AGENT_ROLE" = "lecteur" ]; then
@@ -69,6 +117,10 @@ jobs:
             msg="Sources Éclaireur web allowlist (pas d'ordre, pas de merge, pas de LLM)."
             regen="python -m labo.agents.eclaireur --web && python -m labo.sorties.ecrire"
             # sorties + dumps locaux pour que le Lecteur reste fichier-local.
+            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties labo/agents/sources
+          elif [ "$AGENT_ROLE" = "boucle" ]; then
+            msg="Boucle agents cron (Éclaireur→Lecteur→Résumeur→Faiseur, pas d'ordre, pas de merge)."
+            regen="python -m labo.agents.boucle && python -m labo.sorties.ecrire"
             bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties labo/agents/sources
           else
             msg="Proposition Faiseur (pas d'ordre, pas de merge)."
