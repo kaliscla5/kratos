@@ -15,12 +15,16 @@ def _seuil(x: float) -> str:
 
 def _motif(mesures: dict, barre: dict) -> str | None:
     """Première condition non tenue, zone par zone ; None si tout passe."""
+    plancher = float(barre.get("resultat_min_usd") or 0)
     for zone in ZONES_JUGEES:
         m = mesures[zone]
         if m["trades"] < barre["trades_min"]:
             return f"moins de {barre['trades_min']} trades en {zone}"
         if m["resultat_usd"] <= 0:
             return f"{zone} en perte"
+        if plancher > 0 and m["resultat_usd"] < plancher:
+            gain = f"{m['resultat_usd']:.1f}".replace(".", ",")
+            return f"gain {gain} USD < {_seuil(plancher)} USD en {zone}"
         if m["perte_max_pct"] > barre["perte_max_pct"]:
             perte = f"{m['perte_max_pct']:.1f}".replace(".", ",")
             return f"perte max {perte} % > {_seuil(barre['perte_max_pct'])} % en {zone}"

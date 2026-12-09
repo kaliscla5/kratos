@@ -1,7 +1,7 @@
 from labo.juge.iteration import prochaines, resume_utile
 from labo.juge.proximite import proximite
 
-BARRE = {"trades_min": 30, "perte_max_pct": 10}
+BARRE = {"trades_min": 30, "perte_max_pct": 10, "resultat_min_usd": 0}
 
 
 def _essai(recherche, validation, garde=False, motif="x"):

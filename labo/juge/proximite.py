@@ -9,14 +9,17 @@ from __future__ import annotations
 
 
 def _zone_ecarts(mesures: dict | None, barre: dict, zone: str) -> dict:
+    plancher = float(barre.get("resultat_min_usd") or 0)
     if not mesures:
         return {
             "zone": zone,
             "trades_manquants": int(barre["trades_min"]),
             "gain_usd": None,
             "dd_exces_pct": None,
+            "plancher_manquant_usd": plancher if plancher > 0 else 0.0,
             "ok_trades": False,
             "ok_gain": False,
+            "ok_plancher": plancher <= 0,
             "ok_dd": False,
         }
     trades = int(mesures.get("trades") or 0)
@@ -24,13 +27,19 @@ def _zone_ecarts(mesures: dict | None, barre: dict, zone: str) -> dict:
     dd = mesures.get("perte_max_pct")
     gain_f = None if gain is None else float(gain)
     dd_f = None if dd is None else float(dd)
+    ok_gain = bool(gain_f is not None and gain_f > 0)
+    ok_plancher = bool(plancher <= 0 or (gain_f is not None and gain_f >= plancher))
     return {
         "zone": zone,
         "trades_manquants": max(0, int(barre["trades_min"]) - trades),
         "gain_usd": gain_f,
         "dd_exces_pct": None if dd_f is None else max(0.0, dd_f - float(barre["perte_max_pct"])),
+        "plancher_manquant_usd": (
+            0.0 if gain_f is None or plancher <= 0 else max(0.0, plancher - gain_f)
+        ),
         "ok_trades": bool(trades >= barre["trades_min"]),
-        "ok_gain": bool(gain_f is not None and gain_f > 0),
+        "ok_gain": ok_gain,
+        "ok_plancher": ok_plancher,
         "ok_dd": bool(dd_f is not None and dd_f <= float(barre["perte_max_pct"])),
     }
 
@@ -44,8 +53,12 @@ def _note(ecarts: dict) -> float:
         return round(min(1.0, max(0.0, note)), 4)
     if ecarts["gain_usd"] is None:
         pass
-    elif ecarts["ok_gain"]:
+    elif ecarts["ok_gain"] and ecarts["ok_plancher"]:
         note += 0.45
+    elif ecarts["ok_gain"]:
+        # Vert mais sous le plancher : proche du seuil, pas encore gardé.
+        manque = float(ecarts.get("plancher_manquant_usd") or 0.0)
+        note += max(0.0, 0.35 - min(0.15, manque / 1000.0))
     else:
         # Perte ou nul : plus on est proche de 0 en négatif, plus c'est encourageant.
         note += max(0.0, 0.20 + min(0.0, float(ecarts["gain_usd"])) / 20000.0)
