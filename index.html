@@ -2483,11 +2483,29 @@
           ];
           var glowColors = ["#3dde86", "#8ec8e8", "#6aa8e8", "#c4b07a", "#8fbf9a", "#a0b8c8"];
 
+          function teinteRole(hex, blanc) {
+            // Mélange accent → blanc (Grokbot coloré discret, pas flashy).
+            var h = String(hex || "#8ec8e8").replace("#", "");
+            if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+            var r = parseInt(h.slice(0, 2), 16);
+            var g = parseInt(h.slice(2, 4), 16);
+            var b = parseInt(h.slice(4, 6), 16);
+            var t = Math.max(0, Math.min(1, blanc));
+            return "rgb(" +
+              Math.round(r + (255 - r) * t) + "," +
+              Math.round(g + (255 - g) * t) + "," +
+              Math.round(b + (255 - b) * t) + ")";
+          }
+
           function deskSvg(mode, glow, actif, uid) {
-            // Grokbot discret : tête galet + yeux pastille, bureau devant (pas JARVIS).
+            // Grokbot coloré par rôle : galet teinté + yeux pastille (pas JARVIS).
             var accent = glow || (mode === "juge" ? "#8fbf9a" : "#8ec8e8");
             var botClass = "desk-bot" + (actif ? " actif" : "");
             var gid = "dg" + (uid || "0");
+            var tete = teinteRole(accent, 0.52);
+            var corps = teinteRole(accent, 0.22);
+            var base = teinteRole(accent, 0.32);
+            var bord = teinteRole(accent, 0.12);
             return (
               '<svg class="desk-svg" viewBox="0 0 108 98" aria-hidden="true">' +
               '<defs>' +
@@ -2511,14 +2529,14 @@
               '<path d="M63 51h16M63 54h11" stroke="' + accent + '" stroke-width="0.9" opacity="0.7"/>' +
               '<path d="M36 63v4M72 62v5" stroke="#2a3440" stroke-width="1.4"/>' +
               '<g class="' + botClass + '">' +
-              '<ellipse cx="54" cy="64" rx="11" ry="6" fill="#e6eaef"/>' +
-              '<rect x="44" y="52" width="20" height="18" rx="9" fill="#f2f4f7"/>' +
-              '<circle cx="54" cy="36" r="14.5" fill="#f8f9fb"/>' +
-              '<circle cx="54" cy="36" r="14.5" fill="none" stroke="#c5cbd3" stroke-width="0.85" opacity="0.75"/>' +
+              '<ellipse cx="54" cy="64" rx="11" ry="6" fill="' + base + '"/>' +
+              '<rect x="44" y="52" width="20" height="18" rx="9" fill="' + corps + '"/>' +
+              '<circle cx="54" cy="36" r="14.5" fill="' + tete + '"/>' +
+              '<circle cx="54" cy="36" r="14.5" fill="none" stroke="' + bord + '" stroke-width="0.9" opacity="0.85"/>' +
               '<rect x="47.6" y="32.2" width="3.2" height="7.6" rx="1.6" fill="#15181e"/>' +
               '<rect x="57.2" y="32.2" width="3.2" height="7.6" rx="1.6" fill="#15181e"/>' +
-              '<circle cx="49.2" cy="34.2" r="0.65" fill="#fff" opacity="0.5"/>' +
-              '<circle cx="58.8" cy="34.2" r="0.65" fill="#fff" opacity="0.5"/>' +
+              '<circle cx="49.2" cy="34.2" r="0.65" fill="#fff" opacity="0.55"/>' +
+              '<circle cx="58.8" cy="34.2" r="0.65" fill="#fff" opacity="0.55"/>' +
               '</g>' +
               '</svg>'
             );
