@@ -1,4 +1,7 @@
-"""Éclaireur web : allowlist stricte, dédup URL/empreinte, pas de live."""
+"""Éclaireur web : allowlist stricte, dédup URL/empreinte, pas de live.
+
+Fixtures mock : hôtes allowlist prod (kitco.com), jamais example.com.
+"""
 
 from __future__ import annotations
 
@@ -24,10 +27,15 @@ from labo.agents.eclaireur_web import (
 
 MAINTENANT = datetime(2026, 12, 8, 11, 0, tzinfo=UTC)
 
-HTML_EXEMPLE = """<!doctype html><html><head><title>Ex</title>
+# HTML mock sans réseau — contenu qualitatif, pas de chiffres.
+HTML_MOCK = """<!doctype html><html><head><title>Kitco</title>
 <style>body{color:red}</style></head>
 <body><h1>Idee calme</h1><p>Une pause etroite precede souvent la suite.</p>
 <script>alert(1)</script></body></html>"""
+
+URL_SEED = "https://www.kitco.com/news"
+URL_AUTRE = "https://kitco.com/"
+DOMAINES_FIXTURE = ["kitco.com"]
 
 
 class _FausseReponse(io.BytesIO):
@@ -43,7 +51,7 @@ class _FausseReponse(io.BytesIO):
         return False
 
 
-def _ouvrir_ok(corps: bytes = HTML_EXEMPLE.encode("utf-8")):
+def _ouvrir_ok(corps: bytes = HTML_MOCK.encode("utf-8")):
     def _ouvre(requete, timeout=15):  # noqa: ARG001
         return _FausseReponse(corps)
 
@@ -52,11 +60,11 @@ def _ouvrir_ok(corps: bytes = HTML_EXEMPLE.encode("utf-8")):
 
 def _allowlist(tmp_path: Path, **kwargs) -> dict:
     cfg = {
-        "domaines": ["example.com", "www.example.com"],
-        "urls": ["https://example.com/"],
+        "domaines": list(DOMAINES_FIXTURE),
+        "urls": [URL_SEED],
         "timeout_s": 5,
         "taille_max_octets": 10_000,
-        "pourquoi": {"example.com": "test"},
+        "pourquoi": {"kitco.com": "fixture mock allowlist (KITCO)"},
     }
     cfg.update(kwargs)
     chemin = tmp_path / "labo" / "agents" / "eclaireur_allowlist.json"
@@ -67,27 +75,27 @@ def _allowlist(tmp_path: Path, **kwargs) -> dict:
 
 def test_hote_autorise_strict():
     # Exact + sous-domaine (suffixe `.domaine`) ; refuse les faux amis substring.
-    assert hote_autorise("https://example.com/a", ["example.com"])
-    assert hote_autorise("https://www.example.com/a", ["example.com"])
-    assert hote_autorise("https://evil.example.com/a", ["example.com"])
-    assert not hote_autorise("https://notexample.com/", ["example.com"])
-    assert not hote_autorise("https://example.com.evil.test/", ["example.com"])
-    assert not hote_autorise("https://example.org/", ["example.com"])
+    assert hote_autorise("https://kitco.com/a", ["kitco.com"])
+    assert hote_autorise("https://www.kitco.com/a", ["kitco.com"])
+    assert hote_autorise("https://news.kitco.com/a", ["kitco.com"])
+    assert not hote_autorise("https://notkitco.com/", ["kitco.com"])
+    assert not hote_autorise("https://kitco.com.evil.test/", ["kitco.com"])
+    assert not hote_autorise("https://kitco.org/", ["kitco.com"])
 
 
 def test_refuse_http_et_hors_liste():
     with pytest.raises(FetchRefuse, match="schéma"):
-        url_canonique("http://example.com/")
+        url_canonique("http://www.kitco.com/news")
     with pytest.raises(FetchRefuse, match="hors allowlist"):
         telecharger(
             "https://not-on-list.test/",
-            domaines=["example.com"],
+            domaines=DOMAINES_FIXTURE,
             ouvrir=_ouvrir_ok(),
         )
 
 
 def test_html_vers_texte_ignore_script():
-    texte = html_vers_texte(HTML_EXEMPLE)
+    texte = html_vers_texte(HTML_MOCK)
     assert "Idee calme" in texte
     assert "pause etroite" in texte
     assert "alert" not in texte
@@ -102,12 +110,12 @@ def test_fetch_ecrit_source_locale(tmp_path):
         ouvrir=_ouvrir_ok(),
     )
     assert len(rapport["ecrits"]) == 1
-    assert rapport["ecrits"][0]["url"] == "https://example.com/"
+    assert rapport["ecrits"][0]["url"] == URL_SEED
     chemin = tmp_path / rapport["ecrits"][0]["chemin"]
     assert chemin.is_file()
     corps = chemin.read_text(encoding="utf-8")
     assert "Idee calme" in corps
-    assert "URL : https://example.com/" in corps
+    assert f"URL : {URL_SEED}" in corps
 
 
 def test_dedup_url(tmp_path):
@@ -115,7 +123,7 @@ def test_dedup_url(tmp_path):
     deja = {
         "abc123def4567890": {
             "empreinte": "abc123def4567890",
-            "url": "https://example.com/",
+            "url": URL_SEED,
             "chemin": "labo/agents/sources/ancien.md",
         }
     }
@@ -125,7 +133,7 @@ def test_dedup_url(tmp_path):
         ouvrir=_ouvrir_ok(),
     )
     assert rapport["ecrits"] == []
-    assert "https://example.com/" in rapport["sautees"]
+    assert URL_SEED in rapport["sautees"]
 
 
 def test_dedup_empreinte_contenu(tmp_path):
@@ -134,28 +142,28 @@ def test_dedup_empreinte_contenu(tmp_path):
     assert premier["ecrits"]
     emp_texte = premier["ecrits"][0]["empreinte_texte"]
     # Même texte extrait, autre URL allowlistée → sauté via empreinte_texte.
-    _allowlist(tmp_path, urls=["https://www.example.com/"])
+    _allowlist(tmp_path, urls=[URL_AUTRE])
     second = fetcher_allowlist(
         racine_depot=tmp_path,
         enregistrements_vues={
             "autrefichierhash000": {
                 "empreinte": "autrefichierhash000",
                 "empreinte_texte": emp_texte,
-                "url": "https://example.com/page-ancienne",
+                "url": "https://www.kitco.com/news/ancienne",
             }
         },
         ouvrir=_ouvrir_ok(),
     )
     assert second["ecrits"] == []
-    assert "https://www.example.com/" in second["sautees"]
+    assert URL_AUTRE in second["sautees"]
 
 
 def test_taille_max_refusee(tmp_path):
     _allowlist(tmp_path, taille_max_octets=32)
     with pytest.raises(FetchRefuse, match="octets"):
         telecharger(
-            "https://example.com/",
-            domaines=["example.com"],
+            URL_SEED,
+            domaines=DOMAINES_FIXTURE,
             taille_max_octets=32,
             ouvrir=_ouvrir_ok(b"x" * 100),
         )
@@ -172,7 +180,7 @@ def test_explorer_web_propose_et_dedup(tmp_path):
     )
     assert premier["ordre"] is False and premier["live"] is False
     assert premier["nouvelles"]
-    assert premier["nouvelles"][0].get("url") == "https://example.com/"
+    assert premier["nouvelles"][0].get("url") == URL_SEED
     assert "web" in premier
     second = explorer(
         racine_depot=tmp_path,
@@ -195,6 +203,8 @@ def test_charger_allowlist_depot():
     assert hotes_seed == {"andramarkets.com", "www.gold.org", "www.kitco.com"}
     for url in cfg["urls"]:
         assert hote_autorise(url, cfg["domaines"])
+    assert "example.com" not in cfg["domaines"]
+    assert all("example.com" not in u for u in cfg["urls"])
 
 
 def test_ouvrir_reseau_erreur_propre(tmp_path):

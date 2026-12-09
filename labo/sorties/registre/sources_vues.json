@@ -6,14 +6,6 @@
     "vu_le": "2026-12-08T11:16:52.403143+00:00"
   },
   {
-    "chemin": "labo/agents/sources/web-example-com.md",
-    "titre": "Source web (Éclaireur)",
-    "empreinte": "9af8d18cee5008985983efd8132863a18b6bef95508e1d781e9d40a727ba47f8",
-    "url": "https://example.com/",
-    "empreinte_texte": "1ed28570e7280731af597cdd85b659b82fe399f9bd4831318c62cea9a05bf137",
-    "vu_le": "2026-12-08T11:16:52.403143+00:00"
-  },
-  {
     "chemin": "labo/agents/sources/web-andramarkets-com-dashboards-commodities.md",
     "titre": "Source web (Éclaireur)",
     "empreinte": "41a022b2d9ef62339dc2fdd4fd4505b3246de6127863b2e0aff8fd748f9c7f78",
