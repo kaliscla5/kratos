@@ -2478,7 +2478,7 @@
             { left: "62%", top: "30%" }, // Moteur
             { left: "78%", top: "58%" }  // Filtre
           ];
-          var glowColors = ["#3dde86", "#8ec8e8", "#6aa8e8", "#c4b07a", "#8fbf9a", "#a0b8c8"];
+          var glowColors = ["#2af07a", "#3db8ff", "#3d92ef", "#e0b85a", "#6ed98a", "#4a9ae8"];
 
           function teinteRole(hex, blanc) {
             // Mélange accent → blanc (Grokbot coloré discret, pas flashy).
@@ -2555,10 +2555,11 @@
             var accent = glow || (mode === "juge" ? "#8fbf9a" : "#8ec8e8");
             var botClass = "desk-bot" + (actif ? " actif" : "");
             var gid = "dg" + (uid || "0");
-            var tete = teinteRole(accent, 0.52);
-            var corps = teinteRole(accent, 0.22);
-            var base = teinteRole(accent, 0.32);
-            var bord = teinteRole(accent, 0.12);
+            // Couleurs plus saturées / visibles (feedback Kalis).
+            var tete = teinteRole(accent, 0.12);
+            var corps = teinteRole(accent, 0);
+            var base = teinteRole(accent, 0.05);
+            var bord = accent;
             return (
               '<svg class="desk-svg" viewBox="0 0 108 98" aria-hidden="true">' +
               '<defs>' +
@@ -2693,12 +2694,12 @@
 
           var legend = el("div", "os-legend");
           legend.innerHTML =
-            '<span><i style="background:#3dde86"></i>Éclaireur</span>' +
-            '<span><i style="background:#8ec8e8"></i>Lecteur</span>' +
-            '<span><i style="background:#6aa8e8"></i>Résumeur</span>' +
-            '<span><i style="background:#c4b07a"></i>Faiseur</span>' +
-            '<span><i style="background:#8fbf9a"></i>Moteur</span>' +
-            '<span><i style="background:#a0b8c8"></i>Filtre</span>' +
+            '<span><i style="background:#2af07a"></i>Éclaireur</span>' +
+            '<span><i style="background:#3db8ff"></i>Lecteur</span>' +
+            '<span><i style="background:#3d92ef"></i>Résumeur</span>' +
+            '<span><i style="background:#e0b85a"></i>Faiseur</span>' +
+            '<span><i style="background:#6ed98a"></i>Moteur</span>' +
+            '<span><i style="background:#4a9ae8"></i>Filtre</span>' +
             '<span>lampe verte = actif · live off</span>';
           space.appendChild(legend);
 
