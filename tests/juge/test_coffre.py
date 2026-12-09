@@ -82,3 +82,13 @@ def test_coffre_note_la_cle_et_applique_la_perte_max(tmp_path):
     assert rejuge["passe"] is False
     assert rejuge["motif"] == "perte max 12,5 % > 10 % au coffre"
     assert coffre.rejuger({"passe": False, "mesures": None, "motif": "plantée"}, barre)["motif"] == "plantée"
+
+
+def test_coffre_refuse_gain_sous_plancher(tmp_path):
+    chemin = tmp_path / "coffre.json"
+    barre = {**BARRE, "resultat_min_usd": 10_000}
+    resultat = coffre.ouvrir("mince", _bougies(), Monte("1h"), {}, COUTS, barre, chemin=chemin)
+    assert resultat["passe"] is False
+    assert resultat["mesures"]["resultat_usd"] > 0
+    assert "USD au coffre" in resultat["motif"]
+    assert "10000" in resultat["motif"].replace(" ", "")

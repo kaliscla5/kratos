@@ -34,7 +34,12 @@ def _suggestion(v: dict, prox: dict) -> str:
     if "moins de" in motif and "trades" in motif:
         return (
             f"Variante de {_famille(v['strategie_id'])} : assouplir légèrement le filtre "
-            f"d'entrée pour atteindre {30} trades min (la barre ne change pas)."
+            f"d'entrée pour atteindre le minimum de trades de la barre (la barre ne change pas)."
+        )
+    if "usd" in motif and ("gain" in motif or "plancher" in motif or "<" in motif):
+        return (
+            f"Variante de {_famille(v['strategie_id'])} : viser un gain plus solide "
+            f"sur la zone faible (plancher resultat_min_usd), sans assouplir la barre."
         )
     if prox["rang"] == "proche":
         return (

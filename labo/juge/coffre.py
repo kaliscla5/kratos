@@ -42,12 +42,16 @@ def _seuil(x: float) -> str:
 
 
 def _verdict(mesures: dict, barre: dict) -> dict:
-    """Conditions du coffre : assez de trades, gain après coûts, et perte max si la barre la fixe."""
+    """Conditions du coffre : trades, gain après coûts, plancher USD, perte max si la barre la fixe."""
     plafond = barre.get("perte_max_pct_coffre")
+    plancher = float(barre.get("resultat_min_usd") or 0)
     if mesures["trades"] < barre["trades_min"]:
         motif = f"moins de {barre['trades_min']} trades au coffre"
     elif mesures["resultat_usd"] <= 0:
         motif = "coffre en perte"
+    elif plancher > 0 and mesures["resultat_usd"] < plancher:
+        gain = f"{mesures['resultat_usd']:.1f}".replace(".", ",")
+        motif = f"gain {gain} USD < {_seuil(plancher)} USD au coffre"
     elif plafond is not None and mesures["perte_max_pct"] > plafond:
         perte = f"{mesures['perte_max_pct']:.1f}".replace(".", ",")
         motif = f"perte max {perte} % > {_seuil(plafond)} % au coffre"
@@ -85,7 +89,7 @@ def ouvrir(
 ) -> dict | None:
     """Juge l'essai sur le coffre (bougies à l'unité de la stratégie) ; None s'il a déjà été ouvert.
 
-    Passe si le résultat après coûts est positif avec au moins `trades_min` trades.
+    Passe si trades_min, gain (et resultat_min_usd si fixé), et perte max coffre tiennent.
     """
     chemin = Path(chemin)
     deja = ouvertures(chemin)

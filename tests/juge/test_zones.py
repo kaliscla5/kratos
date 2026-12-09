@@ -15,6 +15,7 @@ BARRE = {
     "risque": 0.01,
     "perte_max_pct": 10,
     "trades_min": 30,
+    "resultat_min_usd": 0,
     "source_recherche_validation": "tradelocker",
 }
 COUTS = Couts({h: 0.0 for h in range(24)}, 0.0, 0.0, 0.0)
@@ -86,6 +87,18 @@ def test_perte_max_depassee_jete():
     assert essai["garde"] is False
     pm = f"{essai['validation']['perte_max_pct']:.1f}".replace(".", ",")
     assert essai["motif"] == f"perte max {pm} % > 10 % en validation"
+
+
+def test_gain_sous_plancher_jete():
+    """Vert mince refusé quand la barre fixe resultat_min_usd."""
+    barre = {**BARRE, "resultat_min_usd": 50_000}
+    zones = {"recherche": _zone([1.0] * 40), "validation": _zone([1.0] * 40, "2025-03-03 10:00")}
+    essai = juger_essai(zones, AllerRetour("1h"), {"a": 1}, COUTS, barre)
+    assert essai["garde"] is False
+    assert essai["recherche"]["resultat_usd"] > 0
+    assert essai["recherche"]["resultat_usd"] < 50_000
+    assert "USD en recherche" in essai["motif"]
+    assert "50000" in essai["motif"].replace(" ", "")
 
 
 def test_zone_sans_trade_jete_sans_planter():

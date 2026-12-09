@@ -1,0 +1,29 @@
+{
+  "version": 4,
+  "ecrite_le": "2026-12-09",
+  "motif": "Discipline plus pro / plus long (Artémis étape juge). Horizon porté au 2026-12-09 (données clos disponibles) avec répartition ~50/25/25 : validation et coffre plus longs qu'en v3 (~9 mois → ~11 mois chacun). Seuils durcis : trades_min 40 (au lieu de 30), perte_max 9 % y compris coffre (au lieu de 10 %), hasard_max 0,15 (au lieu de 0,25), et resultat_min_usd 100 sur chaque zone jugée et au coffre (gain mince refusé — proxy stabilité OOS / paper : un vert de 10 USD au coffre ne confirme plus). Plus stricte que la v3, jamais plus souple. Les verdicts v3 restent au registre ; seule la v4 produit de nouvelles confirmations.",
+  "source_recherche_validation": "tradelocker",
+  "source_coffre": "tradelocker",
+  "zones": {
+    "recherche": [
+      "2023-03-02",
+      "2025-01-19"
+    ],
+    "validation": [
+      "2025-01-19",
+      "2025-12-29"
+    ],
+    "coffre": [
+      "2025-12-29",
+      "2026-12-09"
+    ]
+  },
+  "compte": 10000,
+  "risque": 0.01,
+  "perte_max_pct": 9,
+  "trades_min": 40,
+  "series_controle": 100,
+  "hasard_max": 0.15,
+  "perte_max_pct_coffre": 9,
+  "resultat_min_usd": 100
+}
