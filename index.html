@@ -301,13 +301,136 @@
     .btn-non { background: #140c0c; color: #e8b4b0; border-color: #5a3535; }
     .btn-jeton { background: #0c1015; color: #c5ccd4; }
     .choix-note { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+    .flux {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+      margin: 12px 0 14px;
+    }
+    .station {
+      border: 1px solid var(--line); background: #090b0e; border-radius: 2px;
+      padding: 10px 10px 12px; min-width: 0; cursor: default;
+      transition: border-color 160ms ease, background 160ms ease, transform 140ms ease;
+    }
+    .station:hover { border-color: #3a4652; background: #0c1015; transform: translateY(-1px); }
+    .station.actif { border-color: #8a6d2e; box-shadow: inset 0 0 0 1px rgba(230, 212, 138, 0.22); }
+    .station .idx {
+      display: block; color: var(--faint); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .station strong {
+      display: block; margin-top: 4px; font-family: var(--serif); font-size: 15px; font-weight: 500;
+      letter-spacing: -0.02em; color: #fff;
+    }
+    .station .val {
+      display: block; margin-top: 8px; font-size: 22px; font-weight: 560;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    }
+    .station .hint { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+    .wf-barre {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin: 10px 0 6px; padding: 10px 12px; border: 1px solid var(--line); background: #090b0e;
+    }
+    .wf-barre .wf-titre {
+      flex: 0 0 auto; color: var(--faint); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .wf-btn {
+      border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
+      border-radius: 2px; padding: 6px 10px; font-size: 11px; letter-spacing: 0.04em;
+      transition: border-color 140ms ease, color 140ms ease, transform 120ms ease, background 140ms ease;
+    }
+    .wf-btn:hover { border-color: #4a5560; color: #fff; background: #12161c; }
+    .wf-btn:active { transform: scale(0.98); }
+    .wf-btn.primaire {
+      border-color: #2f6a48; background: var(--green-dim); color: var(--green);
+    }
+    .wf-note { width: 100%; margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .postes-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 14px;
+    }
+    .poste {
+      border: 1px solid var(--line); background: #090b0e; border-radius: 2px; padding: 12px 12px 14px;
+      min-width: 0; transition: border-color 160ms ease, background 160ms ease;
+    }
+    .poste:hover { border-color: #3a4652; background: #0c1015; }
+    .poste .poste-top {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+    }
+    .poste h3 {
+      margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; color: #fff;
+    }
+    .poste .mode {
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); white-space: nowrap;
+    }
+    .poste .mode.juge { color: var(--green); }
+    .poste p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .poste .meta {
+      margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line-soft);
+      color: var(--faint); font-size: 11px; letter-spacing: 0.02em;
+    }
+    .menus {
+      display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; align-items: center;
+    }
+    .menu-btn {
+      border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
+      border-radius: 2px; padding: 5px 10px; font-size: 11px; letter-spacing: 0.04em;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .menu-btn:hover { border-color: #4a5560; color: #fff; }
+    .menu-btn[aria-pressed="true"] {
+      border-color: #3d4d42; background: #121a16; color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(183, 240, 200, 0.12);
+    }
+    .menu-btn .n {
+      margin-left: 6px; color: var(--orange); font-variant-numeric: tabular-nums; font-weight: 700;
+    }
+    .strat-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .strat {
+      display: grid; grid-template-columns: minmax(120px, 180px) 88px 1fr; gap: 14px; align-items: center;
+      border: 1px solid var(--line); background: #090b0e; border-radius: 2px; padding: 10px 12px;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+    .strat:hover { border-color: #3a4652; background: #0c1015; }
+    .strat h3 { margin: 0; font-size: 14px; font-weight: 620; color: #fff; }
+    .strat .desc { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .spark {
+      width: 88px; height: 36px; display: block;
+    }
+    .spark path {
+      fill: none; stroke: #b7f0c8; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+      filter: drop-shadow(0 0 2px rgba(183, 240, 200, 0.35));
+    }
+    .spark path.jetee { stroke: #8a939c; filter: none; opacity: 0.85; }
+    .spark path.or { stroke: var(--gold); filter: drop-shadow(0 0 2px rgba(230, 212, 138, 0.3)); }
+    .spark .z { stroke: #3a4450; stroke-width: 1; stroke-dasharray: 2 3; }
+    .strat .unites { display: flex; flex-wrap: wrap; gap: 6px 10px; color: var(--muted); font-size: 11px; }
+    .strat .unites b { color: var(--text); font-weight: 560; }
+    .dense-list { margin: 0; padding: 0; list-style: none; }
+    .dense-list li {
+      display: grid; grid-template-columns: minmax(110px, 160px) 1fr auto; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px;
+      transition: background 140ms ease;
+    }
+    .dense-list li:hover { background: rgba(16, 21, 27, 0.65); }
+    .dense-list .sid { font-weight: 620; color: #fff; overflow-wrap: anywhere; }
+    .dense-list .detail { color: var(--muted); overflow-wrap: anywhere; }
+    .dense-list .tag { align-self: start; }
+    .split-apercu {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 8px;
+    }
+    .panel-dense {
+      border: 1px solid var(--line); background: #090b0e; border-radius: 2px; padding: 12px 14px 14px;
+    }
+    .panel-dense h2 {
+      margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--faint); font-weight: 600;
+    }
     @media (max-width: 980px) {
       .app { grid-template-columns: 1fr; height: auto; }
       .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
       .tiles, .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cols, .row, .plot-labels { grid-template-columns: 1fr; }
+      .cols, .row, .plot-labels, .flux, .postes-grid, .split-apercu, .strat { grid-template-columns: 1fr; }
       .chart-head { flex-direction: column; }
       .topbar { gap: 12px; }
+      .dense-list li { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -446,7 +569,7 @@
           <div class="sheet lab-liste" id="lab-detail" data-collapsed="true" hidden><div data-corps></div></div>
         </section>
         <section class="view" id="view-apercu" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Aperçu</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Aperçu</h1><p class="lede" style="margin:4px 0 0">Pipeline Artémis — de la donnée au papier. Chiffres labo seulement. Live verrouillé.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-recherche" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Recherche</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -455,13 +578,13 @@
           <div class="sheet"><div class="sheet-head"><div><h1>Cartes</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-strategies" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Stratégies</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Stratégies</h1><p class="lede" style="margin:4px 0 0">Sparklines IS → OOS depuis le JSON du juge. Pas de courbe inventée.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-banque" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Banque</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Banque</h1><p class="lede" style="margin:4px 0 0">Menus utiles seulement — filtres sur verdicts et motifs réels.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-agents" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede" style="margin:4px 0 0">Postes denses — l’IA propose, le code juge. Pas d’avatars.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-papier" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Papier et live</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -941,45 +1064,188 @@
         appliquerFiltreLegende();
       }
 
+      function sparklineSvg(isUsd, oosUsd, classe) {
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "spark");
+        svg.setAttribute("viewBox", "0 0 88 36");
+        svg.setAttribute("aria-hidden", "true");
+        var echelle = Math.max(Math.abs(isUsd || 0), Math.abs(oosUsd || 0), 1);
+        function y(v) { return 18 - (v / echelle) * 14; }
+        var z = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        z.setAttribute("class", "z");
+        z.setAttribute("d", "M2 18 H86");
+        svg.appendChild(z);
+        var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("class", classe || "");
+        p.setAttribute("d",
+          "M 4 " + y(isUsd || 0).toFixed(1) +
+          " L 44 18 L 84 " + y(oosUsd || 0).toFixed(1)
+        );
+        svg.appendChild(p);
+        return svg;
+      }
+      function sparkClasse(verdict) {
+        if (verdict === "confirmee") return "";
+        if (verdict === "retenue" || verdict === "gardee") return "or";
+        return "jetee";
+      }
+      var WORKFLOWS_ACTIONS = [
+        { id: "agents", fichier: "agents.yml", label: "Agents", inputs: { role: "boucle" } },
+        { id: "juge", fichier: "juge.yml", label: "Juge", inputs: null },
+        { id: "spreads", fichier: "spreads.yml", label: "Spreads", inputs: null },
+        { id: "donnees", fichier: "donnees.yml", label: "Données", inputs: null },
+        { id: "sonde", fichier: "sonde.yml", label: "Sonde", inputs: null },
+        { id: "robot-demo", fichier: "robot-demo.yml", label: "Robot démo", inputs: null }
+      ];
+      function urlWorkflow(fichier) {
+        return "https://github.com/kaliscla5/kratos/actions/workflows/" + fichier;
+      }
+      function noterWorkflow(noteEl, texte, ok) {
+        if (!noteEl) return;
+        noteEl.textContent = texte;
+        noteEl.style.color = ok ? "var(--green)" : "var(--gold)";
+      }
+      function dispatcherWorkflow(fichier, inputs, noteEl) {
+        var token = sessionStorage.getItem("kratos_gh_token");
+        var url = urlWorkflow(fichier);
+        if (!token) {
+          window.open(url, "_blank", "noopener");
+          noterWorkflow(
+            noteEl,
+            "Actions ouvert (« Run workflow »). Depuis Pages, un jeton session (Décisions → Jeton GitHub) peut aussi lancer le dispatch ; sans jeton, le lien Actions est le chemin sûr (CORS / auth).",
+            false
+          );
+          return;
+        }
+        noterWorkflow(noteEl, "Envoi de " + fichier + "…", true);
+        var corps = { ref: "main" };
+        if (inputs) corps.inputs = inputs;
+        fetch("https://api.github.com/repos/kaliscla5/" + depotNom() + "/actions/workflows/" + fichier + "/dispatches", {
+          method: "POST",
+          headers: {
+            Accept: "application/vnd.github+json",
+            Authorization: "Bearer " + token,
+            "X-GitHub-Api-Version": "2022-11-28"
+          },
+          body: JSON.stringify(corps)
+        }).then(function (r) {
+          if (r.status === 204 || r.ok) {
+            noterWorkflow(noteEl, "C’est parti : " + fichier + ". La page se mettra à jour après le run.", true);
+            return;
+          }
+          return r.text().then(function (t) { throw new Error(r.status + " " + t); });
+        }).catch(function (e) {
+          window.open(url, "_blank", "noopener");
+          noterWorkflow(noteEl, "Échec API (" + e.message + "). Workflow ouvert en secours.", false);
+        });
+      }
+      function barreWorkflows(corps) {
+        var barre = el("div", "wf-barre");
+        barre.appendChild(el("span", "wf-titre", "Actions"));
+        var note = el("p", "wf-note", "");
+        note.textContent = "Boutons = workflows existants. Sans jeton session : lien Actions. Interrupteur éteint. Aucun ordre.";
+        WORKFLOWS_ACTIONS.forEach(function (w) {
+          var b = el("button", "wf-btn" + (w.id === "agents" || w.id === "juge" ? " primaire" : ""), w.label);
+          b.type = "button";
+          b.title = "Ouvre Actions / lance " + w.fichier + " (workflow_dispatch). Aucun ordre live.";
+          b.addEventListener("click", function () { dispatcherWorkflow(w.fichier, w.inputs, note); });
+          barre.appendChild(b);
+        });
+        barre.appendChild(note);
+        corps.appendChild(barre);
+      }
+
       var rendus = {
         apercu: function (corps, d) {
-          var a = d["apercu.json"];
+          var a = d["apercu.json"] || {};
           var don = a.donnees || {};
-          var verdicts = a.verdicts;
-          var total = verdicts ? Object.keys(verdicts).reduce(function (s, k) { return s + verdicts[k]; }, 0) : null;
+          var verdicts = a.verdicts || {};
+          var total = Object.keys(verdicts).reduce(function (s, k) { return s + (verdicts[k] || 0); }, 0);
           var pasA = d["dernier_passage.json"] || {};
+          var cartes = ((d["cartes.json"] || {}).cartes) || [];
+          var ag = d["agents.json"] || {};
+          var ban = d["banque.json"] || {};
+          var pap = d["papier.json"] || {};
+          var dec = d["decisions.json"] || {};
+          var attente = (dec.en_attente || []).length;
+          var file = (ag.prochaines || []).length;
+          var banqueOk = ["confirmees", "retenues", "gardees"].reduce(function (s, k) {
+            return s + ((ban[k] || []).length);
+          }, 0);
+          var interrupteur = a.interrupteur || (pap.live && pap.live.etat) || "éteint";
+
           corps.appendChild(tuiles([
-            ["Barre", pasA.barre_version != null ? ("v" + pasA.barre_version) : "—"],
-            ["Essais jugés", total != null ? nombre(total, 0) : (pasA.essais != null ? nombre(pasA.essais, 0) : "—")],
-            ["Décisions en attente", (function () {
-              var dec = d["decisions.json"];
-              return dec && dec.en_attente ? nombre(dec.en_attente.length, 0) : "—";
-            })()],
-            ["Confirmées", verdicts ? nombre(verdicts.confirmee || 0, 0) : "—"],
-            ["Interrupteur", a.interrupteur || "—"]
+            ["Bougies M1", don.bougies != null ? nombre(don.bougies, 0) : "—"],
+            ["Idées / cartes", cartes.length ? nombre(cartes.length, 0) : "—"],
+            ["Essais jugés", total ? nombre(total, 0) : (pasA.essais != null ? nombre(pasA.essais, 0) : "—")],
+            ["Survivants banque", nombre(banqueOk, 0)],
+            ["Interrupteur", interrupteur]
           ]));
-          var phrases = [];
-          if (don.etat) phrases.push("Données : " + don.etat + ".");
-          else if (don.periode) {
-            phrases.push(
-              "XAUUSD, du " + jour(don.periode.premier) + " au " + jour(don.periode.dernier) +
-              ", " + nombre(don.bougies, 0) + " bougies minute" +
-              (don.dernier_cours ? (", dernière close labo " + nombre(don.dernier_cours.c)) : "") + "."
-            );
-          }
-          if (verdicts) {
-            phrases.push(
-              "Dernier passage du juge, " + quand(a.passage_horodatage) + " : " +
+
+          corps.appendChild(bloc("Le flux"));
+          var flux = el("div", "flux");
+          var stations = [
+            ["01", "Données", don.bougies != null ? nombre(don.bougies, 0) : "—", don.periode ? (jour(don.periode.premier) + " → " + jour(don.periode.dernier)) : "XAUUSD labo"],
+            ["02", "Idées", cartes.length ? nombre(cartes.length, 0) : "—", "Banque d’idées"],
+            ["03", "File", file ? nombre(file, 0) : "—", "Hypothèses agents"],
+            ["04", "Moteur", a.strategies != null ? nombre(a.strategies, 0) : "—", "Grilles écrites"],
+            ["05", "Juge", total ? nombre(total, 0) : "—", pasA.barre_version != null ? ("barre v" + pasA.barre_version) : "barre"],
+            ["06", "Banque", nombre(banqueOk, 0), pluriel(verdicts.jetee || 0, "jetée")],
+            ["07", "Papier", pap.etat || "—", /éteint|verrouill/i.test(String(interrupteur)) ? "live off" : String(interrupteur)]
+          ];
+          stations.forEach(function (s, i) {
+            var st = el("article", "station" + (i === 4 && total ? " actif" : ""));
+            st.appendChild(el("span", "idx", s[0]));
+            st.appendChild(el("strong", null, s[1]));
+            st.appendChild(el("span", "val", s[2]));
+            st.appendChild(el("span", "hint", s[3]));
+            flux.appendChild(st);
+          });
+          corps.appendChild(flux);
+
+          barreWorkflows(corps);
+
+          var split = el("div", "split-apercu");
+          var colG = el("div", "panel-dense");
+          colG.appendChild(el("h2", null, "Passage"));
+          if (verdicts && total) {
+            colG.appendChild(el("p", "lede",
+              "Juge " + quand(a.passage_horodatage || pasA.horodatage) + " : " +
               pluriel(verdicts.confirmee || 0, "confirmée") + ", " +
               pluriel(verdicts.retenue || 0, "retenue") + ", " +
               pluriel(verdicts.gardee || 0, "gardée") + ", " +
               pluriel(verdicts.jetee || 0, "jetée") + "."
-            );
+            ));
           } else {
-            phrases.push("Le juge n’a pas encore rendu de verdict.");
+            colG.appendChild(el("p", "vide", "Le juge n’a pas encore rendu de verdict."));
           }
-          phrases.push("Pas un ticker. Live verrouillé. Rien n’est envoyé.");
-          corps.appendChild(el("p", "lede", phrases.join(" ")));
+          if (don.periode) {
+            colG.appendChild(el("p", "lede",
+              "XAUUSD du " + jour(don.periode.premier) + " au " + jour(don.periode.dernier) +
+              (don.dernier_cours ? (", close labo " + nombre(don.dernier_cours.c)) : "") + "."
+            ));
+          }
+          if (ag.devise) colG.appendChild(el("p", "rule", ag.devise));
+          colG.appendChild(el("p", "lede", "Pas un ticker. Live verrouillé. Rien n’est envoyé."));
+          split.appendChild(colG);
+
+          var colD = el("div", "panel-dense");
+          colD.appendChild(el("h2", null, "Décisions · " + attente));
+          if (!attente) colD.appendChild(el("p", "vide", "Aucune en attente."));
+          (dec.en_attente || []).slice(0, 4).forEach(function (q) {
+            colD.appendChild(ligne(q.id, [q.question || "", q.strategie_id ? (q.strategie_id + " · " + params(q.params)) : ""], "à trancher"));
+          });
+          if ((ag.prochaines || []).length) {
+            colD.appendChild(el("h2", null, "Prochaine hypothèse"));
+            var p0 = ag.prochaines[0];
+            colD.appendChild(ligne(
+              p0.strategie_id || "file",
+              [params(p0.params) + ".", p0.suggestion || p0.motif || ""],
+              "file"
+            ));
+          }
+          split.appendChild(colD);
+          corps.appendChild(split);
         },
         lab: function (corps, d) {
           var don = d["donnees.json"], pas = d["dernier_passage.json"];
@@ -1107,72 +1373,215 @@
         strategies: function (corps, d) {
           var s = d["strategies.json"];
           if (etatVide(s)) return direEtat(corps, s, "Stratégies");
-          corps.appendChild(el("p", "rule", "Grille figée avant les résultats. Le moteur calcule, le filtre décide. Première stratégie à la main avant tout autopilote."));
+          corps.appendChild(el("p", "rule", "Grille figée avant les résultats. Sparkline = IS → nœud → OOS (USD réels). Première stratégie à la main avant tout autopilote."));
+          var liste = el("div", "strat-list");
           (s.strategies || []).forEach(function (x) {
-            var grille = Object.keys(x.grille || {}).map(function (k) { return k + " " + x.grille[k].join(", ").replace(/\./g, ","); }).join(" · ");
-            var lignes = [x.description, "Grille : " + grille + "."];
-            Object.keys(x.unites || {}).forEach(function (u) {
+            var unites = Object.keys(x.unites || {});
+            var premiere = unites.length ? x.unites[unites[0]] : null;
+            var row = el("article", "strat");
+            var gauche = el("div");
+            gauche.appendChild(el("h3", null, x.id));
+            gauche.appendChild(el("p", "desc", x.description || ""));
+            row.appendChild(gauche);
+            if (premiere && premiere.recherche && premiere.validation) {
+              row.appendChild(sparklineSvg(
+                premiere.recherche.resultat_usd,
+                premiere.validation.resultat_usd,
+                sparkClasse(premiere.verdict)
+              ));
+            } else {
+              row.appendChild(el("div", null, "—"));
+            }
+            var droite = el("div", "unites");
+            unites.forEach(function (u) {
               var v = x.unites[u];
-              lignes.push(u + " : " + (v ? verdict(v.verdict) + ", " + params(v.params) + (v.score !== null && v.score !== undefined ? ", score " + nombre(v.score) + " USD" : "") + ". " + (v.motif || "") : "pas encore jugée."));
+              if (!v) return;
+              var isUsd = (v.recherche || {}).resultat_usd;
+              var oosUsd = (v.validation || {}).resultat_usd;
+              var ligneU = el("span");
+              ligneU.appendChild(el("b", null, u));
+              ligneU.appendChild(document.createTextNode(
+                " · " + verdict(v.verdict) +
+                " · IS " + nombre(isUsd) + " → OOS " + nombre(oosUsd) +
+                (v.motif ? " · " + v.motif : "")
+              ));
+              droite.appendChild(ligneU);
             });
-            corps.appendChild(carte(x.id, lignes));
+            var grille = Object.keys(x.grille || {}).map(function (k) {
+              return k + " " + x.grille[k].join(", ").replace(/\./g, ",");
+            }).join(" · ");
+            if (grille) {
+              var g = el("span");
+              g.appendChild(el("b", null, "Grille"));
+              g.appendChild(document.createTextNode(" · " + grille));
+              droite.appendChild(g);
+            }
+            row.appendChild(droite);
+            liste.appendChild(row);
           });
+          corps.appendChild(liste);
         },
         banque: function (corps, d) {
           var b = d["banque.json"];
           if (etatVide(b)) return direEtat(corps, b, "Banque");
-          var groupes = [["confirmees", "Confirmées"], ["retenues", "Retenues"], ["gardees", "Gardées"], ["jetees", "Jetées"]];
-          var cols = el("div", "cols");
-          [[groupes[0], groupes[1], groupes[2]], [groupes[3]]].forEach(function (colonne) {
-            var div = el("div");
-            colonne.forEach(function (g) {
-              var liste = b[g[0]] || [];
-              div.appendChild(el("h2", null, g[1] + " · " + liste.length));
-              if (!liste.length) div.appendChild(el("p", "vide", "Aucune."));
-              liste.slice(0, 20).forEach(function (v) {
-                var l = [params(v.params) + "."];
-                if (v.score !== null && v.score !== undefined) l.push("Score " + nombre(v.score) + " USD" + (v.part_de_hasard ? ", part de hasard " + v.part_de_hasard : "") + ".");
-                l.push(v.motif || "");
-                div.appendChild(carte(v.strategie_id, l));
-              });
-              if (liste.length > 20) div.appendChild(el("p", "vide", "Et " + (liste.length - 20) + " autres."));
-            });
-            cols.appendChild(div);
+          var buckets = {
+            confirmees: b.confirmees || [],
+            retenues: b.retenues || [],
+            gardees: b.gardees || [],
+            jetees: b.jetees || []
+          };
+          var motifs = {};
+          buckets.jetees.forEach(function (v) {
+            var m = (v.motif || "sans motif").trim();
+            motifs[m] = (motifs[m] || 0) + 1;
           });
-          corps.appendChild(cols);
+          var motifsTries = Object.keys(motifs).sort(function (a, c) { return motifs[c] - motifs[a]; });
+          var menus = el("div", "menus");
+          menus.setAttribute("role", "tablist");
+          menus.setAttribute("aria-label", "Filtres banque");
+          var etatMenu = { cle: "jetees", motif: null };
+          var zone = el("div");
+          zone.id = "banque-zone";
+
+          function rendListe(items, limite) {
+            zone.textContent = "";
+            if (!items.length) {
+              zone.appendChild(el("p", "vide", "Aucune."));
+              return;
+            }
+            var ul = el("ul", "dense-list");
+            items.slice(0, limite || 40).forEach(function (v) {
+              var li = document.createElement("li");
+              li.appendChild(el("span", "sid", v.strategie_id || "—"));
+              var detail = params(v.params);
+              if (v.score != null) detail += " · score " + nombre(v.score) + " USD";
+              if (v.part_de_hasard != null) detail += " · hasard " + v.part_de_hasard;
+              if (v.motif) detail += " · " + v.motif;
+              li.appendChild(el("span", "detail", detail));
+              li.appendChild(el("span", "tag", verdict(
+                etatMenu.cle === "confirmees" ? "confirmee" :
+                etatMenu.cle === "retenues" ? "retenue" :
+                etatMenu.cle === "gardees" ? "gardee" : "jetee"
+              )));
+              ul.appendChild(li);
+            });
+            zone.appendChild(ul);
+            if (items.length > (limite || 40)) {
+              zone.appendChild(el("p", "vide", "Et " + (items.length - (limite || 40)) + " autres (JSON banque)."));
+            }
+          }
+          function appliquer() {
+            menus.querySelectorAll(".menu-btn").forEach(function (btn) {
+              var pressed = btn.getAttribute("data-cle") === etatMenu.cle &&
+                (etatMenu.motif ? btn.getAttribute("data-motif") === etatMenu.motif : !btn.getAttribute("data-motif"));
+              // Motif buttons: pressed when motif matches; verdict buttons when cle matches and no motif filter
+              if (btn.getAttribute("data-motif")) {
+                pressed = etatMenu.motif === btn.getAttribute("data-motif");
+              } else {
+                pressed = !etatMenu.motif && btn.getAttribute("data-cle") === etatMenu.cle;
+              }
+              btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+            });
+            var items = buckets[etatMenu.cle] || [];
+            if (etatMenu.motif) {
+              items = items.filter(function (v) { return (v.motif || "sans motif").trim() === etatMenu.motif; });
+            }
+            rendListe(items, etatMenu.cle === "jetees" ? 40 : 30);
+          }
+          function bouton(label, cle, motif, count) {
+            var b = el("button", "menu-btn", label);
+            b.type = "button";
+            b.setAttribute("data-cle", cle);
+            if (motif) b.setAttribute("data-motif", motif);
+            b.setAttribute("aria-pressed", "false");
+            var n = el("span", "n", String(count));
+            b.appendChild(n);
+            b.addEventListener("click", function () {
+              etatMenu.cle = cle;
+              etatMenu.motif = motif || null;
+              appliquer();
+            });
+            menus.appendChild(b);
+          }
+          bouton("Confirmées", "confirmees", null, buckets.confirmees.length);
+          bouton("Retenues", "retenues", null, buckets.retenues.length);
+          bouton("Gardées", "gardees", null, buckets.gardees.length);
+          bouton("Jetées", "jetees", null, buckets.jetees.length);
+          motifsTries.slice(0, 6).forEach(function (m) {
+            var court = m.length > 36 ? m.slice(0, 34) + "…" : m;
+            bouton(court, "jetees", m, motifs[m]);
+          });
+          corps.appendChild(menus);
+          corps.appendChild(zone);
+          appliquer();
         },
         agents: function (corps, d) {
           var a = d["agents.json"];
           if (!a) return direEtat(corps, null, "Agents");
           corps.appendChild(el("p", "rule", a.devise || "L’IA propose, le code juge. Première stratégie à la main avant tout autopilote."));
-          corps.appendChild(bloc("Six rôles Jessie"));
-          (a.roles || []).forEach(function (r) {
-            corps.appendChild(ligne(r.role, r.fait, r.mode, r.mode === "juge" ? "ok" : ""));
-          });
-          if (!(a.roles || []).length) {
-            ["Éclaireur", "Lecteur", "Résumeur", "Faiseur", "Moteur", "Filtre"].forEach(function (nom, i) {
-              var modes = i < 4 ? "propose" : "juge";
-              corps.appendChild(ligne(nom, "Rôle Jessie — pas encore branché en autopilote.", modes, modes === "juge" ? "ok" : ""));
-            });
+
+          var roles = a.roles || [];
+          if (!roles.length) {
+            roles = [
+              { role: "Éclaireur", fait: "Pas encore branché.", mode: "propose" },
+              { role: "Lecteur", fait: "Pas encore branché.", mode: "propose" },
+              { role: "Résumeur", fait: "Pas encore branché.", mode: "propose" },
+              { role: "Faiseur", fait: "Pas encore branché.", mode: "propose" },
+              { role: "Moteur", fait: "Pas encore branché.", mode: "juge" },
+              { role: "Filtre", fait: "Pas encore branché.", mode: "juge" }
+            ];
           }
-          corps.appendChild(bloc("Ordre des étapes"));
-          corps.appendChild(ligne("Prérequis", a.prerequis || "—", a.etat || "", "no"));
-          (a.etapes || []).forEach(function (e) {
-            corps.appendChild(ligne(e.nom, e.fait, e.etat || "", e.etat === "fait" ? "ok" : (e.etat === "suivant" || e.etat === "attend_decision" ? "" : "no")));
+          var ec = a.eclaireur || {};
+          var prop = a.proposition || {};
+          var metaParRole = {
+            eclaireur: ec.horodatage
+              ? ("Scan " + quand(ec.horodatage) + " · " + pluriel((ec.nouvelles || []).length, "nouvelle") + " · " + pluriel((ec.sautees || []).length, "sautée"))
+              : "Pas encore de run",
+            lecteur: a.lecture && a.lecture.horodatage
+              ? ("Lecture " + quand(a.lecture.horodatage) + " · " + pluriel((a.lecture.idees || []).length, "idée"))
+              : "—",
+            resumeur: a.resume && a.resume.horodatage
+              ? ("Résumé " + quand(a.resume.horodatage) + " · " + pluriel((a.resume.idees || []).length, "idée"))
+              : "—",
+            faiseur: prop.horodatage
+              ? ("Proposition " + quand(prop.horodatage) + " · " + (prop.strategie_id || "—"))
+              : "—",
+            moteur: a.labo_utile ? (pluriel(a.labo_utile.essais || 0, "essai") + " en mémoire") : "—",
+            filtre: a.labo_utile && a.labo_utile.par_rang
+              ? ((a.labo_utile.par_rang.proche || 0) + " proches / " + (a.labo_utile.par_rang.mort || 0) + " morts")
+              : "—"
+          };
+          var grille = el("div", "postes-grid");
+          roles.forEach(function (r) {
+            var poste = el("article", "poste");
+            var top = el("div", "poste-top");
+            top.appendChild(el("h3", null, r.role));
+            top.appendChild(el("span", "mode" + (r.mode === "juge" ? " juge" : ""), r.mode || ""));
+            poste.appendChild(top);
+            poste.appendChild(el("p", null, r.fait || ""));
+            poste.appendChild(el("div", "meta", metaParRole[r.id] || metaParRole[String(r.role || "").toLowerCase()] || "—"));
+            grille.appendChild(poste);
           });
-          var ec = a.eclaireur;
-          if (ec) {
+          corps.appendChild(grille);
+
+          barreWorkflows(corps);
+
+          corps.appendChild(bloc("Ordre des étapes"));
+          corps.appendChild(ligne("Prérequis", a.prerequis || "—", a.etat || "", a.etat === "proposition_prete" ? "" : "no"));
+          (a.etapes || []).forEach(function (e) {
+            corps.appendChild(ligne(e.nom, e.fait, e.etat || "", e.etat === "fait" ? "ok" : (e.etat === "suivant" || e.etat === "attend_decision" || e.etat === "proposition_prete" ? "" : "no")));
+          });
+
+          if (ec && (ec.horodatage || (ec.nouvelles || []).length || (ec.sautees || []).length)) {
             corps.appendChild(bloc("Éclaireur"));
             var nouvellesEc = ec.nouvelles || [];
             var sauteesEc = ec.sautees || [];
-            var statutEc = nouvellesEc.length ? "ok" : "rien de neuf";
-            var classeEc = nouvellesEc.length ? "ok" : "";
             if (ec.horodatage) {
               corps.appendChild(ligne(
                 "Dernier run",
                 "Scan du " + quand(ec.horodatage) + ".",
-                statutEc,
-                classeEc
+                nouvellesEc.length ? "ok" : "rien de neuf",
+                nouvellesEc.length ? "ok" : ""
               ));
             }
             if (nouvellesEc.length) {
@@ -1194,6 +1603,7 @@
               ));
             }
           }
+
           var labo = a.labo_utile;
           if (labo) {
             corps.appendChild(bloc("Labo utile (mémoire)"));
@@ -1514,24 +1924,31 @@
         });
       }
       var FICHIERS = {
-        apercu: ["apercu.json"], lab: ["donnees.json", "dernier_passage.json"], recherche: ["recherche.json"],
+        apercu: ["apercu.json", "cartes.json", "agents.json", "banque.json", "papier.json", "decisions.json", "dernier_passage.json"],
+        lab: ["donnees.json", "dernier_passage.json"], recherche: ["recherche.json"],
         cartes: ["cartes.json"], strategies: ["strategies.json"], banque: ["banque.json"], agents: ["agents.json"],
         papier: ["papier.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json", "robot.json"]
       };
       var NOMS_MACHINES = { "machines.json": "Machines", "robot.json": "Robot" };
       var NOMS_LAB = { "donnees.json": "Données", "dernier_passage.json": "Passage" };
+      var NOMS_APERCU = {
+        "apercu.json": "Aperçu", "cartes.json": "Cartes", "agents.json": "Agents",
+        "banque.json": "Banque", "papier.json": "Papier", "decisions.json": "Décisions",
+        "dernier_passage.json": "Passage"
+      };
 
       function remplir(id, d) {
         var vue = document.getElementById("view-" + id);
         var corps = vue.querySelector("[data-corps]");
         corps.textContent = "";
         var fichiers = FICHIERS[id];
-        var nomsExtra = Object.assign({}, NOMS_LAB, NOMS_MACHINES);
-        poserHeure(vue, fichiers.map(function (f) {
-          return heureFichier(d[f], fichiers.length > 1 ? nomsExtra[f] : null);
+        var nomsExtra = Object.assign({}, NOMS_LAB, NOMS_MACHINES, NOMS_APERCU);
+        var pourHeure = id === "apercu" ? ["apercu.json", "dernier_passage.json"] : fichiers;
+        poserHeure(vue, pourHeure.map(function (f) {
+          return heureFichier(d[f], pourHeure.length > 1 ? nomsExtra[f] : null);
         }));
         try {
-          if (fichiers.length === 1 && !d[fichiers[0]]) direEtat(corps, null, vue.querySelector("h1").textContent);
+          if (!d[fichiers[0]]) direEtat(corps, null, vue.querySelector("h1").textContent);
           else rendus[id](corps, d);
         } catch (e) {
           console.error("section " + id + " : " + (e && e.message ? e.message : e));
