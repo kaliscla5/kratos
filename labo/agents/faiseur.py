@@ -53,6 +53,11 @@ def _famille(strategie_id: str) -> str:
     return strategie_id.rsplit("-", 1)[0] if "-" in strategie_id else strategie_id
 
 
+def _amp_morte_1j(strategie_id: str) -> bool:
+    """Serrage amp journalier déjà exploré : ne pas rejouer amplitude sur pause*-1j."""
+    return strategie_id.startswith("pause") and strategie_id.endswith("-1j")
+
+
 def _norm_val(valeur):
     if isinstance(valeur, bool):
         return valeur
@@ -119,21 +124,37 @@ def _cran_superieur(cle: str, valeur):
     return superieurs[0] if superieurs else None
 
 
+def _crans_superieurs(cle: str, valeur) -> list:
+    """Tous les paliers catalogue strictement au-dessus (pas seulement le suivant)."""
+    paliers = PALIERS.get(cle)
+    if not paliers:
+        return []
+    return [p for p in paliers if p > valeur]
+
+
 def _ajouter_delta(candidats: list[dict], delta: dict) -> None:
     if delta and delta not in candidats:
         candidats.append(delta)
 
 
-def _candidats_delta(params: dict | None, suggestion: str) -> list[dict]:
+def _candidats_delta(
+    params: dict | None,
+    suggestion: str,
+    *,
+    strategie_id: str | None = None,
+) -> list[dict]:
     """Deltas à un levier, du plus fin au cran catalogue — jamais un panier."""
     params = dict(params or {})
     texte = (suggestion or "").lower()
     candidats: list[dict] = []
     if not params:
         return candidats
+    skip_amp = bool(strategie_id and _amp_morte_1j(strategie_id))
 
     def crans_resserrer(cle: str) -> None:
         if cle not in params:
+            return
+        if cle == "amplitude" and skip_amp:
             return
         courant = params[cle]
         if not isinstance(courant, (int, float)) or isinstance(courant, bool):
@@ -156,35 +177,37 @@ def _candidats_delta(params: dict | None, suggestion: str) -> list[dict]:
         elif isinstance(courant, float) and courant > 0:
             _ajouter_delta(candidats, {cle: round(courant / 2, 4)})
 
+    leviers_resserrer = list(LEVIERS_AVANT_AMPLITUDE)
+    if not skip_amp:
+        leviers_resserrer.append("amplitude")
+
     if "perte max" in texte or "stop plus près" in texte:
         # Tenue / pause avant amplitude : ne pas rejouer le levier amp déjà skippé.
-        for cle in (*LEVIERS_AVANT_AMPLITUDE, "amplitude"):
+        for cle in leviers_resserrer:
             crans_resserrer(cle)
 
     if "moins de trades" in texte and "pause" in params:
-        suivant = _cran_superieur("pause", params["pause"])
-        if suivant is not None:
+        for suivant in _crans_superieurs("pause", params["pause"]):
             _ajouter_delta(candidats, {"pause": suivant})
 
     # Compléter avec d'autres leviers numériques (toujours un seul à la fois).
-    # Ordre : tenue → pause → reste (amplitude en dernier).
+    # Ordre : tenue → pause → reste (amplitude en dernier, sauf amp morte 1j).
     cles = list(params)
     priorite = [c for c in LEVIERS_AVANT_AMPLITUDE if c in params]
-    reste = [c for c in cles if c not in priorite]
+    reste = [c for c in cles if c not in priorite and not (c == "amplitude" and skip_amp)]
     for cle in priorite + reste:
         val = params[cle]
         if isinstance(val, bool) or not isinstance(val, (int, float)):
             continue
         crans_resserrer(cle)
         if cle in PALIERS:
-            suivant = _cran_superieur(cle, val)
-            if suivant is not None:
+            for suivant in _crans_superieurs(cle, val):
                 _ajouter_delta(candidats, {cle: suivant})
 
     # Tenue puis pause avant amplitude (levier amp 1j déjà skip / morts).
     tenue = [d for d in candidats if "tenue" in d]
     pause = [d for d in candidats if "pause" in d]
-    amp = [d for d in candidats if "amplitude" in d]
+    amp = [] if skip_amp else [d for d in candidats if "amplitude" in d]
     autres = [
         d for d in candidats
         if "tenue" not in d and "pause" not in d and "amplitude" not in d
@@ -257,7 +280,7 @@ def construire_depuis_proche(
     suggestion = proche.get("suggestion") or proche.get("motif") or ""
     deja = deja_juges or set()
 
-    for delta in _candidats_delta(params, suggestion):
+    for delta in _candidats_delta(params, suggestion, strategie_id=sid):
         proposes = _appliquer_delta(params, delta)
         if _deja_juge(sid, proposes, deja):
             continue

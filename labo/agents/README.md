@@ -59,12 +59,24 @@ Règles dures (en code) :
 - saute les `(strategie_id, params)` déjà présents dans `dernier_passage` / `registre/verdicts.json`
 - saute aussi les cousins `pause*` aux **mêmes params** (même logique `Pause`)
 - priorise **tenue** puis **pause** avant **amplitude** (serrage amp 1j déjà skip / morts)
-- palier `tenue` : 3, **5** (cran pausegain), 8, 13
+- sur `pause*-1j` : **amplitude morte** — ne pas rejouer amp ; passer à la prochaine si tenue/pause épuisés
+- palier `tenue` : 3, **5** (cran pausegain), 8, 13 (tous les crans supérieurs, pas seulement le suivant)
+
 
 ```bash
 python -m labo.agents
 # équivalent :
 python -m labo.agents.faiseur
+```
+
+## Boucle (cadence)
+
+Enchaîne **Éclaireur → Lecteur → Résumeur → Faiseur** en un run.
+Soft-fail si déjà vu / rien d'inédit (pas de fake win, pas d'échec CI spam).
+
+```bash
+python -m labo.agents.boucle          # Éclaireur --web allowlist
+python -m labo.agents.boucle --sans-web
 ```
 
 ## Après coup
@@ -77,9 +89,16 @@ python -m labo.sorties.ecrire
 
 ## Workflow GitHub
 
-`agents.yml` — **à la main** (`workflow_dispatch`) : `eclaireur` | `lecteur` | `resumeur` | `faiseur`.
-Éclaireur lance `--web` (allowlist). Groupe concurrency `kratos`. Publie `labo/sorties`
-(+ `labo/agents/sources` pour l'Éclaireur). Aucun secret LLM.
+`agents.yml` — concurrency `kratos` (`cancel-in-progress: false`). Publie `labo/sorties`
+(+ `labo/agents/sources` pour Éclaireur / boucle). Aucun secret LLM. Pas de merge auto.
+
+| Déclencheur | Rôle | Cadence |
+| --- | --- | --- |
+| `schedule` cron `17 7,15,23 * * *` UTC | `boucle` | 3×/jour (≈ 08:17 / 16:17 / 00:17 Europe/Paris hiver) |
+| `workflow_run` après **Passage du juge** réussi | `faiseur` | chaînage post-juge (pas de fetch web) |
+| `workflow_dispatch` | `eclaireur` \| `lecteur` \| `resumeur` \| `faiseur` \| `boucle` | manuel |
+
+Éclaireur / boucle : fetch allowlist seulement. Amp `pause*-1j` = morte (Faiseur saute, passe à tenue/pause ou prochaine).
 
 ## Hors scope (plus tard)
 
