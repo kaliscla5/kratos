@@ -11,7 +11,7 @@
     "labo/agents/sources/web-www-kitco-com-news.md"
   ],
   "motif": "fetch allowlist + sources locales ; déjà vu / URL sauté",
-  "horodatage": "2026-12-08T14:43:42.332647+00:00",
+  "horodatage": "2026-12-09T16:57:30.261119+00:00",
   "ordre": false,
   "live": false,
   "web": {
@@ -27,5 +27,10 @@
       "gold.org",
       "kitco.com"
     ]
+  },
+  "llm": {
+    "etat": "skip",
+    "motif": "clé absente (XAI_API_KEY) — allowlist seule",
+    "resume": null
   }
 }

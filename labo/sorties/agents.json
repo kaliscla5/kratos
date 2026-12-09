@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-09T16:37:13.855043+00:00",
+  "horodatage": "2026-12-09T16:57:30.538436+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -186,7 +186,7 @@
       "tenue": 4.0
     },
     "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=4.0 (saute le déjà jugé).",
-    "horodatage": "2026-12-09T13:39:10.849995+00:00",
+    "horodatage": "2026-12-09T16:57:30.261119+00:00",
     "ordre": false,
     "live": false
   },
@@ -198,7 +198,7 @@
       "Filtrer les séances sans mouvement net réduit le bruit",
       "Une confirmation après la pause limite les fausses reprises"
     ],
-    "horodatage": "2026-12-09T10:36:46.478400+00:00",
+    "horodatage": "2026-12-09T16:57:30.261119+00:00",
     "ordre": false,
     "live": false
   },
@@ -216,7 +216,7 @@
       "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge",
       "Pas de look-ahead : décider seulement avec les bougies déjà closes"
     ],
-    "horodatage": "2026-12-09T10:36:46.810431+00:00",
+    "horodatage": "2026-12-09T16:57:30.261119+00:00",
     "ordre": false,
     "live": false
   },
@@ -230,8 +230,12 @@
       "labo/agents/sources/web-www-kitco-com-news-b91d02d7.md",
       "labo/agents/sources/web-www-kitco-com-news.md"
     ],
-    "horodatage": "2026-12-08T14:43:42.332647+00:00",
-    "llm": null,
+    "horodatage": "2026-12-09T16:57:30.261119+00:00",
+    "llm": {
+      "etat": "skip",
+      "motif": "clé absente (XAI_API_KEY) — allowlist seule",
+      "resume": null
+    },
     "ordre": false,
     "live": false
   },
