@@ -593,9 +593,11 @@
     .noyau-chip .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.3; }
     .noyau-centre {
       position: relative; height: 220px; display: flex; align-items: center; justify-content: center;
+      background: #040608;
     }
     .noyau-centre canvas {
       width: 100%; height: 220px; display: block; max-width: 420px;
+      background: #040608;
     }
     .noyau-band {
       position: relative; z-index: 2; border-top: 1px solid var(--line-soft);
@@ -1364,7 +1366,7 @@
       function demarrerNoyau(canvas, opts) {
         arreterNoyau();
         if (!canvas || !canvas.getContext) return;
-        var ctx = canvas.getContext("2d");
+        var ctx = canvas.getContext("2d", { alpha: false });
         var entrees = opts.entrees || [];
         var sorties = opts.sorties || [];
         function poids(e) {
@@ -1378,38 +1380,56 @@
         var outCount = outWeights.filter(function (w) { return w > 0; }).length;
         var fluxLoad = inWeights.concat(outWeights).reduce(function (s, w) { return s + w; }, 0);
         var densite = Math.min(1, fluxLoad / 24);
-        var nPts = Math.min(980, 360 + Math.floor(densite * 520) + inCount * 28 + outCount * 28);
+        var nPts = Math.min(860, 420 + Math.floor(densite * 360) + inCount * 24 + outCount * 24);
         var pts = pointsSphere(nPts);
         var pulses = [];
         var t0 = performance.now();
         var running = true;
         var lastSpawn = 0;
+        var lastBw = 0;
+        var lastBh = 0;
+        // Fond opaque : évite le rectangle bleu uni quand le buffer est mal dimensionné / alpha mal composé.
+        var BG = "#040608";
 
-        function resize() {
-          var rect = canvas.getBoundingClientRect();
+        function resize(force) {
+          var cssW = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || 0;
+          var cssH = canvas.clientHeight || (canvas.parentElement && canvas.parentElement.clientHeight) || 0;
+          if (cssW < 8 || cssH < 8) {
+            // Layout pas prêt : garder un buffer visible, pas 1×1 étiré.
+            cssW = Math.max(cssW, 320);
+            cssH = Math.max(cssH, 200);
+          }
           var dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+          var bw = Math.max(64, Math.floor(cssW * dpr));
+          var bh = Math.max(64, Math.floor(cssH * dpr));
+          if (!force && bw === lastBw && bh === lastBh) return false;
+          canvas.width = bw;
+          canvas.height = bh;
+          lastBw = bw;
+          lastBh = bh;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.fillStyle = BG;
+          ctx.fillRect(0, 0, cssW, cssH);
+          return true;
         }
-        resize();
+        resize(true);
 
         function spawn(now) {
-          if (now - lastSpawn < 32) return;
+          if (now - lastSpawn < 28) return;
           lastSpawn = now;
-          var inRate = 0.045 + densite * 0.07;
-          var outRate = 0.038 + densite * 0.06;
+          var inRate = 0.05 + densite * 0.08;
+          var outRate = 0.042 + densite * 0.07;
           if (inCount) {
             for (var i = 0; i < inWeights.length; i++) {
               var wi = inWeights[i];
               if (wi <= 0) continue;
-              if (Math.random() < inRate * Math.min(2.2, 0.55 + Math.log10(1 + wi) * 0.55)) {
+              if (Math.random() < inRate * Math.min(2.4, 0.55 + Math.log10(1 + wi) * 0.55)) {
                 pulses.push({
                   sens: 1,
                   lane: i / Math.max(1, inWeights.length - 1 || 1),
                   t: now,
-                  dur: 980 + Math.random() * 720,
-                  amp: 1.6 + Math.min(2.4, Math.log10(1 + wi) * 0.9)
+                  dur: 900 + Math.random() * 700,
+                  amp: 1.8 + Math.min(2.6, Math.log10(1 + wi) * 0.95)
                 });
               }
             }
@@ -1418,53 +1438,61 @@
             for (var j = 0; j < outWeights.length; j++) {
               var wo = outWeights[j];
               if (wo <= 0) continue;
-              if (Math.random() < outRate * Math.min(2.2, 0.55 + Math.log10(1 + wo) * 0.55)) {
+              if (Math.random() < outRate * Math.min(2.4, 0.55 + Math.log10(1 + wo) * 0.55)) {
                 pulses.push({
                   sens: -1,
                   lane: j / Math.max(1, outWeights.length - 1 || 1),
                   t: now,
-                  dur: 1050 + Math.random() * 780,
-                  amp: 1.5 + Math.min(2.2, Math.log10(1 + wo) * 0.85)
+                  dur: 980 + Math.random() * 720,
+                  amp: 1.7 + Math.min(2.4, Math.log10(1 + wo) * 0.9)
                 });
               }
             }
           }
-          if (pulses.length > 72) pulses = pulses.slice(-72);
+          if (pulses.length > 80) pulses = pulses.slice(-80);
         }
 
         function draw(now) {
           if (!running) return;
-          var w = canvas.clientWidth;
-          var h = canvas.clientHeight;
-          ctx.clearRect(0, 0, w, h);
+          resize(false);
+          var w = canvas.clientWidth || lastBw;
+          var h = canvas.clientHeight || lastBh;
+          if (w < 8 || h < 8) {
+            noyauAnim.raf = requestAnimationFrame(draw);
+            return;
+          }
+          ctx.fillStyle = BG;
+          ctx.fillRect(0, 0, w, h);
+
           var elapsed = now - t0;
-          var breath = 1 + 0.06 * Math.sin(elapsed * 0.00165) + 0.018 * Math.sin(elapsed * 0.0041);
-          var densPulse = 0.78 + densite * 0.18 + 0.12 * Math.sin(elapsed * 0.0027);
+          var breath = 1 + 0.07 * Math.sin(elapsed * 0.00185) + 0.02 * Math.sin(elapsed * 0.0044);
+          var densPulse = 0.72 + densite * 0.16 + 0.14 * Math.sin(elapsed * 0.0029);
           var cx = w * 0.5;
           var cy = h * 0.52;
-          var R = Math.min(w, h) * 0.38 * breath;
-          var spin = 0.00034 + densite * 0.00028;
-          var rotY = elapsed * spin + 0.12 * Math.sin(elapsed * 0.00055);
-          var rotX = 0.32 + 0.08 * Math.sin(elapsed * 0.0007);
-          var rotZ = 0.14 * Math.sin(elapsed * 0.00048);
+          var R = Math.min(w, h) * 0.40 * breath;
+          var spin = 0.00042 + densite * 0.00032;
+          var rotY = elapsed * spin + 0.14 * Math.sin(elapsed * 0.0006);
+          var rotX = 0.34 + 0.09 * Math.sin(elapsed * 0.00075);
+          var rotZ = 0.16 * Math.sin(elapsed * 0.0005);
 
-          // soft halo + respiration
-          var g = ctx.createRadialGradient(cx, cy, R * 0.12, cx, cy, R * (1.28 + densite * 0.18));
-          g.addColorStop(0, "rgba(140, 200, 240," + (0.10 + densite * 0.08).toFixed(3) + ")");
-          g.addColorStop(0.45, "rgba(90, 150, 200," + (0.05 + densite * 0.04).toFixed(3) + ")");
-          g.addColorStop(1, "rgba(0,0,0,0)");
+          // halo discret (pas un aplats)
+          var g = ctx.createRadialGradient(cx, cy, R * 0.15, cx, cy, R * 1.25);
+          g.addColorStop(0, "rgba(110, 170, 210," + (0.07 + densite * 0.04).toFixed(3) + ")");
+          g.addColorStop(0.55, "rgba(70, 120, 160," + (0.03 + densite * 0.02).toFixed(3) + ")");
+          g.addColorStop(1, "rgba(4,6,8,0)");
           ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(cx, cy, R * 1.42, 0, Math.PI * 2);
+          ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2);
           ctx.fill();
 
-          // nucleus pulse
-          var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.28);
-          core.addColorStop(0, "rgba(200, 235, 255," + (0.14 + 0.08 * Math.sin(elapsed * 0.003)).toFixed(3) + ")");
-          core.addColorStop(1, "rgba(120, 180, 220, 0)");
+          // noyau respirant
+          var coreA = 0.10 + 0.07 * Math.sin(elapsed * 0.0032);
+          var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.26);
+          core.addColorStop(0, "rgba(190, 230, 255," + coreA.toFixed(3) + ")");
+          core.addColorStop(1, "rgba(4,6,8,0)");
           ctx.fillStyle = core;
           ctx.beginPath();
-          ctx.arc(cx, cy, R * 0.3, 0, Math.PI * 2);
+          ctx.arc(cx, cy, R * 0.28, 0, Math.PI * 2);
           ctx.fill();
 
           var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
@@ -1480,61 +1508,62 @@
             var z2 = y0 * sinX + z1 * cosX;
             var x2 = x1 * cosZ - y1 * sinZ;
             var y2 = x1 * sinZ + y1 * cosZ;
-            var twinkle = 0.75 + 0.25 * Math.sin(elapsed * 0.004 + i * 0.37);
+            var twinkle = 0.62 + 0.38 * Math.sin(elapsed * 0.0045 + i * 0.41);
             projected.push({
               x: cx + x2 * R,
               y: cy + y2 * R,
               z: z2,
-              a: (0.14 + (z2 + 1) * 0.32) * densPulse * twinkle
+              a: (0.22 + (z2 + 1) * 0.38) * densPulse * twinkle
             });
           }
           projected.sort(function (a, b) { return a.z - b.z; });
           for (var k = 0; k < projected.length; k++) {
             var q = projected[k];
-            var size = (0.55 + (q.z + 1) * 0.85) * (0.92 + densite * 0.18);
-            ctx.fillStyle = "rgba(170, 210, 235," + Math.min(1, q.a).toFixed(3) + ")";
+            var size = (0.7 + (q.z + 1) * 0.95) * (0.95 + densite * 0.12);
+            var a = Math.min(0.95, q.a);
+            ctx.fillStyle = "rgba(175, 220, 245," + a.toFixed(3) + ")";
             ctx.beginPath();
             ctx.arc(q.x, q.y, size, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          // equator + tilted rings
+          // anneaux en mouvement
           ctx.lineWidth = 1;
-          ctx.strokeStyle = "rgba(140, 190, 230," + (0.16 + densite * 0.12).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(150, 200, 235," + (0.22 + densite * 0.12).toFixed(3) + ")";
           ctx.beginPath();
-          ctx.ellipse(cx, cy, R * 0.92, R * 0.28, rotZ * 0.6, 0, Math.PI * 2);
+          ctx.ellipse(cx, cy, R * 0.94, R * 0.30, rotZ * 0.7, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.strokeStyle = "rgba(183, 240, 200," + (0.08 + densite * 0.1).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(183, 240, 200," + (0.14 + densite * 0.1).toFixed(3) + ")";
           ctx.beginPath();
-          ctx.ellipse(cx, cy, R * 0.78, R * 0.22, Math.PI / 5 + rotY * 0.15, 0, Math.PI * 2);
+          ctx.ellipse(cx, cy, R * 0.80, R * 0.24, Math.PI / 5 + rotY * 0.2, 0, Math.PI * 2);
           ctx.stroke();
 
           spawn(now);
-          var leftX = 8;
-          var rightX = w - 8;
+          var leftX = 6;
+          var rightX = w - 6;
           pulses = pulses.filter(function (pu) {
             var u = (now - pu.t) / pu.dur;
             if (u >= 1) return false;
             var yLane = h * (0.18 + pu.lane * 0.62);
             var xStart = pu.sens > 0 ? leftX : rightX;
-            var xEnd = cx + (pu.sens > 0 ? -R * 0.52 : R * 0.52);
-            var yEnd = cy + Math.sin(elapsed * 0.002 + pu.lane * 4) * R * 0.08;
-            var cpx = (xStart + xEnd) / 2 + (pu.sens > 0 ? -12 : 12);
-            var cpy = yLane + (pu.sens > 0 ? -22 : 22) * breath;
+            var xEnd = cx + (pu.sens > 0 ? -R * 0.55 : R * 0.55);
+            var yEnd = cy + Math.sin(elapsed * 0.0022 + pu.lane * 4) * R * 0.1;
+            var cpx = (xStart + xEnd) / 2 + (pu.sens > 0 ? -14 : 14);
+            var cpy = yLane + (pu.sens > 0 ? -24 : 24) * breath;
             var omu = 1 - u;
             var px = omu * omu * xStart + 2 * omu * u * cpx + u * u * xEnd;
             var py = omu * omu * yLane + 2 * omu * u * cpy + u * u * yEnd;
             var alpha = u < 0.12 ? u / 0.12 : (u > 0.82 ? (1 - u) / 0.18 : 1);
-            var rad = (pu.amp || 2) * (0.85 + 0.25 * Math.sin(u * Math.PI));
+            var rad = (pu.amp || 2) * (0.9 + 0.3 * Math.sin(u * Math.PI));
             ctx.fillStyle = pu.sens > 0
-              ? "rgba(150, 210, 255," + (0.82 * alpha).toFixed(3) + ")"
-              : "rgba(183, 240, 200," + (0.78 * alpha).toFixed(3) + ")";
+              ? "rgba(150, 210, 255," + (0.9 * alpha).toFixed(3) + ")"
+              : "rgba(183, 240, 200," + (0.88 * alpha).toFixed(3) + ")";
             ctx.beginPath();
             ctx.arc(px, py, rad, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = pu.sens > 0
-              ? "rgba(120, 180, 230," + (0.16 * alpha).toFixed(3) + ")"
-              : "rgba(183, 240, 200," + (0.14 * alpha).toFixed(3) + ")";
+              ? "rgba(120, 180, 230," + (0.22 * alpha).toFixed(3) + ")"
+              : "rgba(183, 240, 200," + (0.2 * alpha).toFixed(3) + ")";
             ctx.beginPath();
             ctx.moveTo(xStart, yLane);
             ctx.quadraticCurveTo(cpx, cpy, px, py);
@@ -1547,8 +1576,9 @@
 
         var ro = null;
         if (typeof ResizeObserver !== "undefined") {
-          ro = new ResizeObserver(function () { resize(); });
+          ro = new ResizeObserver(function () { resize(true); });
           ro.observe(canvas);
+          if (canvas.parentElement) ro.observe(canvas.parentElement);
         }
         noyauAnim = { raf: requestAnimationFrame(draw), ro: ro, stop: function () { running = false; } };
         var vue = document.getElementById("view-apercu");
@@ -1586,6 +1616,10 @@
 
         var centre = el("div", "noyau-centre");
         var canvas = document.createElement("canvas");
+        canvas.width = 420;
+        canvas.height = 220;
+        canvas.setAttribute("width", "420");
+        canvas.setAttribute("height", "220");
         canvas.setAttribute("aria-label", "Sphère de flux Artémis : entrées agents et sorties juge, chiffres JSON seulement.");
         centre.appendChild(canvas);
         grid.appendChild(centre);
@@ -1613,10 +1647,13 @@
         wrap.appendChild(band);
         corps.appendChild(wrap);
 
+        // Double rAF : attendre le layout réel avant de dimensionner le buffer (évite 1×1 → rectangle uni).
         requestAnimationFrame(function () {
-          demarrerNoyau(canvas, {
-            entrees: meta.entrees || [],
-            sorties: meta.sorties || []
+          requestAnimationFrame(function () {
+            demarrerNoyau(canvas, {
+              entrees: meta.entrees || [],
+              sorties: meta.sorties || []
+            });
           });
         });
       }
