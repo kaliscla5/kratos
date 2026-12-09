@@ -343,28 +343,163 @@
       border-color: #2f6a48; background: var(--green-dim); color: var(--green);
     }
     .wf-note { width: 100%; margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .agents-ticker {
+      display: flex; gap: 0; margin: 6px 0 10px; border: 1px solid var(--line); background: #06080b;
+      overflow: hidden; white-space: nowrap;
+    }
+    .agents-ticker .tk-lab {
+      flex: none; padding: 7px 10px; border-right: 1px solid var(--line);
+      color: var(--faint); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+      background: #090b0e;
+    }
+    .agents-ticker .tk-track {
+      flex: 1; min-width: 0; overflow: hidden; position: relative; padding: 7px 0;
+    }
+    .agents-ticker .tk-inner {
+      display: inline-block; padding-left: 12px; color: var(--muted); font-size: 12px;
+      animation: tk-scroll 42s linear infinite;
+    }
+    .agents-ticker .tk-inner em { font-style: normal; color: var(--green); margin-right: 6px; }
+    .agents-ticker .tk-inner .sep { color: var(--faint); margin: 0 14px; }
+    @keyframes tk-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .chain-roles {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px;
+    }
+    .chain-role {
+      border: 1px solid var(--line); background: #090b0e; border-radius: 2px; padding: 8px 9px 10px;
+      min-width: 0; cursor: pointer; transition: border-color 160ms ease, background 160ms ease, transform 140ms ease;
+    }
+    .chain-role:hover { border-color: #3a4652; background: #0c1015; transform: translateY(-1px); }
+    .chain-role[aria-pressed="true"] {
+      border-color: #8a6d2e; box-shadow: inset 0 0 0 1px rgba(230, 212, 138, 0.22); background: #100e08;
+    }
+    .chain-role .cr-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px;
+    }
+    .chain-role .cr-idx {
+      color: var(--faint); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .chain-role .cr-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #3a4450; flex: none;
+    }
+    .chain-role .cr-dot.on {
+      background: #3dde86; box-shadow: 0 0 0 0 rgba(61, 222, 134, 0.5);
+      animation: dot-pulse 2.2s ease-out infinite;
+    }
+    .chain-role .cr-dot.warn { background: var(--orange); box-shadow: 0 0 6px rgba(227, 155, 43, 0.35); animation: none; }
+    .chain-role strong {
+      display: block; font-family: var(--serif); font-size: 14px; font-weight: 500;
+      letter-spacing: -0.02em; color: #fff; overflow: hidden; text-overflow: ellipsis;
+    }
+    .chain-role .cr-val {
+      display: block; margin-top: 6px; font-size: 16px; font-weight: 560;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    }
+    .chain-role .cr-hint { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; line-height: 1.3; }
+    .agents-floor {
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; margin: 0 0 14px; align-items: stretch;
+    }
     .postes-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 14px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0;
     }
     .poste {
-      border: 1px solid var(--line); background: #090b0e; border-radius: 2px; padding: 12px 12px 14px;
-      min-width: 0; transition: border-color 160ms ease, background 160ms ease;
+      border: 1px solid var(--line); background: #090b0e; border-radius: 2px; padding: 10px 11px 12px;
+      min-width: 0; cursor: pointer; text-align: left; width: 100%;
+      transition: border-color 160ms ease, background 160ms ease, transform 140ms ease, box-shadow 160ms ease;
     }
-    .poste:hover { border-color: #3a4652; background: #0c1015; }
+    .poste:hover { border-color: #3a4652; background: #0c1015; transform: translateY(-1px); }
+    .poste[aria-pressed="true"] {
+      border-color: #8a6d2e; background: #100e08;
+      box-shadow: inset 0 0 0 1px rgba(230, 212, 138, 0.18), 0 0 18px rgba(230, 212, 138, 0.05);
+    }
     .poste .poste-top {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px;
     }
+    .poste .poste-id {
+      display: flex; align-items: center; gap: 7px; min-width: 0;
+    }
+    .poste .lamp {
+      width: 7px; height: 7px; border-radius: 50%; background: #3a4450; flex: none;
+    }
+    .poste .lamp.on {
+      background: #3dde86; box-shadow: 0 0 0 0 rgba(61, 222, 134, 0.5);
+      animation: dot-pulse 2.2s ease-out infinite;
+    }
+    .poste .lamp.warn { background: var(--orange); box-shadow: 0 0 7px rgba(227, 155, 43, 0.4); animation: none; }
     .poste h3 {
-      margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; color: #fff;
+      margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 500; letter-spacing: -0.02em; color: #fff;
     }
     .poste .mode {
       font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); white-space: nowrap;
     }
     .poste .mode.juge { color: var(--green); }
-    .poste p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .poste p.fait { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.35; min-height: 2.7em; }
+    .poste .micro {
+      display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px;
+      color: var(--faint); font-size: 10px; letter-spacing: 0.02em;
+    }
+    .poste .micro b { color: var(--text); font-weight: 620; font-variant-numeric: tabular-nums; }
+    .poste .feed {
+      margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line-soft);
+      display: flex; flex-direction: column; gap: 3px; min-height: 3.2em;
+    }
+    .poste .feed span {
+      color: var(--muted); font-size: 11px; line-height: 1.3;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .poste .feed span::before {
+      content: "›"; color: var(--gold); margin-right: 5px;
+    }
     .poste .meta {
-      margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line-soft);
+      margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line-soft);
       color: var(--faint); font-size: 11px; letter-spacing: 0.02em;
+    }
+    .poste-detail {
+      border: 1px solid var(--line); background: #090b0e; border-radius: 2px;
+      padding: 12px 14px 14px; min-height: 100%; display: flex; flex-direction: column; gap: 8px;
+    }
+    .poste-detail .pd-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    }
+    .poste-detail h2 {
+      margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 500;
+      letter-spacing: -0.02em; color: #fff;
+    }
+    .poste-detail .pd-mode {
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
+    }
+    .poste-detail .pd-mode.juge { color: var(--green); }
+    .poste-detail .pd-fait { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .poste-detail .pd-stats {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    }
+    .poste-detail .pd-stat {
+      border: 1px solid var(--line-soft); background: #06080b; border-radius: 2px; padding: 8px 9px;
+    }
+    .poste-detail .pd-stat .lab {
+      display: block; color: var(--faint); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .poste-detail .pd-stat .num {
+      display: block; margin-top: 2px; font-size: 18px; font-weight: 560;
+      font-variant-numeric: tabular-nums; color: #fff;
+    }
+    .poste-detail .pd-log {
+      margin: 0; padding: 0; list-style: none; flex: 1;
+      border-top: 1px solid var(--line-soft); padding-top: 8px;
+    }
+    .poste-detail .pd-log li {
+      padding: 5px 0; border-bottom: 1px solid var(--line-soft);
+      color: var(--muted); font-size: 12px; line-height: 1.35;
+    }
+    .poste-detail .pd-log li strong { color: var(--text); font-weight: 560; }
+    .poste-detail .pd-foot {
+      margin-top: auto; color: var(--faint); font-size: 11px; letter-spacing: 0.04em;
+    }
+    .agents-cols {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-top: 4px;
     }
     .menus {
       display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; align-items: center;
@@ -458,9 +593,11 @@
     .noyau-chip .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.3; }
     .noyau-centre {
       position: relative; height: 220px; display: flex; align-items: center; justify-content: center;
+      background: #040608;
     }
     .noyau-centre canvas {
       width: 100%; height: 220px; display: block; max-width: 420px;
+      background: #040608;
     }
     .noyau-band {
       position: relative; z-index: 2; border-top: 1px solid var(--line-soft);
@@ -473,12 +610,15 @@
       .app { grid-template-columns: 1fr; height: auto; }
       .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
       .tiles, .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cols, .row, .plot-labels, .flux, .postes-grid, .split-apercu, .strat, .noyau-grid { grid-template-columns: 1fr; }
+      .cols, .row, .plot-labels, .flux, .postes-grid, .split-apercu, .strat, .noyau-grid,
+      .agents-floor, .agents-cols, .chain-roles, .poste-detail .pd-stats { grid-template-columns: 1fr; }
       .noyau-col.out { align-items: stretch; text-align: left; }
       .noyau-centre { height: 200px; }
       .chart-head { flex-direction: column; }
       .topbar { gap: 12px; }
       .dense-list li { grid-template-columns: 1fr; }
+      .chain-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .postes-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -632,7 +772,7 @@
           <div class="sheet"><div class="sheet-head"><div><h1>Banque</h1><p class="lede" style="margin:4px 0 0">Menus utiles seulement — filtres sur verdicts et motifs réels.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-agents" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede" style="margin:4px 0 0">Postes denses — l’IA propose, le code juge. Pas d’avatars.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede" style="margin:4px 0 0">Plancher des six postes — chrome dense, données JSON. Pas d’avatars.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-papier" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Papier et live</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -1226,132 +1366,206 @@
       function demarrerNoyau(canvas, opts) {
         arreterNoyau();
         if (!canvas || !canvas.getContext) return;
-        var ctx = canvas.getContext("2d");
-        var pts = pointsSphere(420);
+        var ctx = canvas.getContext("2d", { alpha: false });
+        var entrees = opts.entrees || [];
+        var sorties = opts.sorties || [];
+        function poids(e) {
+          if (!e) return 0;
+          if (typeof e.poids === "number" && isFinite(e.poids)) return Math.max(0, e.poids);
+          return e.actif ? 1 : 0;
+        }
+        var inWeights = entrees.map(poids);
+        var outWeights = sorties.map(poids);
+        var inCount = inWeights.filter(function (w) { return w > 0; }).length;
+        var outCount = outWeights.filter(function (w) { return w > 0; }).length;
+        var fluxLoad = inWeights.concat(outWeights).reduce(function (s, w) { return s + w; }, 0);
+        var densite = Math.min(1, fluxLoad / 24);
+        var nPts = Math.min(860, 420 + Math.floor(densite * 360) + inCount * 24 + outCount * 24);
+        var pts = pointsSphere(nPts);
         var pulses = [];
         var t0 = performance.now();
         var running = true;
-        var inCount = (opts.entrees || []).filter(function (e) { return e.actif; }).length;
-        var outCount = (opts.sorties || []).filter(function (e) { return e.actif; }).length;
+        var lastSpawn = 0;
+        var lastBw = 0;
+        var lastBh = 0;
+        // Fond opaque : évite le rectangle bleu uni quand le buffer est mal dimensionné / alpha mal composé.
+        var BG = "#040608";
 
-        function resize() {
-          var rect = canvas.getBoundingClientRect();
+        function resize(force) {
+          var cssW = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || 0;
+          var cssH = canvas.clientHeight || (canvas.parentElement && canvas.parentElement.clientHeight) || 0;
+          if (cssW < 8 || cssH < 8) {
+            // Layout pas prêt : garder un buffer visible, pas 1×1 étiré.
+            cssW = Math.max(cssW, 320);
+            cssH = Math.max(cssH, 200);
+          }
           var dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+          var bw = Math.max(64, Math.floor(cssW * dpr));
+          var bh = Math.max(64, Math.floor(cssH * dpr));
+          if (!force && bw === lastBw && bh === lastBh) return false;
+          canvas.width = bw;
+          canvas.height = bh;
+          lastBw = bw;
+          lastBh = bh;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.fillStyle = BG;
+          ctx.fillRect(0, 0, cssW, cssH);
+          return true;
         }
-        resize();
+        resize(true);
 
-        function spawn() {
-          var now = performance.now();
+        function spawn(now) {
+          if (now - lastSpawn < 28) return;
+          lastSpawn = now;
+          var inRate = 0.05 + densite * 0.08;
+          var outRate = 0.042 + densite * 0.07;
           if (inCount) {
-            for (var i = 0; i < inCount; i++) {
-              if (Math.random() < 0.035) {
+            for (var i = 0; i < inWeights.length; i++) {
+              var wi = inWeights[i];
+              if (wi <= 0) continue;
+              if (Math.random() < inRate * Math.min(2.4, 0.55 + Math.log10(1 + wi) * 0.55)) {
                 pulses.push({
                   sens: 1,
-                  lane: i / Math.max(1, inCount - 1 || 1),
+                  lane: i / Math.max(1, inWeights.length - 1 || 1),
                   t: now,
-                  dur: 1400 + Math.random() * 900
+                  dur: 900 + Math.random() * 700,
+                  amp: 1.8 + Math.min(2.6, Math.log10(1 + wi) * 0.95)
                 });
               }
             }
           }
           if (outCount) {
-            for (var j = 0; j < outCount; j++) {
-              if (Math.random() < 0.028) {
+            for (var j = 0; j < outWeights.length; j++) {
+              var wo = outWeights[j];
+              if (wo <= 0) continue;
+              if (Math.random() < outRate * Math.min(2.4, 0.55 + Math.log10(1 + wo) * 0.55)) {
                 pulses.push({
                   sens: -1,
-                  lane: j / Math.max(1, outCount - 1 || 1),
+                  lane: j / Math.max(1, outWeights.length - 1 || 1),
                   t: now,
-                  dur: 1500 + Math.random() * 900
+                  dur: 980 + Math.random() * 720,
+                  amp: 1.7 + Math.min(2.4, Math.log10(1 + wo) * 0.9)
                 });
               }
             }
           }
-          if (pulses.length > 48) pulses = pulses.slice(-48);
+          if (pulses.length > 80) pulses = pulses.slice(-80);
         }
 
         function draw(now) {
           if (!running) return;
-          var w = canvas.clientWidth;
-          var h = canvas.clientHeight;
-          ctx.clearRect(0, 0, w, h);
+          resize(false);
+          var w = canvas.clientWidth || lastBw;
+          var h = canvas.clientHeight || lastBh;
+          if (w < 8 || h < 8) {
+            noyauAnim.raf = requestAnimationFrame(draw);
+            return;
+          }
+          ctx.fillStyle = BG;
+          ctx.fillRect(0, 0, w, h);
+
+          var elapsed = now - t0;
+          var breath = 1 + 0.07 * Math.sin(elapsed * 0.00185) + 0.02 * Math.sin(elapsed * 0.0044);
+          var densPulse = 0.72 + densite * 0.16 + 0.14 * Math.sin(elapsed * 0.0029);
           var cx = w * 0.5;
           var cy = h * 0.52;
-          var R = Math.min(w, h) * 0.38;
-          var rotY = (now - t0) * 0.00022;
-          var rotX = 0.35;
+          var R = Math.min(w, h) * 0.40 * breath;
+          var spin = 0.00042 + densite * 0.00032;
+          var rotY = elapsed * spin + 0.14 * Math.sin(elapsed * 0.0006);
+          var rotX = 0.34 + 0.09 * Math.sin(elapsed * 0.00075);
+          var rotZ = 0.16 * Math.sin(elapsed * 0.0005);
 
-          // soft halo
-          var g = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.35);
-          g.addColorStop(0, "rgba(120, 180, 220, 0.10)");
-          g.addColorStop(0.55, "rgba(80, 130, 180, 0.04)");
-          g.addColorStop(1, "rgba(0,0,0,0)");
+          // halo discret (pas un aplats)
+          var g = ctx.createRadialGradient(cx, cy, R * 0.15, cx, cy, R * 1.25);
+          g.addColorStop(0, "rgba(110, 170, 210," + (0.07 + densite * 0.04).toFixed(3) + ")");
+          g.addColorStop(0.55, "rgba(70, 120, 160," + (0.03 + densite * 0.02).toFixed(3) + ")");
+          g.addColorStop(1, "rgba(4,6,8,0)");
           ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(cx, cy, R * 1.35, 0, Math.PI * 2);
+          ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2);
           ctx.fill();
 
+          // noyau respirant
+          var coreA = 0.10 + 0.07 * Math.sin(elapsed * 0.0032);
+          var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.26);
+          core.addColorStop(0, "rgba(190, 230, 255," + coreA.toFixed(3) + ")");
+          core.addColorStop(1, "rgba(4,6,8,0)");
+          ctx.fillStyle = core;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 0.28, 0, Math.PI * 2);
+          ctx.fill();
+
+          var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+          var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+          var cosZ = Math.cos(rotZ), sinZ = Math.sin(rotZ);
           var projected = [];
           for (var i = 0; i < pts.length; i++) {
             var p = pts[i];
-            var x1 = p.x * Math.cos(rotY) - p.z * Math.sin(rotY);
-            var z1 = p.x * Math.sin(rotY) + p.z * Math.cos(rotY);
-            var y1 = p.y * Math.cos(rotX) - z1 * Math.sin(rotX);
-            var z2 = p.y * Math.sin(rotX) + z1 * Math.cos(rotX);
+            var x0 = p.x, y0 = p.y, z0 = p.z;
+            var x1 = x0 * cosY - z0 * sinY;
+            var z1 = x0 * sinY + z0 * cosY;
+            var y1 = y0 * cosX - z1 * sinX;
+            var z2 = y0 * sinX + z1 * cosX;
+            var x2 = x1 * cosZ - y1 * sinZ;
+            var y2 = x1 * sinZ + y1 * cosZ;
+            var twinkle = 0.62 + 0.38 * Math.sin(elapsed * 0.0045 + i * 0.41);
             projected.push({
-              x: cx + x1 * R,
-              y: cy + y1 * R,
+              x: cx + x2 * R,
+              y: cy + y2 * R,
               z: z2,
-              a: 0.18 + (z2 + 1) * 0.28
+              a: (0.22 + (z2 + 1) * 0.38) * densPulse * twinkle
             });
           }
           projected.sort(function (a, b) { return a.z - b.z; });
           for (var k = 0; k < projected.length; k++) {
             var q = projected[k];
-            var size = 0.7 + (q.z + 1) * 0.7;
-            ctx.fillStyle = "rgba(170, 210, 235," + q.a.toFixed(3) + ")";
+            var size = (0.7 + (q.z + 1) * 0.95) * (0.95 + densite * 0.12);
+            var a = Math.min(0.95, q.a);
+            ctx.fillStyle = "rgba(175, 220, 245," + a.toFixed(3) + ")";
             ctx.beginPath();
             ctx.arc(q.x, q.y, size, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          // equator ring hint
-          ctx.strokeStyle = "rgba(140, 190, 230, 0.18)";
+          // anneaux en mouvement
           ctx.lineWidth = 1;
+          ctx.strokeStyle = "rgba(150, 200, 235," + (0.22 + densite * 0.12).toFixed(3) + ")";
           ctx.beginPath();
-          ctx.ellipse(cx, cy, R * 0.92, R * 0.28, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx, cy, R * 0.94, R * 0.30, rotZ * 0.7, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(183, 240, 200," + (0.14 + densite * 0.1).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, R * 0.80, R * 0.24, Math.PI / 5 + rotY * 0.2, 0, Math.PI * 2);
           ctx.stroke();
 
-          spawn();
-          var leftX = 8;
-          var rightX = w - 8;
+          spawn(now);
+          var leftX = 6;
+          var rightX = w - 6;
           pulses = pulses.filter(function (pu) {
             var u = (now - pu.t) / pu.dur;
             if (u >= 1) return false;
-            var y0 = h * (0.22 + pu.lane * 0.56);
-            var x0 = pu.sens > 0 ? leftX : rightX;
-            var x1 = cx + (pu.sens > 0 ? -R * 0.55 : R * 0.55);
-            var y1 = cy;
-            var cpx = (x0 + x1) / 2;
-            var cpy = y0 + (pu.sens > 0 ? -18 : 18);
+            var yLane = h * (0.18 + pu.lane * 0.62);
+            var xStart = pu.sens > 0 ? leftX : rightX;
+            var xEnd = cx + (pu.sens > 0 ? -R * 0.55 : R * 0.55);
+            var yEnd = cy + Math.sin(elapsed * 0.0022 + pu.lane * 4) * R * 0.1;
+            var cpx = (xStart + xEnd) / 2 + (pu.sens > 0 ? -14 : 14);
+            var cpy = yLane + (pu.sens > 0 ? -24 : 24) * breath;
             var omu = 1 - u;
-            var px = omu * omu * x0 + 2 * omu * u * cpx + u * u * x1;
-            var py = omu * omu * y0 + 2 * omu * u * cpy + u * u * y1;
-            var alpha = u < 0.15 ? u / 0.15 : (u > 0.85 ? (1 - u) / 0.15 : 1);
+            var px = omu * omu * xStart + 2 * omu * u * cpx + u * u * xEnd;
+            var py = omu * omu * yLane + 2 * omu * u * cpy + u * u * yEnd;
+            var alpha = u < 0.12 ? u / 0.12 : (u > 0.82 ? (1 - u) / 0.18 : 1);
+            var rad = (pu.amp || 2) * (0.9 + 0.3 * Math.sin(u * Math.PI));
             ctx.fillStyle = pu.sens > 0
-              ? "rgba(150, 210, 255," + (0.75 * alpha).toFixed(3) + ")"
-              : "rgba(183, 240, 200," + (0.7 * alpha).toFixed(3) + ")";
+              ? "rgba(150, 210, 255," + (0.9 * alpha).toFixed(3) + ")"
+              : "rgba(183, 240, 200," + (0.88 * alpha).toFixed(3) + ")";
             ctx.beginPath();
-            ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+            ctx.arc(px, py, rad, 0, Math.PI * 2);
             ctx.fill();
-            // faint trail
             ctx.strokeStyle = pu.sens > 0
-              ? "rgba(120, 180, 230," + (0.12 * alpha).toFixed(3) + ")"
-              : "rgba(183, 240, 200," + (0.1 * alpha).toFixed(3) + ")";
+              ? "rgba(120, 180, 230," + (0.22 * alpha).toFixed(3) + ")"
+              : "rgba(183, 240, 200," + (0.2 * alpha).toFixed(3) + ")";
             ctx.beginPath();
-            ctx.moveTo(x0, y0);
+            ctx.moveTo(xStart, yLane);
             ctx.quadraticCurveTo(cpx, cpy, px, py);
             ctx.stroke();
             return true;
@@ -1362,11 +1576,11 @@
 
         var ro = null;
         if (typeof ResizeObserver !== "undefined") {
-          ro = new ResizeObserver(function () { resize(); });
+          ro = new ResizeObserver(function () { resize(true); });
           ro.observe(canvas);
+          if (canvas.parentElement) ro.observe(canvas.parentElement);
         }
         noyauAnim = { raf: requestAnimationFrame(draw), ro: ro, stop: function () { running = false; } };
-        // Pause when Aperçu leaves the DOM / is hidden
         var vue = document.getElementById("view-apercu");
         if (vue) {
           var mo = new MutationObserver(function () {
@@ -1402,6 +1616,10 @@
 
         var centre = el("div", "noyau-centre");
         var canvas = document.createElement("canvas");
+        canvas.width = 420;
+        canvas.height = 220;
+        canvas.setAttribute("width", "420");
+        canvas.setAttribute("height", "220");
         canvas.setAttribute("aria-label", "Sphère de flux Artémis : entrées agents et sorties juge, chiffres JSON seulement.");
         centre.appendChild(canvas);
         grid.appendChild(centre);
@@ -1429,10 +1647,13 @@
         wrap.appendChild(band);
         corps.appendChild(wrap);
 
+        // Double rAF : attendre le layout réel avant de dimensionner le buffer (évite 1×1 → rectangle uni).
         requestAnimationFrame(function () {
-          demarrerNoyau(canvas, {
-            entrees: meta.entrees || [],
-            sorties: meta.sorties || []
+          requestAnimationFrame(function () {
+            demarrerNoyau(canvas, {
+              entrees: meta.entrees || [],
+              sorties: meta.sorties || []
+            });
           });
         });
       }
@@ -1479,25 +1700,30 @@
                 lab: "Web allowlist",
                 num: domaines.length ? nombre(domaines.length, 0) : "—",
                 sub: domaines.length ? domaines.join(" · ") : "pas encore scanné",
-                actif: !!domaines.length
+                actif: !!domaines.length,
+                poids: domaines.length || 0
               },
               {
                 lab: "Sources locales",
                 num: sauteesLoc || nouvellesEc ? nombre(sauteesLoc + nouvellesEc, 0) : "—",
                 sub: pluriel(nouvellesEc, "nouvelle") + " · " + pluriel(sauteesLoc, "sautée"),
-                actif: !!(sauteesLoc || nouvellesEc)
+                actif: !!(sauteesLoc || nouvellesEc),
+                poids: sauteesLoc + nouvellesEc
               },
               {
                 lab: "Cartes / idées",
                 num: cartes.length ? nombre(cartes.length, 0) : "—",
                 sub: "banque d’idées",
-                actif: !!cartes.length
+                actif: !!cartes.length,
+                poids: cartes.length || 0
               },
               {
                 lab: "Bougies M1",
                 num: don.bougies != null ? nombre(don.bougies, 0) : "—",
                 sub: don.jours != null ? (pluriel(don.jours, "jour") + " stockés") : "XAUUSD labo",
-                actif: don.bougies != null
+                actif: don.bougies != null,
+                // log-scale so millions of candles don't drown other lanes
+                poids: don.bougies != null ? Math.max(1, Math.log10(1 + Number(don.bougies))) : 0
               }
             ],
             sorties: [
@@ -1505,19 +1731,22 @@
                 lab: "File agents",
                 num: file ? nombre(file, 0) : "—",
                 sub: "hypothèses",
-                actif: !!file
+                actif: !!file,
+                poids: file || 0
               },
               {
                 lab: "Essais juge",
                 num: total ? nombre(total, 0) : "—",
                 sub: pasA.barre_version != null ? ("barre v" + pasA.barre_version) : "barre",
-                actif: !!total
+                actif: !!total,
+                poids: total ? Math.max(1, Math.log10(1 + total) * 4) : 0
               },
               {
                 lab: "Banque",
                 num: nombre(banqueOk, 0),
                 sub: pluriel(verdicts.jetee || 0, "jetée"),
-                actif: true
+                actif: true,
+                poids: Math.max(1, banqueOk + Math.log10(1 + (verdicts.jetee || 0)))
               }
             ],
             bandes: [
@@ -1872,61 +2101,395 @@
           var roles = a.roles || [];
           if (!roles.length) {
             roles = [
-              { role: "Éclaireur", fait: "Pas encore branché.", mode: "propose" },
-              { role: "Lecteur", fait: "Pas encore branché.", mode: "propose" },
-              { role: "Résumeur", fait: "Pas encore branché.", mode: "propose" },
-              { role: "Faiseur", fait: "Pas encore branché.", mode: "propose" },
-              { role: "Moteur", fait: "Pas encore branché.", mode: "juge" },
-              { role: "Filtre", fait: "Pas encore branché.", mode: "juge" }
+              { id: "eclaireur", role: "Éclaireur", fait: "Pas encore branché.", mode: "propose" },
+              { id: "lecteur", role: "Lecteur", fait: "Pas encore branché.", mode: "propose" },
+              { id: "resumeur", role: "Résumeur", fait: "Pas encore branché.", mode: "propose" },
+              { id: "faiseur", role: "Faiseur", fait: "Pas encore branché.", mode: "propose" },
+              { id: "moteur", role: "Moteur", fait: "Pas encore branché.", mode: "juge" },
+              { id: "filtre", role: "Filtre", fait: "Pas encore branché.", mode: "juge" }
             ];
           }
           var ec = a.eclaireur || {};
           var prop = a.proposition || {};
-          var metaParRole = {
-            eclaireur: ec.horodatage
-              ? ("Scan " + quand(ec.horodatage) + " · " + pluriel((ec.nouvelles || []).length, "nouvelle") + " · " + pluriel((ec.sautees || []).length, "sautée"))
-              : "Pas encore de run",
-            lecteur: a.lecture && a.lecture.horodatage
-              ? ("Lecture " + quand(a.lecture.horodatage) + " · " + pluriel((a.lecture.idees || []).length, "idée"))
-              : "—",
-            resumeur: a.resume && a.resume.horodatage
-              ? ("Résumé " + quand(a.resume.horodatage) + " · " + pluriel((a.resume.idees || []).length, "idée"))
-              : "—",
-            faiseur: prop.horodatage
-              ? ("Proposition " + quand(prop.horodatage) + " · " + (prop.strategie_id || "—"))
-              : "—",
-            moteur: a.labo_utile ? (pluriel(a.labo_utile.essais || 0, "essai") + " en mémoire") : "—",
-            filtre: a.labo_utile && a.labo_utile.par_rang
-              ? ((a.labo_utile.par_rang.proche || 0) + " proches / " + (a.labo_utile.par_rang.mort || 0) + " morts")
-              : "—"
-          };
+          var lect = a.lecture || {};
+          var resu = a.resume || {};
+          var labo = a.labo_utile || null;
+          var pr = (labo && labo.par_rang) || {};
+          var nouvellesEc = ec.nouvelles || [];
+          var sauteesEc = ec.sautees || [];
+          var ideesLect = lect.idees || [];
+          var ideesResu = resu.idees || [];
+          var fileHyp = a.prochaines || [];
+
+          function roleKey(r) {
+            return r.id || String(r.role || "").toLowerCase()
+              .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          }
+          function tronquer(s, n) {
+            s = String(s || "");
+            return s.length > n ? s.slice(0, n - 1) + "…" : s;
+          }
+
+          var fiches = roles.map(function (r, idx) {
+            var key = roleKey(r);
+            var fiche = {
+              key: key,
+              role: r.role,
+              fait: r.fait || "",
+              mode: r.mode || "",
+              idx: String(idx + 1).padStart(2, "0"),
+              lamp: "",
+              val: "—",
+              hint: "—",
+              meta: "—",
+              micros: [],
+              feed: [],
+              logs: [],
+              stats: []
+            };
+            if (key === "eclaireur") {
+              var actifEc = !!(ec.horodatage || nouvellesEc.length || sauteesEc.length);
+              fiche.lamp = nouvellesEc.length ? "on" : (actifEc ? "warn" : "");
+              fiche.val = nombre(nouvellesEc.length + sauteesEc.length, 0);
+              fiche.hint = pluriel(nouvellesEc.length, "nouvelle") + " · " + pluriel(sauteesEc.length, "sautée");
+              fiche.meta = ec.horodatage
+                ? ("Scan " + quand(ec.horodatage) + " · " + pluriel(nouvellesEc.length, "nouvelle") + " · " + pluriel(sauteesEc.length, "sautée"))
+                : "Pas encore de run";
+              fiche.micros = [
+                ["Nouvelles", nombre(nouvellesEc.length, 0)],
+                ["Sautées", nombre(sauteesEc.length, 0)]
+              ];
+              fiche.stats = [
+                ["Nouvelles", nombre(nouvellesEc.length, 0)],
+                ["Sautées", nombre(sauteesEc.length, 0)],
+                ["LLM", (ec.llm && ec.llm.etat) || "—"],
+                ["Live", ec.live === false ? "off" : String(ec.live || "—")]
+              ];
+              if (nouvellesEc.length) {
+                nouvellesEc.slice(0, 3).forEach(function (n) {
+                  fiche.feed.push(tronquer(n.titre || n.chemin || n.url || "Piste", 42));
+                  fiche.logs.push({ t: n.titre || "Piste", d: n.url || n.chemin || "Source proposée." });
+                });
+              } else {
+                fiche.feed.push("Rien de neuf sur ce run");
+                fiche.logs.push({ t: "Pistes", d: "Rien de neuf — aucune source inédite sur ce run." });
+              }
+              sauteesEc.slice(0, 4).forEach(function (s) {
+                fiche.logs.push({ t: "Déjà vue", d: String(s) });
+              });
+              if (ec.llm && ec.llm.motif) fiche.logs.push({ t: "LLM", d: ec.llm.motif });
+            } else if (key === "lecteur") {
+              fiche.lamp = ideesLect.length ? "on" : (lect.horodatage ? "warn" : "");
+              fiche.val = nombre(ideesLect.length, 0);
+              fiche.hint = lect.horodatage ? ("Lecture " + quand(lect.horodatage)) : "Pas encore";
+              fiche.meta = lect.horodatage
+                ? ("Lecture " + quand(lect.horodatage) + " · " + pluriel(ideesLect.length, "idée"))
+                : "—";
+              fiche.micros = [
+                ["Idées", nombre(ideesLect.length, 0)],
+                ["Source", lect.source ? "1" : "0"]
+              ];
+              fiche.stats = [
+                ["Idées", nombre(ideesLect.length, 0)],
+                ["Source", lect.source ? "oui" : "—"],
+                ["Ordre", lect.ordre === false ? "non" : String(lect.ordre || "—")],
+                ["Live", lect.live === false ? "off" : String(lect.live || "—")]
+              ];
+              if (lect.source) fiche.logs.push({ t: "Source", d: lect.source });
+              ideesLect.forEach(function (idee) {
+                fiche.feed.push(tronquer(idee, 44));
+                fiche.logs.push({ t: "Idée", d: idee });
+              });
+              if (!ideesLect.length) fiche.feed.push("En attente d’extrait");
+            } else if (key === "resumeur") {
+              fiche.lamp = ideesResu.length ? "on" : (resu.horodatage ? "warn" : "");
+              fiche.val = nombre(ideesResu.length, 0);
+              fiche.hint = resu.horodatage ? ("Résumé " + quand(resu.horodatage)) : "Pas encore";
+              fiche.meta = resu.horodatage
+                ? ("Résumé " + quand(resu.horodatage) + " · " + pluriel(ideesResu.length, "idée"))
+                : "—";
+              var nSources = (resu.sources || []).length;
+              fiche.micros = [
+                ["Idées", nombre(ideesResu.length, 0)],
+                ["Sources", nombre(nSources, 0)]
+              ];
+              fiche.stats = [
+                ["Idées", nombre(ideesResu.length, 0)],
+                ["Sources", nombre(nSources, 0)],
+                ["Ordre", resu.ordre === false ? "non" : String(resu.ordre || "—")],
+                ["Live", resu.live === false ? "off" : String(resu.live || "—")]
+              ];
+              (resu.sources || []).slice(0, 3).forEach(function (s) {
+                fiche.logs.push({ t: "Source", d: s });
+              });
+              ideesResu.forEach(function (idee) {
+                fiche.feed.push(tronquer(idee, 44));
+                fiche.logs.push({ t: "Idée", d: idee });
+              });
+              if (!ideesResu.length) fiche.feed.push("En attente de résumé");
+            } else if (key === "faiseur") {
+              fiche.lamp = prop.strategie_id ? "on" : (prop.horodatage ? "warn" : "");
+              fiche.val = prop.strategie_id || "—";
+              fiche.hint = prop.horodatage ? ("Proposition " + quand(prop.horodatage)) : "Pas de proposition";
+              fiche.meta = prop.horodatage
+                ? ("Proposition " + quand(prop.horodatage) + " · " + (prop.strategie_id || "—"))
+                : "—";
+              fiche.micros = [
+                ["Famille", prop.famille || "—"],
+                ["File", nombre(fileHyp.length, 0)]
+              ];
+              fiche.stats = [
+                ["Stratégie", prop.strategie_id || "—"],
+                ["Famille", prop.famille || "—"],
+                ["File", nombre(fileHyp.length, 0)],
+                ["Live", prop.live === false ? "off" : String(prop.live || "—")]
+              ];
+              if (prop.strategie_id) fiche.feed.push(tronquer(prop.strategie_id + " · " + (prop.motif || ""), 44));
+              if (prop.motif) fiche.logs.push({ t: "Motif", d: prop.motif });
+              if (prop.delta_grille) {
+                fiche.logs.push({ t: "Grille", d: params(prop.delta_grille) });
+                fiche.feed.push("delta " + tronquer(params(prop.delta_grille), 36));
+              }
+              fileHyp.slice(0, 3).forEach(function (p) {
+                fiche.logs.push({
+                  t: p.strategie_id || "file",
+                  d: "Note " + nombre(p.note, 4) + " · " + (p.suggestion || p.motif || "")
+                });
+              });
+              if (!prop.strategie_id && !fileHyp.length) fiche.feed.push("Pas encore de grille");
+            } else if (key === "moteur") {
+              var essais = labo ? (labo.essais || 0) : 0;
+              fiche.lamp = essais ? "on" : "";
+              fiche.val = essais ? nombre(essais, 0) : "—";
+              fiche.hint = essais ? "essais en mémoire" : "Pas encore";
+              fiche.meta = labo ? (pluriel(essais, "essai") + " en mémoire") : "—";
+              fiche.micros = [
+                ["Essais", nombre(essais, 0)],
+                ["Proches", nombre(pr.proche || 0, 0)]
+              ];
+              fiche.stats = [
+                ["Essais", nombre(essais, 0)],
+                ["Proches", nombre(pr.proche || 0, 0)],
+                ["Loin", nombre(pr.loin || 0, 0)],
+                ["Morts", nombre(pr.mort || 0, 0)]
+              ];
+              if (labo && labo.prochaine_hypothese) {
+                fiche.feed.push(tronquer(labo.prochaine_hypothese, 44));
+                fiche.logs.push({ t: "Prochaine", d: labo.prochaine_hypothese });
+              }
+              (labo && labo.proches ? labo.proches : []).slice(0, 5).forEach(function (p) {
+                fiche.feed.push(tronquer(p.strategie_id + " · note " + nombre(p.note, 4), 44));
+                fiche.logs.push({ t: p.strategie_id, d: "Note " + nombre(p.note, 4) + ". " + (p.motif || "") });
+              });
+              if (!essais) fiche.feed.push("Moteur en attente");
+            } else if (key === "filtre") {
+              var morts = pr.mort || 0;
+              var proches = pr.proche || 0;
+              var gardes = pr.garde || 0;
+              fiche.lamp = (morts || proches || gardes) ? "on" : "";
+              fiche.val = nombre(proches, 0) + " / " + nombre(morts, 0);
+              fiche.hint = "proches / morts";
+              fiche.meta = labo
+                ? (proches + " proches / " + morts + " morts")
+                : "—";
+              fiche.micros = [
+                ["Gardés", nombre(gardes, 0)],
+                ["Loin", nombre(pr.loin || 0, 0)]
+              ];
+              fiche.stats = [
+                ["Proches", nombre(proches, 0)],
+                ["Morts", nombre(morts, 0)],
+                ["Loin", nombre(pr.loin || 0, 0)],
+                ["Gardés", nombre(gardes, 0)]
+              ];
+              fiche.feed.push(pluriel(morts, "mort") + " notée" + (morts > 1 ? "s" : ""));
+              fiche.feed.push(pluriel(proches, "proche") + " sous la barre");
+              if (labo && labo.criteres) fiche.logs.push({ t: "Critères", d: labo.criteres });
+              (labo && labo.proches ? labo.proches : []).slice(0, 4).forEach(function (p) {
+                fiche.logs.push({ t: p.strategie_id, d: p.motif || ("note " + nombre(p.note, 4)) });
+              });
+            } else {
+              fiche.feed.push(r.fait || "—");
+              fiche.logs.push({ t: "Rôle", d: r.fait || "—" });
+            }
+            while (fiche.feed.length < 2) fiche.feed.push("—");
+            fiche.feed = fiche.feed.slice(0, 3);
+            return fiche;
+          });
+
+          // Bandeau d’activité (faits JSON seulement)
+          var ticks = [];
+          if (ec.horodatage) {
+            ticks.push({ em: "Éclaireur", t: "scan " + quand(ec.horodatage) + " · " + pluriel(nouvellesEc.length, "nouvelle") + " · " + pluriel(sauteesEc.length, "sautée") });
+          }
+          if (lect.horodatage) ticks.push({ em: "Lecteur", t: pluriel(ideesLect.length, "idée") + " · " + quand(lect.horodatage) });
+          if (resu.horodatage) ticks.push({ em: "Résumeur", t: pluriel(ideesResu.length, "idée") + " · " + quand(resu.horodatage) });
+          if (prop.horodatage) ticks.push({ em: "Faiseur", t: (prop.strategie_id || "proposition") + " · " + quand(prop.horodatage) });
+          if (labo) ticks.push({ em: "Moteur", t: pluriel(labo.essais || 0, "essai") + " · " + (pr.proche || 0) + " proches" });
+          if (labo) ticks.push({ em: "Filtre", t: (pr.mort || 0) + " morts · " + (pr.garde || 0) + " gardés" });
+          ticks.push({ em: "Interrupteur", t: "éteint · live verrouillé" });
+          if (ticks.length) {
+            var ticker = el("div", "agents-ticker");
+            ticker.appendChild(el("div", "tk-lab", "Flux"));
+            var track = el("div", "tk-track");
+            var inner = el("div", "tk-inner");
+            function peindreTicks(cible) {
+              ticks.forEach(function (tk, i) {
+                if (i) cible.appendChild(el("span", "sep", "·"));
+                var em = document.createElement("em");
+                em.textContent = tk.em;
+                cible.appendChild(em);
+                cible.appendChild(document.createTextNode(" " + tk.t));
+              });
+            }
+            peindreTicks(inner);
+            inner.appendChild(el("span", "sep", "·"));
+            peindreTicks(inner);
+            track.appendChild(inner);
+            ticker.appendChild(track);
+            corps.appendChild(ticker);
+          }
+
+          var selection = 0;
+          for (var si = 0; si < fiches.length; si++) {
+            if (fiches[si].lamp === "on") { selection = si; break; }
+          }
+          if (a.etat === "proposition_prete") {
+            for (var sj = 0; sj < fiches.length; sj++) {
+              if (fiches[sj].key === "faiseur") { selection = sj; break; }
+            }
+          }
+
+          var chain = el("div", "chain-roles");
+          var floor = el("div", "agents-floor");
           var grille = el("div", "postes-grid");
-          roles.forEach(function (r) {
-            var poste = el("article", "poste");
+          var detail = el("div", "poste-detail");
+          detail.setAttribute("tabindex", "0");
+          detail.setAttribute("aria-live", "polite");
+
+          function peindreDetail(i) {
+            var f = fiches[i];
+            if (!f) return;
+            detail.innerHTML = "";
+            var head = el("div", "pd-head");
+            head.appendChild(el("h2", null, "Poste " + f.idx + " · " + f.role));
+            head.appendChild(el("span", "pd-mode" + (f.mode === "juge" ? " juge" : ""), f.mode || ""));
+            detail.appendChild(head);
+            detail.appendChild(el("p", "pd-fait", f.fait));
+            var stats = el("div", "pd-stats");
+            (f.stats || []).forEach(function (s) {
+              var box = el("div", "pd-stat");
+              box.appendChild(el("span", "lab", s[0]));
+              box.appendChild(el("span", "num", s[1]));
+              stats.appendChild(box);
+            });
+            detail.appendChild(stats);
+            var ul = el("ul", "pd-log");
+            (f.logs || []).slice(0, 8).forEach(function (L) {
+              var li = document.createElement("li");
+              var strong = document.createElement("strong");
+              strong.textContent = L.t;
+              li.appendChild(strong);
+              li.appendChild(document.createTextNode(" — " + L.d));
+              ul.appendChild(li);
+            });
+            if (!(f.logs || []).length) {
+              var vide = document.createElement("li");
+              vide.textContent = "Pas encore de détail JSON pour ce poste.";
+              ul.appendChild(vide);
+            }
+            detail.appendChild(ul);
+            detail.appendChild(el("div", "pd-foot", f.meta + " · interrupteur éteint"));
+          }
+
+          function marquer(i) {
+            selection = i;
+            Array.prototype.forEach.call(chain.querySelectorAll(".chain-role"), function (n, j) {
+              n.setAttribute("aria-pressed", j === i ? "true" : "false");
+            });
+            Array.prototype.forEach.call(grille.querySelectorAll(".poste"), function (n, j) {
+              n.setAttribute("aria-pressed", j === i ? "true" : "false");
+            });
+            peindreDetail(i);
+          }
+
+          fiches.forEach(function (f, i) {
+            var cr = el("button", "chain-role");
+            cr.type = "button";
+            cr.setAttribute("aria-pressed", i === selection ? "true" : "false");
+            var crTop = el("div", "cr-top");
+            crTop.appendChild(el("span", "cr-idx", f.idx));
+            crTop.appendChild(el("span", "cr-dot" + (f.lamp ? " " + f.lamp : ""), ""));
+            cr.appendChild(crTop);
+            cr.appendChild(el("strong", null, f.role));
+            cr.appendChild(el("span", "cr-val", f.val));
+            cr.appendChild(el("span", "cr-hint", f.hint));
+            cr.addEventListener("click", function () { marquer(i); });
+            chain.appendChild(cr);
+
+            var poste = el("button", "poste");
+            poste.type = "button";
+            poste.setAttribute("aria-pressed", i === selection ? "true" : "false");
             var top = el("div", "poste-top");
-            top.appendChild(el("h3", null, r.role));
-            top.appendChild(el("span", "mode" + (r.mode === "juge" ? " juge" : ""), r.mode || ""));
+            var idrow = el("div", "poste-id");
+            idrow.appendChild(el("span", "lamp" + (f.lamp ? " " + f.lamp : ""), ""));
+            idrow.appendChild(el("h3", null, f.role));
+            top.appendChild(idrow);
+            top.appendChild(el("span", "mode" + (f.mode === "juge" ? " juge" : ""), f.mode || ""));
             poste.appendChild(top);
-            poste.appendChild(el("p", null, r.fait || ""));
-            poste.appendChild(el("div", "meta", metaParRole[r.id] || metaParRole[String(r.role || "").toLowerCase()] || "—"));
+            poste.appendChild(el("p", "fait", f.fait));
+            var micro = el("div", "micro");
+            (f.micros || []).forEach(function (m) {
+              var span = document.createElement("span");
+              var b = document.createElement("b");
+              b.textContent = m[1];
+              span.appendChild(b);
+              span.appendChild(document.createTextNode(" " + m[0]));
+              micro.appendChild(span);
+            });
+            poste.appendChild(micro);
+            var feed = el("div", "feed");
+            (f.feed || []).forEach(function (line) {
+              feed.appendChild(el("span", null, line));
+            });
+            poste.appendChild(feed);
+            poste.appendChild(el("div", "meta", f.meta));
+            poste.addEventListener("click", function () { marquer(i); });
             grille.appendChild(poste);
           });
-          corps.appendChild(grille);
+
+          floor.appendChild(grille);
+          floor.appendChild(detail);
+          corps.appendChild(chain);
+          corps.appendChild(floor);
+          peindreDetail(selection);
+
+          detail.addEventListener("keydown", function (ev) {
+            if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+              ev.preventDefault();
+              marquer((selection + 1) % fiches.length);
+            } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+              ev.preventDefault();
+              marquer((selection - 1 + fiches.length) % fiches.length);
+            }
+          });
 
           barreWorkflows(corps);
 
-          corps.appendChild(bloc("Ordre des étapes"));
-          corps.appendChild(ligne("Prérequis", a.prerequis || "—", a.etat || "", a.etat === "proposition_prete" ? "" : "no"));
+          var cols = el("div", "agents-cols");
+          var colG = el("div");
+          var colD = el("div");
+          colG.appendChild(bloc("Ordre des étapes"));
+          colG.appendChild(ligne("Prérequis", a.prerequis || "—", a.etat || "", a.etat === "proposition_prete" ? "" : "no"));
           (a.etapes || []).forEach(function (e) {
-            corps.appendChild(ligne(e.nom, e.fait, e.etat || "", e.etat === "fait" ? "ok" : (e.etat === "suivant" || e.etat === "attend_decision" || e.etat === "proposition_prete" ? "" : "no")));
+            colG.appendChild(ligne(e.nom, e.fait, e.etat || "", e.etat === "fait" ? "ok" : (e.etat === "suivant" || e.etat === "attend_decision" || e.etat === "proposition_prete" ? "" : "no")));
           });
+          colG.appendChild(ligne("Contrat", a.contrat || "labo/strategies/CONTRAT.md", "lu", "ok"));
 
-          if (ec && (ec.horodatage || (ec.nouvelles || []).length || (ec.sautees || []).length)) {
-            corps.appendChild(bloc("Éclaireur"));
-            var nouvellesEc = ec.nouvelles || [];
-            var sauteesEc = ec.sautees || [];
+          if (ec && (ec.horodatage || nouvellesEc.length || sauteesEc.length)) {
+            colD.appendChild(bloc("Éclaireur"));
             if (ec.horodatage) {
-              corps.appendChild(ligne(
+              colD.appendChild(ligne(
                 "Dernier run",
                 "Scan du " + quand(ec.horodatage) + ".",
                 nouvellesEc.length ? "ok" : "rien de neuf",
@@ -1935,17 +2498,17 @@
             }
             if (nouvellesEc.length) {
               nouvellesEc.forEach(function (n) {
-                var detail = [];
-                if (n.url) detail.push(n.url);
-                if (n.chemin) detail.push(n.chemin);
-                if (!detail.length) detail.push("Source proposée.");
-                corps.appendChild(ligne(n.titre || "Piste", detail, "nouvelle", "ok"));
+                var detailN = [];
+                if (n.url) detailN.push(n.url);
+                if (n.chemin) detailN.push(n.chemin);
+                if (!detailN.length) detailN.push("Source proposée.");
+                colD.appendChild(ligne(n.titre || "Piste", detailN, "nouvelle", "ok"));
               });
             } else {
-              corps.appendChild(ligne("Pistes", "Rien de neuf — aucune source inédite sur ce run.", "rien de neuf", ""));
+              colD.appendChild(ligne("Pistes", "Rien de neuf — aucune source inédite sur ce run.", "rien de neuf", ""));
             }
             if (sauteesEc.length) {
-              corps.appendChild(ligne(
+              colD.appendChild(ligne(
                 "Déjà vues",
                 pluriel(sauteesEc.length, "source") + " sautée" + (sauteesEc.length > 1 ? "s" : "") + " (registre).",
                 "sauté"
@@ -1953,32 +2516,32 @@
             }
           }
 
-          var labo = a.labo_utile;
           if (labo) {
-            corps.appendChild(bloc("Labo utile (mémoire)"));
-            var pr = labo.par_rang || {};
-            corps.appendChild(tuiles([
+            colD.appendChild(bloc("Labo utile (mémoire)"));
+            colD.appendChild(tuiles([
               ["Proches", nombre(pr.proche || 0, 0)],
               ["Loin", nombre(pr.loin || 0, 0)],
               ["Morts", nombre(pr.mort || 0, 0)],
               ["Gardés", nombre(pr.garde || 0, 0)]
             ]));
-            if (labo.prochaine_hypothese) corps.appendChild(ligne("Prochaine", labo.prochaine_hypothese, "hypothèse", "ok"));
+            if (labo.prochaine_hypothese) colD.appendChild(ligne("Prochaine", labo.prochaine_hypothese, "hypothèse", "ok"));
             (labo.proches || []).slice(0, 6).forEach(function (p) {
-              corps.appendChild(ligne(p.strategie_id, "Note " + nombre(p.note, 4) + ". " + (p.motif || ""), "proche"));
+              colD.appendChild(ligne(p.strategie_id, "Note " + nombre(p.note, 4) + ". " + (p.motif || ""), "proche"));
             });
           }
-          if ((a.prochaines || []).length) {
-            corps.appendChild(bloc("Hypothèses en file"));
-            a.prochaines.slice(0, 5).forEach(function (p, i) {
-              corps.appendChild(ligne(
+          if (fileHyp.length) {
+            colD.appendChild(bloc("Hypothèses en file"));
+            fileHyp.slice(0, 5).forEach(function (p, i) {
+              colD.appendChild(ligne(
                 p.strategie_id || ("#" + (i + 1)),
                 [params(p.params) + ".", "Note " + nombre(p.note, 4) + ".", p.suggestion || p.motif || ""],
                 "file"
               ));
             });
           }
-          corps.appendChild(ligne("Contrat", a.contrat || "labo/strategies/CONTRAT.md", "lu", "ok"));
+          cols.appendChild(colG);
+          cols.appendChild(colD);
+          corps.appendChild(cols);
         },
         papier: function (corps, d) {
           var p = d["papier.json"];
