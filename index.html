@@ -823,7 +823,7 @@
           <div class="sheet"><div class="sheet-head"><div><h1>Banque</h1><p class="lede" style="margin:4px 0 0">Menus utiles seulement — filtres sur verdicts et motifs réels.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-agents" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede" style="margin:4px 0 0">Open space Jour 1 (~35 s) — personnages / bureaux, rôles VERKENNER→FILTER. Clic = menu JSON.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede" style="margin:4px 0 0">Open space Jour 1 (~35 s) — personnages / bureaux, rôles Éclaireur→Filtre. Clic = menu JSON.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-papier" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Papier et live</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -2149,24 +2149,24 @@
           if (!a) return direEtat(corps, null, "Agents");
           corps.appendChild(el("p", "rule", a.devise || "L’IA propose, le code juge. Première stratégie à la main avant tout autopilote."));
 
-          // Jour 10 Agentkamer (TikTok 7702848467445501216) — libellés exacts à l’écran, 1:1.
-          var JESSE_JOUR10 = {
-            eclaireur: { nom: "VERKENNER", en: "Scout" },
-            lecteur: { nom: "LEZER", en: "Reader" },
-            resumeur: { nom: "SAMENVATTER", en: "Summarizer" },
-            faiseur: { nom: "RECEPTENMAKER", en: "Recipe maker" },
-            moteur: { nom: "MOTOR", en: "Engine" },
-            filtre: { nom: "FILTER", en: "Filter" }
+          // Libellés FR Artémis (agents.json) — plus de noms NL Jesse à l’écran.
+          var ROLES_FR = {
+            eclaireur: "Éclaireur",
+            lecteur: "Lecteur",
+            resumeur: "Résumeur",
+            faiseur: "Faiseur",
+            moteur: "Moteur",
+            filtre: "Filtre"
           };
           var roles = a.roles || [];
           if (!roles.length) {
             roles = [
-              { id: "eclaireur", role: "VERKENNER", fait: "Pas encore branché.", mode: "propose" },
-              { id: "lecteur", role: "LEZER", fait: "Pas encore branché.", mode: "propose" },
-              { id: "resumeur", role: "SAMENVATTER", fait: "Pas encore branché.", mode: "propose" },
-              { id: "faiseur", role: "RECEPTENMAKER", fait: "Pas encore branché.", mode: "propose" },
-              { id: "moteur", role: "MOTOR", fait: "Pas encore branché.", mode: "juge" },
-              { id: "filtre", role: "FILTER", fait: "Pas encore branché.", mode: "juge" }
+              { id: "eclaireur", role: "Éclaireur", fait: "Pas encore branché.", mode: "propose" },
+              { id: "lecteur", role: "Lecteur", fait: "Pas encore branché.", mode: "propose" },
+              { id: "resumeur", role: "Résumeur", fait: "Pas encore branché.", mode: "propose" },
+              { id: "faiseur", role: "Faiseur", fait: "Pas encore branché.", mode: "propose" },
+              { id: "moteur", role: "Moteur", fait: "Pas encore branché.", mode: "juge" },
+              { id: "filtre", role: "Filtre", fait: "Pas encore branché.", mode: "juge" }
             ];
           }
           var ec = a.eclaireur || {};
@@ -2192,14 +2192,11 @@
 
           var fiches = roles.map(function (r, idx) {
             var key = roleKey(r);
-            var jesse = JESSE_JOUR10[key] || null;
-            // Affichage open space = noms Jour 10 exacts (pas les libellés FR inventés).
-            var nomAffiche = jesse ? jesse.nom : (r.role || key);
-            var enAffiche = jesse ? jesse.en : "";
+            var nomAffiche = ROLES_FR[key] || r.role || key;
             var fiche = {
               key: key,
               role: nomAffiche,
-              en: enAffiche,
+              en: "",
               fait: r.fait || "",
               mode: r.mode || "",
               idx: String(idx + 1).padStart(2, "0"),
@@ -2385,13 +2382,13 @@
           // Bandeau d’activité (faits JSON seulement)
           var ticks = [];
           if (ec.horodatage) {
-            ticks.push({ em: "VERKENNER", t: "scan " + quand(ec.horodatage) + " · " + pluriel(nouvellesEc.length, "nouvelle") + " · " + pluriel(sauteesEc.length, "sautée") });
+            ticks.push({ em: "Éclaireur", t: "scan " + quand(ec.horodatage) + " · " + pluriel(nouvellesEc.length, "nouvelle") + " · " + pluriel(sauteesEc.length, "sautée") });
           }
-          if (lect.horodatage) ticks.push({ em: "LEZER", t: pluriel(ideesLect.length, "idée") + " · " + quand(lect.horodatage) });
-          if (resu.horodatage) ticks.push({ em: "SAMENVATTER", t: pluriel(ideesResu.length, "idée") + " · " + quand(resu.horodatage) });
-          if (prop.horodatage) ticks.push({ em: "RECEPTENMAKER", t: (prop.strategie_id || "proposition") + " · " + quand(prop.horodatage) });
-          if (labo) ticks.push({ em: "MOTOR", t: pluriel(labo.essais || 0, "essai") + " · " + (pr.proche || 0) + " proches" });
-          if (labo) ticks.push({ em: "FILTER", t: (pr.mort || 0) + " morts · " + (pr.garde || 0) + " gardés" });
+          if (lect.horodatage) ticks.push({ em: "Lecteur", t: pluriel(ideesLect.length, "idée") + " · " + quand(lect.horodatage) });
+          if (resu.horodatage) ticks.push({ em: "Résumeur", t: pluriel(ideesResu.length, "idée") + " · " + quand(resu.horodatage) });
+          if (prop.horodatage) ticks.push({ em: "Faiseur", t: (prop.strategie_id || "proposition") + " · " + quand(prop.horodatage) });
+          if (labo) ticks.push({ em: "Moteur", t: pluriel(labo.essais || 0, "essai") + " · " + (pr.proche || 0) + " proches" });
+          if (labo) ticks.push({ em: "Filtre", t: (pr.mort || 0) + " morts · " + (pr.garde || 0) + " gardés" });
           ticks.push({ em: "Interrupteur", t: "éteint · live verrouillé" });
           if (ticks.length) {
             var ticker = el("div", "agents-ticker");
@@ -2418,7 +2415,7 @@
           // KPIs réels (style bandeau Jour 1) — chiffres agents.json seulement
           var kpis = el("div", "os-kpis");
           [
-            ["Postes", nombre(fiches.length, 0), "six rôles Jour 10"],
+            ["Postes", nombre(fiches.length, 0), "six rôles FR"],
             ["Sources", nombre(nouvellesEc.length + sauteesEc.length, 0), pluriel(nouvellesEc.length, "nouvelle")],
             ["Idées", nombre(ideesLect.length + ideesResu.length, 0), "lecteur + résumeur"],
             ["File", nombre(fileHyp.length, 0), "hypothèses"],
@@ -2474,12 +2471,12 @@
 
           // Positions isométriques / clusters (frame Jour 1 ~35s) — ordre pipeline 6 rôles
           var places = [
-            { left: "18%", top: "22%" }, // VERKENNER
-            { left: "32%", top: "40%" }, // LEZER
-            { left: "22%", top: "58%" }, // SAMENVATTER
-            { left: "48%", top: "48%" }, // RECEPTENMAKER
-            { left: "62%", top: "30%" }, // MOTOR
-            { left: "78%", top: "58%" }  // FILTER
+            { left: "18%", top: "22%" }, // Éclaireur
+            { left: "32%", top: "40%" }, // Lecteur
+            { left: "22%", top: "58%" }, // Résumeur
+            { left: "48%", top: "48%" }, // Faiseur
+            { left: "62%", top: "30%" }, // Moteur
+            { left: "78%", top: "58%" }  // Filtre
           ];
           var glowColors = ["#3dde86", "#8ec8e8", "#6aa8e8", "#c4b07a", "#8fbf9a", "#a0b8c8"];
 
@@ -2556,7 +2553,7 @@
             });
             menu.appendChild(close);
             var head = el("div", "am-head");
-            head.appendChild(el("h2", null, f.role + (f.en ? " · " + f.en : "")));
+            head.appendChild(el("h2", null, f.role));
             head.appendChild(el("span", "am-mode" + (f.mode === "juge" ? " juge" : ""), f.mode || ""));
             menu.appendChild(head);
             menu.appendChild(el("p", "am-fait", f.fait));
@@ -2629,14 +2626,14 @@
             btn.style.left = place.left;
             btn.style.top = place.top;
             btn.setAttribute("aria-pressed", "false");
-            btn.setAttribute("aria-label", f.role + (f.en ? " (" + f.en + ")" : "") + " — " + (f.mode || "poste"));
+            btn.setAttribute("aria-label", f.role + " — " + (f.mode || "poste"));
             btn.appendChild(el("span", "desk-ring", ""));
             var pad = el("div", "desk-pad");
             pad.innerHTML = deskSvg(f.mode, glow, f.lamp === "on", String(i));
             pad.insertBefore(el("span", "desk-status" + (f.lamp ? " " + f.lamp : ""), ""), pad.firstChild);
             btn.appendChild(pad);
             btn.appendChild(el("span", "desk-float", f.role));
-            btn.appendChild(el("span", "desk-mode" + (f.mode === "juge" ? " juge" : ""), f.en || f.mode || ""));
+            btn.appendChild(el("span", "desk-mode" + (f.mode === "juge" ? " juge" : ""), f.mode || ""));
             btn.appendChild(el("span", "desk-val", String(f.val)));
             btn.addEventListener("click", function (ev) {
               ev.stopPropagation();
@@ -2647,12 +2644,12 @@
 
           var legend = el("div", "os-legend");
           legend.innerHTML =
-            '<span><i style="background:#3dde86"></i>VERKENNER</span>' +
-            '<span><i style="background:#8ec8e8"></i>LEZER</span>' +
-            '<span><i style="background:#6aa8e8"></i>SAMENVATTER</span>' +
-            '<span><i style="background:#c4b07a"></i>RECEPTENMAKER</span>' +
-            '<span><i style="background:#8fbf9a"></i>MOTOR</span>' +
-            '<span><i style="background:#a0b8c8"></i>FILTER</span>' +
+            '<span><i style="background:#3dde86"></i>Éclaireur</span>' +
+            '<span><i style="background:#8ec8e8"></i>Lecteur</span>' +
+            '<span><i style="background:#6aa8e8"></i>Résumeur</span>' +
+            '<span><i style="background:#c4b07a"></i>Faiseur</span>' +
+            '<span><i style="background:#8fbf9a"></i>Moteur</span>' +
+            '<span><i style="background:#a0b8c8"></i>Filtre</span>' +
             '<span>lampe verte = actif · live off</span>';
           space.appendChild(legend);
 
