@@ -548,25 +548,29 @@
     }
     .agent-menu[hidden] { display: none !important; }
     .agent-menu .am-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px;
+      /* Badge + croix en flex (gap) — plus de absolute qui chevauche JUGE/PROPOSE. */
+      display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
     }
     .agent-menu h2 {
       margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 500;
       letter-spacing: -0.02em; color: #fff;
+      flex: 1 1 auto; min-width: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .agent-menu .am-mode {
+      flex: 0 0 auto;
       font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
     }
     .agent-menu .am-mode.juge { color: var(--green); }
     .agent-menu .am-close {
-      position: absolute; top: 8px; right: 8px; width: 24px; height: 24px;
+      position: static; flex: 0 0 auto; width: 24px; height: 24px; margin-left: 2px;
       border: 1px solid #3a4450; border-radius: 2px; color: var(--muted); display: grid; place-items: center;
       font-size: 14px; line-height: 1;
       transition: transform 120ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out);
     }
     .agent-menu .am-close:hover { color: #fff; border-color: #4a5560; }
     .agent-menu .am-close:active { transform: scale(0.97); }
-    .agent-menu .am-fait { margin: 0 28px 8px 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .agent-menu .am-fait { margin: 0 0 8px; color: var(--muted); font-size: 12px; line-height: 1.4; }
     .agent-menu .am-stats {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px;
     }
@@ -2741,10 +2745,10 @@
               ev.stopPropagation();
               fermer();
             });
-            menu.appendChild(close);
             var head = el("div", "am-head");
             head.appendChild(el("h2", null, f.role));
             head.appendChild(el("span", "am-mode" + (f.mode === "juge" ? " juge" : ""), f.mode || ""));
+            head.appendChild(close);
             menu.appendChild(head);
             menu.appendChild(el("p", "am-fait", f.fait));
             var stats = el("div", "am-stats");
