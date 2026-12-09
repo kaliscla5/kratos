@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kratos (lab Artémis)</title>
+  <title>Artémis</title>
   <style>
     :root {
       --bg: #050607;
@@ -21,6 +21,7 @@
       --orange-ink: #1c1304;
       --sel: #141920;
       --hover: #10151b;
+      --locked: #3a424c;
       --serif: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
     }
     * { box-sizing: border-box; }
@@ -40,12 +41,6 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
-    }
-    .brand .lab {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
     }
     .brand, .topbar {
       height: 52px;
@@ -76,8 +71,7 @@
     .item[aria-current="page"] { background: var(--sel); color: var(--text); }
     .item .name { flex: 1; }
     .dot {
-      width: 6px; height: 6px; border-radius: 50%; background: #3dde86;
-      box-shadow: 0 0 6px #3dde86; flex: none;
+      width: 6px; height: 6px; border-radius: 50%; background: #3dde86; flex: none;
     }
     .badge {
       min-width: 16px; height: 16px; padding: 0 4px; border-radius: 3px;
@@ -94,27 +88,27 @@
       border: 1px solid #2f6a48; background: var(--green-dim); color: var(--green);
       border-radius: 99px; padding: 3px 8px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
     }
-    #haut-cours { font-variant-numeric: tabular-nums; min-width: 5.5em; text-align: right; }
-    #haut-cours.frais { color: var(--green); }
-    #haut-cours.stale { color: var(--gold); }
-    .cours-ligne, .robot-ligne { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
-    .cours-ligne b, .robot-ligne b { color: var(--text); font-variant-numeric: tabular-nums; }
-    .robot-ligne b.ok { color: var(--green); }
-    #pill-robot.pulse { box-shadow: 0 0 0 0 rgba(183, 240, 200, 0.55); animation: robot-pulse 1.2s ease-out; }
-    @keyframes robot-pulse {
-      0% { box-shadow: 0 0 0 0 rgba(183, 240, 200, 0.55); }
-      100% { box-shadow: 0 0 0 10px rgba(183, 240, 200, 0); }
+    .pill.off {
+      border-color: #3a4450; background: #0c1015; color: var(--locked);
+      text-decoration: line-through; text-decoration-thickness: 1px;
     }
-    .robot-bar {
-      display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: baseline;
-      padding: 8px 16px; border-bottom: 1px solid var(--line); background: #070a0d;
-      font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px;
+    .live-lock {
+      margin: 0 0 12px; padding: 10px 12px; border: 1px dashed #3a4450;
+      background: #090b0e; color: var(--muted); font-size: 12px;
     }
-    .robot-bar strong { color: var(--text); font-weight: 620; }
-    .robot-bar .ok { color: var(--green); }
+    .live-lock strong { color: var(--faint); font-weight: 620; letter-spacing: 0.08em; text-transform: uppercase; }
+    .couts-hint { display: none; margin: 0 16px 4px; color: var(--gold); font-size: 12px; }
+    body.sans-couts .couts-hint { display: block; }
+    body.sans-couts .curve { filter: grayscale(1) brightness(1.35); }
     .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px; }
-    .view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+    .view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; animation: rise 280ms ease-out; }
     .view[hidden] { display: none; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .item[aria-current="page"] .name { color: #fff; }
+    .toggle { transition: border-color 160ms ease, background 160ms ease, color 160ms ease; }
     .chart {
       flex: 1; min-height: 280px; display: flex; flex-direction: column;
       background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
@@ -155,17 +149,16 @@
     }
     .lab-nom {
       position: absolute; z-index: 3; left: 16px; top: 40px; max-width: min(420px, calc(100% - 32px));
-      padding: 8px 12px; border-radius: 6px; border: 1px solid #3a4450;
-      background: rgba(8, 12, 16, 0.94); color: #fff; font-family: var(--serif); font-size: 20px;
+      padding: 6px 10px; border: 1px solid var(--line);
+      background: #08090c; color: #fff; font-family: var(--serif); font-size: 18px;
       letter-spacing: -0.01em; pointer-events: none; opacity: 0;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
     .lab-nom.actif { opacity: 1; }
     body.par-result .curve { stroke: var(--result); }
     body.par-type .curve { stroke: var(--type); }
     .grid, .split, .bar { fill: none; vector-effect: non-scaling-stroke; }
     .grid { stroke: var(--line-soft); stroke-width: 1; }
-    .split { stroke: #8ef0b4; stroke-width: 1.2; }
+    .split { stroke: #8ef0b4; stroke-width: 1.2; transition: stroke 200ms ease; }
     .bar { stroke: #5c6770; stroke-width: 1; stroke-dasharray: 3 4; }
     .knot { fill: #f4fff8; }
     .legend, .explain, .foot { color: var(--faint); font-size: 12px; }
@@ -249,8 +242,7 @@
     <aside class="sidebar">
       <div class="brand">
         <button class="plus" type="button" id="plus" aria-label="Nouveau, rien à créer ici">+</button>
-        <span class="word">Kratos</span>
-        <span class="lab">lab Artémis</span>
+        <span class="word">Artémis</span>
       </div>
       <nav class="nav" aria-label="Sections">
         <p class="group">Aperçu</p>
@@ -287,7 +279,7 @@
           <span class="name">Agents</span>
           <i class="dot" aria-hidden="true" id="point-agents" hidden></i>
         </button>
-        <p class="group">Terrain</p>
+        <p class="group">Champ</p>
         <button class="item" type="button" data-nav="papier">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="6.5" width="8" height="6" rx="1" fill="none" stroke="currentColor"/><path d="M5 6.5 V4.5 a2 2 0 0 1 4 0 V6.5" fill="none" stroke="currentColor"/></svg>
           <span class="name">Papier et live</span>
@@ -312,25 +304,12 @@
 
     <main class="main">
       <header class="topbar">
-        <div class="stat"><span>XAUUSD</span><b id="haut-cours" data-cours-prix>…</b></div>
-        <div class="stat"><span>Maj cours</span><b id="haut-cours-heure" data-cours-heure>…</b></div>
-        <div class="stat"><span>Robot</span><b id="haut-robot-etat" data-robot-etat>…</b></div>
-        <div class="stat"><span>Battement</span><b id="haut-robot-n" data-robot-n>…</b></div>
         <div class="stat"><span>Ronde</span><b id="haut-ronde">…</b></div>
         <div class="stat"><span>Décisions</span><b id="haut-decisions">…</b></div>
-        <div class="clock"><span>Run</span><div id="run-clock">—:—:—</div></div>
+        <div class="clock"><span>Horloge</span><div id="run-clock">—:—:—</div></div>
         <span class="pill">Papier</span>
-        <span class="pill" id="pill-robot" hidden>Démo</span>
+        <span class="pill off" title="Aucun courtier, aucune clé, aucun ordre">Live</span>
       </header>
-      <div class="robot-bar" id="robot-bar" hidden aria-live="polite">
-        <span>Démo <strong data-robot-strategie>—</strong></span>
-        <span>n° <strong data-robot-n>—</strong></span>
-        <span>prix <strong data-robot-prix>—</strong></span>
-        <span>stop <strong data-robot-stop>—</strong></span>
-        <span>garde-fou <strong class="ok" data-robot-garde>—</strong></span>
-        <span>ordre réel <strong data-robot-ordre>—</strong></span>
-        <span>à <strong data-robot-heure>—</strong> (Paris)</span>
-      </div>
       <div class="stage">
         <section class="view" id="view-lab" aria-labelledby="titre-lab">
           <div class="chart">
@@ -341,14 +320,15 @@
               </div>
               <div class="toggles" role="group" aria-label="Affichage des courbes">
                 <button class="toggle" type="button" id="par-resultat" aria-pressed="true">Couleur par résultat</button>
-                <button class="toggle" type="button" id="par-type" aria-pressed="false">Couleur par famille</button>
+                <button class="toggle" type="button" id="par-type" aria-pressed="false">Couleur par type d’idée</button>
+                <button class="toggle" type="button" id="sans-couts" aria-pressed="false">Sans coûts</button>
                 <button class="toggle" type="button" id="recharger">Recharger</button>
               </div>
             </div>
             <div class="plot">
               <div class="plot-labels">
-                <span>Recherche (IS) <em>vue</em></span>
-                <span>Validation (OOS)</span>
+                <span>Dans l’échantillon (IS) <em>vu</em></span>
+                <span>Hors échantillon (OOS)</span>
               </div>
               <svg id="lab-svg" viewBox="0 0 1000 480" preserveAspectRatio="none" role="group" aria-label="Courbes IS vers OOS. Survole ou utilise les flèches pour lire le nom de stratégie." tabindex="0">
                 <g class="grid"><path d="M0 80 H1000 M0 160 H1000 M0 240 H1000 M0 320 H1000 M0 400 H1000" /></g>
@@ -359,13 +339,14 @@
               </svg>
               <div class="lab-nom" id="lab-nom" role="status" aria-live="polite"></div>
             </div>
+            <p class="couts-hint">Comparaison visuelle sans coûts. Les tuiles restent les chiffres avec coûts.</p>
             <div class="legend">
               <span class="key"><i class="swatch passe"></i> Confirmée</span>
               <span class="key"><i class="swatch or"></i> Retenue / gardée</span>
               <span class="key"><i class="swatch"></i> Jetée (échantillon)</span>
               <span class="key"><i class="swatch barre"></i> Zéro</span>
             </div>
-            <p class="explain" id="lab-explain">Chaque trait est à sa propre échelle, zéro sur la ligne verte. IS = recherche, OOS = validation. Coûts inclus. Aucun ordre.</p>
+            <p class="explain" id="lab-explain">Chaque trait est à sa propre échelle, zéro sur le trait vert IS \| OOS. Coûts inclus. Aucun ordre.</p>
           </div>
           <div class="tiles" id="lab-tiles" aria-live="polite"></div>
           <p class="foot" id="lab-foot">Papier uniquement. Interrupteur éteint.</p>
@@ -408,8 +389,8 @@
     (function () {
       var ids = ["apercu", "lab", "recherche", "cartes", "strategies", "banque", "agents", "papier", "decisions", "couts", "machines"];
       var TYPE_COULEURS = {
-        pause: "#e7d48a", pausegain: "#b7f0c8", pausestop: "#c9e8a8", pauseproche: "#d5eebb", barre: "#9fd4ff", pullback: "#d0b8ff",
-        londres: "#f0c8b7", newyork: "#c8e0f0", sweep: "#e0c8f0", tjr: "#c8f0d8", orc: "#f0e0b8"
+        pause: "#e7d48a", pausegain: "#b7f0c8", pausestop: "#c9e8a8", pauseproche: "#d5eebb", barre: "#9fd4ff", pullback: "#c8d4e0",
+        londres: "#f0c8b7", newyork: "#c8e0f0", sweep: "#e0d4b8", tjr: "#c8f0d8", orc: "#f0e0b8"
       };
       function show(id) {
         if (ids.indexOf(id) < 0) id = "lab";
@@ -442,164 +423,6 @@
       tickClock();
       setInterval(tickClock, 1000);
 
-      // Cours or (spot public) plusieurs fois / min dans le navigateur — sans attendre un commit.
-      // robot.json (Actions) est une archive ; la page ne lit pas son prix pour l'affichage live.
-      var COURS_MS = 2000;
-      var coursEtat = { prix: null, iso: null, source: null, ok: false };
-      function formaterCours(n) {
-        if (n === null || n === undefined || isNaN(Number(n))) return "—";
-        return Number(n).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-      function heureCours(iso) {
-        var d = new Date(iso);
-        if (!iso || isNaN(d)) return "—";
-        return new Intl.DateTimeFormat("fr-FR", {
-          timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-        }).format(d);
-      }
-      function poserCours(prix, iso, source) {
-        coursEtat = { prix: prix, iso: iso, source: source || "spot", ok: prix != null };
-        var frais = iso && (Date.now() - new Date(iso).getTime() < 60000);
-        document.querySelectorAll("[data-cours-prix]").forEach(function (n) {
-          n.textContent = formaterCours(prix);
-          n.classList.toggle("frais", !!frais);
-          n.classList.toggle("stale", !frais);
-        });
-        document.querySelectorAll("[data-cours-heure]").forEach(function (n) {
-          n.textContent = heureCours(iso);
-        });
-        document.querySelectorAll("[data-cours-source]").forEach(function (n) {
-          n.textContent = source || "—";
-        });
-        document.querySelectorAll("[data-cours-bandeau]").forEach(function (n) {
-          n.textContent = coursEtat.ok
-            ? ("XAUUSD " + formaterCours(prix) + " · " + heureCours(iso) + " (Paris) · spot live ~2 s dans la page — sans commit · close labo TradeLocker à part")
-            : "Cours XAUUSD en cours de lecture…";
-        });
-      }
-      // Robot démo : battement live dans la page (aucun courtier, interrupteur réel éteint).
-      var robotDemo = {
-        actif: false,
-        n: 0,
-        strategie: "pausegain-1j",
-        params: { pause: 3, amplitude: 1.6, tenue: 5 },
-        compte: 10000,
-        risque: 0.01,
-        dernier: null
-      };
-      function activerRobotDemo(meta) {
-        if (!meta) return;
-        var marche = meta.etat === "en_marche" || (meta.mode === "demo" && meta.ordre_reel !== true);
-        if (!marche && meta.robot && String(meta.robot).indexOf("en marche") >= 0) marche = true;
-        robotDemo.actif = !!marche;
-        if (meta.strategie_id) robotDemo.strategie = meta.strategie_id;
-        if (meta.params) robotDemo.params = meta.params;
-        document.getElementById("pill-robot").hidden = !robotDemo.actif;
-        document.getElementById("robot-bar").hidden = !robotDemo.actif;
-        if (robotDemo.actif && coursEtat.ok) battreRobot(coursEtat.prix, coursEtat.iso);
-        else if (!robotDemo.actif) {
-          document.getElementById("haut-robot-etat").textContent = "éteint";
-          document.getElementById("haut-robot-n").textContent = "—";
-        }
-      }
-      function battreRobot(prix, isoCours) {
-        if (!robotDemo.actif || prix == null || isNaN(Number(prix))) return;
-        var p = Number(prix);
-        var stop = p * 0.99;
-        var distance = Math.abs(p - stop);
-        var onces = distance > 0 ? Math.round((robotDemo.risque * robotDemo.compte) / distance * 10000) / 10000 : 0;
-        // Garde-fou local (même règles que labo/robot/garde_fou.py, démo seule).
-        var garde = "ok";
-        if (!(stop < p) || onces <= 0) garde = "refusé";
-        robotDemo.n += 1;
-        var maintenant = new Date().toISOString();
-        robotDemo.dernier = {
-          n: robotDemo.n,
-          prix: p,
-          stop: stop,
-          onces: onces,
-          garde: garde,
-          ordre: "refusé — interrupteur éteint",
-          live: "verrouillé",
-          iso: maintenant,
-          isoCours: isoCours || coursEtat.iso,
-          strategie: robotDemo.strategie
-        };
-        poserRobot();
-      }
-      function poserRobot() {
-        var d = robotDemo.dernier;
-        var pill = document.getElementById("pill-robot");
-        pill.hidden = !robotDemo.actif;
-        document.getElementById("robot-bar").hidden = !robotDemo.actif;
-        if (!robotDemo.actif || !d) {
-          document.querySelectorAll("[data-robot-etat]").forEach(function (n) { n.textContent = robotDemo.actif ? "en marche" : "éteint"; });
-          return;
-        }
-        document.querySelectorAll("[data-robot-etat]").forEach(function (n) { n.textContent = "en marche"; });
-        document.querySelectorAll("[data-robot-n]").forEach(function (n) { n.textContent = String(d.n); });
-        document.querySelectorAll("[data-robot-prix]").forEach(function (n) { n.textContent = formaterCours(d.prix); });
-        document.querySelectorAll("[data-robot-stop]").forEach(function (n) { n.textContent = formaterCours(d.stop); });
-        document.querySelectorAll("[data-robot-garde]").forEach(function (n) { n.textContent = d.garde; });
-        document.querySelectorAll("[data-robot-ordre]").forEach(function (n) { n.textContent = d.ordre; });
-        document.querySelectorAll("[data-robot-heure]").forEach(function (n) { n.textContent = heureCours(d.iso); });
-        document.querySelectorAll("[data-robot-strategie]").forEach(function (n) { n.textContent = d.strategie; });
-        document.querySelectorAll("[data-robot-bandeau]").forEach(function (n) {
-          n.textContent =
-            "Robot démo #" + d.n + " · " + d.strategie + " · XAUUSD " + formaterCours(d.prix) +
-            " · stop " + formaterCours(d.stop) + " · garde-fou " + d.garde +
-            " · ordre réel " + d.ordre + " · " + heureCours(d.iso) + " (Paris) · spot live page · aucun courtier";
-        });
-        pill.textContent = "Démo #" + d.n;
-        pill.classList.remove("pulse");
-        void pill.offsetWidth;
-        pill.classList.add("pulse");
-      }
-      var coursEnVol = false;
-      function lireCoursSpot() {
-        if (coursEnVol) return Promise.resolve();
-        coursEnVol = true;
-        return fetch("https://api.gold-api.com/price/XAU", { cache: "no-store" })
-          .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-          .then(function (j) {
-            if (j && j.price != null) {
-              var iso = j.updatedAt || new Date().toISOString();
-              poserCours(Number(j.price), iso, "gold-api XAU/USD");
-              if (robotDemo.actif) battreRobot(Number(j.price), iso);
-              return;
-            }
-            throw new Error("réponse vide");
-          })
-          .finally(function () { coursEnVol = false; });
-      }
-      function boucleCours() {
-        lireCoursSpot().catch(function () {
-          coursEnVol = false;
-          document.querySelectorAll("[data-cours-prix]").forEach(function (n) {
-            if (!coursEtat.ok) n.textContent = "—";
-            n.classList.add("stale");
-            n.classList.remove("frais");
-          });
-          document.querySelectorAll("[data-cours-bandeau]").forEach(function (n) {
-            n.textContent = coursEtat.ok
-              ? ("Dernier spot " + formaterCours(coursEtat.prix) + " · source indisponible un instant")
-              : "Cours spot indisponible — nouvelle tentative…";
-          });
-          // Même sans nouvel spot : le robot démo continue de battre sur le dernier prix connu.
-          if (robotDemo.actif && coursEtat.ok) battreRobot(coursEtat.prix, coursEtat.iso);
-        });
-      }
-      // Démo active tout de suite (pausegain-1j) : ne pas attendre robot.json / un commit.
-      activerRobotDemo({
-        etat: "en_marche",
-        mode: "demo",
-        ordre_reel: false,
-        strategie_id: "pausegain-1j",
-        params: { pause: 3, amplitude: 1.6, tenue: 5 }
-      });
-      boucleCours();
-      setInterval(boucleCours, COURS_MS);
-
       document.getElementById("par-resultat").addEventListener("click", function () {
         document.body.classList.add("par-result");
         document.body.classList.remove("par-type");
@@ -611,6 +434,11 @@
         document.body.classList.remove("par-result");
         this.setAttribute("aria-pressed", "true");
         document.getElementById("par-resultat").setAttribute("aria-pressed", "false");
+      });
+      document.getElementById("sans-couts").addEventListener("click", function () {
+        var on = this.getAttribute("aria-pressed") !== "true";
+        this.setAttribute("aria-pressed", on ? "true" : "false");
+        document.body.classList.toggle("sans-couts", on);
       });
 
       var DOSSIER = "labo/sorties/";
@@ -921,30 +749,39 @@
           var don = a.donnees || {};
           var verdicts = a.verdicts;
           var total = verdicts ? Object.keys(verdicts).reduce(function (s, k) { return s + verdicts[k]; }, 0) : null;
-          var bandeau = el("p", "cours-ligne");
-          bandeau.setAttribute("data-cours-bandeau", "");
-          bandeau.textContent = "Cours XAUUSD en cours de lecture…";
-          corps.appendChild(bandeau);
-          var t = tuiles([
-            ["XAUUSD spot", coursEtat.ok ? formaterCours(coursEtat.prix) : "…"],
-            ["Close labo", don.dernier_cours ? nombre(don.dernier_cours.c) : "—"],
-            ["Jours de données", don.etat || nombre(don.jours, 0)],
+          var pasA = d["dernier_passage.json"] || {};
+          corps.appendChild(tuiles([
+            ["Barre", pasA.barre_version != null ? ("v" + pasA.barre_version) : "—"],
+            ["Essais jugés", total != null ? nombre(total, 0) : (pasA.essais != null ? nombre(pasA.essais, 0) : "—")],
+            ["Décisions en attente", (function () {
+              var dec = d["decisions.json"];
+              return dec && dec.en_attente ? nombre(dec.en_attente.length, 0) : "—";
+            })()],
             ["Confirmées", verdicts ? nombre(verdicts.confirmee || 0, 0) : "—"],
             ["Interrupteur", a.interrupteur || "—"]
-          ]);
-          t.children[0].querySelector("strong").setAttribute("data-cours-prix", "");
-          corps.appendChild(t);
+          ]));
           var phrases = [];
           if (don.etat) phrases.push("Données : " + don.etat + ".");
-          else phrases.push("XAUUSD TradeLocker démo, du " + jour(don.periode && don.periode.premier) + " au " + jour(don.periode && don.periode.dernier) + ", " + nombre(don.bougies, 0) + " bougies minute.");
+          else if (don.periode) {
+            phrases.push(
+              "XAUUSD, du " + jour(don.periode.premier) + " au " + jour(don.periode.dernier) +
+              ", " + nombre(don.bougies, 0) + " bougies minute" +
+              (don.dernier_cours ? (", dernière close labo " + nombre(don.dernier_cours.c)) : "") + "."
+            );
+          }
           if (verdicts) {
-            phrases.push("Dernier passage du juge, " + quand(a.passage_horodatage) + " : " + pluriel(verdicts.confirmee || 0, "confirmée") + ", " + pluriel(verdicts.retenue || 0, "retenue") + ", " + pluriel(verdicts.gardee || 0, "gardée") + ", " + pluriel(verdicts.jetee || 0, "jetée") + ".");
+            phrases.push(
+              "Dernier passage du juge, " + quand(a.passage_horodatage) + " : " +
+              pluriel(verdicts.confirmee || 0, "confirmée") + ", " +
+              pluriel(verdicts.retenue || 0, "retenue") + ", " +
+              pluriel(verdicts.gardee || 0, "gardée") + ", " +
+              pluriel(verdicts.jetee || 0, "jetée") + "."
+            );
           } else {
             phrases.push("Le juge n’a pas encore rendu de verdict.");
           }
-          phrases.push("Spot public rafraîchi ~2 s sur toute la page (live page, sans commit). Méthode Jessie. Rien n’est envoyé.");
+          phrases.push("Pas un ticker. Live verrouillé. Rien n’est envoyé.");
           corps.appendChild(el("p", "lede", phrases.join(" ")));
-          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
         },
         lab: function (corps, d) {
           var don = d["donnees.json"], pas = d["dernier_passage.json"];
@@ -953,30 +790,35 @@
           var explain = document.getElementById("lab-explain");
           tiles.textContent = "";
           dessinerCourbes(pas);
-          var bandeauLab = el("p", "cours-ligne");
-          bandeauLab.setAttribute("data-cours-bandeau", "");
-          bandeauLab.textContent = "Cours XAUUSD en cours de lecture…";
-          corps.appendChild(bandeauLab);
-          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
           var utiles = (pas && pas.labo_utile) || {};
           var rangs = utiles.par_rang || {};
-          var confirmees = pas ? (pas.confirmes || 0) : 0;
-          var retenus = pas ? (pas.retenus || 0) : 0;
+          var passeBarre = pas ? ((pas.gardes || 0) + (pas.retenus || 0) + (pas.confirmes || 0)) : null;
           var hasard = null;
+          var ratios = [];
           if (pas) {
             (pas.verdicts || []).forEach(function (v) {
-              if (v.verdict === "confirmee" && v.part_de_hasard != null) hasard = v.part_de_hasard;
+              if (v.verdict === "jetee") return;
+              if (v.part_de_hasard != null && hasard == null) hasard = v.part_de_hasard;
+              var isUsd = (v.recherche || {}).resultat_usd;
+              var oosUsd = (v.validation || {}).resultat_usd;
+              if (isUsd != null && oosUsd != null && Math.abs(isUsd) > 1e-9) ratios.push(oosUsd / isUsd);
             });
           }
-          var listeTiles = [
-            ["XAUUSD spot", coursEtat.ok ? formaterCours(coursEtat.prix) : "…"],
-            ["Essais jugés", pas ? nombre(pas.essais, 0) : "—"],
-            ["Confirmées", nombre(confirmees, 0)],
+          var isOos = ratios.length
+            ? nombre(ratios.reduce(function (s, x) { return s + x; }, 0) / ratios.length, 2)
+            : "—";
+          // Pas de champ « surapprentissage » dans le passage : on n’invente pas de %.
+          // On affiche proches / morts (mémoire labo_utile) à la place, chiffres réels.
+          var memoire = (rangs.proche != null || rangs.mort != null)
+            ? ((rangs.proche || 0) + " / " + (rangs.mort || 0))
+            : "—";
+          var wrap = tuiles([
+            ["Essais", pas ? nombre(pas.essais, 0) : "—"],
+            ["Passent la barre OOS", passeBarre == null ? "—" : nombre(passeBarre, 0)],
+            ["IS → OOS", isOos],
             ["Part de hasard", hasard == null ? "—" : String(hasard).replace(".", ",")],
-            ["Proches / morts", (rangs.proche || 0) + " / " + (rangs.mort || 0)]
-          ];
-          var wrap = tuiles(listeTiles);
-          if (wrap.firstChild) wrap.firstChild.querySelector("strong").setAttribute("data-cours-prix", "");
+            ["Proches / morts", memoire]
+          ]);
           while (wrap.firstChild) tiles.appendChild(wrap.firstChild);
 
           if (!pas) {
@@ -1031,15 +873,10 @@
         recherche: function (corps, d) {
           var r = d["recherche.json"];
           if (etatVide(r)) return direEtat(corps, r, "Sources");
-          var bandeauR = el("p", "cours-ligne");
-          bandeauR.setAttribute("data-cours-bandeau", "");
-          corps.appendChild(bandeauR);
-          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
           var s = r.sources || {};
-          corps.appendChild(ligne("Spot public", "XAUUSD rafraîchi ~2 s sur la page (affichage live, sans commit).", "cours", "ok"));
-          corps.appendChild(ligne("TradeLocker", "XAUUSD, compte démo : " + ((s.tradelocker || {}).etat || "—") + ".", "prix", "ok"));
+          corps.appendChild(ligne("TradeLocker", "XAUUSD, compte démo : " + ((s.tradelocker || {}).etat || "—") + ".", "données", "ok"));
           corps.appendChild(ligne("Historique long", "Besoin : " + ((s.historique || {}).etat || "—") + ".", (s.historique || {}).etat || "—"));
-          corps.appendChild(ligne("Méthode Jessie", "L’IA propose, le code juge. Première stratégie écrite à la main. Pas de prix inventé, morts notées, live fermé.", "déjà vue", "ok"));
+          corps.appendChild(ligne("Méthode", "L’IA propose, le code juge. Première stratégie écrite à la main. Pas de prix inventé, morts notées, live fermé.", "déjà vue", "ok"));
           var c = r.comparaison || {};
           if (etatVide(c)) corps.appendChild(ligne("Sonde", "Pas encore produit.", "pas encore produit", "no"));
           else {
@@ -1177,10 +1014,9 @@
         papier: function (corps, d) {
           var p = d["papier.json"];
           if (!p) return direEtat(corps, null, "Papier");
-          var bandeauP = el("p", "cours-ligne");
-          bandeauP.setAttribute("data-cours-bandeau", "");
-          corps.appendChild(bandeauP);
-          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
+          var lock = el("p", "live-lock");
+          lock.innerHTML = "<strong>Live</strong> — pas branché · aucun courtier · aucune clé · aucun ordre";
+          corps.appendChild(lock);
           var tagEtat = p.etat === "ouvert" ? "ok" : (p.etat === "en attente de décision" ? "" : "no");
           corps.appendChild(ligne("État", p.texte || p.etat || "—", p.etat || "", tagEtat));
           var suivi = p.suivi || {};
@@ -1215,9 +1051,6 @@
             if (p.position_ouverte) {
               var po = p.position_ouverte;
               var latent = po.resultat_latent_usd;
-              if (latent == null && coursEtat.ok && po.prix_entree != null && po.onces != null) {
-                latent = Number(po.sens) * (Number(coursEtat.prix) - Number(po.prix_entree)) * Number(po.onces);
-              }
               var montantO = po.montant_usd;
               if (!montantO && latent != null) {
                 var sO = latent > 0 ? "+" : (latent < 0 ? "−" : "");
@@ -1290,8 +1123,8 @@
           }
           var live = p.live || {};
           corps.appendChild(bloc("Live"));
-          corps.appendChild(ligne("Live", live.texte || "verrouillé", live.etat || "verrouillé", "no"));
-          corps.appendChild(el("p", "lede", "Aucun ordre réel. Live verrouillé. Le stop part avec chaque ordre démo quand le robot tourne."));
+          corps.appendChild(ligne("Live", live.texte || "pas branché — aucun courtier, aucune clé, aucun ordre", live.etat || "verrouillé", "no"));
+          corps.appendChild(el("p", "lede", "Badge Papier. Interrupteur éteint. Aucun ordre."));
         },
         decisions: function (corps, d) {
           var x = d["decisions.json"];
@@ -1373,32 +1206,29 @@
         machines: function (corps, d) {
           var m = d["machines.json"];
           if (etatVide(m)) return direEtat(corps, m, "Machines");
-          var bandeauM = el("p", "cours-ligne");
-          bandeauM.setAttribute("data-cours-bandeau", "");
-          corps.appendChild(bandeauM);
-          var bandeauR = el("p", "robot-ligne");
-          bandeauR.setAttribute("data-robot-bandeau", "");
-          corps.appendChild(bandeauR);
-          var noms = { donnees: "Données", juge: "Juge", sonde: "Sonde", robot_demo: "Robot démo (fichier)" };
+          var noms = { donnees: "Données", juge: "Juge", sonde: "Sonde", robot_demo: "Robot démo" };
           Object.keys(m.workflows || {}).forEach(function (k) {
             var h = (m.workflows[k] || {}).dernier_succes;
             var vieux = ancienne(h);
             corps.appendChild(ligne(noms[k] || k, h ? "Dernier passage réussi : " + quand(h) + (vieux ? ", donnée ancienne." : ".") : "Pas encore passé.", h ? (vieux ? "ancien" : "ok") : "jamais", h && !vieux ? "ok" : "no"));
           });
           corps.appendChild(ligne("Courtier", m.courtier || "—", "lecture", "ok"));
-          corps.appendChild(ligne("Robot démo (page)", "Battement live dans la page — voir la barre sous le bandeau.", "en marche", "ok"));
-          var rowBeat = el("div", "row");
-          rowBeat.appendChild(el("b", null, "Dernier battement"));
-          var corpsBeat = el("div");
-          var pBeat = el("p", null, "—");
-          pBeat.setAttribute("data-robot-bandeau", "");
-          corpsBeat.appendChild(pBeat);
-          rowBeat.appendChild(corpsBeat);
-          rowBeat.appendChild(el("span", "tag ok", "live"));
-          corps.appendChild(rowBeat);
+          var rob = d["robot.json"] || {};
+          if (rob.etat || rob.texte) {
+            corps.appendChild(ligne(
+              "Robot démo",
+              [
+                rob.texte || ("État : " + (rob.etat || "—") + "."),
+                rob.strategie_id ? ("Stratégie " + rob.strategie_id + (rob.params ? " · " + params(rob.params) : "") + ".") : "",
+                rob.horodatage ? ("Fichier du " + quand(rob.horodatage) + ".") : ""
+              ].filter(Boolean),
+              rob.etat || "—",
+              rob.ordre_reel ? "no" : "ok"
+            ));
+          }
           corps.appendChild(ligne("Ordre réel", "éteint (interrupteur)", "éteint", "no"));
-          corps.appendChild(ligne("Live réel", "verrouillé", "verrouillé", "no"));
-          corps.appendChild(el("p", "lede", "Le battement démo suit le spot live ~2 s dans la page (pas le fichier Actions). Aucun courtier, aucune clé, barre inchangée."));
+          corps.appendChild(ligne("Live", "verrouillé — pas branché", "verrouillé", "no"));
+          corps.appendChild(el("p", "lede", "Machines locales / Actions seulement. Aucun courtier, aucune clé, barre inchangée."));
         }
       };
 
@@ -1498,18 +1328,6 @@
           corps.textContent = "";
           corps.appendChild(ligne("Fichier", "Fichier illisible pour la page.", "erreur", "no"));
         }
-        if (!corps.querySelector("[data-cours-bandeau]")) {
-          var b = el("p", "cours-ligne");
-          b.setAttribute("data-cours-bandeau", "");
-          corps.insertBefore(b, corps.firstChild);
-        }
-        if (!corps.querySelector("[data-robot-bandeau]")) {
-          var rb = el("p", "robot-ligne");
-          rb.setAttribute("data-robot-bandeau", "");
-          corps.insertBefore(rb, corps.firstChild);
-        }
-        if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
-        poserRobot();
       }
       function compteurs(d) {
         var pas = d["dernier_passage.json"];
@@ -1531,17 +1349,6 @@
         document.getElementById("point-recherche").hidden = !(r && !etatVide(r));
         var ag = d["agents.json"];
         document.getElementById("point-agents").hidden = !(ag && (ag.roles || []).length);
-        var rob = d["robot.json"] || {};
-        var m = d["machines.json"] || {};
-        activerRobotDemo({
-          etat: rob.etat || (m.robot_detail && m.robot_detail.etat),
-          mode: rob.mode || "demo",
-          ordre_reel: rob.ordre_reel === true,
-          strategie_id: rob.strategie_id,
-          params: rob.params,
-          robot: m.robot
-        });
-        poserRobot();
       }
 
       var tous = [];
@@ -1558,10 +1365,6 @@
         }).then(function () { lectureEnCours = false; }, function () { lectureEnCours = false; });
       }
       document.getElementById("recharger").addEventListener("click", charger);
-      // Active le battement démo dès que robot.json est là (sans attendre toute la page).
-      lire("robot.json").then(function (rob) {
-        if (rob) activerRobotDemo(rob);
-      });
       charger();
       setInterval(charger, 15 * 60 * 1000);
     }());
