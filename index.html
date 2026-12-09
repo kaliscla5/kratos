@@ -823,7 +823,7 @@
           <div class="sheet"><div class="sheet-head"><div><h1>Banque</h1><p class="lede" style="margin:4px 0 0">Menus utiles seulement — filtres sur verdicts et motifs réels.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-agents" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede" style="margin:4px 0 0">Open space Jour 1 (~35 s) — personnages / bureaux, rôles Éclaireur→Filtre. Clic = menu JSON.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede" style="margin:4px 0 0">Open space Jour 1 — formes distinctes par rôle (Éclaireur→Filtre), couleurs + clic menu JSON.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-papier" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Papier et live</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -2494,8 +2494,64 @@
               Math.round(b + (255 - b) * t) + ")";
           }
 
-          function deskSvg(mode, glow, actif, uid) {
-            // Grokbot coloré par rôle : galet teinté + yeux pastille (pas JARVIS).
+          function silhouetteBot(forme, tete, corps, base, bord) {
+            // Six silhouettes bien lisibles (famille Grokbot, yeux pastille).
+            var yeux = function (oy) {
+              oy = oy || 0;
+              return (
+                '<rect x="47.6" y="' + (32.2 + oy) + '" width="3.2" height="7.6" rx="1.6" fill="#15181e"/>' +
+                '<rect x="57.2" y="' + (32.2 + oy) + '" width="3.2" height="7.6" rx="1.6" fill="#15181e"/>' +
+                '<circle cx="49.2" cy="' + (34.2 + oy) + '" r="0.65" fill="#fff" opacity="0.55"/>' +
+                '<circle cx="58.8" cy="' + (34.2 + oy) + '" r="0.65" fill="#fff" opacity="0.55"/>'
+              );
+            };
+            var pied = '<ellipse cx="54" cy="64" rx="11" ry="6" fill="' + base + '"/>';
+            if (forme === "eclaireur") {
+              // triangle pointe — scout
+              return pied +
+                '<path d="M45 66 L54 48 L63 66 Z" fill="' + corps + '"/>' +
+                '<path d="M54 14 L72 50 L36 50 Z" fill="' + tete + '" stroke="' + bord + '" stroke-width="1"/>' +
+                yeux(2);
+            }
+            if (forme === "lecteur") {
+              // capsule haute étroite — lecture
+              return pied +
+                '<rect x="48" y="50" width="12" height="16" rx="6" fill="' + corps + '"/>' +
+                '<rect x="45" y="16" width="18" height="38" rx="9" fill="' + tete + '" stroke="' + bord + '" stroke-width="1"/>' +
+                yeux(-2);
+            }
+            if (forme === "resumeur") {
+              // carré / squircle large — résumé
+              return pied +
+                '<rect x="42" y="52" width="24" height="12" rx="3" fill="' + corps + '"/>' +
+                '<rect x="36" y="20" width="36" height="30" rx="7" fill="' + tete + '" stroke="' + bord + '" stroke-width="1"/>' +
+                yeux(0);
+            }
+            if (forme === "faiseur") {
+              // hexagone — recettes
+              return pied +
+                '<path d="M46 66 L48 50 L60 50 L62 66 Z" fill="' + corps + '"/>' +
+                '<path d="M54 14 L70 23 L70 41 L54 50 L38 41 L38 23 Z" fill="' + tete + '" stroke="' + bord + '" stroke-width="1"/>' +
+                yeux(0);
+            }
+            if (forme === "filtre") {
+              // goutte pointe bas — filtre
+              return pied +
+                '<path d="M47 66 L54 50 L61 66 Z" fill="' + corps + '"/>' +
+                '<path d="M54 14 C68 14 74 28 74 38 C74 50 62 56 54 68 C46 56 34 50 34 38 C34 28 40 14 54 14 Z" fill="' + tete + '" stroke="' + bord + '" stroke-width="1"/>' +
+                yeux(-1);
+            }
+            // moteur — disque large + anneau
+            return pied +
+              '<ellipse cx="54" cy="58" rx="14" ry="8" fill="' + corps + '"/>' +
+              '<circle cx="54" cy="34" r="16" fill="' + tete + '"/>' +
+              '<circle cx="54" cy="34" r="16" fill="none" stroke="' + bord + '" stroke-width="1.1"/>' +
+              '<circle cx="54" cy="34" r="11.5" fill="none" stroke="' + bord + '" stroke-width="1" opacity="0.45"/>' +
+              yeux(-2);
+          }
+
+          function deskSvg(mode, glow, actif, uid, forme) {
+            // Grokbot coloré + silhouette par rôle (pas 6 clones, pas JARVIS).
             var accent = glow || (mode === "juge" ? "#8fbf9a" : "#8ec8e8");
             var botClass = "desk-bot" + (actif ? " actif" : "");
             var gid = "dg" + (uid || "0");
@@ -2526,14 +2582,7 @@
               '<path d="M63 51h16M63 54h11" stroke="' + accent + '" stroke-width="0.9" opacity="0.7"/>' +
               '<path d="M36 63v4M72 62v5" stroke="#2a3440" stroke-width="1.4"/>' +
               '<g class="' + botClass + '">' +
-              '<ellipse cx="54" cy="64" rx="11" ry="6" fill="' + base + '"/>' +
-              '<rect x="44" y="52" width="20" height="18" rx="9" fill="' + corps + '"/>' +
-              '<circle cx="54" cy="36" r="14.5" fill="' + tete + '"/>' +
-              '<circle cx="54" cy="36" r="14.5" fill="none" stroke="' + bord + '" stroke-width="0.9" opacity="0.85"/>' +
-              '<rect x="47.6" y="32.2" width="3.2" height="7.6" rx="1.6" fill="#15181e"/>' +
-              '<rect x="57.2" y="32.2" width="3.2" height="7.6" rx="1.6" fill="#15181e"/>' +
-              '<circle cx="49.2" cy="34.2" r="0.65" fill="#fff" opacity="0.55"/>' +
-              '<circle cx="58.8" cy="34.2" r="0.65" fill="#fff" opacity="0.55"/>' +
+              silhouetteBot(forme || "moteur", tete, corps, base, bord) +
               '</g>' +
               '</svg>'
             );
@@ -2629,7 +2678,7 @@
             btn.setAttribute("aria-label", f.role + " — " + (f.mode || "poste"));
             btn.appendChild(el("span", "desk-ring", ""));
             var pad = el("div", "desk-pad");
-            pad.innerHTML = deskSvg(f.mode, glow, f.lamp === "on", String(i));
+            pad.innerHTML = deskSvg(f.mode, glow, f.lamp === "on", String(i), f.key);
             pad.insertBefore(el("span", "desk-status" + (f.lamp ? " " + f.lamp : ""), ""), pad.firstChild);
             btn.appendChild(pad);
             btn.appendChild(el("span", "desk-float", f.role));
