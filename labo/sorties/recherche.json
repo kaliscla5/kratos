@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-09T14:56:20.730205+00:00",
+  "horodatage": "2026-12-09T15:08:16.507174+00:00",
   "etape": 1,
   "sources": {
     "tradelocker": {
@@ -23,7 +23,6 @@
       "jours": 30,
       "heures": [
         "mardi 17:00",
-        "mercredi 17:00",
         "vendredi 17:00",
         "vendredi 18:00",
         "vendredi 19:00",
@@ -77,5 +76,5 @@
     },
     "erreurs_debit": []
   },
-  "source_horodatage": "2026-12-02T12:07:24.202452+00:00"
+  "source_horodatage": "2026-12-09T15:06:37.548861+00:00"
 }

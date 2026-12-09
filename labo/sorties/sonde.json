@@ -1,5 +1,5 @@
 {
-  "mesure_le": "2026-12-02T12:07:24.202452+00:00",
+  "mesure_le": "2026-12-09T15:06:37.548861+00:00",
   "symbole": "XAUUSD",
   "plus_ancienne": {
     "1m": "2023-03-02T11:37:00+00:00",
@@ -17,13 +17,19 @@
     "v"
   ],
   "bid_ask": false,
+  "cotation_live": {
+    "t": "2026-12-09T15:06:37.548861+00:00",
+    "heure_utc": 15,
+    "bid": 3806.22,
+    "ask": 3806.39,
+    "spread": 0.17000000000007276
+  },
   "spread_median_par_heure_utc": null,
   "heures_sans_bougie": {
     "fuseau": "America/New_York",
     "jours": 30,
     "heures": [
       "mardi 17:00",
-      "mercredi 17:00",
       "vendredi 17:00",
       "vendredi 18:00",
       "vendredi 19:00",
@@ -76,5 +82,6 @@
     ]
   },
   "erreurs_debit": [],
+  "refus_dates_anciennes": [],
   "verdict_historique_long": "inutile"
 }
