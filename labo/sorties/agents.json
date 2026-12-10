@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-10T21:39:53.848399+00:00",
+  "horodatage": "2026-12-10T22:01:50.014576+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -71,9 +71,9 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 149,
+    "essais": 150,
     "par_rang": {
-      "proche": 6,
+      "proche": 7,
       "loin": 21,
       "mort": 122,
       "garde": 0
@@ -98,6 +98,11 @@
         "strategie_id": "pausegain-1j",
         "note": 0.9972,
         "motif": "perte max 9,3 % > 9 % en recherche"
+      },
+      {
+        "strategie_id": "pausegaincran-1j",
+        "note": 0.9592,
+        "motif": "perte max 13,1 % > 9 % en recherche"
       },
       {
         "strategie_id": "pauseproche-1j",
@@ -140,6 +145,19 @@
       "suggestion": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche."
     },
     {
+      "strategie_id": "pausegaincran-1j",
+      "identite": "830b0fc7adc372bb5db83ec453090a3a5baf2de397f5421401ce724ac6b31c36",
+      "params": {
+        "amplitude": 1.8,
+        "pause": 3,
+        "tenue": 4
+      },
+      "motif": "perte max 13,1 % > 9 % en recherche",
+      "rang": "proche",
+      "note": 0.9592,
+      "suggestion": "Variante de pausegaincran : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
       "strategie_id": "pausetenue-1j",
       "identite": "ffad67faec0d085dbce3bdddd0c607c7c46cb58ed5b6d3067841a384db3d3322",
       "params": {
@@ -164,19 +182,6 @@
       "rang": "proche",
       "note": 0.8497,
       "suggestion": "Variante de pauseproche : stop plus près ou moins de trades pour tenir la perte max en recherche."
-    },
-    {
-      "strategie_id": "pause-1j",
-      "identite": "fb3ae4ddeb151adeb0c873f2362d548b455f1c4e1ad8b32e6fcffedb4f33b4f4",
-      "params": {
-        "amplitude": 1.5,
-        "pause": 3,
-        "tenue": 3
-      },
-      "motif": "perte max 11,3 % > 9 % en recherche",
-      "rang": "proche",
-      "note": 0.8477,
-      "suggestion": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
     }
   ],
   "proposition": {
@@ -239,5 +244,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-09T13:38:40+00:00"
+  "source_horodatage": "2026-12-10T22:01:47+00:00"
 }

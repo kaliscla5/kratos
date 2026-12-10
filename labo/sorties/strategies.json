@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-10T21:39:53.848399+00:00",
+  "horodatage": "2026-12-10T22:01:50.014576+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -396,6 +396,47 @@
       }
     },
     {
+      "id": "pausegaincran",
+      "description": "Même idée que pausegain, en journalier seulement : tenue un cran sous le cinq déjà jugé, pour tenter de tenir la perte max en recherche.",
+      "unites": {
+        "1j": {
+          "params": {
+            "amplitude": 1.8,
+            "pause": 3,
+            "tenue": 4
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 113,
+            "resultat_usd": 492.14284646249223,
+            "resultat_pct": 4.921428464624922,
+            "perte_max_pct": 13.078766243700954,
+            "gagnants_pct": 28.31858407079646
+          },
+          "validation": {
+            "trades": 56,
+            "resultat_usd": 852.8338876256039,
+            "resultat_pct": 8.52833887625604,
+            "perte_max_pct": 8.552228602710711,
+            "gagnants_pct": 30.357142857142854
+          },
+          "motif": "perte max 13,1 % > 9 % en recherche"
+        }
+      },
+      "grille": {
+        "pause": [
+          3
+        ],
+        "amplitude": [
+          1.8
+        ],
+        "tenue": [
+          4
+        ]
+      }
+    },
+    {
       "id": "pauseproche",
       "description": "Même idée que pause, en journalier seulement : amplitude un peu sous le quasi-miss, plus serrée que 1.5 mais moins que le 1.25 déjà jeté.",
       "unites": {
@@ -745,5 +786,5 @@
       }
     }
   ],
-  "source_horodatage": "2026-12-09T13:38:40+00:00"
+  "source_horodatage": "2026-12-10T22:01:47+00:00"
 }
