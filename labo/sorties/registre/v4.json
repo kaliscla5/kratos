@@ -2069,5 +2069,19 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-09T13:30:42+00:00"
+  },
+  {
+    "identite": "830b0fc7adc372bb5db83ec453090a3a5baf2de397f5421401ce724ac6b31c36",
+    "strategie_id": "pausegaincran-1j",
+    "famille": "Pausegaincran",
+    "module_source": "sources/5039f138a945c2590f403d3005a8b68c8a8cbc68530d08739d465de050580702.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-10T22:01:39+00:00"
   }
 ]
