@@ -7,12 +7,12 @@
     "tenue": 5
   },
   "delta_grille": {
-    "tenue": 4.0
+    "tenue": 3
   },
-  "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=4.0 (saute le déjà jugé).",
+  "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=3 (saute le déjà jugé).",
   "motif_source": "perte max 9,3 % > 9 % en recherche",
-  "source_horodatage_passage": "2026-12-09T13:38:40+00:00",
-  "horodatage": "2026-12-10T11:19:43.865566+00:00",
+  "source_horodatage_passage": "2026-12-10T22:01:47+00:00",
+  "horodatage": "2026-12-10T22:02:17.598505+00:00",
   "identite_source": "d4cc4c0e5f52288ff2168847d0f7e7d894315fd04b605e870a641023b3560170",
   "role": "faiseur",
   "ordre": false,
