@@ -10,7 +10,8 @@ from labo.moteur.execution import simuler
 from labo.strategies.base import Strategie
 from labo.strategies.catalogue import catalogue
 
-UNITES_FAMILLES = {
+# Cœur figé — les variantes pause* auto (materialiser) s'ajoutent sans patcher ce dict.
+UNITES_COEUR = {
     "pause": ("1j", "1h", "15min"),
     "barre": ("1j", "1h", "15min"),
     "londres": ("15min",),
@@ -20,12 +21,12 @@ UNITES_FAMILLES = {
     "orc": ("15min",),
     "pullback": ("15min",),
     "pausegain": ("1j",),
-    "pausegaincran": ("1j",),
     "pausestop": ("1j",),
     "pauseproche": ("1j",),
     "pausecran": ("1j",),
     "pauseserre": ("1j",),
     "pausetenue": ("1j",),
+    "pausegaincran": ("1j",),
 }
 PAS = {"1j": "1D", "1h": "1h", "15min": "15min"}
 
@@ -56,12 +57,19 @@ def _familles():
 def test_catalogue_trouve_pause_et_barre():
     cat = catalogue()
     ids = {s.id for s in cat}
-    attendus = {f"{f}-{u}" for f, us in UNITES_FAMILLES.items() for u in us}
+    attendus = {f"{f}-{u}" for f, us in UNITES_COEUR.items() for u in us}
     assert attendus <= ids
     assert len(ids) == len(cat)
     for s in cat:
         assert isinstance(s, Strategie)
-        assert s.unite in UNITES_FAMILLES[s.id.split("-")[0]]
+        famille = s.id.split("-")[0]
+        if famille in UNITES_COEUR:
+            assert s.unite in UNITES_COEUR[famille]
+        else:
+            # Variantes auto pause* : journalier, grille d'un point.
+            assert famille.startswith("pause"), famille
+            assert s.unite == "1j"
+            assert s.grille and all(len(v) == 1 for v in s.grille.values())
         assert s.description
 
 

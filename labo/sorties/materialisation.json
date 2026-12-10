@@ -1,0 +1,34 @@
+{
+  "etat": "ecrit",
+  "nom": "pausegaintenue3",
+  "classe": "Pausegaintenue3",
+  "strategie_id": "pausegaintenue3-1j",
+  "famille_source": "pausegain-1j",
+  "unite": "1j",
+  "params": {
+    "amplitude": 1.8,
+    "pause": 3,
+    "tenue": 3
+  },
+  "delta_grille": {
+    "tenue": 3
+  },
+  "grille": {
+    "amplitude": [
+      1.8
+    ],
+    "pause": [
+      3
+    ],
+    "tenue": [
+      3
+    ]
+  },
+  "chemin": "labo/strategies/pausegaintenue3.py",
+  "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=3 (saute le déjà jugé).",
+  "ecrit": true,
+  "ordre": false,
+  "live": false,
+  "horodatage": "2026-12-10T22:06:09.820298+00:00",
+  "role": "materialiser"
+}

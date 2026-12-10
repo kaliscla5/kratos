@@ -102,11 +102,28 @@ jobs:
             python -m labo.agents
           fi
           python -m labo.sorties.ecrire
+      - name: Matérialiser proposition → grille
+        id: materialiser
+        if: steps.choix.outputs.role == 'faiseur' || steps.choix.outputs.role == 'boucle'
+        run: |
+          set -euo pipefail
+          # Grille un point (params ⊕ delta) → labo/strategies/. Soft-skip si déjà là.
+          # Live / ordre / INTERRUPTEUR inchangés. Path trigger juge.yml au publish.
+          python -m labo.agents.materialiser --ecrire
+          python -m labo.sorties.ecrire
+          if [ -f labo/sorties/materialisation.json ]; then
+            etat=$(python -c "import json; print(json.load(open('labo/sorties/materialisation.json')).get('etat',''))")
+            echo "etat=$etat" >> "$GITHUB_OUTPUT"
+            echo "matérialisation : $etat"
+          else
+            echo "etat=skip" >> "$GITHUB_OUTPUT"
+          fi
       - name: Publier
         env:
           AGENT_ROLE: ${{ steps.choix.outputs.role }}
           AGENT_SOURCE: ${{ steps.choix.outputs.source }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          MATERIALISER_ETAT: ${{ steps.materialiser.outputs.etat }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -132,4 +149,11 @@ jobs:
             msg="Proposition Faiseur (pas d'ordre, pas de merge)."
             regen="python -m labo.agents && python -m labo.sorties.ecrire"
             bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
+          fi
+          # Dernière étape : push stratégies → paths labo/strategies/** déclenche juge.yml.
+          if [ "${MATERIALISER_ETAT:-}" = "ecrit" ]; then
+            msg="Matérialiser proposition → grille (live off, déclenche juge)."
+            regen="python -m labo.agents.materialiser --ecrire && python -m labo.sorties.ecrire"
+            bash .github/scripts/publier.sh "$msg" "$regen" \
+              labo/strategies labo/sorties/materialisation.json labo/sorties
           fi
