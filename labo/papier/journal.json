@@ -32,17 +32,33 @@
         "motif": "pas de demande : garde-fou"
       },
       "note": "Trade compté comme au juge (taille calculée à la clôture de décision) ; le garde-fou du robot aurait refusé cette demande."
+    },
+    {
+      "evenement": "sortie",
+      "unite": "1j",
+      "bougie_t": "2026-12-09T23:00:00+00:00",
+      "entree_t": "2026-12-02T23:00:00+00:00",
+      "mode": "papier",
+      "live": false,
+      "horodatage": "2026-12-10T02:26:52.423243+00:00",
+      "sens": 1,
+      "prix_ref": 3835.33,
+      "prix_entree": 3663.25,
+      "stop": 3570.74,
+      "onces": 1.1164,
+      "couts_usd": 5.47,
+      "resultat_usd": 187.1,
+      "motif_sortie": "strategie",
+      "etat": "ferme",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      }
     }
   ],
   "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
-  "position": {
-    "sens": 1,
-    "prix_entree": 3663.25,
-    "stop": 3570.74,
-    "bougie_entree": "2026-12-02T23:00:00+00:00",
-    "unite": "1j",
-    "onces": 1.1164
-  },
+  "position": null,
   "unite_papier": "1j",
   "archive_1h": {
     "motif": "Ancien suivi sur bougies 1h, abandonné le 2026-12-06 : le stop n'était pas lu (un trade stoppé s'affichait en gain), l'entrée se faisait au prix de clôture du signal, sans spread ni frais, et l'unité n'était pas celle de la stratégie jugée (1j). Gardé pour mémoire, hors résultat.",
@@ -187,7 +203,7 @@
     }
   },
   "en_attente": null,
-  "derniere_bougie_traitee": "2026-12-08T23:00:00+00:00",
-  "derniere_bougie_fermee": "2026-12-07T23:00:00+00:00",
-  "seance_courante": "2026-12-08T23:00:00+00:00"
+  "derniere_bougie_traitee": "2026-12-09T23:00:00+00:00",
+  "derniere_bougie_fermee": "2026-12-08T23:00:00+00:00",
+  "seance_courante": "2026-12-09T23:00:00+00:00"
 }
