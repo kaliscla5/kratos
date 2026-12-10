@@ -11,7 +11,7 @@
     "labo/agents/sources/web-www-kitco-com-news.md"
   ],
   "motif": "fetch allowlist + sources locales ; déjà vu / URL sauté",
-  "horodatage": "2026-12-09T16:57:30.261119+00:00",
+  "horodatage": "2026-12-10T11:19:43.865566+00:00",
   "ordre": false,
   "live": false,
   "web": {
