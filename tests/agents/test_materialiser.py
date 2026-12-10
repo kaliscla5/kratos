@@ -9,13 +9,7 @@ from pathlib import Path
 import pytest
 
 from labo.agents.faiseur import valider_proposition
-from labo.agents.materialiser import (
-    MaterialisationRefusee,
-    _nom_variante,
-    materialiser,
-    preparer,
-)
-from labo.strategies.catalogue import catalogue
+from labo.agents.materialiser import _nom_variante, materialiser, preparer
 
 
 def _proche_prop(**over) -> dict:
