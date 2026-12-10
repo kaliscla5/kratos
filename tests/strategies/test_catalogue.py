@@ -20,6 +20,7 @@ UNITES_FAMILLES = {
     "orc": ("15min",),
     "pullback": ("15min",),
     "pausegain": ("1j",),
+    "pausegaincran": ("1j",),
     "pausestop": ("1j",),
     "pauseproche": ("1j",),
     "pausecran": ("1j",),
