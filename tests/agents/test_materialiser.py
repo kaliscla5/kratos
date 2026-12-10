@@ -108,8 +108,9 @@ def test_soft_skip_params_catalogue():
 
 
 def test_refuse_live():
-    with pytest.raises((MaterialisationRefusee, Exception)):
-        # valider_proposition refuse déjà live=True
+    from labo.agents.faiseur import PropositionRefusee
+
+    with pytest.raises(PropositionRefusee, match="live"):
         valider_proposition({
             "strategie_id": "pausegain-1j",
             "params": {"amplitude": 1.8, "pause": 3, "tenue": 5},
