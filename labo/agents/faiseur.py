@@ -91,7 +91,7 @@ def _essais_deja_juges(racine: Path, passage: dict | None) -> set[tuple]:
 
 
 def _logique_pause(strategie_id: str) -> bool:
-    """pause / pausegain / pausestop / … / pausetenue : même decider Pause."""
+    """pause / pausegain / pausegaincran / pausestop / … / pausetenue : même decider Pause."""
     return strategie_id.startswith("pause")
 
 
