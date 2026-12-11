@@ -5,7 +5,11 @@
     "kitco.com",
     "cmegroup.com",
     "reuters.com",
-    "tradingview.com"
+    "tradingview.com",
+    "investing.com",
+    "polymarket.com",
+    "x.com",
+    "twitter.com"
   ],
   "urls": [
     "https://andramarkets.com/",
@@ -14,16 +18,35 @@
     "https://www.kitco.com/news",
     "https://www.cmegroup.com/markets/metals/precious/gold.html",
     "https://www.reuters.com/markets/commodities/",
-    "https://www.tradingview.com/symbols/XAUUSD/ideas/"
+    "https://www.tradingview.com/symbols/XAUUSD/ideas/",
+    "https://www.investing.com/commodities/gold",
+    "https://www.investing.com/news/commodities-news",
+    "https://polymarket.com/llms.txt",
+    "https://polymarket.com/finance",
+    "https://polymarket.com/economy",
+    "https://polymarket.com/search?q=gold",
+    "https://docs.polymarket.com/polymarket-101.md"
   ],
   "timeout_s": 15,
-  "taille_max_octets": 524288,
+  "taille_max_octets": 786432,
   "pourquoi": {
-    "andramarkets.com": "Andra Markets (pas « Andra Market ») — notes de clôture / dashboards ; fetch HTML OK.",
-    "gold.org": "World Gold Council Goldhub — recherche or publique ; fetch HTML OK (www couvert par suffixe).",
-    "kitco.com": "KITCO News — news / analyses métaux précieux ; fetch HTML OK (www couvert par suffixe).",
-    "cmegroup.com": "CME Group — marché or futures / éducation publique ; idées de session sans chiffre inventé.",
+    "andramarkets.com": "Andra Markets — notes de clôture / dashboards ; fetch HTML OK.",
+    "gold.org": "World Gold Council Goldhub — recherche or publique.",
+    "kitco.com": "KITCO News — news / analyses métaux précieux.",
+    "cmegroup.com": "CME Group — or futures / éducation publique.",
     "reuters.com": "Reuters Markets Commodities — fil public matières premières / or.",
-    "tradingview.com": "TradingView idées XAUUSD — setups qualitatifs (allowlist stricte, pas de scrape massif)."
+    "tradingview.com": "TradingView idées XAUUSD — setups qualitatifs (allowlist stricte).",
+    "investing.com": "Investing.com or / commodities — seed gold ; souvent HTTP 403 (soft-fail, pas de spoof UA).",
+    "polymarket.com": "Polymarket — marchés prédiction finance/économie / search gold ; robots Allow ; llms.txt.",
+    "x.com": "X (Twitter) — domaine listé pour or/XAU ; robots User-agent:* Disallow:/ → aucun seed HTML.",
+    "twitter.com": "Alias historique de x.com — même limite robots ; aucun seed HTML."
+  },
+  "limites": {
+    "robots": "Respect robots.txt / ToS : pas de scrape là où User-agent:* Disallow:/ (X). Soft-fail HTTP sinon.",
+    "x.com": "Pas de seed URL HTML (robots Disallow:/). Pas d’API X dans le dépôt (secret). Soft-skip réseau.",
+    "investing.com": "403 fréquent avec UA Éclaireur — reste en refusees, scan continue. Pas de spoof navigateur.",
+    "polymarket.com": "Pages app parfois lourdes ; taille_max 768 KiB. Prix = probabilités implicites, pas PnL inventé.",
+    "secrets": "Aucun token Investing / X / Polymarket dans le repo. Live off. INTERRUPTEUR off.",
+    "volume": "MAX_NOUVELLES=8 ; dédup URL/empreinte ; 4 boucles cron / jour max."
   }
 }

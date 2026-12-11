@@ -23,22 +23,24 @@ python -m labo.agents.eclaireur --web
 # optionnel local : export XAI_API_KEY=…  (jamais committer)
 ```
 
-Allowlist prod (motifs aussi dans le JSON `pourquoi`) :
+Allowlist prod (détail + limites : [`SOURCES.md`](SOURCES.md), JSON `pourquoi` / `limites`) :
 
 | Domaine | Motif |
 | --- | --- |
-| `andramarkets.com` | **Andra Markets** (URL publique exacte ; pas « Andra Market ») — notes de clôture / dashboards. |
-| `gold.org` | World Gold Council Goldhub — recherche or publique. |
-| `kitco.com` | KITCO News — news / analyses métaux précieux. |
-| `cmegroup.com` | CME — or futures / éducation publique. |
+| `andramarkets.com` | **Andra Markets** — notes de clôture / dashboards. |
+| `gold.org` | World Gold Council Goldhub. |
+| `kitco.com` | KITCO News — métaux précieux. |
+| `cmegroup.com` | CME — or futures / éducation. |
 | `reuters.com` | Reuters Markets Commodities. |
 | `tradingview.com` | Idées XAUUSD (allowlist stricte). |
+| `investing.com` | Gold / commodities — seed présent ; **403** fréquent → soft-fail (pas de spoof UA). |
+| `polymarket.com` | Prédiction finance/économie / search gold ; robots Allow ; `llms.txt`. |
+| `x.com` / `twitter.com` | Domaine listé ; **aucun seed HTML** (`robots` `Disallow:/` pour `*`). |
 
-Jusqu’à **8** nouvelles sources par scan (`MAX_NOUVELLES`).
+Jusqu’à **8** nouvelles sources par scan (`MAX_NOUVELLES`). Taille max **768 KiB**.
 
 Matching : hôte **exact** ou **suffixe de domaine** (`www.gold.org` si `gold.org` listé) — pas de substring naïve.  
-`investing.com` retiré des seeds (HTTP 403 systématique au fetch).  
-Pas de placeholder `example.com` / dump `web-example-com` en prod ni en fixtures : les tests mockent `kitco.com`.
+Pas de placeholder `example.com` en prod : les tests mockent `kitco.com`. Respect robots/ToS ; pas de secrets.
 
 ## Lecteur
 
