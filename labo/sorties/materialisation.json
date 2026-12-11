@@ -1,17 +1,19 @@
 {
   "etat": "ecrit",
-  "nom": "pausegaintenue8",
-  "classe": "Pausegaintenue8",
-  "strategie_id": "pausegaintenue8-1j",
+  "nom": "pausegaintenue13",
+  "classe": "Pausegaintenue13",
+  "strategie_id": "pausegaintenue13-1j",
   "famille_source": "pausegain-1j",
+  "racine": "pause",
+  "parent": "Pause",
   "unite": "1j",
   "params": {
     "amplitude": 1.8,
     "pause": 3,
-    "tenue": 8
+    "tenue": 13
   },
   "delta_grille": {
-    "tenue": 8
+    "tenue": 13
   },
   "grille": {
     "amplitude": [
@@ -21,14 +23,14 @@
       3
     ],
     "tenue": [
-      8
+      13
     ]
   },
-  "chemin": "labo/strategies/pausegaintenue8.py",
-  "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=8 (saute le déjà jugé).",
+  "chemin": "labo/strategies/pausegaintenue13.py",
+  "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=13 (saute le déjà jugé).",
   "ecrit": true,
   "ordre": false,
   "live": false,
-  "horodatage": "2026-12-11T07:44:09.478156+00:00",
+  "horodatage": "2026-12-11T09:46:54.726884+00:00",
   "role": "materialiser"
 }

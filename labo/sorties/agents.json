@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T09:46:26.273650+00:00",
+  "horodatage": "2026-12-11T09:46:55.132337+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -301,10 +301,10 @@
     "strategie_id": "pausegain-1j",
     "famille": "pausegain",
     "delta_grille": {
-      "tenue": 8
+      "tenue": 13
     },
-    "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=8 (saute le déjà jugé).",
-    "horodatage": "2026-12-11T07:44:08.522535+00:00",
+    "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=13 (saute le déjà jugé).",
+    "horodatage": "2026-12-11T09:46:53.762515+00:00",
     "ordre": false,
     "live": false
   },
