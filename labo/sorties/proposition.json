@@ -11,9 +11,9 @@
   },
   "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier pause=20 (saute le déjà jugé).",
   "motif_source": "perte max 9,3 % > 9 % en recherche",
-  "source_horodatage_passage": "2026-12-11T10:49:17+00:00",
-  "horodatage": "2026-12-11T10:49:45.586858+00:00",
-  "identite_source": "d4cc4c0e5f52288ff2168847d0f7e7d894315fd04b605e870a641023b3560170",
+  "source_horodatage_passage": "2026-12-11T13:13:16+00:00",
+  "horodatage": "2026-12-11T13:13:45.191205+00:00",
+  "identite_source": "5059ef174e8d61923d7a0f8d6acb276383bbe0e05ada6385d95b405cf46eb001",
   "role": "faiseur",
   "ordre": false,
   "live": false
