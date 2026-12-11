@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T07:43:41.998460+00:00",
+  "horodatage": "2026-12-11T07:44:09.906823+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -474,6 +474,24 @@
         ],
         "tenue": [
           3
+        ]
+      }
+    },
+    {
+      "id": "pausegaintenue8",
+      "description": "Variante Pause journalière générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "1j": null
+      },
+      "grille": {
+        "amplitude": [
+          1.8
+        ],
+        "pause": [
+          3
+        ],
+        "tenue": [
+          8
         ]
       }
     },
