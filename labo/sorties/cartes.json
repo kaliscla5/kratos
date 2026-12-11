@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T10:49:20.321738+00:00",
+  "horodatage": "2026-12-11T10:49:46.946961+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -19,12 +19,24 @@
       "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
     },
     {
+      "id": "barretenue4tenue3p5",
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+    },
+    {
       "id": "londres",
       "idee": "La première cassure du range asiatique, filtrée par la tendance horaire, se joue pendant la séance de Londres et se ferme le soir."
     },
     {
+      "id": "londresema150",
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+    },
+    {
       "id": "londresema175",
       "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+    },
+    {
+      "id": "londresema175objectifr1p5",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
       "id": "londresema75",
@@ -55,7 +67,15 @@
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
+      "id": "newyorkobjectifr2p5objectifr2p25",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
       "id": "newyorkobjectifr3",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
+      "id": "newyorkobjectifr3objectifr2p75",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
@@ -131,11 +151,19 @@
       "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
     },
     {
+      "id": "pullbackbufferatr1",
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
+    },
+    {
       "id": "pullbackobjectifr1p75",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
       "id": "pullbackobjectifr2p25",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
+      "id": "pullbackobjectifr2p25objectifr2p125",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
@@ -155,11 +183,19 @@
       "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
     },
     {
+      "id": "tjrbreakevenr0p875objectifr2p25",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
       "id": "tjrobjectifr1p75",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
       "id": "tjrobjectifr2p25",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
+      "id": "tjrobjectifr2p25objectifr2p125",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
