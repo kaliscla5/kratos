@@ -188,34 +188,81 @@
     }
     .plot-labels em { font-style: normal; color: var(--green); margin-left: 8px; letter-spacing: 0.14em; }
     .plot svg { flex: 1; width: 100%; height: 100%; display: block; min-height: 280px; }
-    #curves { mix-blend-mode: screen; }
+    #curves { mix-blend-mode: screen; transform-box: fill-box; transform-origin: center; }
     .curve {
       fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
       pointer-events: none; filter: url(#glow-curve);
       transition: opacity 160ms var(--ease-out), stroke 220ms var(--ease-out), stroke-width 160ms var(--ease-out);
     }
+    .curve.fibre { filter: url(#glow-fibre); }
     .curve.actif { stroke-width: 2.4 !important; opacity: 1 !important; filter: url(#glow-actif); stroke: #fff !important; }
-    /* Idle vivant (rafraîchissement + breath) — off si reduced-motion / dim hover */
+    /* CONTINUE idle — breath / sway / shimmer / knot (off si reduced-motion / draw-in / dim) */
     .plot.lab-alive .knot {
       transform-box: fill-box;
       transform-origin: center;
-      animation: knot-pulse 2.8s var(--ease-in-out) infinite;
+      animation: knot-pulse 2.35s var(--ease-in-out) infinite;
+    }
+    .plot.lab-alive .knot-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: knot-halo 3.6s var(--ease-in-out) infinite;
     }
     .plot.lab-alive #curves {
-      animation: lab-breath 6.8s var(--ease-in-out) infinite;
+      animation:
+        lab-breath 5.1s var(--ease-in-out) infinite,
+        lab-fan-sway 7.4s var(--ease-in-out) infinite;
+    }
+    .plot.lab-alive .curve.fibre {
+      animation: lab-fibre-shimmer 3.2s var(--ease-in-out) infinite;
+    }
+    .plot.lab-alive .lab-particle {
+      opacity: 0.55;
+      animation: lab-particle-glow 1.8s var(--ease-in-out) infinite;
     }
     .plot.dim-siblings.lab-alive #curves,
     .plot.lab-drawing.lab-alive #curves {
       animation: none;
     }
-    .plot.lab-drawing .knot { animation: none; }
+    .plot.dim-siblings.lab-alive .curve.fibre,
+    .plot.lab-drawing.lab-alive .curve.fibre,
+    .plot.dim-siblings.lab-alive .lab-particle,
+    .plot.lab-drawing.lab-alive .lab-particle {
+      animation: none;
+    }
+    .plot.lab-drawing .knot,
+    .plot.lab-drawing .knot-halo { animation: none; }
+    .plot.dim-siblings.lab-alive .knot-halo { animation: none; opacity: 0.12; }
     @keyframes knot-pulse {
-      0%, 100% { opacity: 0.72; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.45); }
+      0%, 100% { opacity: 0.62; transform: scale(1); }
+      42% { opacity: 1; transform: scale(1.92); }
+      68% { opacity: 0.88; transform: scale(1.28); }
+    }
+    @keyframes knot-halo {
+      0%, 100% { opacity: 0.16; transform: scale(1); }
+      50% { opacity: 0.48; transform: scale(1.55); }
     }
     @keyframes lab-breath {
-      0%, 100% { opacity: 0.88; }
-      50% { opacity: 1; }
+      0%, 100% { opacity: 0.78; }
+      35% { opacity: 1; }
+      62% { opacity: 0.9; }
+    }
+    @keyframes lab-fan-sway {
+      0%, 100% { transform: translateY(0); }
+      28% { transform: translateY(-1.1px); }
+      61% { transform: translateY(0.85px); }
+    }
+    @keyframes lab-fibre-shimmer {
+      0%, 100% { opacity: 0.12; }
+      32% { opacity: 0.34; }
+      58% { opacity: 0.18; }
+      78% { opacity: 0.28; }
+    }
+    @keyframes lab-particle-glow {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.92; }
+    }
+    .lab-particle {
+      fill: #e8fbff; filter: url(#glow-particle); pointer-events: none;
     }
     .curve-hit {
       fill: none; stroke: transparent; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round;
@@ -264,6 +311,7 @@
       fill: #f4fff8; filter: url(#glow-knot); opacity: 0.85;
       transition: r 160ms var(--ease-out), opacity 160ms var(--ease-out);
     }
+    .knot-halo { pointer-events: none; }
     .plot:focus-within .knot, .plot.has-hover .knot { opacity: 1; }
     @media (hover: hover) and (pointer: fine) {
       .plot:hover .knot { opacity: 1; }
@@ -1036,7 +1084,11 @@
       .top-chip.on i { animation: none !important; }
       .lab-cross, .lab-dot, .lab-nom { transition-duration: 0.01ms !important; }
       .plot.lab-alive .knot,
-      .plot.lab-alive #curves { animation: none !important; }
+      .plot.lab-alive .knot-halo,
+      .plot.lab-alive #curves,
+      .plot.lab-alive .curve.fibre,
+      .plot.lab-alive .lab-particle { animation: none !important; }
+      .lab-particle { display: none !important; }
       .agent-menu { filter: none; transform: none; }
       .agent-menu.is-open { filter: none; transform: none; }
       #view-lab .lab-liste { transform: none; }
@@ -1158,28 +1210,45 @@
               </div>
               <svg id="lab-svg" viewBox="0 0 1000 480" preserveAspectRatio="none" role="group" aria-label="Courbes IS vers OOS. Survole, clique pour figer, flèches pour parcourir, Échap pour tout relâcher." tabindex="0">
                 <defs>
-                  <filter id="glow-curve" x="-40%" y="-40%" width="180%" height="180%">
-                    <feGaussianBlur stdDeviation="1.35" result="b" />
+                  <filter id="glow-curve" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="2.1" result="b" />
+                    <feMerge>
+                      <feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter id="glow-fibre" x="-70%" y="-70%" width="240%" height="240%">
+                    <feGaussianBlur stdDeviation="2.8" result="b" />
                     <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
                   </filter>
-                  <filter id="glow-actif" x="-80%" y="-80%" width="260%" height="260%">
-                    <feGaussianBlur stdDeviation="2.6" result="b" />
+                  <filter id="glow-actif" x="-90%" y="-90%" width="280%" height="280%">
+                    <feGaussianBlur stdDeviation="3.2" result="b" />
                     <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
                   </filter>
                   <filter id="glow-split" x="-80%" y="-2%" width="260%" height="104%">
-                    <feGaussianBlur stdDeviation="1.8" result="b" />
-                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-                  </filter>
-                  <filter id="glow-knot" x="-250%" y="-250%" width="600%" height="600%">
                     <feGaussianBlur stdDeviation="2.2" result="b" />
                     <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
                   </filter>
+                  <filter id="glow-knot" x="-280%" y="-280%" width="660%" height="660%">
+                    <feGaussianBlur stdDeviation="3.4" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                  <filter id="glow-particle" x="-200%" y="-200%" width="500%" height="500%">
+                    <feGaussianBlur stdDeviation="1.6" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                  <radialGradient id="knot-bloom" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#d8fff0" stop-opacity="0.55" />
+                    <stop offset="45%" stop-color="#6ecfff" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#6ecfff" stop-opacity="0" />
+                  </radialGradient>
                 </defs>
                 <g class="grid"><path d="M0 80 H1000 M0 160 H1000 M0 240 H1000 M0 320 H1000 M0 400 H1000" /></g>
                 <g id="curves"></g>
+                <g id="lab-particles" aria-hidden="true"></g>
                 <path class="bar" d="M518 230 H998" />
                 <path class="split" d="M518 24 V462" />
-                <circle class="knot" cx="518" cy="230" r="3.6" />
+                <circle class="knot-halo" cx="518" cy="230" r="14" fill="url(#knot-bloom)" opacity="0.35" />
+                <circle class="knot" cx="518" cy="230" r="4.2" />
                 <line id="lab-cross" class="lab-cross" x1="518" y1="24" x2="518" y2="462" />
                 <circle id="lab-dot" class="lab-dot" cx="518" cy="230" r="3.4" />
               </svg>
@@ -1456,26 +1525,32 @@
       }
 
       function yPour(usd, echelle) {
-        var mid = 230, amp = 140;
+        var mid = 230, amp = 172;
         if (!echelle) return mid;
         return mid - (usd / echelle) * amp;
       }
-      function cheminIsOos(isUsd, oosUsd) {
+      function cheminIsOos(isUsd, oosUsd, fibre) {
         var echelle = Math.max(Math.abs(isUsd || 0), Math.abs(oosUsd || 0), 1);
         var yIs = yPour(isUsd || 0, echelle);
         var yOo = yPour(oosUsd || 0, echelle);
-        // Fan IS→nœud→OOS : tous les traits passent exactement par (518,230).
+        // Fan IS→nœud→OOS : nœud fixe ; fibre = filament visuel (mêmes IS/OOS réels).
+        var j = fibre || 0;
+        var c1y = yIs + j * 0.55;
+        var c2y = 230 + j * 0.12;
+        var c3y = 230 - j * 0.12;
+        var c4y = yOo - j * 0.55;
         return "M 16 " + yIs.toFixed(1) +
-          " C 220 " + yIs.toFixed(1) + " 360 230 518 230" +
-          " C 676 230 800 " + yOo.toFixed(1) + " 988 " + yOo.toFixed(1);
+          " C 210 " + c1y.toFixed(1) + " 355 " + c2y.toFixed(1) + " 518 230" +
+          " C 681 " + c3y.toFixed(1) + " 805 " + c4y.toFixed(1) + " 988 " + yOo.toFixed(1);
       }
       function resultStroke(v) {
-        if (v.verdict === "confirmee") return "#8ef0b4";
-        if (v.verdict === "retenue" || v.verdict === "gardee") return "#f0d060";
+        // Couleurs claires : mix-blend screen sur fond noir — le navy trop sombre disparaît.
+        if (v.verdict === "confirmee") return "#b6ffd4";
+        if (v.verdict === "retenue" || v.verdict === "gardee") return "#ffe39a";
         var rang = v.proximite && v.proximite.rang;
-        if (rang === "proche" || rang === "garde") return "#9fd4ff";
-        if (rang === "loin") return "#a8b0ba";
-        return "#6e7782";
+        if (rang === "proche" || rang === "garde") return "#8ae0ff";
+        if (rang === "loin") return "#9eb6d0";
+        return "#7f97b4";
       }
       function ySurCourbe(points, x) {
         if (!points || points.length < 2) return 230;
@@ -1508,11 +1583,83 @@
         if (plot) plot.classList.add("has-hover");
       }
       var labCourbes = [];
+      var labFibres = [];
       var labCourbeIndex = -1;
       var labCourbeFixee = false;
       var labFiltre = null;
       var labFanAnims = [];
       var labFanDrawing = false;
+      var labAlive = null;
+      function arreterLabAlive() {
+        if (!labAlive) return;
+        if (labAlive.raf) cancelAnimationFrame(labAlive.raf);
+        labAlive = null;
+        var pg = document.getElementById("lab-particles");
+        if (pg) pg.textContent = "";
+      }
+      function demarrerLabAlive() {
+        arreterLabAlive();
+        var plot = document.querySelector("#view-lab .plot");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (plot) plot.classList.toggle("lab-alive", !reduce);
+        if (reduce) return;
+        var pg = document.getElementById("lab-particles");
+        if (!pg) return;
+        pg.textContent = "";
+        var visibles = labCourbes.filter(function (c) { return c.path.style.display !== "none"; });
+        var sources = visibles.filter(function (c) { return c.baseOpacity >= 0.35; });
+        if (sources.length < 6) sources = visibles.slice();
+        // Échantillonner l’éventail (haut / milieu / bas) pour des particules non monotones.
+        if (sources.length > 12) {
+          var picks = [];
+          var step = Math.max(1, Math.floor(sources.length / 12));
+          for (var s = 0; s < sources.length; s += step) picks.push(sources[s]);
+          sources = picks.slice(0, 14);
+        }
+        if (!sources.length) return;
+        var nPart = Math.min(20, Math.max(12, sources.length + 4));
+        var parts = [];
+        for (var i = 0; i < nPart; i++) {
+          var src = sources[i % sources.length];
+          var len = 900;
+          try { len = Math.max(120, src.path.getTotalLength()); } catch (err) { /* approx */ }
+          var elp = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          elp.setAttribute("class", "lab-particle");
+          elp.setAttribute("r", i % 3 === 0 ? "1.6" : "1.15");
+          elp.style.animationDelay = ((i % 7) * 0.17) + "s";
+          pg.appendChild(elp);
+          parts.push({
+            el: elp,
+            path: src.path,
+            len: len,
+            t: (i / nPart) * 0.85,
+            speed: 0.00011 + (i % 5) * 0.000028 + (i % 2) * 0.00002
+          });
+        }
+        labAlive = { raf: 0, parts: parts, t0: performance.now() };
+        function tick(now) {
+          if (!labAlive) return;
+          if (labFanDrawing || (plot && plot.classList.contains("dim-siblings"))) {
+            parts.forEach(function (p) { p.el.setAttribute("opacity", "0"); });
+            labAlive.raf = requestAnimationFrame(tick);
+            return;
+          }
+          parts.forEach(function (p, idx) {
+            p.t += p.speed * 16.7;
+            if (p.t > 1) p.t -= 1;
+            var wobble = 0.012 * Math.sin(now * 0.0017 + idx * 1.7);
+            var u = Math.max(0, Math.min(1, p.t + wobble));
+            try {
+              var pt = p.path.getPointAtLength(u * p.len);
+              p.el.setAttribute("cx", pt.x.toFixed(2));
+              p.el.setAttribute("cy", pt.y.toFixed(2));
+              p.el.setAttribute("opacity", String(0.25 + 0.55 * Math.sin((u + idx * 0.13) * Math.PI)));
+            } catch (err) { /* path gone */ }
+          });
+          labAlive.raf = requestAnimationFrame(tick);
+        }
+        labAlive.raf = requestAnimationFrame(tick);
+      }
       function arreterFanAnims(finir) {
         labFanAnims.forEach(function (a) {
           try {
@@ -1525,13 +1672,16 @@
         var plot = document.querySelector("#view-lab .plot");
         if (plot) plot.classList.remove("lab-drawing");
         if (finir) {
-          labCourbes.forEach(function (c) {
+          function resetOp(c) {
             c.path.style.strokeDasharray = "";
             c.path.style.strokeDashoffset = "";
-            if (c.path.style.display !== "none") {
-              c.path.style.opacity = String(c.baseOpacity != null ? c.baseOpacity : 1);
-            }
-          });
+            if (c.path.style.display === "none") return;
+            if (c.fibre) c.path.style.removeProperty("opacity");
+            else c.path.style.opacity = String(c.baseOpacity != null ? c.baseOpacity : 1);
+          }
+          labCourbes.forEach(resetOp);
+          labFibres.forEach(resetOp);
+          demarrerLabAlive();
         }
       }
       function finaliserFanEntree() {
@@ -1540,34 +1690,38 @@
       }
       function animerFanEntree() {
         arreterFanAnims(false);
+        arreterLabAlive();
         var plot = document.querySelector("#view-lab .plot");
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (plot) {
           plot.classList.toggle("lab-alive", !reduce);
           plot.classList.remove("lab-drawing");
         }
-        if (reduce || !labCourbes.length) {
-          labCourbes.forEach(function (c) {
+        var tous = labCourbes.concat(labFibres);
+        if (reduce || !tous.length) {
+          tous.forEach(function (c) {
             c.path.style.strokeDasharray = "";
             c.path.style.strokeDashoffset = "";
             if (c.path.style.display !== "none") {
               c.path.style.opacity = String(c.baseOpacity != null ? c.baseOpacity : 1);
             }
           });
+          if (!reduce) demarrerLabAlive();
           return;
         }
-        if (!labCourbes[0].path.animate) {
-          labCourbes.forEach(function (c) {
+        if (!tous[0].path.animate) {
+          tous.forEach(function (c) {
             if (c.path.style.display !== "none") {
               c.path.style.opacity = String(c.baseOpacity != null ? c.baseOpacity : 1);
             }
           });
+          demarrerLabAlive();
           return;
         }
         labFanDrawing = true;
         if (plot) plot.classList.add("lab-drawing");
         var pending = 0;
-        labCourbes.forEach(function (c, i) {
+        tous.forEach(function (c, i) {
           if (c.path.style.display === "none") return;
           var len = 1100;
           try { len = Math.max(80, c.path.getTotalLength()); } catch (err) { /* approx */ }
@@ -1575,14 +1729,14 @@
           c.path.style.strokeDasharray = String(len);
           c.path.style.strokeDashoffset = String(len);
           c.path.style.opacity = "0";
-          var delay = Math.min(i, 48) * 14;
+          var delay = Math.min(i, 64) * 11;
           var anim = c.path.animate(
             [
               { strokeDashoffset: len, opacity: 0 },
               { strokeDashoffset: 0, opacity: targetOp }
             ],
             {
-              duration: 780,
+              duration: c.fibre ? 920 : 820,
               delay: delay,
               easing: "cubic-bezier(0.23, 1, 0.32, 1)",
               fill: "forwards"
@@ -1593,11 +1747,14 @@
           anim.onfinish = function () {
             c.path.style.strokeDasharray = "";
             c.path.style.strokeDashoffset = "";
-            c.path.style.opacity = String(targetOp);
+            if (c.fibre) c.path.style.removeProperty("opacity");
+            else c.path.style.opacity = String(targetOp);
+            try { anim.cancel(); } catch (err) { /* ignore */ }
             pending -= 1;
             if (pending <= 0) {
               labFanDrawing = false;
               if (plot) plot.classList.remove("lab-drawing");
+              demarrerLabAlive();
             }
           };
         });
@@ -1605,17 +1762,29 @@
         if (knot && knot.animate) {
           var ka = knot.animate(
             [
-              { transform: "scale(0.55)", opacity: 0.35 },
-              { transform: "scale(1.55)", opacity: 1, offset: 0.55 },
+              { transform: "scale(0.45)", opacity: 0.25 },
+              { transform: "scale(1.85)", opacity: 1, offset: 0.5 },
               { transform: "scale(1)", opacity: 0.85 }
             ],
-            { duration: 920, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+            { duration: 980, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
           );
           labFanAnims.push(ka);
+        }
+        var halo = document.querySelector("#view-lab .knot-halo");
+        if (halo && halo.animate) {
+          labFanAnims.push(halo.animate(
+            [
+              { transform: "scale(0.4)", opacity: 0.05 },
+              { transform: "scale(1.4)", opacity: 0.5, offset: 0.55 },
+              { transform: "scale(1)", opacity: 0.28 }
+            ],
+            { duration: 1100, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+          ));
         }
         if (!pending) {
           labFanDrawing = false;
           if (plot) plot.classList.remove("lab-drawing");
+          demarrerLabAlive();
         }
       }
       function bezierCubic(p0, p1, p2, p3, t) {
@@ -1720,16 +1889,27 @@
       }
       function appliquerFiltreLegende() {
         if (labFanDrawing) finaliserFanEntree();
-        labCourbes.forEach(function (c) {
-          var ok = !labFiltre || c.filtre === labFiltre ||
+        function okFiltre(c) {
+          return !labFiltre || c.filtre === labFiltre ||
             (labFiltre === "retenue" && (c.filtre === "retenue" || c.filtre === "gardee"));
+        }
+        labCourbes.forEach(function (c) {
+          var ok = okFiltre(c);
           c.path.style.display = ok ? "" : "none";
-          c.hit.style.display = ok ? "" : "none";
+          if (c.hit) c.hit.style.display = ok ? "" : "none";
           if (ok && c.baseOpacity != null) c.path.style.opacity = String(c.baseOpacity);
+        });
+        labFibres.forEach(function (c) {
+          var ok = okFiltre(c);
+          c.path.style.display = ok ? "" : "none";
+          if (ok && c.baseOpacity != null && !c.path.classList.contains("fibre")) {
+            c.path.style.opacity = String(c.baseOpacity);
+          }
         });
         if (labCourbeIndex >= 0 && labCourbes[labCourbeIndex] && labCourbes[labCourbeIndex].path.style.display === "none") {
           afficherNomCourbe(null, -1);
         }
+        if (!labFanDrawing) demarrerLabAlive();
       }
       function brancherLabNoms() {
         var svg = document.getElementById("lab-svg");
@@ -1826,8 +2006,10 @@
       function dessinerCourbes(pas) {
         var g = document.getElementById("curves");
         arreterFanAnims(false);
+        arreterLabAlive();
         g.textContent = "";
         labCourbes = [];
+        labFibres = [];
         labCourbeIndex = -1;
         labCourbeFixee = false;
         afficherNomCourbe(null, -1);
@@ -1837,18 +2019,36 @@
         var proches = (pas.verdicts || []).filter(function (v) {
           return v.verdict === "jetee" && v.proximite && (v.proximite.rang === "proche" || v.proximite.rang === "garde");
         });
-        // Fan dense (réf. vidéo 1 Lab ~9–13 s) : toutes les jetées avec IS/OOS réels (pas inventé).
+        // Fan dense Jesse Lab ~9–13 s : toutes les jetées IS/OOS réels + filaments (même PnL).
         var jetables = (pas.verdicts || []).filter(function (v) {
           return v.verdict === "jetee" &&
             (v.recherche || {}).resultat_usd != null &&
             (v.validation || {}).resultat_usd != null;
         });
-        // Répartition visuelle : tri OOS pour remplir le éventail, pas seulement les |IS| max.
         jetables.sort(function (a, b) {
           return ((a.validation || {}).resultat_usd || 0) - ((b.validation || {}).resultat_usd || 0);
         });
         var vus = {};
-        function ajouter(v, epaisseur, opacite) {
+        function ajouterFibre(v, isUsd, oosUsd, filtre, epaisseur, opacite, jitter, delayMs) {
+          var dPath = cheminIsOos(isUsd, oosUsd, jitter);
+          var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("class", "curve fibre");
+          path.setAttribute("d", dPath);
+          path.setAttribute("stroke-width", String(epaisseur));
+          path.setAttribute("opacity", String(opacite));
+          path.style.setProperty("--result", resultStroke(v));
+          path.style.setProperty("--type", TYPE_COULEURS[famille(v.strategie_id)] || "#e7ebf0");
+          if (delayMs != null) path.style.animationDelay = delayMs + "ms";
+          path.style.animationDuration = (2800 + Math.abs(Math.round(jitter * 40)) % 900) + "ms";
+          g.appendChild(path);
+          labFibres.push({
+            filtre: filtre,
+            path: path,
+            baseOpacity: opacite,
+            fibre: true
+          });
+        }
+        function ajouter(v, epaisseur, opacite, fibres) {
           var cle = v.identite || (v.strategie_id + JSON.stringify(v.params));
           if (vus[cle]) return;
           vus[cle] = true;
@@ -1856,7 +2056,7 @@
           var oosUsd = (v.validation || {}).resultat_usd;
           if (isUsd === undefined || oosUsd === undefined) return;
           var pts = pointsCourbe(isUsd, oosUsd);
-          var dPath = cheminIsOos(isUsd, oosUsd);
+          var dPath = cheminIsOos(isUsd, oosUsd, 0);
           var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
           path.setAttribute("class", "curve");
           path.setAttribute("d", dPath);
@@ -1890,23 +2090,36 @@
             points: pts,
             baseOpacity: opacite
           });
+          var nFib = fibres || 0;
+          for (var f = 0; f < nFib; f++) {
+            var sign = f % 2 === 0 ? 1 : -1;
+            var jitter = sign * (5.5 + f * 4.2 + (Math.abs(oosUsd) % 7) * 0.35);
+            ajouterFibre(v, isUsd, oosUsd, filtre, Math.max(0.28, epaisseur * 0.45), Math.min(0.3, opacite * 0.55), jitter, (f * 180 + Math.abs(Math.round(isUsd)) % 400));
+          }
         }
-        // Couche brume (jetées) puis proches puis survivants — densifié vs 48.
+        // Couches : brume morts/loin → fibres → proches lumineux → survivants.
         jetables.forEach(function (v, i) {
           var rang = v.proximite && v.proximite.rang;
-          if (rang === "proche" || rang === "garde") return; // peintes ensuite plus visibles
-          var opac = 0.18 + (i % 7) * 0.02;
-          ajouter(v, 0.55, Math.min(0.36, opac));
+          if (rang === "proche" || rang === "garde") return;
+          var mort = rang === "mort" || !rang;
+          var opac = mort ? (0.26 + (i % 9) * 0.02) : (0.34 + (i % 7) * 0.024);
+          ajouter(v, mort ? 0.7 : 0.82, Math.min(mort ? 0.48 : 0.56, opac), mort ? 2 : 2);
         });
-        proches.forEach(function (v) { ajouter(v, 1.05, 0.82); });
+        proches.forEach(function (v, i) {
+          ajouter(v, 1.35, 0.95, 3);
+          // Halo cyan supplémentaire (même IS/OOS) pour profondeur Jesse.
+          var isUsd = (v.recherche || {}).resultat_usd;
+          var oosUsd = (v.validation || {}).resultat_usd;
+          ajouterFibre(v, isUsd, oosUsd, "jetee", 2.1, 0.28, (i % 2 === 0 ? 1 : -1) * 2.2, i * 120);
+          ajouterFibre(v, isUsd, oosUsd, "jetee", 0.9, 0.2, (i % 2 === 0 ? -1 : 1) * 7.5, i * 90 + 40);
+        });
         nonJet.sort(function (a, b) {
           var ordre = { confirmee: 3, retenue: 2, gardee: 1 };
           return (ordre[a.verdict] || 0) - (ordre[b.verdict] || 0);
         }).forEach(function (v) {
-          ajouter(v, v.verdict === "confirmee" ? 1.7 : 1.3, 1);
+          ajouter(v, v.verdict === "confirmee" ? 1.85 : 1.4, 1, 1);
         });
         appliquerFiltreLegende();
-        // Double rAF : laisser le layout / SVG calculer les longueurs avant le draw-in.
         requestAnimationFrame(function () {
           requestAnimationFrame(animerFanEntree);
         });
