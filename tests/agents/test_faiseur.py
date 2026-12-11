@@ -9,6 +9,7 @@ import pytest
 from labo.agents.faiseur import (
     PropositionRefusee,
     construire_depuis_proche,
+    generer_propositions,
     proposer,
     valider_proposition,
 )
@@ -270,3 +271,101 @@ def test_tous_crans_tenue_superieurs(tmp_path):
     )
     prop = proposer(racine, maintenant=MAINTENANT)
     assert prop["delta_grille"] == {"tenue": 8}
+
+
+def test_delta_cible_hasard_priorise_objectif():
+    """Rejet hasard V4 → levier filtre/objectif, pas seulement stop."""
+    proche = {
+        "strategie_id": "londres-15min",
+        "identite": "h",
+        "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+        "motif": "part de hasard 40/100 > 0,15",
+        "suggestion": (
+            "Variante de londres : changer un filtre d'entrée ou l'objectif "
+            "(un seul levier) pour sortir du profil trop proche du hasard, "
+            "sans toucher à la barre."
+        ),
+    }
+    prop = construire_depuis_proche(
+        proche, horodatage_passage="t", maintenant=MAINTENANT
+    )
+    assert prop["live"] is False and prop["ordre"] is False
+    assert len(prop["delta_grille"]) == 1
+    cle = next(iter(prop["delta_grille"]))
+    assert cle in {"objectif_r", "ema", "heure_sortie"}
+
+
+def test_delta_cible_trades_assouplit():
+    proche = {
+        "strategie_id": "pause-1j",
+        "params": {"amplitude": 1.5, "pause": 3, "tenue": 3},
+        "motif": "moins de 40 trades en recherche",
+        "suggestion": (
+            "Variante de pause : assouplir légèrement le filtre "
+            "d'entrée pour atteindre le minimum de trades de la barre (la barre ne change pas)."
+        ),
+    }
+    prop = construire_depuis_proche(
+        proche, horodatage_passage="t", maintenant=MAINTENANT
+    )
+    assert prop["delta_grille"] == {"pause": 5}
+
+
+def test_generer_propositions_evite_cousins_et_limite():
+    prochaines = [
+        {
+            "strategie_id": "pausegain-1j",
+            "identite": "a",
+            "params": {"amplitude": 1.8, "pause": 3, "tenue": 5},
+            "motif": "perte max 10,2 % > 9 % en recherche",
+            "suggestion": (
+                "Variante de pausegain : stop plus près ou moins de trades "
+                "pour tenir la perte max en recherche."
+            ),
+        },
+        {
+            "strategie_id": "londres-15min",
+            "identite": "b",
+            "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+            "motif": "part de hasard 22/100 > 0,15",
+            "suggestion": (
+                "Variante de londres : changer un filtre d'entrée ou l'objectif "
+                "pour sortir du profil trop proche du hasard."
+            ),
+        },
+        {
+            "strategie_id": "tjr-15min",
+            "identite": "c",
+            "params": {"swing": 8, "objectif_r": 2.0, "breakeven_r": 1.0},
+            "motif": "moins de 40 trades en recherche",
+            "suggestion": (
+                "Variante de tjr : assouplir légèrement le filtre "
+                "d'entrée pour atteindre le minimum de trades de la barre."
+            ),
+        },
+    ]
+    # Cousin pause* déjà jugé pour le premier cran tenue typique.
+    deja = {
+        ("pausegain-1j", (("amplitude", 1.8), ("pause", 3.0), ("tenue", 3.0))),
+        ("pausegaintenue3-1j", (("amplitude", 1.8), ("pause", 3.0), ("tenue", 3.0))),
+    }
+    lot = generer_propositions(
+        prochaines,
+        horodatage_passage="t",
+        maintenant=MAINTENANT,
+        deja_juges=deja,
+        limite=2,
+    )
+    assert len(lot) == 2
+    assert all(p["live"] is False and p["ordre"] is False for p in lot)
+    sids = {p["strategie_id"] for p in lot}
+    assert len(sids) == 2  # diversité : deux rejets distincts
+    # Aucun point du lot ne rejoue le cousin tenue=3 déjà vu.
+    for p in lot:
+        finals = {**p["params"], **p["delta_grille"]}
+        if p["strategie_id"].startswith("pause"):
+            assert not (
+                finals.get("amplitude") == 1.8
+                and finals.get("pause") == 3
+                and finals.get("tenue") == 3
+            )

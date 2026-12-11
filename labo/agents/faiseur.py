@@ -1,8 +1,11 @@
-"""Faiseur minimal : une seule proposition depuis `prochaines`.
+"""Faiseur : proposition(s) depuis les rejets juge (`prochaines`).
 
 Lit le contrat + `dernier_passage.json` (+ registre pour sauter le déjà jugé),
-écrit `labo/sorties/proposition.json`.
-Règles dures : une hypothèse, `ordre`/`live` à false, aucun champ PnL inventé.
+écrit `labo/sorties/proposition.json` (une tête de file).
+`generer_propositions` produit jusqu'à N deltas ciblés (DD / hasard / trades)
+sans rejouer les cousins déjà jugés — consommé par le materialiser batch (#68).
+
+Règles dures : une hypothèse par prop, `ordre`/`live` à false, aucun champ PnL inventé.
 Pas de LLM. Pas d'autopilote merge. Le juge reste la seule porte.
 
 Usage : `python -m labo.agents`  ou  `python -m labo.agents.faiseur`
@@ -179,19 +182,51 @@ def _ajouter_delta(candidats: list[dict], delta: dict) -> None:
         candidats.append(delta)
 
 
+# Leviers à faire varier en premier après un rejet « part de hasard » (diversifier le profil).
+LEVIERS_HASARD = (
+    "objectif_r", "objectif_r_max", "breakeven_r", "fenetre",
+    "ema", "ema_lente", "ema_rapide", "ema_pullback", "swing", "mss_barres",
+)
+
+
 def _candidats_delta(
     params: dict | None,
     suggestion: str,
     *,
     strategie_id: str | None = None,
+    motif_source: str | None = None,
 ) -> list[dict]:
-    """Deltas à un levier, du plus fin au cran catalogue — jamais un panier."""
+    """Deltas à un levier, du plus fin au cran catalogue — jamais un panier.
+
+    Cible selon le rejet V4 : DD (perte max), trades, hasard.
+    """
     params = dict(params or {})
-    texte = (suggestion or "").lower()
+    suggestion_l = (suggestion or "").lower()
+    motif_l = (motif_source or "").lower()
+    # Motif juge d'abord (autorité) : évite que « stop… ou moins de trades » (suggestion DD)
+    # soit pris pour un rejet trades.
+    texte = f"{motif_l} {suggestion_l}".strip()
     candidats: list[dict] = []
     if not params:
         return candidats
     skip_amp = bool(strategie_id and _amp_morte_1j(strategie_id))
+    rejet_hasard = "part de hasard" in motif_l or (
+        "hasard" in suggestion_l and "part de hasard" not in motif_l and "perte max" not in motif_l
+    )
+    rejet_trades = (
+        ("moins de" in motif_l and "trades" in motif_l)
+        or (
+            "assouplir" in suggestion_l
+            and "trades" in suggestion_l
+            and "perte max" not in motif_l
+            and "part de hasard" not in motif_l
+        )
+    )
+    rejet_dd = (
+        "perte max" in motif_l
+        or "perte max" in suggestion_l
+        or ("stop plus près" in suggestion_l and not rejet_trades and not rejet_hasard)
+    )
 
     def crans_resserrer(cle: str) -> None:
         if cle not in params:
@@ -219,23 +254,44 @@ def _candidats_delta(
         elif isinstance(courant, float) and courant > 0:
             _ajouter_delta(candidats, {cle: round(courant / 2, 4)})
 
+    def crans_elargir(cle: str) -> None:
+        if cle not in params or cle not in PALIERS:
+            return
+        if cle == "amplitude" and skip_amp:
+            return
+        for suivant in _crans_superieurs(cle, params[cle]):
+            _ajouter_delta(candidats, {cle: suivant})
+
     leviers_resserrer = list(LEVIERS_AVANT_AMPLITUDE)
     if not skip_amp:
         leviers_resserrer.append("amplitude")
 
-    if "perte max" in texte or "stop plus près" in texte:
+    if rejet_dd:
         # Tenue / pause avant amplitude : ne pas rejouer le levier amp déjà skippé.
         for cle in leviers_resserrer:
             crans_resserrer(cle)
 
-    if "moins de trades" in texte and "pause" in params:
-        for suivant in _crans_superieurs("pause", params["pause"]):
-            _ajouter_delta(candidats, {"pause": suivant})
+    if rejet_trades:
+        # Assouplir l'entrée : pause plus longue, amplitude plus large, fenetre…
+        for cle in ("pause", "amplitude", "fenetre", "swing", "tenue"):
+            crans_elargir(cle)
+
+    if rejet_hasard:
+        # Diversifier le profil (objectif / filtres), pas seulement resserrer le stop.
+        for cle in LEVIERS_HASARD:
+            if cle not in params:
+                continue
+            crans_elargir(cle)
+            crans_resserrer(cle)
 
     # Compléter avec d'autres leviers numériques (toujours un seul à la fois).
     # Ordre : leviers prioritaires → reste (amplitude en dernier, sauf amp morte 1j).
     cles = list(params)
-    priorite = [c for c in LEVIERS_PRIORITAIRES if c in params]
+    if rejet_hasard:
+        priorite = [c for c in LEVIERS_HASARD if c in params]
+        priorite += [c for c in LEVIERS_PRIORITAIRES if c in params and c not in priorite]
+    else:
+        priorite = [c for c in LEVIERS_PRIORITAIRES if c in params]
     reste = [
         c for c in cles
         if c not in priorite and not (c == "amplitude" and skip_amp)
@@ -249,7 +305,7 @@ def _candidats_delta(
             for suivant in _crans_superieurs(cle, val):
                 _ajouter_delta(candidats, {cle: suivant})
 
-    # Priorité levier : tenue/pause/objectifs avant amplitude (amp 1j déjà skip / morts).
+    # Priorité levier selon le type de rejet.
     ordonnes: list[dict] = []
     vus_delta: set[tuple] = set()
 
@@ -264,9 +320,22 @@ def _candidats_delta(
             vus_delta.add(marque)
             ordonnes.append(d)
 
-    for nom in LEVIERS_PRIORITAIRES:
+    if rejet_hasard:
+        ordre_prio = list(LEVIERS_HASARD) + list(LEVIERS_PRIORITAIRES)
+    elif rejet_trades:
+        # Assouplir l'entrée : pause / fenetre / swing avant tenue ou amplitude.
+        ordre_prio = ["pause", "fenetre", "swing", "tenue"] + [
+            c for c in LEVIERS_PRIORITAIRES if c not in ("pause", "fenetre", "swing", "tenue")
+        ]
+    else:
+        ordre_prio = list(LEVIERS_PRIORITAIRES)
+    vus_nom: set[str] = set()
+    for nom in ordre_prio:
+        if nom in vus_nom:
+            continue
+        vus_nom.add(nom)
         _prend(lambda c, n=nom: c == n)
-    _prend(lambda c: c not in LEVIERS_PRIORITAIRES and c != "amplitude")
+    _prend(lambda c: c not in vus_nom and c != "amplitude")
     if not skip_amp:
         _prend(lambda c: c == "amplitude")
     return ordonnes
@@ -335,9 +404,12 @@ def construire_depuis_proche(
         raise PropositionRefusee("proche sans strategie_id")
     params = dict(proche.get("params") or {})
     suggestion = proche.get("suggestion") or proche.get("motif") or ""
+    motif_source = proche.get("motif") or ""
     deja = deja_juges or set()
 
-    for delta in _candidats_delta(params, suggestion, strategie_id=sid):
+    for delta in _candidats_delta(
+        params, suggestion, strategie_id=sid, motif_source=motif_source,
+    ):
         proposes = _appliquer_delta(params, delta)
         if _deja_juge(sid, proposes, deja):
             continue
@@ -351,7 +423,7 @@ def construire_depuis_proche(
             "params": params,
             "delta_grille": delta,
             "motif": motif,
-            "motif_source": proche.get("motif") or "",
+            "motif_source": motif_source,
             "source_horodatage_passage": horodatage_passage,
             "horodatage": maintenant.astimezone(UTC).isoformat(),
             "identite_source": proche.get("identite"),
@@ -363,6 +435,53 @@ def construire_depuis_proche(
     raise PropositionRefusee(
         f"aucun levier inédit pour {sid} {params} — tous les crans candidats déjà jugés"
     )
+
+
+def generer_propositions(
+    prochaines: list,
+    *,
+    horodatage_passage: str | None,
+    maintenant: datetime,
+    deja_juges: set[tuple] | None = None,
+    limite: int = 12,
+    max_par_proche: int = 16,
+) -> list[dict]:
+    """Boucle rejet → props : jusqu'à `limite` deltas ciblés, sans cousins déjà jugés.
+
+    Parcourt la file `prochaines` (jetee / hasard / retenue). Pour chaque entrée,
+    enchaîne les crans candidats jusqu'à un inédit, puis passe à la suivante
+    (diversité multi-famille). Marque chaque point retenu dans `deja_juges`.
+    """
+    deja = set(deja_juges or set())
+    out: list[dict] = []
+    limite = max(0, int(limite))
+    for proche in prochaines or []:
+        if len(out) >= limite:
+            break
+        if not isinstance(proche, dict):
+            continue
+        for _ in range(max(1, int(max_par_proche))):
+            if len(out) >= limite:
+                break
+            try:
+                prop = construire_depuis_proche(
+                    proche,
+                    horodatage_passage=horodatage_passage,
+                    maintenant=maintenant,
+                    deja_juges=deja,
+                )
+            except PropositionRefusee:
+                break
+            params_finaux = _appliquer_delta(
+                dict(prop.get("params") or {}),
+                dict(prop.get("delta_grille") or {}),
+            )
+            deja.add(_cle_essai(prop.get("strategie_id") or "", params_finaux))
+            out.append(prop)
+            # Une réussite par rejet → diversité ; le materialiser peut rappeler
+            # construire_depuis_proche pour d'autres crans du même proche.
+            break
+    return out
 
 
 def proposer(
@@ -393,22 +512,30 @@ def proposer(
 
     deja = _essais_deja_juges(racine, passage)
     maintenant = maintenant or datetime.now(UTC)
-    erreurs: list[str] = []
-    for proche in prochaines:
-        try:
-            proposition = construire_depuis_proche(
-                proche,
-                horodatage_passage=passage.get("horodatage"),
-                maintenant=maintenant,
-                deja_juges=deja,
-            )
-            break
-        except PropositionRefusee as err:
-            erreurs.append(str(err))
-    else:
+    lot = generer_propositions(
+        prochaines,
+        horodatage_passage=passage.get("horodatage"),
+        maintenant=maintenant,
+        deja_juges=deja,
+        limite=1,
+    )
+    if not lot:
+        # Détail utile : pourquoi chaque proche a échoué.
+        erreurs: list[str] = []
+        for proche in prochaines:
+            try:
+                construire_depuis_proche(
+                    proche,
+                    horodatage_passage=passage.get("horodatage"),
+                    maintenant=maintenant,
+                    deja_juges=deja,
+                )
+            except PropositionRefusee as err:
+                erreurs.append(str(err))
         raise PropositionRefusee(
             "aucune hypothèse inédite dans prochaines — " + " ; ".join(erreurs[:3])
         )
+    proposition = lot[0]
 
     if ecrire:
         chemin = racine / CHEMIN_PROPOSITION

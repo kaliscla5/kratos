@@ -110,7 +110,9 @@ python -m labo.agents.materialiser --ecrire --limite 12
 python -m labo.agents.materialiser --ecrire --une      # legacy : proposition.json seule
 ```
 
-Boucle : juge → Faiseur → materialiser batch → juge (N variantes / cycle).
+Boucle rejet → props : juge (`jetee` / hasard-`gardee` / `retenue`) → `prochaines`
+→ Faiseur deltas ciblés (DD / hasard / trades, saute cousins déjà jugés) →
+materialiser batch (≤12) → juge.
 
 ## Après coup
 

@@ -489,10 +489,10 @@ def materialiser_batch(
 ) -> dict:
     """Matérialise jusqu'à `limite` points inédits (proposition + prochaines).
 
-    Ordre : proposition.json courante, puis chaque entrée de `prochaines`
-    (toutes racines). Pour une même prochaine, enchaîne les crans candidats
-    jusqu'à un écrit ou épuisement. Garde anti-doublon : déjà jugé, catalogue,
-    fichier présent, slug déjà pris dans ce batch, et points déjà marqués.
+    Boucle rejet → juge : proposition.json courante, puis chaque entrée de
+    `prochaines` (jetee / hasard-gardee / retenue, toutes racines). Pour une
+    même prochaine, enchaîne les crans candidats jusqu'à un écrit ou épuisement.
+    Anti-doublon : déjà jugé, catalogue, fichier, slug batch, points marqués.
     """
     racine = Path(racine_depot) if racine_depot else RACINE_DEPOT
     maintenant = maintenant or datetime.now(UTC)
@@ -534,7 +534,8 @@ def materialiser_batch(
                 noms_reserves=noms_reserves,
             ))
 
-    # 2) File prochaines — toutes familles.
+    # 2) File prochaines (rejets V4 : jetee / hasard / retenue) — toutes familles.
+    #    Deltas ciblés via construire_depuis_proche ; saute catalogue / déjà jugé.
     prochaines = (passage or {}).get("prochaines") or []
     for proche in prochaines:
         if len(ecrits) + len(prets) >= limite:
