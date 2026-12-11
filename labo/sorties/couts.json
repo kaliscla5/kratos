@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T07:44:59.604921+00:00",
+  "horodatage": "2026-12-11T07:52:06.570312+00:00",
   "etape": 1,
   "etat": "complet",
   "spread_par_heure": {
@@ -77,6 +77,6 @@
       "spread": 0.15999999999985448
     }
   },
-  "source_horodatage": "2026-12-09T15:06:37.548861+00:00",
+  "source_horodatage": "2026-12-11T07:50:35.334211+00:00",
   "source": "Profil mesuré — TradeLocker get_quotes (bp/ap) — compte démo. 35 échantillon(s), 22 heure(s) UTC (2026-12-06T16:33:05.826077+00:00 → 2026-12-08T16:16:50.224364+00:00). Médiane ask−bid par heure mesurée ; heures absentes non inventées (moteur : max connu). Glissement = moitié de la médiane des spreads mesurés (0.09999999999990905). Swaps et frais d'ouverture inchangés (fiche)."
 }

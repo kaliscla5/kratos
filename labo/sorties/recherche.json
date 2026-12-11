@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T07:44:59.604921+00:00",
+  "horodatage": "2026-12-11T07:52:06.570312+00:00",
   "etape": 1,
   "sources": {
     "tradelocker": {
@@ -76,5 +76,5 @@
     },
     "erreurs_debit": []
   },
-  "source_horodatage": "2026-12-09T15:06:37.548861+00:00"
+  "source_horodatage": "2026-12-11T07:50:35.334211+00:00"
 }
