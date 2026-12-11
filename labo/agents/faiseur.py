@@ -29,16 +29,43 @@ CHAMPS_INTERDITS = frozenset({
     "spread", "prix", "bid", "ask",
 })
 
-# Paliers connus (famille pause) pour un levier unique sans inventer de chiffre marché.
+# Paliers catalogue (toutes familles) — un levier unique, pas de chiffre marché inventé.
 # tenue 5 = cran déjà validé côté backtest (pausegain confirmée), entre 3 et 8 catalogue.
 PALIERS = {
     "amplitude": [0.5, 1.0, 1.5],
     "pause": [3, 5, 10, 20],
     "tenue": [3, 5, 8, 13],
+    "fenetre": [5, 10, 20, 40, 60],
+    "objectif_r": [1.0, 1.5, 2.0, 2.5, 3.0],
+    "objectif_r_max": [1.0, 1.5, 2.0, 2.5, 3.0],
+    "ema": [50, 100, 150, 200, 250],
+    "breakeven_r": [0.5, 0.75, 1.0, 1.5],
+    "swing": [3, 5, 8, 13],
+    "mss_barres": [5, 8, 13],
+    "buffer_atr": [0.3, 0.5, 0.8, 1.0],
+    "cap_atr": [1.5, 2.0, 2.5, 3.0],
+    "impulsion": [1.0, 1.5, 2.0],
+    "corps_ref": [10, 20, 30],
+    "haut_ref": [10, 20, 30],
+    "heure_sortie": [20, 21, 22, 23],
+    "ema_lente": [100, 150, 200, 250],
+    "ema_rapide": [21, 34, 50, 55],
+    "ema_pullback": [8, 13, 21, 34],
+    "atr": [7, 14, 21],
 }
+
+# Familles racines (cousins materialiser / déjà jugé).
+RACINES_LOGIQUES = (
+    "pause", "barre", "londres", "newyork", "orc", "pullback", "sweep", "tjr",
+)
 
 # Après serrage amplitude 1j (crans morts / skip jugée) : prioriser tenue puis pause.
 LEVIERS_AVANT_AMPLITUDE = ("tenue", "pause")
+# Hors pause : prioriser leviers de risque / objectif avant filtres lourds.
+LEVIERS_PRIORITAIRES = (
+    "tenue", "pause", "objectif_r", "objectif_r_max", "breakeven_r",
+    "fenetre", "buffer_atr", "swing",
+)
 
 
 class PropositionRefusee(ValueError):
@@ -95,15 +122,30 @@ def _logique_pause(strategie_id: str) -> bool:
     return strategie_id.startswith("pause")
 
 
+def racine_logique(strategie_id: str) -> str:
+    """Racine de cousins (même decider) : pause*, barre*, londres*, …"""
+    fam = _famille(strategie_id)
+    if fam.startswith("pause"):
+        return "pause"
+    for base in sorted(RACINES_LOGIQUES, key=len, reverse=True):
+        if base == "pause":
+            continue
+        if fam == base or fam.startswith(base):
+            return base
+    return fam
+
+
+def _meme_logique(a: str, b: str) -> bool:
+    return racine_logique(a) == racine_logique(b)
+
+
 def _deja_juge(strategie_id: str, params: dict, deja: set[tuple]) -> bool:
-    """True si cet essai (ou un cousin pause* aux mêmes params) a déjà été jugé."""
+    """True si cet essai (ou un cousin même logique aux mêmes params) a déjà été jugé."""
     if _cle_essai(strategie_id, params) in deja:
         return True
-    if not _logique_pause(strategie_id):
-        return False
     cible = _cle_essai(strategie_id, params)[1]
     return any(
-        _logique_pause(autre) and autres_params == cible
+        _meme_logique(strategie_id, autre) and autres_params == cible
         for autre, autres_params in deja
     )
 
@@ -191,10 +233,13 @@ def _candidats_delta(
             _ajouter_delta(candidats, {"pause": suivant})
 
     # Compléter avec d'autres leviers numériques (toujours un seul à la fois).
-    # Ordre : tenue → pause → reste (amplitude en dernier, sauf amp morte 1j).
+    # Ordre : leviers prioritaires → reste (amplitude en dernier, sauf amp morte 1j).
     cles = list(params)
-    priorite = [c for c in LEVIERS_AVANT_AMPLITUDE if c in params]
-    reste = [c for c in cles if c not in priorite and not (c == "amplitude" and skip_amp)]
+    priorite = [c for c in LEVIERS_PRIORITAIRES if c in params]
+    reste = [
+        c for c in cles
+        if c not in priorite and not (c == "amplitude" and skip_amp)
+    ]
     for cle in priorite + reste:
         val = params[cle]
         if isinstance(val, bool) or not isinstance(val, (int, float)):
@@ -204,15 +249,27 @@ def _candidats_delta(
             for suivant in _crans_superieurs(cle, val):
                 _ajouter_delta(candidats, {cle: suivant})
 
-    # Tenue puis pause avant amplitude (levier amp 1j déjà skip / morts).
-    tenue = [d for d in candidats if "tenue" in d]
-    pause = [d for d in candidats if "pause" in d]
-    amp = [] if skip_amp else [d for d in candidats if "amplitude" in d]
-    autres = [
-        d for d in candidats
-        if "tenue" not in d and "pause" not in d and "amplitude" not in d
-    ]
-    return tenue + pause + autres + amp
+    # Priorité levier : tenue/pause/objectifs avant amplitude (amp 1j déjà skip / morts).
+    ordonnes: list[dict] = []
+    vus_delta: set[tuple] = set()
+
+    def _prend(filtre) -> None:
+        for d in candidats:
+            cle = next(iter(d))
+            if not filtre(cle):
+                continue
+            marque = tuple(sorted(d.items()))
+            if marque in vus_delta:
+                continue
+            vus_delta.add(marque)
+            ordonnes.append(d)
+
+    for nom in LEVIERS_PRIORITAIRES:
+        _prend(lambda c, n=nom: c == n)
+    _prend(lambda c: c not in LEVIERS_PRIORITAIRES and c != "amplitude")
+    if not skip_amp:
+        _prend(lambda c: c == "amplitude")
+    return ordonnes
 
 
 def _appliquer_delta(params: dict, delta: dict) -> dict:

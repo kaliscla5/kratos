@@ -19,8 +19,9 @@ ENV_MODELE = "XAI_MODEL"
 MODELE_DEFAUT = "grok-4.7"
 URL_CHAT = "https://api.x.ai/v1/chat/completions"
 TIMEOUT_S = 30.0
-MAX_RESUME_CHARS = 480
+MAX_RESUME_CHARS = 640
 MAX_EXTRAIT_SOURCE = 900
+MAX_SOURCES_RESUME = 8
 
 _CHIFFRE = re.compile(r"\d")
 
@@ -74,7 +75,7 @@ def _nettoyer_resume(texte: str) -> str:
 def _extraits_sources(nouvelles: list[dict], racine_depot=None) -> str:
     """Construit un prompt court à partir des nouvelles (chemins locaux)."""
     blocs: list[str] = []
-    for item in nouvelles[:3]:
+    for item in nouvelles[:MAX_SOURCES_RESUME]:
         if not isinstance(item, dict):
             continue
         titre = str(item.get("titre") or "source").strip()

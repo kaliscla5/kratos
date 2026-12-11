@@ -6,6 +6,8 @@ tard, aux agents chercheurs (étape 4) pour itérer au lieu de tirer au hasard.
 
 from __future__ import annotations
 
+from labo.agents.faiseur import racine_logique
+
 
 def _famille(strategie_id: str) -> str:
     return strategie_id.rsplit("-", 1)[0] if "-" in strategie_id else strategie_id
@@ -51,8 +53,17 @@ def _suggestion(v: dict, prox: dict) -> str:
     return f"Documenter pourquoi {_famille(v['strategie_id'])} est jetée avant une nouvelle grille."
 
 
-def prochaines(verdicts: list[dict], proximites: dict[str, dict], limite: int = 5) -> list[dict]:
-    """Liste ordonnée d'hypothèses suivantes (proches d'abord)."""
+def prochaines(
+    verdicts: list[dict],
+    proximites: dict[str, dict],
+    limite: int = 12,
+    max_par_racine: int = 2,
+) -> list[dict]:
+    """Liste ordonnée d'hypothèses suivantes (proches d'abord, multi-familles).
+
+    `limite` haute + `max_par_racine` évitent que pause* monopolise la file :
+    barre / londres / newyork / orc / … restent visibles pour le Faiseur.
+    """
     candidats = []
     for v in verdicts:
         if v.get("verdict") != "jetee":
@@ -71,7 +82,17 @@ def prochaines(verdicts: list[dict], proximites: dict[str, dict], limite: int = 
         })
     ordre = {"proche": 0, "loin": 1, "mort": 2}
     candidats.sort(key=lambda c: (ordre.get(c["rang"], 9), -c["note"]))
-    return candidats[:limite]
+    choisis: list[dict] = []
+    par_racine: dict[str, int] = {}
+    for c in candidats:
+        racine = racine_logique(c["strategie_id"])
+        if par_racine.get(racine, 0) >= max_par_racine:
+            continue
+        choisis.append(c)
+        par_racine[racine] = par_racine.get(racine, 0) + 1
+        if len(choisis) >= limite:
+            break
+    return choisis
 
 
 def resume_utile(verdicts: list[dict], proximites: dict[str, dict], prochaines_liste: list[dict]) -> dict:

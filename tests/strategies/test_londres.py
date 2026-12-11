@@ -45,7 +45,11 @@ def test_grille_figee_et_unite_quinze_minutes():
     s = Londres("15min")
     assert s.id == "londres-15min"
     assert s.unites == ("15min",)
-    assert s.grille == {"ema": [200], "objectif_r": [1.5], "heure_sortie": [22]}
+    assert s.grille == {
+        "ema": [100, 200],
+        "objectif_r": [1.0, 1.5, 2.0],
+        "heure_sortie": [22],
+    }
     assert s.idee and not any(ch.isdigit() for ch in s.idee)
     with pytest.raises(ValueError, match="15 minutes"):
         Londres("1h")

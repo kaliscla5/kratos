@@ -1,8 +1,11 @@
-"""Matérialise `proposition.json` → famille Pause un point dans le catalogue.
+"""Matérialise `proposition.json` → famille un point dans le catalogue.
 
 Lit la proposition Faiseur, écrit un module `labo/strategies/<slug>.py`
-(grille d'un point = params ⊕ delta), soft-skip si déjà présent / non-pause* /
-live-ordre. Live et ordre restent false. Pas d'INTERRUPTEUR.
+(grille d'un point = params ⊕ delta), soft-skip si déjà présent / famille
+inconnue / live-ordre. Live et ordre restent false. Pas d'INTERRUPTEUR.
+
+Supporte les racines : pause*, barre*, londres*, newyork*, orc*, pullback*,
+sweep*, tjr*. Pause auto = journalier seulement ; les autres gardent l'unité source.
 
 Usage :
   python -m labo.agents.materialiser
@@ -21,8 +24,8 @@ from labo.agents.faiseur import (
     PropositionRefusee,
     _deja_juge,
     _essais_deja_juges,
-    _logique_pause,
     lire_proposition,
+    racine_logique,
     valider_proposition,
 )
 from labo.juge.registre import _ecrire_atomique
@@ -31,6 +34,18 @@ from labo.strategies.catalogue import catalogue
 RACINE_DEPOT = Path(__file__).resolve().parents[2]
 DOSSIER_STRATEGIES = Path("labo") / "strategies"
 CHEMIN_RAPPORT = Path("labo") / "sorties" / "materialisation.json"
+
+# Parent Python par racine logique : (module, classe, unités auto autorisées).
+PARENTS = {
+    "pause": ("labo.strategies.pause", "Pause", frozenset({"1j"})),
+    "barre": ("labo.strategies.barre", "Barre", frozenset({"1j", "1h", "15min"})),
+    "londres": ("labo.strategies.londres", "Londres", frozenset({"15min"})),
+    "newyork": ("labo.strategies.newyork", "Newyork", frozenset({"15min"})),
+    "orc": ("labo.strategies.orc", "Orc", frozenset({"15min"})),
+    "pullback": ("labo.strategies.pullback", "Pullback", frozenset({"15min"})),
+    "sweep": ("labo.strategies.sweep", "Sweep", frozenset({"15min", "1h"})),
+    "tjr": ("labo.strategies.tjr", "Tjr", frozenset({"15min"})),
+}
 
 # Idées sans chiffre (contrat cartes) — une par levier.
 _IDEES = {
@@ -46,6 +61,38 @@ _IDEES = {
         "Un stop un peu plus près ou plus large peut limiter la plus mauvaise "
         "descente sans trop couper les entrées."
     ),
+    "fenetre": (
+        "Une fenêtre un peu différente peut changer le milieu et les bords "
+        "sans toucher au reste du risque."
+    ),
+    "objectif_r": (
+        "Un objectif un peu plus près ou plus loin peut clarifier si le gain "
+        "tient sans changer le filtre d'entrée."
+    ),
+    "objectif_r_max": (
+        "Un plafond d'objectif un peu différent peut borner les sorties "
+        "sans modifier le setup d'entrée."
+    ),
+    "breakeven_r": (
+        "Un seuil de breakeven un peu différent peut protéger plus tôt "
+        "ou laisser plus de place au trade."
+    ),
+    "ema": (
+        "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement "
+        "le sens sans changer le range."
+    ),
+    "swing": (
+        "Un swing un peu plus court ou plus long peut changer la sensibilité "
+        "du balayage sans toucher à l'objectif."
+    ),
+    "buffer_atr": (
+        "Un buffer ATR un peu différent peut serrer ou élargir le stop "
+        "autour du pullback."
+    ),
+    "impulsion": (
+        "Un seuil d'impulsion un peu différent peut filtrer les fausses "
+        "cassures sans changer la cible."
+    ),
 }
 _IDEE_DEFAUT = (
     "Une variante contrôlée d'un seul levier peut clarifier si la perte max "
@@ -54,7 +101,7 @@ _IDEE_DEFAUT = (
 
 
 class MaterialisationRefusee(ValueError):
-    """Proposition absente, live/ordre, hors pause*, ou conflit catalogue."""
+    """Proposition absente, live/ordre, famille inconnue, ou conflit catalogue."""
 
 
 def _slug_valeur(valeur) -> str:
@@ -88,7 +135,11 @@ def _grille_un_point(params: dict) -> dict[str, list]:
         val = params[cle]
         if isinstance(val, bool) or not isinstance(val, (int, float)):
             raise MaterialisationRefusee(f"paramètre non numérique refusé : {cle}")
-        if isinstance(val, float) and val.is_integer() and cle in ("pause", "tenue"):
+        if isinstance(val, float) and val.is_integer() and cle in (
+            "pause", "tenue", "fenetre", "ema", "heure_sortie", "swing",
+            "mss_barres", "atr", "corps_ref", "haut_ref",
+            "ema_lente", "ema_rapide", "ema_pullback",
+        ):
             val = int(val)
         grille[cle] = [val]
     if not grille:
@@ -104,13 +155,14 @@ def _norm_param(valeur):
     return valeur
 
 
-def _params_deja_materialises(params: dict) -> bool:
-    """True si un point pause* du catalogue a exactement ces params."""
+def _params_deja_materialises(strategie_id: str, params: dict) -> bool:
+    """True si un point cousin (même racine) du catalogue a exactement ces params."""
     from itertools import product
 
     cible = tuple(sorted((k, _norm_param(v)) for k, v in params.items()))
+    racine = racine_logique(strategie_id)
     for s in catalogue():
-        if not _logique_pause(s.id):
+        if racine_logique(s.id) != racine:
             continue
         cles = sorted(s.grille)
         for valeurs in product(*(s.grille[k] for k in cles)):
@@ -146,9 +198,10 @@ def _source_python(
     grille: dict[str, list],
     delta: dict,
     proposition: dict,
+    module: str,
+    parent: str,
 ) -> str:
     classe = nom[:1].upper() + nom[1:]
-    levier = ""
     if delta:
         cle, val = next(iter(delta.items()))
         levier = f"un levier ({cle}={val})"
@@ -165,12 +218,12 @@ Source : labo/sorties/proposition.json — {doc_motif}
 # déclenche le juge (concurrency cancel-in-progress)
 """
 
-from labo.strategies.pause import Pause
+from {module} import {parent}
 
 
-class {classe}(Pause):
+class {classe}({parent}):
     description = (
-        "Variante Pause journalière générée depuis une proposition Faiseur : "
+        "Variante {parent} générée depuis une proposition Faiseur : "
         "grille d'un point, un seul levier, live éteint."
     )
     idee = (
@@ -182,7 +235,7 @@ class {classe}(Pause):
     def __init__(self, unite: str):
         super().__init__(unite)
         if unite != "{unite}":
-            raise ValueError(f"{nom} ne lit que le journalier, reçu : {{unite}}")
+            raise ValueError(f"{nom} ne lit que '{unite}', reçu : {{unite}}")
         self.id = "{nom}-{unite}"
 '''
 
@@ -218,21 +271,24 @@ def preparer(
         raise MaterialisationRefusee("live/ordre doivent rester false")
 
     sid = prop.get("strategie_id") or ""
-    if not _logique_pause(sid):
+    racine_fam = racine_logique(sid)
+    parent_info = PARENTS.get(racine_fam)
+    if not parent_info:
         return {
             "etat": "skip",
-            "motif": f"hors familles pause* : {sid}",
+            "motif": f"famille non supportée pour auto-variante : {sid}",
             "strategie_id": sid,
             "ecrit": False,
             "ordre": False,
             "live": False,
         }
+    module, parent, unites_ok = parent_info
 
-    unite = sid.rsplit("-", 1)[-1] if "-" in sid else "1j"
-    if unite != "1j":
+    unite = sid.rsplit("-", 1)[-1] if "-" in sid else next(iter(unites_ok))
+    if unite not in unites_ok:
         return {
             "etat": "skip",
-            "motif": f"unité non supportée pour auto-variante : {unite}",
+            "motif": f"unité non supportée pour auto-variante {racine_fam} : {unite}",
             "strategie_id": sid,
             "ecrit": False,
             "ordre": False,
@@ -241,7 +297,7 @@ def preparer(
 
     delta = dict(prop.get("delta_grille") or {})
     params = _params_finaux(prop)
-    if _params_deja_materialises(params):
+    if _params_deja_materialises(sid, params):
         return {
             "etat": "skip",
             "motif": f"params déjà dans le catalogue : {params}",
@@ -252,7 +308,7 @@ def preparer(
             "live": False,
         }
 
-    # Saute aussi le déjà jugé (cousins pause*) — évite de regénérer un mort.
+    # Saute aussi le déjà jugé (cousins même logique).
     passage = None
     chemin_passage = racine / "labo" / "sorties" / "dernier_passage.json"
     if chemin_passage.is_file():
@@ -264,7 +320,7 @@ def preparer(
     if _deja_juge(sid, params, deja):
         return {
             "etat": "skip",
-            "motif": f"déjà jugé (ou cousin pause*) : {params}",
+            "motif": f"déjà jugé (ou cousin {racine_fam}*) : {params}",
             "strategie_id": sid,
             "params": params,
             "ecrit": False,
@@ -287,7 +343,13 @@ def preparer(
 
     grille = _grille_un_point(params)
     source = _source_python(
-        nom=nom, unite=unite, grille=grille, delta=delta, proposition=prop
+        nom=nom,
+        unite=unite,
+        grille=grille,
+        delta=delta,
+        proposition=prop,
+        module=module,
+        parent=parent,
     )
     return {
         "etat": "pret",
@@ -295,6 +357,8 @@ def preparer(
         "classe": nom[:1].upper() + nom[1:],
         "strategie_id": f"{nom}-{unite}",
         "famille_source": sid,
+        "racine": racine_fam,
+        "parent": parent,
         "unite": unite,
         "params": params,
         "delta_grille": delta,
@@ -347,7 +411,7 @@ def materialiser(
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        description="Matérialise proposition.json → stratégie Pause un point"
+        description="Matérialise proposition.json → stratégie un point (multi-familles)"
     )
     parser.add_argument(
         "--ecrire",

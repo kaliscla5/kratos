@@ -80,7 +80,8 @@ class Londres(Strategie):
         "se joue pendant la séance de Londres et se ferme le soir."
     )
     unites = ("15min",)
-    grille = {"ema": [200], "objectif_r": [1.5], "heure_sortie": [22]}
+    # Grille courte multi-points : EMA + objectif_r (un levier à la fois côté Faiseur).
+    grille = {"ema": [100, 200], "objectif_r": [1.0, 1.5, 2.0], "heure_sortie": [22]}
 
     def __init__(self, unite: str):
         super().__init__(unite)

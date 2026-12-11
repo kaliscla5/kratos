@@ -173,6 +173,26 @@ def test_construire_ne_copie_pas_les_notes_marche():
     assert len(prop["delta_grille"]) <= 1
 
 
+def test_delta_hors_pause_objectif_r():
+    """Familles session : paliers objectif_r / ema disponibles."""
+    proche = {
+        "strategie_id": "londres-15min",
+        "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+        "motif": "perte max 11 % > 9 % en recherche",
+        "suggestion": (
+            "Variante de londres : stop plus près ou moins de trades "
+            "pour tenir la perte max en recherche."
+        ),
+    }
+    prop = construire_depuis_proche(
+        proche, horodatage_passage="t", maintenant=MAINTENANT
+    )
+    assert prop["strategie_id"] == "londres-15min"
+    assert len(prop["delta_grille"]) == 1
+    cle = next(iter(prop["delta_grille"]))
+    assert cle in {"objectif_r", "ema", "heure_sortie"}
+
+
 def test_passe_a_la_prochaine_si_tous_crans_epuises(tmp_path):
     params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
     juges = [
