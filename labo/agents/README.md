@@ -93,23 +93,24 @@ python -m labo.agents.boucle          # Éclaireur --web allowlist
 python -m labo.agents.boucle --sans-web
 ```
 
-## Matérialiser (post-proposition)
+## Matérialiser (post-proposition, batch)
 
-Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire`
+Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire --limite 12`
 
-- lit `proposition.json` (params ⊕ `delta_grille`)
-- écrit une famille **un point** sous `labo/strategies/<slug>.py` (pause / barre / londres / newyork / orc / pullback / sweep / tjr)
-- soft-skip si déjà catalogue / déjà jugé / famille inconnue / live-ordre
-- `agents.yml` publie `labo/strategies/**` → **path trigger** `juge.yml`
+- lit `proposition.json` **et** `prochaines` (toutes racines : pause*, barre, londres, newyork, orc, pullback, sweep, tjr)
+- écrit jusqu’à **N** familles **un point** sous `labo/strategies/<slug>.py` (défaut N=12, fourchette utile 5–15)
+- soft-skip si déjà catalogue / déjà jugé / fichier présent / famille inconnue / live-ordre (anti-doublon in-batch)
+- `agents.yml` publie `labo/strategies/**` → **path trigger** `juge.yml` (un run = jusqu’à N essais)
 - live / ordre / `INTERRUPTEUR` **inchangés** (éteints)
 - LLM agents = **Grok / xAI** (`XAI_API_KEY`, `XAI_MODEL`) — Éclaireur aujourd’hui ; Lecteur / Résumeur / Faiseur restent déterministes
 
 ```bash
-python -m labo.agents.materialiser          # dry-run
-python -m labo.agents.materialiser --ecrire
+python -m labo.agents.materialiser                     # dry-run batch
+python -m labo.agents.materialiser --ecrire --limite 12
+python -m labo.agents.materialiser --ecrire --une      # legacy : proposition.json seule
 ```
 
-Boucle : juge → Faiseur → materialiser → juge (plusieurs variantes au fil des passages).
+Boucle : juge → Faiseur → materialiser batch → juge (N variantes / cycle).
 
 ## Après coup
 

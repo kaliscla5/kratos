@@ -102,21 +102,25 @@ jobs:
             python -m labo.agents
           fi
           python -m labo.sorties.ecrire
-      - name: Matérialiser proposition → grille
+      - name: Matérialiser batch → grilles
         id: materialiser
         if: steps.choix.outputs.role == 'faiseur' || steps.choix.outputs.role == 'boucle'
         run: |
           set -euo pipefail
-          # Grille un point (params ⊕ delta) → labo/strategies/. Soft-skip si déjà là.
-          # Live / ordre / INTERRUPTEUR inchangés. Path trigger juge.yml au publish.
-          python -m labo.agents.materialiser --ecrire
+          # Batch N points (proposition + prochaines, toutes racines) → labo/strategies/.
+          # Soft-skip doublons / déjà jugé. Live / ordre / INTERRUPTEUR inchangés.
+          # Path trigger juge.yml au publish (un push = N fichiers).
+          python -m labo.agents.materialiser --ecrire --limite 12
           python -m labo.sorties.ecrire
           if [ -f labo/sorties/materialisation.json ]; then
             etat=$(python -c "import json; print(json.load(open('labo/sorties/materialisation.json')).get('etat',''))")
+            n=$(python -c "import json; print(json.load(open('labo/sorties/materialisation.json')).get('ecrits',0))")
             echo "etat=$etat" >> "$GITHUB_OUTPUT"
-            echo "matérialisation : $etat"
+            echo "ecrits=$n" >> "$GITHUB_OUTPUT"
+            echo "matérialisation : $etat ($n écrit(s))"
           else
             echo "etat=skip" >> "$GITHUB_OUTPUT"
+            echo "ecrits=0" >> "$GITHUB_OUTPUT"
           fi
       - name: Publier
         env:
@@ -152,8 +156,8 @@ jobs:
           fi
           # Dernière étape : push stratégies → paths labo/strategies/** déclenche juge.yml.
           if [ "${MATERIALISER_ETAT:-}" = "ecrit" ]; then
-            msg="Matérialiser proposition → grille (live off, déclenche juge)."
-            regen="python -m labo.agents.materialiser --ecrire && python -m labo.sorties.ecrire"
+            msg="Matérialiser batch → grilles (live off, déclenche juge)."
+            regen="python -m labo.agents.materialiser --ecrire --limite 12 && python -m labo.sorties.ecrire"
             bash .github/scripts/publier.sh "$msg" "$regen" \
               labo/strategies labo/sorties/materialisation.json labo/sorties
           fi

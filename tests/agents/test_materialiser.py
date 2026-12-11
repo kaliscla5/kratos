@@ -1,4 +1,4 @@
-"""Matérialiser : proposition → Pause un point, soft-skip, live off."""
+"""Matérialiser : proposition → Pause un point, soft-skip, live off, batch."""
 
 from __future__ import annotations
 
@@ -9,7 +9,12 @@ from pathlib import Path
 import pytest
 
 from labo.agents.faiseur import valider_proposition
-from labo.agents.materialiser import _nom_variante, materialiser, preparer
+from labo.agents.materialiser import (
+    _nom_variante,
+    materialiser,
+    materialiser_batch,
+    preparer,
+)
 
 
 def _proche_prop(**over) -> dict:
@@ -48,29 +53,29 @@ def test_materialise_ecrit_grille_un_point(tmp_path):
     # Combo inédite vs catalogue réel (évite soft-skip params déjà là).
     prop = _proche_prop(
         params={"amplitude": 1.8, "pause": 3, "tenue": 5},
-        delta_grille={"tenue": 13},
+        delta_grille={"tenue": 20},
     )
     racine = _depot(tmp_path, prop)
     rapport = materialiser(
         racine, ecrire=True, proposition=prop, maintenant=datetime(2026, 12, 10, tzinfo=UTC)
     )
     assert rapport["etat"] == "ecrit"
-    assert rapport["strategie_id"] == "pausegaintenue13-1j"
-    assert rapport["grille"] == {"amplitude": [1.8], "pause": [3], "tenue": [13]}
+    assert rapport["strategie_id"] == "pausegaintenue20-1j"
+    assert rapport["grille"] == {"amplitude": [1.8], "pause": [3], "tenue": [20]}
     assert rapport["live"] is False and rapport["ordre"] is False
     chemin = racine / rapport["chemin"]
     assert chemin.is_file()
     texte = chemin.read_text(encoding="utf-8")
-    assert "tenue\": [13]" in texte
-    assert "class Pausegaintenue13(Pause)" in texte
+    assert "tenue\": [20]" in texte
+    assert "class Pausegaintenue20(Pause)" in texte
     assert "idee =" in texte
 
 
 def test_soft_skip_si_fichier_present(tmp_path):
-    # Combo inédite vs catalogue (évite skip params déjà là / tenue=8 déjà materialisée).
+    # Combo inédite vs catalogue (évite skip params déjà là / tenue déjà materialisée).
     prop = _proche_prop(
         params={"amplitude": 1.8, "pause": 3, "tenue": 5},
-        delta_grille={"tenue": 13},
+        delta_grille={"tenue": 20},
     )
     racine = _depot(tmp_path, prop)
     premier = materialiser(racine, ecrire=True, proposition=prop)
@@ -85,7 +90,7 @@ def test_materialise_londres_multi_famille(tmp_path):
         "strategie_id": "londres-15min",
         "famille": "londres",
         "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
-        "delta_grille": {"objectif_r": 2.5},
+        "delta_grille": {"objectif_r": 2.75},
         "motif": "test levier objectif",
         "ordre": False,
         "live": False,
@@ -93,13 +98,13 @@ def test_materialise_londres_multi_famille(tmp_path):
     prop = valider_proposition(brut)
     racine = _depot(tmp_path, prop)
     rapport = materialiser(racine, ecrire=True, proposition=prop)
-    assert rapport["etat"] == "ecrit"
-    assert rapport["strategie_id"] == "londresobjectifr2p5-15min"
+    assert rapport["etat"] == "ecrit", rapport.get("motif")
+    assert rapport["strategie_id"] == "londresobjectifr2p75-15min"
     assert rapport["parent"] == "Londres"
     assert rapport["live"] is False
     texte = (racine / rapport["chemin"]).read_text(encoding="utf-8")
     assert "from labo.strategies.londres import Londres" in texte
-    assert "class Londresobjectifr2p5(Londres)" in texte
+    assert "class Londresobjectifr2p75(Londres)" in texte
 
 
 def test_soft_skip_famille_inconnue():
@@ -139,3 +144,109 @@ def test_refuse_live():
             "ordre": False,
             "live": True,
         })
+
+
+def _passage_prochaines(tmp_path: Path, prochaines: list[dict]) -> Path:
+    racine = _depot(tmp_path)
+    passage = {
+        "horodatage": "2026-12-11T10:00:00+00:00",
+        "prochaines": prochaines,
+        "verdicts": [],
+    }
+    chemin = racine / "labo" / "sorties" / "dernier_passage.json"
+    chemin.write_text(json.dumps(passage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (racine / "labo" / "sorties" / "registre" / "verdicts.json").write_text(
+        "[]\n", encoding="utf-8"
+    )
+    return racine
+
+
+def test_batch_multi_famille_ecrit_plusieurs(tmp_path):
+    """N prochaines → jusqu'à N fichiers, racines distinctes, live off."""
+    prochaines = [
+        {
+            "strategie_id": "pausegain-1j",
+            "identite": "a",
+            "params": {"amplitude": 1.8, "pause": 3, "tenue": 5},
+            "motif": "perte max 12 % > 9 % en recherche",
+            "suggestion": (
+                "Variante de pausegain : stop plus près ou moins de trades "
+                "pour tenir la perte max en recherche."
+            ),
+        },
+        {
+            "strategie_id": "londres-15min",
+            "identite": "b",
+            "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+            "motif": "recherche en perte",
+            "suggestion": "Variante de londres : resserrer les entrées ou le risque",
+        },
+        {
+            "strategie_id": "tjr-15min",
+            "identite": "c",
+            "params": {
+                "breakeven_r": 1.0,
+                "heure_sortie": 22,
+                "mss_barres": 8,
+                "objectif_r": 2.0,
+                "swing": 8,
+            },
+            "motif": "recherche en perte",
+            "suggestion": "Variante de tjr : resserrer les entrées ou le risque",
+        },
+    ]
+    racine = _passage_prochaines(tmp_path, prochaines)
+    rapport = materialiser_batch(
+        racine,
+        limite=3,
+        ecrire=True,
+        maintenant=datetime(2026, 12, 11, 12, 0, tzinfo=UTC),
+    )
+    assert rapport["batch"] is True
+    assert rapport["live"] is False and rapport["ordre"] is False
+    assert rapport["etat"] == "ecrit"
+    assert rapport["ecrits"] == 3
+    assert len(rapport["chemins"]) == 3
+    racines = {item["racine"] for item in rapport["items"]}
+    assert "pause" in racines
+    assert "londres" in racines
+    assert "tjr" in racines
+    for chemin in rapport["chemins"]:
+        assert (racine / chemin).is_file()
+
+
+def test_batch_anti_doublon_ne_reecrit_pas(tmp_path):
+    prochaines = [
+        {
+            "strategie_id": "londres-15min",
+            "identite": "b",
+            "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+            "motif": "recherche en perte",
+            "suggestion": "Variante de londres : resserrer les entrées ou le risque",
+        },
+    ]
+    racine = _passage_prochaines(tmp_path, prochaines)
+    premier = materialiser_batch(racine, limite=1, ecrire=True)
+    assert premier["ecrits"] == 1
+    second = materialiser_batch(racine, limite=1, ecrire=True)
+    # Même cran déjà fichier / deja → soft-skip ou autre cran ; pas de doublon chemin.
+    chemins_1 = set(premier["chemins"])
+    chemins_2 = set(second.get("chemins") or [])
+    assert chemins_1.isdisjoint(chemins_2)
+
+
+def test_batch_limite_respectee(tmp_path):
+    prochaines = [
+        {
+            "strategie_id": "londres-15min",
+            "identite": f"id{i}",
+            "params": {"ema": 200, "objectif_r": 1.0 + 0.5 * (i % 3), "heure_sortie": 22},
+            "motif": "recherche en perte",
+            "suggestion": "Variante de londres : resserrer les entrées ou le risque",
+        }
+        for i in range(6)
+    ]
+    racine = _passage_prochaines(tmp_path, prochaines)
+    rapport = materialiser_batch(racine, limite=2, ecrire=True)
+    assert rapport["ecrits"] <= 2
+    assert rapport["limite"] == 2
