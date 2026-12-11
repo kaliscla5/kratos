@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T11:38:11.514062+00:00",
+  "horodatage": "2026-12-11T12:28:34.124239+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 3, amplitude 1,6, tenue 5). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -49,10 +49,10 @@
     "lot": 0.5957,
     "bougie_entree": "2026-12-10T23:00:00+00:00",
     "unite": "1j",
-    "prix_mark": 3735.209961,
-    "resultat_latent_usd": -30.67,
-    "montant_usd": "−30,67 USD",
-    "texte": "Latent −30,67 USD brut · vente @ 3683,72 → mark 3735,21 · 0,6 onces · stop 3854,14 — pas un résultat fermé, avant coûts de sortie",
+    "prix_mark": 3728.379883,
+    "resultat_latent_usd": -26.6,
+    "montant_usd": "−26,6 USD",
+    "texte": "Latent −26,6 USD brut · vente @ 3683,72 → mark 3728,38 · 0,6 onces · stop 3854,14 — pas un résultat fermé, avant coûts de sortie",
     "mode": "papier",
     "live": false
   },
