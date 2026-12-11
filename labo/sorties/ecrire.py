@@ -340,7 +340,7 @@ def _etapes_agents(
     if proposition:
         agents_etat, agents_fait = "proposition_prete", (
             "Faiseur : une proposition prête (labo/sorties/proposition.json). "
-            "À matérialiser en stratégie puis juge — pas d'autopilote merge."
+            "Matérialisation auto → catalogue → juge.yml (live off) — pas d'ordre réel."
         )
     elif resume:
         agents_etat, agents_fait = "resume_pret", (
@@ -412,7 +412,7 @@ def _agents(passage, racine: Path) -> dict:
         etat = "faiseur_pret"
     return {
         "etat": etat,
-        "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
+        "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
         "prerequis": (
             "labo utile (mémoire + itération) → robot démo → journal papier → agents"
         ),

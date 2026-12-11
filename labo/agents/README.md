@@ -86,23 +86,40 @@ python -m labo.agents.boucle          # Éclaireur --web allowlist
 python -m labo.agents.boucle --sans-web
 ```
 
+## Matérialiser (post-proposition)
+
+Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire`
+
+- lit `proposition.json` (params ⊕ `delta_grille`)
+- écrit une famille Pause **un point** sous `labo/strategies/<slug>.py`
+- soft-skip si déjà catalogue / déjà jugé / hors `pause*` / live-ordre
+- `agents.yml` publie `labo/strategies/**` → **path trigger** `juge.yml`
+- live / ordre / `INTERRUPTEUR` **inchangés** (éteints)
+
+```bash
+python -m labo.agents.materialiser          # dry-run
+python -m labo.agents.materialiser --ecrire
+```
+
+Boucle : juge → Faiseur → materialiser → juge (plusieurs variantes au fil des passages).
+
 ## Après coup
 
 ```bash
 python -m labo.sorties.ecrire
 ```
 
-`agents.json` : `proposition_prete` / `resume_pret` / `lecture_prete` / `eclaireur_pret`. **Pas** d'autopilote merge.
+`agents.json` : `proposition_prete` / `resume_pret` / `lecture_prete` / `eclaireur_pret`. Pas d'ordre réel.
 
 ## Workflow GitHub
 
 `agents.yml` — concurrency `kratos` (`cancel-in-progress: false`). Publie `labo/sorties`
-(+ `labo/agents/sources` pour Éclaireur / boucle). Pas de merge auto.
+(+ `labo/agents/sources` pour Éclaireur / boucle ; + `labo/strategies` si matérialisé).
 
 | Déclencheur | Rôle | Cadence |
 | --- | --- | --- |
 | `schedule` cron `17 7,15,23 * * *` UTC | `boucle` | 3×/jour (≈ 08:17 / 16:17 / 00:17 Europe/Paris hiver) |
-| `workflow_run` après **Passage du juge** réussi | `faiseur` | chaînage post-juge (pas de fetch web) |
+| `workflow_run` après **Passage du juge** réussi | `faiseur` | chaînage post-juge (pas de fetch web) + materialiser |
 | `workflow_dispatch` | `eclaireur` \| `lecteur` \| `resumeur` \| `faiseur` \| `boucle` | manuel |
 
 Éclaireur / boucle : fetch allowlist + résumé LLM si secret présent.
@@ -123,6 +140,6 @@ Optionnel : secret / env `XAI_MODEL` (défaut `grok-4.7`) pour forcer un autre m
 
 ## Hors scope (plus tard)
 
-- ouverture auto d'un PR stratégie / merge automatique
 - toucher `INTERRUPTEUR`, barre, coûts
 - LLM sur Lecteur / Résumeur / Faiseur
+- ordre réel / live

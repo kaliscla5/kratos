@@ -142,7 +142,7 @@ def main(argv: list[str] | None = None) -> None:
     if rapport.get("faiseur"):
         print(
             "boucle OK — proposition prête. "
-            "Matérialiser en stratégie puis juge ; pas d'autopilote merge."
+            "Materialiser --ecrire → catalogue → juge.yml (live off)."
         )
     else:
         print(

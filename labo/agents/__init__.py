@@ -8,6 +8,7 @@ from labo.agents.boucle import enchainer
 from labo.agents.eclaireur import explorer, valider_eclaireur
 from labo.agents.faiseur import proposer, valider_proposition
 from labo.agents.lecteur import lire, valider_lecture
+from labo.agents.materialiser import materialiser
 from labo.agents.resumeur import resumer, valider_resume
 
 __all__ = [
@@ -18,6 +19,7 @@ __all__ = [
     "valider_proposition",
     "lire",
     "valider_lecture",
+    "materialiser",
     "resumer",
     "valider_resume",
 ]

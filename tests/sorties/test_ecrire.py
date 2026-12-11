@@ -91,12 +91,18 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     assert apercu["interrupteur"] == "éteint"
     assert apercu["verdicts"] == {"jetee": 1, "gardee": 1, "retenue": 1, "confirmee": 1}
     assert apercu["source_horodatage"] == "2026-12-02T22:30:00+00:00"
-    assert apercu["strategies"] == 15
+    # Nombre de familles = catalogue vivant (variantes materialiser sans patch test).
+    assert apercu["strategies"] == len(_familles())
 
     cartes = _lire(tmp_path, "cartes")["cartes"]
-    assert {c["id"] for c in cartes} == {
-        "pause", "pausegain", "pausegaincran", "pausestop", "pauseproche", "pausecran", "pauseserre", "pausetenue", "barre", "londres", "newyork", "sweep", "tjr", "orc", "pullback",
-    } and all(c["idee"] for c in cartes)
+    ids_cartes = {c["id"] for c in cartes}
+    coeur = {
+        "pause", "pausegain", "pausegaincran", "pausestop", "pauseproche",
+        "pausecran", "pauseserre", "pausetenue", "barre", "londres",
+        "newyork", "sweep", "tjr", "orc", "pullback",
+    }
+    assert coeur <= ids_cartes and all(c["idee"] for c in cartes)
+    assert ids_cartes == set(_familles())
 
     strat = {s["id"]: s for s in _lire(tmp_path, "strategies")["strategies"]}
     meilleur = strat["pause"]["unites"]["1j"]
@@ -293,7 +299,8 @@ def test_agents_proposition_prete_sans_autopilote(tmp_path):
     agents = _lire(tmp_path, "agents")
     assert agents["etat"] == "proposition_prete"
     assert agents["etapes"][-1]["etat"] == "proposition_prete"
-    assert "autopilote" in agents["etapes"][-1]["fait"]
+    assert "juge.yml" in agents["etapes"][-1]["fait"] or "matérial" in agents["etapes"][-1]["fait"].lower()
+    assert "live off" in agents["etapes"][-1]["fait"].lower() or "ordre" in agents["etapes"][-1]["fait"]
     assert agents["proposition"]["strategie_id"] == "pause-1j"
     assert agents["proposition"]["delta_grille"] == {"amplitude": 1.0}
     assert agents["proposition"]["ordre"] is False
