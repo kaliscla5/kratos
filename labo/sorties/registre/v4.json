@@ -2083,5 +2083,19 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-10T22:01:39+00:00"
+  },
+  {
+    "identite": "62744702cbd0b82afc57a0e54d48eea585cce3dc60de58af2d3b2be27e8df97d",
+    "strategie_id": "pausegaintenue3-1j",
+    "famille": "Pausegaintenue3",
+    "module_source": "sources/2a7be11329245921059ee860a498117329e56eaf3b40e82543325fa5c96ee5db.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-11T07:43:33+00:00"
   }
 ]
