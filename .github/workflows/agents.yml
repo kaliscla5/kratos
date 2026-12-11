@@ -9,9 +9,9 @@ name: Agents (Éclaireur / Lecteur / Résumeur / Faiseur)
 #   - workflow_dispatch → un rôle au choix
 on:
   schedule:
-    # 07:17 / 15:17 / 23:17 UTC ≈ 08:17 / 16:17 / 00:17 Europe/Paris (hiver).
-    # 3 fetch allowlist / jour max — pas de spam API.
-    - cron: "17 7,15,23 * * *"
+    # 07:17 / 11:17 / 15:17 / 23:17 UTC ≈ 08:17 / 12:17 / 16:17 / 00:17 Europe/Paris (hiver).
+    # 4 boucles / jour — volume multi-familles ; soft-skip si rien d'inédit.
+    - cron: "17 7,11,15,23 * * *"
   workflow_run:
     workflows: ["Passage du juge"]
     types: [completed]

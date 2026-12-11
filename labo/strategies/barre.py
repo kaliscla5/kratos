@@ -16,7 +16,8 @@ class Barre(Strategie):
     description = "Entrer vers le milieu de la fenêtre récente ; stop juste au-delà de son bord."
     idee = "Quand le prix s'écarte du milieu d'une fenêtre sans en sortir, il tend à y revenir."
     unites = ("1j", "1h", "15min")
-    grille = {"fenetre": [10, 20, 40], "tenue": [3, 8, 13]}
+    # Tenue 5 = cran intermédiaire (aligné pause / Faiseur).
+    grille = {"fenetre": [10, 20, 40], "tenue": [3, 5, 8, 13]}
 
     def __init__(self, unite: str):
         super().__init__(unite)

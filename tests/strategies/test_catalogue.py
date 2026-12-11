@@ -66,9 +66,8 @@ def test_catalogue_trouve_pause_et_barre():
         if famille in UNITES_COEUR:
             assert s.unite in UNITES_COEUR[famille]
         else:
-            # Variantes auto pause* : journalier, grille d'un point.
-            assert famille.startswith("pause"), famille
-            assert s.unite == "1j"
+            # Variantes auto Faiseur : une unité, grille d'un point.
+            assert s.unite in ("1j", "1h", "15min"), s.id
             assert s.grille and all(len(v) == 1 for v in s.grille.values())
         assert s.description
 
@@ -105,4 +104,4 @@ def test_grilles_ecrites_dans_le_fichier():
     par_id = {s.id: s for s in catalogue()}
     assert par_id["pause-1h"].grille == {
         "pause": [3, 5, 10, 20], "amplitude": [0.5, 1, 1.5], "tenue": [3, 8, 13]}
-    assert par_id["barre-1h"].grille == {"fenetre": [10, 20, 40], "tenue": [3, 8, 13]}
+    assert par_id["barre-1h"].grille == {"fenetre": [10, 20, 40], "tenue": [3, 5, 8, 13]}

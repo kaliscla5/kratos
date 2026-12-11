@@ -67,33 +67,54 @@ def test_materialise_ecrit_grille_un_point(tmp_path):
 
 
 def test_soft_skip_si_fichier_present(tmp_path):
+    # Combo inédite vs catalogue (évite skip params déjà là / tenue=8 déjà materialisée).
     prop = _proche_prop(
         params={"amplitude": 1.8, "pause": 3, "tenue": 5},
-        delta_grille={"tenue": 8},
+        delta_grille={"tenue": 13},
     )
     racine = _depot(tmp_path, prop)
     premier = materialiser(racine, ecrire=True, proposition=prop)
-    assert premier["etat"] == "ecrit"
+    assert premier["etat"] == "ecrit", premier.get("motif")
     second = materialiser(racine, ecrire=True, proposition=prop)
     assert second["etat"] == "skip"
     assert "déjà" in second["motif"]
 
 
-def test_soft_skip_hors_pause():
-    prop = _proche_prop(strategie_id="pullback-15min", famille="pullback", params={"x": 1}, delta_grille={"x": 2})
-    # pullback non numérique delta — valider peut passer famille ; logique pause soft-skip
+def test_materialise_londres_multi_famille(tmp_path):
     brut = {
-        "strategie_id": "pullback-15min",
-        "famille": "pullback",
-        "params": {},
-        "delta_grille": {},
+        "strategie_id": "londres-15min",
+        "famille": "londres",
+        "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+        "delta_grille": {"objectif_r": 2.5},
+        "motif": "test levier objectif",
+        "ordre": False,
+        "live": False,
+    }
+    prop = valider_proposition(brut)
+    racine = _depot(tmp_path, prop)
+    rapport = materialiser(racine, ecrire=True, proposition=prop)
+    assert rapport["etat"] == "ecrit"
+    assert rapport["strategie_id"] == "londresobjectifr2p5-15min"
+    assert rapport["parent"] == "Londres"
+    assert rapport["live"] is False
+    texte = (racine / rapport["chemin"]).read_text(encoding="utf-8")
+    assert "from labo.strategies.londres import Londres" in texte
+    assert "class Londresobjectifr2p5(Londres)" in texte
+
+
+def test_soft_skip_famille_inconnue():
+    brut = {
+        "strategie_id": "inconnue-15min",
+        "famille": "inconnue",
+        "params": {"a": 1},
+        "delta_grille": {"a": 2},
         "motif": "x",
         "ordre": False,
         "live": False,
     }
     rapport = preparer(proposition=valider_proposition(brut))
     assert rapport["etat"] == "skip"
-    assert "pause" in rapport["motif"]
+    assert "non supportée" in rapport["motif"]
 
 
 def test_soft_skip_params_catalogue():

@@ -30,6 +30,11 @@ Allowlist prod (motifs aussi dans le JSON `pourquoi`) :
 | `andramarkets.com` | **Andra Markets** (URL publique exacte ; pas « Andra Market ») — notes de clôture / dashboards. |
 | `gold.org` | World Gold Council Goldhub — recherche or publique. |
 | `kitco.com` | KITCO News — news / analyses métaux précieux. |
+| `cmegroup.com` | CME — or futures / éducation publique. |
+| `reuters.com` | Reuters Markets Commodities. |
+| `tradingview.com` | Idées XAUUSD (allowlist stricte). |
+
+Jusqu’à **8** nouvelles sources par scan (`MAX_NOUVELLES`).
 
 Matching : hôte **exact** ou **suffixe de domaine** (`www.gold.org` si `gold.org` listé) — pas de substring naïve.  
 `investing.com` retiré des seeds (HTTP 403 systématique au fetch).  
@@ -64,10 +69,10 @@ Règles dures (en code) :
 - `ordre: false`, `live: false`
 - aucun champ PnL / marché inventé (le juge calcule)
 - saute les `(strategie_id, params)` déjà présents dans `dernier_passage` / `registre/verdicts.json`
-- saute aussi les cousins `pause*` aux **mêmes params** (même logique `Pause`)
-- priorise **tenue** puis **pause** avant **amplitude** (serrage amp 1j déjà skip / morts)
+- saute aussi les cousins **même racine** aux **mêmes params** (pause*, barre*, londres*, …)
+- priorise tenue / pause / objectifs avant amplitude (serrage amp 1j déjà skip / morts)
 - sur `pause*-1j` : **amplitude morte** — ne pas rejouer amp ; passer à la prochaine si tenue/pause épuisés
-- palier `tenue` : 3, **5** (cran pausegain), 8, 13 (tous les crans supérieurs, pas seulement le suivant)
+- paliers multi-familles : `tenue`, `fenetre`, `objectif_r`, `ema`, `breakeven_r`, `swing`, …
 
 
 ```bash
@@ -91,10 +96,11 @@ python -m labo.agents.boucle --sans-web
 Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire`
 
 - lit `proposition.json` (params ⊕ `delta_grille`)
-- écrit une famille Pause **un point** sous `labo/strategies/<slug>.py`
-- soft-skip si déjà catalogue / déjà jugé / hors `pause*` / live-ordre
+- écrit une famille **un point** sous `labo/strategies/<slug>.py` (pause / barre / londres / newyork / orc / pullback / sweep / tjr)
+- soft-skip si déjà catalogue / déjà jugé / famille inconnue / live-ordre
 - `agents.yml` publie `labo/strategies/**` → **path trigger** `juge.yml`
 - live / ordre / `INTERRUPTEUR` **inchangés** (éteints)
+- LLM agents = **Grok / xAI** (`XAI_API_KEY`, `XAI_MODEL`) — Éclaireur aujourd’hui ; Lecteur / Résumeur / Faiseur restent déterministes
 
 ```bash
 python -m labo.agents.materialiser          # dry-run
@@ -118,7 +124,7 @@ python -m labo.sorties.ecrire
 
 | Déclencheur | Rôle | Cadence |
 | --- | --- | --- |
-| `schedule` cron `17 7,15,23 * * *` UTC | `boucle` | 3×/jour (≈ 08:17 / 16:17 / 00:17 Europe/Paris hiver) |
+| `schedule` cron `17 7,11,15,23 * * *` UTC | `boucle` | 4×/jour (≈ 08:17 / 12:17 / 16:17 / 00:17 Europe/Paris hiver) |
 | `workflow_run` après **Passage du juge** réussi | `faiseur` | chaînage post-juge (pas de fetch web) + materialiser |
 | `workflow_dispatch` | `eclaireur` \| `lecteur` \| `resumeur` \| `faiseur` \| `boucle` | manuel |
 
@@ -141,5 +147,5 @@ Optionnel : secret / env `XAI_MODEL` (défaut `grok-4.7`) pour forcer un autre m
 ## Hors scope (plus tard)
 
 - toucher `INTERRUPTEUR`, barre, coûts
-- LLM sur Lecteur / Résumeur / Faiseur
+- LLM sur Lecteur / Résumeur / Faiseur (si branché : **Grok / `XAI_*`**, même secret Éclaireur)
 - ordre réel / live

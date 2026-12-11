@@ -109,16 +109,16 @@ class Pullback(Strategie):
         "rapide offre souvent une reprise dans le même sens."
     )
     unites = ("15min",)
-    # Grille d'un seul point — écrite avant le juge, ne touche pas à la barre.
+    # Grille courte : buffer_atr × objectif_r (EMA / ATR / swing figés).
     grille = {
         "ema_lente": [200],
         "ema_rapide": [50],
         "ema_pullback": [21],
         "atr": [14],
         "swing": [5],
-        "buffer_atr": [0.5],
+        "buffer_atr": [0.3, 0.5, 0.8],
         "cap_atr": [2.0],
-        "objectif_r": [2.0],
+        "objectif_r": [1.5, 2.0, 2.5],
     }
 
     def __init__(self, unite: str):

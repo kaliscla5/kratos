@@ -2,19 +2,28 @@
   "domaines": [
     "andramarkets.com",
     "gold.org",
-    "kitco.com"
+    "kitco.com",
+    "cmegroup.com",
+    "reuters.com",
+    "tradingview.com"
   ],
   "urls": [
     "https://andramarkets.com/",
     "https://andramarkets.com/dashboards/commodities/",
     "https://www.gold.org/goldhub",
-    "https://www.kitco.com/news"
+    "https://www.kitco.com/news",
+    "https://www.cmegroup.com/markets/metals/precious/gold.html",
+    "https://www.reuters.com/markets/commodities/",
+    "https://www.tradingview.com/symbols/XAUUSD/ideas/"
   ],
   "timeout_s": 15,
   "taille_max_octets": 524288,
   "pourquoi": {
     "andramarkets.com": "Andra Markets (pas « Andra Market ») — notes de clôture / dashboards ; fetch HTML OK.",
     "gold.org": "World Gold Council Goldhub — recherche or publique ; fetch HTML OK (www couvert par suffixe).",
-    "kitco.com": "KITCO News — news / analyses métaux précieux ; fetch HTML OK (www couvert par suffixe)."
+    "kitco.com": "KITCO News — news / analyses métaux précieux ; fetch HTML OK (www couvert par suffixe).",
+    "cmegroup.com": "CME Group — marché or futures / éducation publique ; idées de session sans chiffre inventé.",
+    "reuters.com": "Reuters Markets Commodities — fil public matières premières / or.",
+    "tradingview.com": "TradingView idées XAUUSD — setups qualitatifs (allowlist stricte, pas de scrape massif)."
   }
 }

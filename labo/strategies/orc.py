@@ -71,7 +71,13 @@ class Orc(Strategie):
         "porte souvent la continuation de la matinée américaine."
     )
     unites = ("15min",)
-    grille = {"ema": [200], "objectif_r": [2.0], "breakeven_r": [1.0], "heure_sortie": [22]}
+    # Grille courte : objectif_r × breakeven_r (EMA / sortie figés).
+    grille = {
+        "ema": [200],
+        "objectif_r": [1.5, 2.0, 2.5],
+        "breakeven_r": [0.5, 1.0],
+        "heure_sortie": [22],
+    }
 
     def __init__(self, unite: str):
         super().__init__(unite)
