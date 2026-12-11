@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T09:25:49.575418+00:00",
+  "horodatage": "2026-12-11T09:46:26.273650+00:00",
   "etape": 1,
   "donnees": {
     "derniere_mise_a_jour": "2026-12-11T07:52:38.574028+00:00",
@@ -17,11 +17,11 @@
   "source_horodatage": "2026-12-11T07:52:38.574028+00:00",
   "strategies": 17,
   "verdicts": {
-    "jetee": 151,
+    "jetee": 202,
     "gardee": 0,
     "retenue": 0,
     "confirmee": 0
   },
-  "passage_horodatage": "2026-12-11T07:43:39+00:00",
+  "passage_horodatage": "2026-12-11T09:46:23+00:00",
   "interrupteur": "éteint"
 }

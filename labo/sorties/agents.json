@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T09:25:49.575418+00:00",
+  "horodatage": "2026-12-11T09:46:26.273650+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -71,11 +71,11 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 151,
+    "essais": 202,
     "par_rang": {
-      "proche": 8,
-      "loin": 21,
-      "mort": 122,
+      "proche": 9,
+      "loin": 50,
+      "mort": 143,
       "garde": 0
     },
     "proches": [
@@ -108,6 +108,11 @@
         "strategie_id": "pausegaintenue3-1j",
         "note": 0.9879,
         "motif": "perte max 10,2 % > 9 % en recherche"
+      },
+      {
+        "strategie_id": "pausegaintenue8-1j",
+        "note": 0.9462,
+        "motif": "perte max 13,3 % > 9 % en recherche"
       },
       {
         "strategie_id": "pauseproche-1j",
@@ -150,43 +155,146 @@
       "suggestion": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche."
     },
     {
-      "strategie_id": "pausegaintenue3-1j",
-      "identite": "62744702cbd0b82afc57a0e54d48eea585cce3dc60de58af2d3b2be27e8df97d",
+      "strategie_id": "tjr-15min",
+      "identite": "044107330b01b3025f997ca33e65226b3d8d62416ea97d83e717701680755e73",
       "params": {
-        "amplitude": 1.8,
-        "pause": 3,
-        "tenue": 3
+        "breakeven_r": 1.0,
+        "heure_sortie": 22,
+        "mss_barres": 8,
+        "objectif_r": 2.0,
+        "swing": 8
       },
-      "motif": "perte max 10,2 % > 9 % en recherche",
-      "rang": "proche",
-      "note": 0.9879,
-      "suggestion": "Variante de pausegaintenue3 : stop plus près ou moins de trades pour tenir la perte max en recherche."
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.6757,
+      "suggestion": "Variante de tjr : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
     },
     {
-      "strategie_id": "pausegaincran-1j",
-      "identite": "830b0fc7adc372bb5db83ec453090a3a5baf2de397f5421401ce724ac6b31c36",
+      "strategie_id": "tjr-15min",
+      "identite": "af86ef2a026236a87827fbefa48809adc2a56160ae40958a378f8954ad99b60e",
       "params": {
-        "amplitude": 1.8,
-        "pause": 3,
-        "tenue": 4
+        "breakeven_r": 1.0,
+        "heure_sortie": 22,
+        "mss_barres": 8,
+        "objectif_r": 2.5,
+        "swing": 8
       },
-      "motif": "perte max 13,1 % > 9 % en recherche",
-      "rang": "proche",
-      "note": 0.9592,
-      "suggestion": "Variante de pausegaincran : stop plus près ou moins de trades pour tenir la perte max en recherche."
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.6753,
+      "suggestion": "Variante de tjr : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
     },
     {
-      "strategie_id": "pausetenue-1j",
-      "identite": "ffad67faec0d085dbce3bdddd0c607c7c46cb58ed5b6d3067841a384db3d3322",
+      "strategie_id": "londres-15min",
+      "identite": "7cdf395c72ecf6bb2a926ded5a803bc00ba933336b734b278cd6564183edf14d",
       "params": {
-        "amplitude": 1.5,
-        "pause": 3,
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 1.0
+      },
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.6728,
+      "suggestion": "Variante de londres : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
+    },
+    {
+      "strategie_id": "londres-15min",
+      "identite": "a0824574ee40209dd900470694d6412e9de93595ff02546ddea12e6d4d0434f9",
+      "params": {
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 1.0
+      },
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.6712,
+      "suggestion": "Variante de londres : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
+    },
+    {
+      "strategie_id": "pullback-15min",
+      "identite": "7e53c38ad8fb0af1d1ede0fe078dc14893eff817e471f393760b083fddfa3268",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 0.8,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.5,
+        "swing": 5
+      },
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.6385,
+      "suggestion": "Variante de pullback : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
+    },
+    {
+      "strategie_id": "pullback-15min",
+      "identite": "1129ba5de085811f33b5e8d660e15a93d072bcfec85d63dd003e8fe2f87ae702",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 0.8,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.0,
+        "swing": 5
+      },
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.6325,
+      "suggestion": "Variante de pullback : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
+    },
+    {
+      "strategie_id": "barre-1j",
+      "identite": "63da6010a6ac74606e8825b8d557c9f788e3eee22902ef1788b6266353b23217",
+      "params": {
+        "fenetre": 40,
         "tenue": 5
       },
-      "motif": "perte max 9,8 % > 9 % en recherche",
-      "rang": "proche",
-      "note": 0.8672,
-      "suggestion": "Variante de pausetenue : stop plus près ou moins de trades pour tenir la perte max en recherche."
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.6322,
+      "suggestion": "Documenter pourquoi barre est jetée avant une nouvelle grille."
+    },
+    {
+      "strategie_id": "barre-1j",
+      "identite": "1b3c5ca427964a9bbb8312b457ce95e6bdb6a1bc5273031421264ce7f7dec3b1",
+      "params": {
+        "fenetre": 40,
+        "tenue": 3
+      },
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.628,
+      "suggestion": "Documenter pourquoi barre est jetée avant une nouvelle grille."
+    },
+    {
+      "strategie_id": "newyork-15min",
+      "identite": "596e5093704d9ad9010900e85d5417be7b5c264577fd9c0e04e4ebd670d66de3",
+      "params": {
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 1.0
+      },
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.5413,
+      "suggestion": "Variante de newyork : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
+    },
+    {
+      "strategie_id": "newyork-15min",
+      "identite": "99e097dbf54218570f818065483e24ddf447cd3b7f5555fb95db3903cb5acf85",
+      "params": {
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "rang": "loin",
+      "note": 0.4921,
+      "suggestion": "Documenter pourquoi newyork est jetée avant une nouvelle grille."
     }
   ],
   "proposition": {
@@ -249,5 +357,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-11T07:43:39+00:00"
+  "source_horodatage": "2026-12-11T09:46:23+00:00"
 }
