@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T07:52:46.798093+00:00",
+  "horodatage": "2026-12-11T07:53:18.865260+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 3, amplitude 1,6, tenue 5). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -39,15 +39,31 @@
       "live": false
     }
   ],
-  "position_ouverte": null,
+  "position_ouverte": {
+    "etat": "ouverte",
+    "titre": "Ouverte",
+    "sens": -1,
+    "prix_entree": 3683.72,
+    "stop": 3854.14,
+    "onces": 0.5957,
+    "lot": 0.5957,
+    "bougie_entree": "2026-12-10T23:00:00+00:00",
+    "unite": "1j",
+    "prix_mark": 3693.570068,
+    "resultat_latent_usd": -5.87,
+    "montant_usd": "−5,87 USD",
+    "texte": "Latent −5,87 USD brut · vente @ 3683,72 → mark 3693,57 · 0,6 onces · stop 3854,14 — pas un résultat fermé, avant coûts de sortie",
+    "mode": "papier",
+    "live": false
+  },
   "journal_meta": {
     "etat": "ouvert",
     "ouvert_le": "2026-12-02",
     "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
-    "nombre_lignes": 2,
+    "nombre_lignes": 3,
     "nombre_trades_fermes": 1,
     "resultat_net_usd": 187.1,
-    "position_ouverte": false,
+    "position_ouverte": true,
     "en_attente": null,
     "unite": "1j",
     "archive_1h": {
