@@ -143,13 +143,19 @@ def charger_allowlist(racine: Path, chemin: Path | None = None) -> dict:
         raise FetchRefuse("timeout_s invalide")
     if not isinstance(taille, int) or taille <= 0:
         raise FetchRefuse("taille_max_octets invalide")
-    return {
+    out = {
         "domaines": [d.strip().lower().rstrip(".") for d in domaines],
         "urls": [u.strip() for u in urls],
         "timeout_s": float(timeout),
         "taille_max_octets": int(taille),
         "pourquoi": brut.get("pourquoi") if isinstance(brut.get("pourquoi"), dict) else {},
     }
+    limites = brut.get("limites")
+    if isinstance(limites, dict):
+        out["limites"] = {
+            str(k): str(v) for k, v in limites.items() if isinstance(v, (str, int, float))
+        }
+    return out
 
 
 def telecharger(
@@ -166,7 +172,11 @@ def telecharger(
         raise FetchRefuse(f"domaine hors allowlist : {urlparse(canon).hostname}")
     requete = urllib.request.Request(
         canon,
-        headers={"User-Agent": USER_AGENT, "Accept": "text/html, text/plain;q=0.9"},
+        headers={
+            "User-Agent": USER_AGENT,
+            # HTML + texte / markdown (llms.txt, docs *.md) — pas de spoof navigateur.
+            "Accept": "text/html,application/xhtml+xml,text/plain,text/markdown;q=0.9,*/*;q=0.1",
+        },
         method="GET",
     )
     lecteur = ouvrir or urllib.request.urlopen
@@ -174,7 +184,14 @@ def telecharger(
         with lecteur(requete, timeout=timeout_s) as reponse:
             ctype = (reponse.headers.get("Content-Type") or "").lower()
             if ctype and not any(
-                t in ctype for t in ("text/html", "text/plain", "application/xhtml")
+                t in ctype
+                for t in (
+                    "text/html",
+                    "text/plain",
+                    "text/markdown",
+                    "application/xhtml",
+                    "application/json",
+                )
             ):
                 raise FetchRefuse(f"type MIME refusé : {ctype}")
             longueur = reponse.headers.get("Content-Length")

@@ -203,6 +203,7 @@ def test_charger_allowlist_depot():
     attendus = {
         "andramarkets.com", "gold.org", "kitco.com",
         "cmegroup.com", "reuters.com", "tradingview.com",
+        "investing.com", "polymarket.com", "x.com", "twitter.com",
     }
     assert set(cfg["domaines"]) == attendus
     assert all(u.startswith("https://") for u in cfg["urls"])
@@ -210,11 +211,18 @@ def test_charger_allowlist_depot():
     assert "andramarkets.com" in hotes_seed
     assert "www.gold.org" in hotes_seed
     assert "www.kitco.com" in hotes_seed
+    assert "www.investing.com" in hotes_seed
+    assert "polymarket.com" in hotes_seed
+    # X : domaine allowlisté mais aucun seed HTML (robots Disallow:/).
+    assert "x.com" not in hotes_seed and "twitter.com" not in hotes_seed
     assert len(cfg["urls"]) >= 4
     for url in cfg["urls"]:
         assert hote_autorise(url, cfg["domaines"])
     assert "example.com" not in cfg["domaines"]
     assert all("example.com" not in u for u in cfg["urls"])
+    assert isinstance(cfg.get("limites"), dict)
+    assert "x.com" in cfg["limites"]
+    assert cfg["taille_max_octets"] >= 512 * 1024
 
 
 def test_ouvrir_reseau_erreur_propre(tmp_path):
