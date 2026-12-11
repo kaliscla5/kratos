@@ -177,51 +177,72 @@
       border-color: #3d4d42; background: #121a16; color: var(--text);
       box-shadow: inset 0 0 0 1px rgba(183, 240, 200, 0.12);
     }
-    .plot { position: relative; flex: 1; min-height: 220px; display: flex; flex-direction: column; }
-    .plot.dim-siblings .curve:not(.actif) { opacity: 0.14 !important; filter: none; }
+    .plot { position: relative; flex: 1; min-height: 280px; display: flex; flex-direction: column; }
+    .plot.dim-siblings .curve:not(.actif) { opacity: 0.08 !important; filter: none; }
     .plot.dim-siblings .curve.actif {
-      opacity: 1 !important; filter: url(#glow-actif); stroke-width: 2.2 !important;
+      opacity: 1 !important; filter: url(#glow-actif); stroke-width: 2.4 !important;
     }
     .plot-labels {
       display: grid; grid-template-columns: 51.8% 1fr; padding: 0 12px;
       font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
     }
     .plot-labels em { font-style: normal; color: var(--green); margin-left: 8px; letter-spacing: 0.14em; }
-    .plot svg { flex: 1; width: 100%; height: 100%; display: block; min-height: 220px; }
+    .plot svg { flex: 1; width: 100%; height: 100%; display: block; min-height: 280px; }
+    #curves { mix-blend-mode: screen; }
     .curve {
       fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
       pointer-events: none; filter: url(#glow-curve);
-      transition: opacity 160ms var(--ease-out), stroke 220ms var(--ease-out);
+      transition: opacity 160ms var(--ease-out), stroke 220ms var(--ease-out), stroke-width 160ms var(--ease-out);
     }
-    .curve.actif { stroke-width: 2.2 !important; opacity: 1 !important; filter: url(#glow-actif); }
+    .curve.actif { stroke-width: 2.4 !important; opacity: 1 !important; filter: url(#glow-actif); stroke: #fff !important; }
     .curve-hit {
       fill: none; stroke: transparent; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round;
       pointer-events: stroke; cursor: crosshair; outline: none;
     }
+    .lab-cross {
+      stroke: rgba(244, 247, 248, 0.55); stroke-width: 1; vector-effect: non-scaling-stroke;
+      pointer-events: none; opacity: 0; transition: opacity 120ms var(--ease-out);
+    }
+    .lab-cross.on { opacity: 1; }
+    .lab-dot {
+      fill: #fff; stroke: rgba(183, 240, 200, 0.7); stroke-width: 1.2;
+      filter: url(#glow-knot); pointer-events: none; opacity: 0;
+      transition: opacity 120ms var(--ease-out);
+    }
+    .lab-dot.on { opacity: 1; }
     .lab-nom {
       position: absolute; z-index: 3; left: 16px; top: 40px; max-width: min(420px, calc(100% - 32px));
-      padding: 6px 10px; border: 1px solid #3a4450;
-      background: rgba(8, 9, 12, 0.92); color: #fff; font-family: var(--serif); font-size: 17px;
+      padding: 8px 11px; border: 1px solid #3a4652; border-radius: 2px;
+      background: rgba(8, 9, 12, 0.94); color: #fff; font-family: var(--serif); font-size: 16px;
       letter-spacing: -0.01em; pointer-events: none; opacity: 0;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
       transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
       transform: translateY(4px);
     }
     .lab-nom.actif { opacity: 1; transform: translateY(0); }
     .lab-nom .lab-nom-meta {
-      display: block; margin-top: 2px; font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 11px; color: var(--muted); letter-spacing: 0.04em;
+      display: block; margin-top: 3px; font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px; color: var(--muted); letter-spacing: 0.04em; line-height: 1.35;
+    }
+    .lab-nom .lab-nom-motif {
+      display: block; margin-top: 4px; font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px; color: var(--gold); letter-spacing: 0.02em;
     }
     body.par-result .curve { stroke: var(--result); }
     body.par-type .curve { stroke: var(--type); }
+    body.par-result .curve.actif, body.par-type .curve.actif { stroke: #fff !important; }
     .grid, .split, .bar { fill: none; vector-effect: non-scaling-stroke; }
-    .grid { stroke: var(--line-soft); stroke-width: 1; opacity: 0.85; }
-    .split { stroke: #8ef0b4; stroke-width: 1.35; filter: url(#glow-split); transition: stroke 200ms var(--ease-out), opacity 200ms var(--ease-out); }
+    .grid { stroke: var(--line-soft); stroke-width: 1; opacity: 0.55; }
+    .split {
+      stroke: #c8ffe0; stroke-width: 1.5; filter: url(#glow-split);
+      transition: stroke 200ms var(--ease-out), opacity 200ms var(--ease-out);
+    }
     .bar { stroke: #5c6770; stroke-width: 1; stroke-dasharray: 2 5; }
     .knot {
-      fill: #f4fff8; filter: url(#glow-knot);
+      fill: #f4fff8; filter: url(#glow-knot); opacity: 0.85;
       transition: r 160ms var(--ease-out), opacity 160ms var(--ease-out);
     }
-    .plot:focus-within .knot { opacity: 1; }
+    .plot:focus-within .knot, .plot.has-hover .knot { opacity: 1; }
     @media (hover: hover) and (pointer: fine) {
       .plot:hover .knot { opacity: 1; }
     }
@@ -991,6 +1012,7 @@
       .global-ticker .tk-inner { animation: none !important; }
       .os-pipe-pulse { animation: none !important; }
       .top-chip.on i { animation: none !important; }
+      .lab-cross, .lab-dot, .lab-nom { transition-duration: 0.01ms !important; }
       .agent-menu { filter: none; transform: none; }
       .agent-menu.is-open { filter: none; transform: none; }
       #view-lab .lab-liste { transform: none; }
@@ -1007,6 +1029,7 @@
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
       }
+      #curves { mix-blend-mode: normal; }
     }
   </style>
 </head>
@@ -1111,20 +1134,20 @@
               </div>
               <svg id="lab-svg" viewBox="0 0 1000 480" preserveAspectRatio="none" role="group" aria-label="Courbes IS vers OOS. Survole, clique pour figer, flèches pour parcourir, Échap pour tout relâcher." tabindex="0">
                 <defs>
-                  <filter id="glow-curve" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="0.9" result="b" />
+                  <filter id="glow-curve" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="1.35" result="b" />
                     <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
                   </filter>
-                  <filter id="glow-actif" x="-40%" y="-40%" width="180%" height="180%">
+                  <filter id="glow-actif" x="-80%" y="-80%" width="260%" height="260%">
+                    <feGaussianBlur stdDeviation="2.6" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                  <filter id="glow-split" x="-80%" y="-2%" width="260%" height="104%">
                     <feGaussianBlur stdDeviation="1.8" result="b" />
                     <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
                   </filter>
-                  <filter id="glow-split" x="-50%" y="-2%" width="200%" height="104%">
-                    <feGaussianBlur stdDeviation="1.2" result="b" />
-                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-                  </filter>
-                  <filter id="glow-knot" x="-200%" y="-200%" width="500%" height="500%">
-                    <feGaussianBlur stdDeviation="1.6" result="b" />
+                  <filter id="glow-knot" x="-250%" y="-250%" width="600%" height="600%">
+                    <feGaussianBlur stdDeviation="2.2" result="b" />
                     <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
                   </filter>
                 </defs>
@@ -1132,7 +1155,9 @@
                 <g id="curves"></g>
                 <path class="bar" d="M518 230 H998" />
                 <path class="split" d="M518 24 V462" />
-                <circle class="knot" cx="518" cy="230" r="3.1" />
+                <circle class="knot" cx="518" cy="230" r="3.6" />
+                <line id="lab-cross" class="lab-cross" x1="518" y1="24" x2="518" y2="462" />
+                <circle id="lab-dot" class="lab-dot" cx="518" cy="230" r="3.4" />
               </svg>
               <div class="lab-nom" id="lab-nom" role="status" aria-live="polite"></div>
             </div>
@@ -1415,31 +1440,77 @@
         var echelle = Math.max(Math.abs(isUsd || 0), Math.abs(oosUsd || 0), 1);
         var yIs = yPour(isUsd || 0, echelle);
         var yOo = yPour(oosUsd || 0, echelle);
-        return "M 16 " + yIs.toFixed(1) + " L 518 230 L 988 " + yOo.toFixed(1);
+        // Fan IS→nœud→OOS : tous les traits passent exactement par (518,230).
+        return "M 16 " + yIs.toFixed(1) +
+          " C 220 " + yIs.toFixed(1) + " 360 230 518 230" +
+          " C 676 230 800 " + yOo.toFixed(1) + " 988 " + yOo.toFixed(1);
       }
       function resultStroke(v) {
-        if (v.verdict === "confirmee") return "#b7f0c8";
-        if (v.verdict === "retenue" || v.verdict === "gardee") return "#e6d48a";
-        return "#e7ebf0";
+        if (v.verdict === "confirmee") return "#8ef0b4";
+        if (v.verdict === "retenue" || v.verdict === "gardee") return "#f0d060";
+        var rang = v.proximite && v.proximite.rang;
+        if (rang === "proche" || rang === "garde") return "#9fd4ff";
+        if (rang === "loin") return "#a8b0ba";
+        return "#6e7782";
+      }
+      function ySurCourbe(points, x) {
+        if (!points || points.length < 2) return 230;
+        for (var s = 0; s < points.length - 1; s++) {
+          var a = points[s], b = points[s + 1];
+          if (x >= a.x && x <= b.x) {
+            var t = (x - a.x) / ((b.x - a.x) || 1);
+            return a.y + t * (b.y - a.y);
+          }
+        }
+        return points[points.length - 1].y;
+      }
+      function poserCrosshair(svgX, svgY, on) {
+        var cross = document.getElementById("lab-cross");
+        var dot = document.getElementById("lab-dot");
+        var plot = document.querySelector("#view-lab .plot");
+        if (!cross || !dot) return;
+        if (!on) {
+          cross.classList.remove("on");
+          dot.classList.remove("on");
+          if (plot) plot.classList.remove("has-hover");
+          return;
+        }
+        cross.setAttribute("x1", String(svgX));
+        cross.setAttribute("x2", String(svgX));
+        cross.classList.add("on");
+        dot.setAttribute("cx", String(svgX));
+        dot.setAttribute("cy", String(svgY));
+        dot.classList.add("on");
+        if (plot) plot.classList.add("has-hover");
       }
       var labCourbes = [];
       var labCourbeIndex = -1;
       var labCourbeFixee = false;
       var labFiltre = null;
+      function bezierCubic(p0, p1, p2, p3, t) {
+        var u = 1 - t;
+        return {
+          x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
+          y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y
+        };
+      }
       function pointsCourbe(isUsd, oosUsd) {
         var echelle = Math.max(Math.abs(isUsd || 0), Math.abs(oosUsd || 0), 1);
-        return [
-          { x: 16, y: yPour(isUsd || 0, echelle) },
-          { x: 518, y: 230 },
-          { x: 988, y: yPour(oosUsd || 0, echelle) }
-        ];
+        var yIs = yPour(isUsd || 0, echelle);
+        var yOo = yPour(oosUsd || 0, echelle);
+        var a0 = { x: 16, y: yIs }, a1 = { x: 220, y: yIs }, a2 = { x: 360, y: 230 }, a3 = { x: 518, y: 230 };
+        var b0 = { x: 518, y: 230 }, b1 = { x: 676, y: 230 }, b2 = { x: 800, y: yOo }, b3 = { x: 988, y: yOo };
+        var pts = [];
+        for (var i = 0; i <= 8; i++) pts.push(bezierCubic(a0, a1, a2, a3, i / 8));
+        for (var j = 1; j <= 8; j++) pts.push(bezierCubic(b0, b1, b2, b3, j / 8));
+        return pts;
       }
       function poserDim() {
         var plot = document.querySelector("#view-lab .plot");
         if (!plot) return;
         plot.classList.toggle("dim-siblings", labCourbeIndex >= 0);
       }
-      function afficherNomCourbe(entree, index, clientX, clientY) {
+      function afficherNomCourbe(entree, index, clientX, clientY, svgX) {
         labCourbeIndex = index;
         labCourbes.forEach(function (c, i) {
           c.path.classList.toggle("actif", i === index);
@@ -1448,27 +1519,32 @@
         var nom = document.getElementById("lab-nom");
         var plot = document.querySelector("#view-lab .plot");
         if (!entree) {
-          labCourbeFixee = false;
+          if (!labCourbeFixee) labCourbeFixee = false;
           nom.classList.remove("actif");
           nom.textContent = "";
+          poserCrosshair(0, 0, false);
           return;
         }
         nom.textContent = "";
         nom.appendChild(document.createTextNode(entree.nom));
         if (entree.meta) nom.appendChild(el("span", "lab-nom-meta", entree.meta));
+        if (entree.motif) nom.appendChild(el("span", "lab-nom-motif", entree.motif));
         nom.classList.add("actif");
+        var xSvg = svgX != null ? svgX : 518;
+        var ySvg = ySurCourbe(entree.points, xSvg);
+        poserCrosshair(xSvg, ySvg, true);
         if (plot && clientX != null && clientY != null) {
           var rect = plot.getBoundingClientRect();
-          var left = clientX - rect.left + 14;
-          var top = clientY - rect.top - 36;
-          if (left + 200 > rect.width) left = Math.max(8, rect.width - 220);
-          if (top < 8) top = clientY - rect.top + 18;
+          var left = clientX - rect.left + 16;
+          var top = clientY - rect.top - 42;
+          if (left + 240 > rect.width) left = Math.max(8, rect.width - 260);
+          if (top < 8) top = clientY - rect.top + 20;
           nom.style.left = left + "px";
           nom.style.top = top + "px";
         } else if (plot && entree.points) {
           var ancre = entree.points[2];
-          nom.style.left = Math.max(8, Math.min(plot.clientWidth - 220, (ancre.x / 1000) * plot.clientWidth - 40)) + "px";
-          nom.style.top = Math.max(8, Math.min(plot.clientHeight - 48, (ancre.y / 480) * plot.clientHeight - 28)) + "px";
+          nom.style.left = Math.max(8, Math.min(plot.clientWidth - 240, (ancre.x / 1000) * plot.clientWidth - 40)) + "px";
+          nom.style.top = Math.max(8, Math.min(plot.clientHeight - 64, (ancre.y / 480) * plot.clientHeight - 28)) + "px";
         }
       }
       function courbeLaPlusProche(x, y) {
@@ -1528,11 +1604,14 @@
         if (!svg || !plot || plot._nomsBranches) return;
         plot._nomsBranches = true;
         svg.addEventListener("mousemove", function (evt) {
-          if (labCourbeFixee) return;
           var p = svgPointDepuisEvent(svg, evt);
           if (!p) return;
+          if (labCourbeFixee && labCourbeIndex >= 0) {
+            afficherNomCourbe(labCourbes[labCourbeIndex], labCourbeIndex, evt.clientX, evt.clientY, p.x);
+            return;
+          }
           var proche = courbeLaPlusProche(p.x, p.y);
-          if (proche) afficherNomCourbe(proche.entree, proche.index, evt.clientX, evt.clientY);
+          if (proche) afficherNomCourbe(proche.entree, proche.index, evt.clientX, evt.clientY, p.x);
           else afficherNomCourbe(null, -1);
         });
         svg.addEventListener("mouseleave", function () {
@@ -1558,7 +1637,7 @@
             return;
           }
           labCourbeFixee = true;
-          afficherNomCourbe(proche.entree, proche.index, evt.clientX, evt.clientY);
+          afficherNomCourbe(proche.entree, proche.index, evt.clientX, evt.clientY, p.x);
         });
         plot.addEventListener("keydown", function (evt) {
           if (!labCourbes.length) return;
@@ -1619,11 +1698,16 @@
         var proches = (pas.verdicts || []).filter(function (v) {
           return v.verdict === "jetee" && v.proximite && (v.proximite.rang === "proche" || v.proximite.rang === "garde");
         });
-        // Fan dense (réf. Jour 12) : large échantillon de jetées + proches (chiffres réels).
-        var echantillon = (pas.verdicts || []).filter(function (v) { return v.verdict === "jetee"; })
-          .sort(function (a, b) {
-            return Math.abs((b.recherche || {}).resultat_usd || 0) - Math.abs((a.recherche || {}).resultat_usd || 0);
-          }).slice(0, 48);
+        // Fan dense (réf. vidéo 1 Lab ~9–13 s) : toutes les jetées avec IS/OOS réels (pas inventé).
+        var jetables = (pas.verdicts || []).filter(function (v) {
+          return v.verdict === "jetee" &&
+            (v.recherche || {}).resultat_usd != null &&
+            (v.validation || {}).resultat_usd != null;
+        });
+        // Répartition visuelle : tri OOS pour remplir le éventail, pas seulement les |IS| max.
+        jetables.sort(function (a, b) {
+          return ((a.validation || {}).resultat_usd || 0) - ((b.validation || {}).resultat_usd || 0);
+        });
         var vus = {};
         function ajouter(v, epaisseur, opacite) {
           var cle = v.identite || (v.strategie_id + JSON.stringify(v.params));
@@ -1649,26 +1733,36 @@
           var indexCourbe = labCourbes.length;
           hit.addEventListener("mouseenter", function (evt) {
             if (labCourbeFixee) return;
-            afficherNomCourbe(labCourbes[indexCourbe], indexCourbe, evt.clientX, evt.clientY);
+            var p = svgPointDepuisEvent(document.getElementById("lab-svg"), evt);
+            afficherNomCourbe(labCourbes[indexCourbe], indexCourbe, evt.clientX, evt.clientY, p && p.x);
           });
           g.appendChild(hit);
           var filtre = v.verdict === "gardee" ? "retenue" : v.verdict;
+          var motifTxt = (v.motif || (v.proximite && v.proximite.motif) || "").trim();
           labCourbes.push({
             nom: v.strategie_id || "stratégie",
-            meta: "IS " + nombre(isUsd) + " · OOS " + nombre(oosUsd) + " · " + verdict(v.verdict),
+            meta: "IS " + nombre(isUsd) + " USD · OOS " + nombre(oosUsd) + " USD · " + verdict(v.verdict) +
+              (v.proximite && v.proximite.rang ? " · " + v.proximite.rang : ""),
+            motif: motifTxt ? ("Motif · " + motifTxt) : "",
             filtre: filtre,
             path: path,
             hit: hit,
             points: pts
           });
         }
-        echantillon.forEach(function (v) { ajouter(v, 0.7, 0.32); });
-        proches.forEach(function (v) { ajouter(v, 0.95, 0.72); });
+        // Couche brume (jetées) puis proches puis survivants — densifié vs 48.
+        jetables.forEach(function (v, i) {
+          var rang = v.proximite && v.proximite.rang;
+          if (rang === "proche" || rang === "garde") return; // peintes ensuite plus visibles
+          var opac = 0.18 + (i % 7) * 0.02;
+          ajouter(v, 0.55, Math.min(0.36, opac));
+        });
+        proches.forEach(function (v) { ajouter(v, 1.05, 0.82); });
         nonJet.sort(function (a, b) {
           var ordre = { confirmee: 3, retenue: 2, gardee: 1 };
           return (ordre[a.verdict] || 0) - (ordre[b.verdict] || 0);
         }).forEach(function (v) {
-          ajouter(v, v.verdict === "confirmee" ? 1.55 : 1.2, 1);
+          ajouter(v, v.verdict === "confirmee" ? 1.7 : 1.3, 1);
         });
         appliquerFiltreLegende();
       }
