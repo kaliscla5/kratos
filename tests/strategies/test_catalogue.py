@@ -103,5 +103,5 @@ def test_pause_donnees_courtes_ne_decide_pas():
 def test_grilles_ecrites_dans_le_fichier():
     par_id = {s.id: s for s in catalogue()}
     assert par_id["pause-1h"].grille == {
-        "pause": [3, 5, 10, 20], "amplitude": [0.5, 1, 1.5], "tenue": [3, 8, 13]}
-    assert par_id["barre-1h"].grille == {"fenetre": [10, 20, 40], "tenue": [3, 5, 8, 13]}
+        "pause": [3, 5, 10, 20], "amplitude": [0.5, 1, 1.5], "tenue": [3, 5, 8, 13]}
+    assert par_id["barre-1h"].grille == {"fenetre": [10, 20, 40, 60], "tenue": [3, 5, 8, 13]}

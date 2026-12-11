@@ -27,6 +27,11 @@ def _df(rows, debut="2025-01-06 00:00"):
 def test_id_et_grille():
     assert Tjr("15min").id == "tjr-15min"
     assert Tjr.unites == ("15min",)
+    g = Tjr("15min").grille
+    assert g["swing"] == [3, 5, 8]
+    assert g["mss_barres"] == [5, 8]
+    assert g["objectif_r"] == [1.5, 2.0, 2.5]
+    assert g["breakeven_r"] == [1.0]
     with pytest.raises(ValueError, match="15 minutes"):
         Tjr("1h")
 

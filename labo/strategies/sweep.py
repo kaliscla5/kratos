@@ -155,9 +155,9 @@ class Sweep(Strategie):
         "avec un stop serré sous la mèche et une cible sur l'ancien extrême."
     )
     unites = ("15min", "1h")
-    # Grille courte : objectif_r_max × breakeven_r (impulsion / refs figés).
+    # Impulsion 2.0 (palier Faiseur) × objectif_r_max × BE — refs figés.
     grille = {
-        "impulsion": [1.5],
+        "impulsion": [1.5, 2.0],
         "corps_ref": [20],
         "objectif_r_max": [1.5, 2.0, 2.5],
         "breakeven_r": [0.5, 1.0],

@@ -24,6 +24,14 @@ def test_id():
         Orc("1h")
 
 
+def test_grille_multi_points():
+    g = Orc("15min").grille
+    assert g["ema"] == [100, 200]
+    assert g["objectif_r"] == [1.5, 2.0, 2.5]
+    assert g["breakeven_r"] == [0.5, 1.0]
+    assert g["heure_sortie"] == [22]
+
+
 def test_casse_or_haussiere():
     # Hiver : 08:00 NY = 13:00 UTC. Construire assez d'historique pour EMA.
     # Début 10:00 UTC → à 13:00 UTC on a des heures pour l'EMA.

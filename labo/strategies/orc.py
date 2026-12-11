@@ -71,9 +71,9 @@ class Orc(Strategie):
         "porte souvent la continuation de la matinée américaine."
     )
     unites = ("15min",)
-    # Grille courte : objectif_r × breakeven_r (EMA / sortie figés).
+    # EMA 100 (palier Faiseur) × objectif × BE — sortie figée.
     grille = {
-        "ema": [200],
+        "ema": [100, 200],
         "objectif_r": [1.5, 2.0, 2.5],
         "breakeven_r": [0.5, 1.0],
         "heure_sortie": [22],
