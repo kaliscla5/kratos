@@ -78,10 +78,10 @@ class Tjr(Strategie):
         "le retour dans le trou d'inefficience donne souvent le vrai départ."
     )
     unites = ("15min",)
-    # Grille courte : swing × objectif_r (mss / BE / sortie figés).
+    # mss_barres 5 (palier Faiseur) × swing × objectif — BE / sortie figés.
     grille = {
         "swing": [3, 5, 8],
-        "mss_barres": [8],
+        "mss_barres": [5, 8],
         "objectif_r": [1.5, 2.0, 2.5],
         "breakeven_r": [1.0],
         "heure_sortie": [22],

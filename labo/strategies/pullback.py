@@ -109,14 +109,14 @@ class Pullback(Strategie):
         "rapide offre souvent une reprise dans le même sens."
     )
     unites = ("15min",)
-    # Grille courte : buffer_atr × objectif_r (EMA / ATR / swing figés).
+    # buffer 1.0 = palier Faiseur encore absent ; EMA / ATR / swing figés.
     grille = {
         "ema_lente": [200],
         "ema_rapide": [50],
         "ema_pullback": [21],
         "atr": [14],
         "swing": [5],
-        "buffer_atr": [0.3, 0.5, 0.8],
+        "buffer_atr": [0.3, 0.5, 0.8, 1.0],
         "cap_atr": [2.0],
         "objectif_r": [1.5, 2.0, 2.5],
     }

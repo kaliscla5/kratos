@@ -16,7 +16,8 @@ class Pause(Strategie):
     description = "Entrer dans le sens d'une pause étroite ; stop au côté opposé de la pause."
     idee = "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède."
     unites = ("1j", "1h", "15min")
-    grille = {"pause": [3, 5, 10, 20], "amplitude": [0.5, 1, 1.5], "tenue": [3, 8, 13]}
+    # Tenue 5 = cran Faiseur / pausegain (jamais jugé sur pause-* catalogue).
+    grille = {"pause": [3, 5, 10, 20], "amplitude": [0.5, 1, 1.5], "tenue": [3, 5, 8, 13]}
 
     def __init__(self, unite: str):
         super().__init__(unite)

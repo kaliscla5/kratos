@@ -36,7 +36,7 @@ def test_id_et_unite():
 def test_grille_courte_multi_points():
     s = Pullback("15min")
     assert s.grille["objectif_r"] == [1.5, 2.0, 2.5]
-    assert s.grille["buffer_atr"] == [0.3, 0.5, 0.8]
+    assert s.grille["buffer_atr"] == [0.3, 0.5, 0.8, 1.0]
     assert s.grille["ema_pullback"] == [21]
     # EMA / ATR / swing restent figés (un levier à la fois côté Faiseur).
     assert s.grille["ema_lente"] == [200]

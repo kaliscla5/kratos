@@ -19,8 +19,8 @@ class Pausegain(Pause):
         "peut garder le gain en limitant la plus mauvaise descente."
     )
     unites = ("1j",)
-    # Deux points : max score juge (1.8) et max somme R+V (1.6), tenue 5.
-    grille = {"pause": [3], "amplitude": [1.6, 1.8], "tenue": [5]}
+    # Autour du champion (amp 1.6/1.8, tenue 5) : pause 5 + tenue 4 (cousins non rejoués).
+    grille = {"pause": [3, 5], "amplitude": [1.6, 1.8], "tenue": [4, 5]}
 
     def __init__(self, unite: str):
         super().__init__(unite)
