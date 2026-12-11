@@ -1,0 +1,25 @@
+"""Variante contrôlée auto : un levier (ema=75.0).
+
+Source : labo/sorties/proposition.json — Variante de londres : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier e
+# déclenche le juge (concurrency cancel-in-progress)
+"""
+
+from labo.strategies.londres import Londres
+
+
+class Londresema75(Londres):
+    description = (
+        "Variante Londres générée depuis une proposition Faiseur : "
+        "grille d'un point, un seul levier, live éteint."
+    )
+    idee = (
+        "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+    )
+    unites = ("15min",)
+    grille = {"ema": [75], "heure_sortie": [22], "objectif_r": [1.0]}
+
+    def __init__(self, unite: str):
+        super().__init__(unite)
+        if unite != "15min":
+            raise ValueError(f"londresema75 ne lit que '15min', reçu : {unite}")
+        self.id = "londresema75-15min"
