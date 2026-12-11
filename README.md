@@ -23,6 +23,8 @@ Le dépôt est la seule référence. Ce qui n'y est pas n'existe pas pour le sys
 
 Les workflows sont dans `.github/workflows/`. Ils ne partent que depuis la branche principale. Sonde, collecte et juge partagent le groupe `kratos` et ne tournent pas en même temps. La mesure de spread a son groupe `kratos-spreads`. Tous publient par `.github/scripts/publier.sh` : sur un conflit avec un autre workflow, le script repart de la branche distante, régénère les fichiers produits et réessaie.
 
+**Runner juge / agents :** cloud (`ubuntu-latest`) par défaut. Pour enchaîner sur le **PC tour Windows** (pas le Mac) : enregistrer un runner self-hosted avec le label `artemis-juge`, puis poser la variable repo `KRATOS_RUNS_ON` = `["self-hosted","Windows","artemis-juge"]`. Détail : `labo/ops/runner-pc.md`.
+
 - Sonde : `sonde.yml`, à la main (Run workflow). Commande : `python -m labo.donnees.sonde`. Écrit `labo/sorties/sonde.json` (historique + une cotation live `get_quotes` si dispo).
 - Spread live : `spreads.yml`, cron horaire UTC + à la main. Commande : `python -m labo.donnees.mesurer_spread`. Accumule `labo/sorties/spreads.json` ; **ne touche pas** `couts.json` tant qu'on n'a pas lancé `--appliquer` (voir `labo/moteur/README.md`).
 - Collecte : `donnees.yml`, chaque jour à 00:35 UTC, ou à la main. Commande : `python -m labo.donnees.collecter`. Seul ce workflow écrit les bougies.

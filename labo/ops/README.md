@@ -2,6 +2,11 @@
 
 Papier only. `INTERRUPTEUR = False`. Pas de secrets dans le dépôt. Pas de prix inventés.
 
+## Runner PC tour (juge / agents)
+
+Self-hosted GitHub Actions sur le **PC tour Windows** uniquement (pas le Mac).  
+Doc + checklist : [`runner-pc.md`](runner-pc.md). Variable repo `KRATOS_RUNS_ON` ; absent = cloud.
+
 ## Garde-fou vs juge
 
 **Règle actuelle (papier) :** le journal compte comme le **juge** (`simuler_detail`, taille à la clôture de décision). Le garde-fou est annoté sur chaque entrée (`ok` ou motif de refus) ; un refus garde-fou **n'empêche pas** de compter le trade papier.
