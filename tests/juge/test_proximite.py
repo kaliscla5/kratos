@@ -1,4 +1,4 @@
-from labo.juge.iteration import prochaines, resume_utile
+from labo.juge.iteration import est_rejet_iterable, prochaines, resume_utile
 from labo.juge.proximite import proximite
 
 BARRE = {"trades_min": 30, "perte_max_pct": 10, "resultat_min_usd": 0}
@@ -95,3 +95,67 @@ def test_prochaines_diversifie_par_racine():
     assert any(r.startswith("londres") for r in racines)
     assert any(r.startswith("barre") for r in racines)
     assert len(suite) <= 12
+
+
+def test_est_rejet_iterable_dd_hasard_trades():
+    assert est_rejet_iterable({
+        "verdict": "jetee", "motif": "perte max 10,2 % > 9 % en recherche",
+    })
+    assert est_rejet_iterable({
+        "verdict": "jetee", "motif": "moins de 40 trades en recherche",
+    })
+    assert est_rejet_iterable({
+        "verdict": "gardee", "motif": "part de hasard 40/100 > 0,15",
+    })
+    assert est_rejet_iterable({
+        "verdict": "retenue", "motif": "perte max 9,5 % > 9 % au coffre",
+    })
+    assert not est_rejet_iterable({
+        "verdict": "gardee", "motif": "gardé",
+    })
+    assert not est_rejet_iterable({
+        "verdict": "confirmee", "motif": "coffre en gain",
+    })
+
+
+def test_prochaines_inclut_hasard_et_retenue():
+    """Hasard-gardee et retenue coffre alimentent Faiseur (pas seulement jetee)."""
+    verdicts = [
+        {
+            "identite": "h1", "strategie_id": "londres-15min",
+            "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+            "verdict": "gardee", "motif": "part de hasard 40/100 > 0,15",
+            "recherche": _mesures(50, 200, 5), "validation": _mesures(45, 180, 4),
+        },
+        {
+            "identite": "r1", "strategie_id": "pausegain-1j",
+            "params": {"amplitude": 1.8, "pause": 3, "tenue": 5},
+            "verdict": "retenue", "motif": "perte max 9,5 % > 9 % au coffre",
+            "recherche": _mesures(50, 200, 5), "validation": _mesures(45, 180, 4),
+        },
+        {
+            "identite": "ok", "strategie_id": "tjr-15min",
+            "params": {"swing": 5, "objectif_r": 2.0},
+            "verdict": "confirmee", "motif": "coffre en gain",
+            "recherche": _mesures(50, 200, 5), "validation": _mesures(45, 180, 4),
+        },
+    ]
+    prox = {
+        v["identite"]: proximite(
+            {
+                "garde": v["verdict"] != "jetee",
+                "motif": v["motif"],
+                "recherche": v["recherche"],
+                "validation": v["validation"],
+            },
+            BARRE,
+        )
+        for v in verdicts
+    }
+    suite = prochaines(verdicts, prox)
+    ids = {c["identite"] for c in suite}
+    assert "h1" in ids and "r1" in ids
+    assert "ok" not in ids
+    hasard = next(c for c in suite if c["identite"] == "h1")
+    assert "hasard" in hasard["suggestion"].lower()
+    assert hasard["rang"] == "proche"  # pas bloqué en rang garde

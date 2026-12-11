@@ -2,6 +2,9 @@
 
 Ne change jamais la barre. Ne réécrit pas une stratégie. Sert aux humains et, plus
 tard, aux agents chercheurs (étape 4) pour itérer au lieu de tirer au hasard.
+
+Rejets V4 itérables → Faiseur : `jetee` (DD / trades / perte), `gardee` + part de
+hasard (échec hazard, verdict inchangé côté passage), `retenue` coffre (DD / trades).
 """
 
 from __future__ import annotations
@@ -13,44 +16,87 @@ def _famille(strategie_id: str) -> str:
     return strategie_id.rsplit("-", 1)[0] if "-" in strategie_id else strategie_id
 
 
+def est_rejet_iterable(v: dict) -> bool:
+    """True si ce verdict doit alimenter la file Faiseur (deltas ciblés).
+
+    - jetee : zones (DD, trades, perte, plancher…)
+    - gardee + « part de hasard » : passé les zones, rejeté au test hasard V4
+      (le passage laisse le verdict à gardee — on itère quand même)
+    - retenue : passé hasard, coffre raté (DD / trades / gain)
+    """
+    if not isinstance(v, dict):
+        return False
+    verdict = v.get("verdict")
+    motif = (v.get("motif") or "").lower()
+    if verdict == "jetee":
+        return True
+    if verdict == "gardee" and "part de hasard" in motif:
+        return True
+    if verdict == "retenue":
+        return any(
+            cle in motif
+            for cle in ("perte max", "trades", "en perte", "usd", "plancher", "coffre")
+        )
+    return False
+
+
 def _suggestion(v: dict, prox: dict) -> str:
     motif = (v.get("motif") or "").lower()
     r, va = prox["recherche"], prox["validation"]
+    fam = _famille(v["strategie_id"])
+    if "part de hasard" in motif:
+        return (
+            f"Variante de {fam} : changer un filtre d'entrée ou l'objectif "
+            f"(un seul levier) pour sortir du profil trop proche du hasard, "
+            f"sans toucher à la barre."
+        )
     if "recherche en perte" in motif and va.get("ok_gain"):
         return (
-            f"Variante de {_famille(v['strategie_id'])} : resserrer les entrées ou le risque "
+            f"Variante de {fam} : resserrer les entrées ou le risque "
             f"(filtre session / confirmation) pour limiter la perte en recherche, "
             f"sans toucher à la barre."
         )
     if "validation en perte" in motif and r.get("ok_gain"):
         return (
-            f"Variante de {_famille(v['strategie_id'])} : simplifier les paramètres "
+            f"Variante de {fam} : simplifier les paramètres "
             f"(moins de degrés de liberté) — la validation a lâché."
         )
     if "perte max" in motif:
-        zone = "recherche" if "recherche" in motif else "validation" if "validation" in motif else "une zone"
+        if "coffre" in motif:
+            zone = "coffre"
+        elif "recherche" in motif:
+            zone = "recherche"
+        elif "validation" in motif:
+            zone = "validation"
+        else:
+            zone = "une zone"
         return (
-            f"Variante de {_famille(v['strategie_id'])} : stop plus près ou moins de trades "
+            f"Variante de {fam} : stop plus près ou moins de trades "
             f"pour tenir la perte max en {zone}."
         )
     if "moins de" in motif and "trades" in motif:
         return (
-            f"Variante de {_famille(v['strategie_id'])} : assouplir légèrement le filtre "
+            f"Variante de {fam} : assouplir légèrement le filtre "
             f"d'entrée pour atteindre le minimum de trades de la barre (la barre ne change pas)."
         )
     if "usd" in motif and ("gain" in motif or "plancher" in motif or "<" in motif):
         return (
-            f"Variante de {_famille(v['strategie_id'])} : viser un gain plus solide "
+            f"Variante de {fam} : viser un gain plus solide "
             f"sur la zone faible (plancher resultat_min_usd), sans assouplir la barre."
+        )
+    if "coffre en perte" in motif:
+        return (
+            f"Variante de {fam} : simplifier un levier (objectif ou filtre) "
+            f"pour tenir le coffre, sans assouplir la barre."
         )
     if prox["rang"] == "proche":
         return (
-            f"Itérer {_famille(v['strategie_id'])} : un seul levier à la fois "
+            f"Itérer {fam} : un seul levier à la fois "
             f"(fenêtre, objectif_r, ou filtre de tendance)."
         )
     if prox["rang"] == "mort":
-        return f"Abandonner ou reconcevoir {_famille(v['strategie_id'])} : trop loin de la barre."
-    return f"Documenter pourquoi {_famille(v['strategie_id'])} est jetée avant une nouvelle grille."
+        return f"Abandonner ou reconcevoir {fam} : trop loin de la barre."
+    return f"Documenter pourquoi {fam} est jetée avant une nouvelle grille."
 
 
 def prochaines(
@@ -61,22 +107,29 @@ def prochaines(
 ) -> list[dict]:
     """Liste ordonnée d'hypothèses suivantes (proches d'abord, multi-familles).
 
+    Inclut les rejets V4 itérables (jetee, hasard-gardee, retenue coffre).
     `limite` haute + `max_par_racine` évitent que pause* monopolise la file :
     barre / londres / newyork / orc / … restent visibles pour le Faiseur.
     """
     candidats = []
     for v in verdicts:
-        if v.get("verdict") != "jetee":
+        if not est_rejet_iterable(v):
             continue
         prox = proximites.get(v["identite"])
         if not prox:
             continue
+        # Hasard / coffre : souvent rang « garde » côté proximité (zones OK) —
+        # pour la file Faiseur on les traite comme proches (priorité haute).
+        rang = prox["rang"]
+        if rang == "garde":
+            rang = "proche"
         candidats.append({
             "strategie_id": v["strategie_id"],
             "identite": v["identite"],
             "params": v.get("params"),
             "motif": v.get("motif"),
-            "rang": prox["rang"],
+            "verdict": v.get("verdict"),
+            "rang": rang,
             "note": prox["note"],
             "suggestion": _suggestion(v, prox),
         })
