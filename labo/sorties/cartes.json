@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T07:39:46.793677+00:00",
+  "horodatage": "2026-12-11T07:43:41.998460+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -33,6 +33,10 @@
     {
       "id": "pausegaincran",
       "idee": "Une tenue un peu plus courte que le gain journalier peut aider à tenir la perte max sans resserrer encore le stop."
+    },
+    {
+      "id": "pausegaintenue3",
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
     },
     {
       "id": "pauseproche",

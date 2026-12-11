@@ -1,8 +1,8 @@
 {
-  "horodatage": "2026-12-11T07:39:46.793677+00:00",
+  "horodatage": "2026-12-11T07:43:41.998460+00:00",
   "etape": 4,
   "etat": "proposition_prete",
-  "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
+  "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
   "prerequis": "labo utile (mémoire + itération) → robot démo → journal papier → agents",
   "contrat": "labo/strategies/CONTRAT.md",
   "roles": [
@@ -66,14 +66,14 @@
       "id": 4,
       "nom": "agents_recherche",
       "etat": "proposition_prete",
-      "fait": "Faiseur : une proposition prête (labo/sorties/proposition.json). À matérialiser en stratégie puis juge — pas d'autopilote merge."
+      "fait": "Faiseur : une proposition prête (labo/sorties/proposition.json). Matérialisation auto → catalogue → juge.yml (live off) — pas d'ordre réel."
     }
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 150,
+    "essais": 151,
     "par_rang": {
-      "proche": 7,
+      "proche": 8,
       "loin": 21,
       "mort": 122,
       "garde": 0
@@ -103,6 +103,11 @@
         "strategie_id": "pausegaincran-1j",
         "note": 0.9592,
         "motif": "perte max 13,1 % > 9 % en recherche"
+      },
+      {
+        "strategie_id": "pausegaintenue3-1j",
+        "note": 0.9879,
+        "motif": "perte max 10,2 % > 9 % en recherche"
       },
       {
         "strategie_id": "pauseproche-1j",
@@ -145,6 +150,19 @@
       "suggestion": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche."
     },
     {
+      "strategie_id": "pausegaintenue3-1j",
+      "identite": "62744702cbd0b82afc57a0e54d48eea585cce3dc60de58af2d3b2be27e8df97d",
+      "params": {
+        "amplitude": 1.8,
+        "pause": 3,
+        "tenue": 3
+      },
+      "motif": "perte max 10,2 % > 9 % en recherche",
+      "rang": "proche",
+      "note": 0.9879,
+      "suggestion": "Variante de pausegaintenue3 : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
       "strategie_id": "pausegaincran-1j",
       "identite": "830b0fc7adc372bb5db83ec453090a3a5baf2de397f5421401ce724ac6b31c36",
       "params": {
@@ -169,19 +187,6 @@
       "rang": "proche",
       "note": 0.8672,
       "suggestion": "Variante de pausetenue : stop plus près ou moins de trades pour tenir la perte max en recherche."
-    },
-    {
-      "strategie_id": "pauseproche-1j",
-      "identite": "b6892da511253792309bdb99391b9cbd8e079d89eea5c0a5ed8a5c9c7a818144",
-      "params": {
-        "amplitude": 1.4,
-        "pause": 3,
-        "tenue": 3
-      },
-      "motif": "perte max 11,5 % > 9 % en recherche",
-      "rang": "proche",
-      "note": 0.8497,
-      "suggestion": "Variante de pauseproche : stop plus près ou moins de trades pour tenir la perte max en recherche."
     }
   ],
   "proposition": {
@@ -244,5 +249,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-10T22:01:47+00:00"
+  "source_horodatage": "2026-12-11T07:43:39+00:00"
 }

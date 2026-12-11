@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T07:39:46.793677+00:00",
+  "horodatage": "2026-12-11T07:43:41.998460+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -437,6 +437,47 @@
       }
     },
     {
+      "id": "pausegaintenue3",
+      "description": "Variante Pause journalière générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "1j": {
+          "params": {
+            "amplitude": 1.8,
+            "pause": 3,
+            "tenue": 3
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 128,
+            "resultat_usd": 426.786565475918,
+            "resultat_pct": 4.26786565475918,
+            "perte_max_pct": 10.206233220548075,
+            "gagnants_pct": 35.9375
+          },
+          "validation": {
+            "trades": 59,
+            "resultat_usd": 928.0205446026603,
+            "resultat_pct": 9.280205446026603,
+            "perte_max_pct": 7.714096449827331,
+            "gagnants_pct": 32.20338983050847
+          },
+          "motif": "perte max 10,2 % > 9 % en recherche"
+        }
+      },
+      "grille": {
+        "amplitude": [
+          1.8
+        ],
+        "pause": [
+          3
+        ],
+        "tenue": [
+          3
+        ]
+      }
+    },
+    {
       "id": "pauseproche",
       "description": "Même idée que pause, en journalier seulement : amplitude un peu sous le quasi-miss, plus serrée que 1.5 mais moins que le 1.25 déjà jeté.",
       "unites": {
@@ -786,5 +827,5 @@
       }
     }
   ],
-  "source_horodatage": "2026-12-10T22:01:47+00:00"
+  "source_horodatage": "2026-12-11T07:43:39+00:00"
 }
