@@ -1,36 +1,134 @@
 {
   "etat": "ecrit",
-  "nom": "pausegaintenue13",
-  "classe": "Pausegaintenue13",
-  "strategie_id": "pausegaintenue13-1j",
-  "famille_source": "pausegain-1j",
-  "racine": "pause",
-  "parent": "Pause",
-  "unite": "1j",
-  "params": {
-    "amplitude": 1.8,
-    "pause": 3,
-    "tenue": 13
-  },
-  "delta_grille": {
-    "tenue": 13
-  },
-  "grille": {
-    "amplitude": [
-      1.8
-    ],
-    "pause": [
-      3
-    ],
-    "tenue": [
-      13
-    ]
-  },
-  "chemin": "labo/strategies/pausegaintenue13.py",
-  "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier tenue=13 (saute le déjà jugé).",
+  "motif": "23 stratégie(s) seed batch PR (limite/run=12)",
+  "limite": 12,
+  "ecrits": 23,
+  "prets": 0,
+  "skips": 0,
+  "items": [
+    {
+      "chemin": "labo/strategies/barrefenetre30.py",
+      "strategie_id": "barrefenetre30"
+    },
+    {
+      "chemin": "labo/strategies/barrefenetre60.py",
+      "strategie_id": "barrefenetre60"
+    },
+    {
+      "chemin": "labo/strategies/barretenue4.py",
+      "strategie_id": "barretenue4"
+    },
+    {
+      "chemin": "labo/strategies/londresema175.py",
+      "strategie_id": "londresema175"
+    },
+    {
+      "chemin": "labo/strategies/londresema75.py",
+      "strategie_id": "londresema75"
+    },
+    {
+      "chemin": "labo/strategies/londresobjectifr2p5.py",
+      "strategie_id": "londresobjectifr2p5"
+    },
+    {
+      "chemin": "labo/strategies/londresobjectifr3.py",
+      "strategie_id": "londresobjectifr3"
+    },
+    {
+      "chemin": "labo/strategies/newyorkema75.py",
+      "strategie_id": "newyorkema75"
+    },
+    {
+      "chemin": "labo/strategies/newyorkobjectifr1p25.py",
+      "strategie_id": "newyorkobjectifr1p25"
+    },
+    {
+      "chemin": "labo/strategies/newyorkobjectifr2p5.py",
+      "strategie_id": "newyorkobjectifr2p5"
+    },
+    {
+      "chemin": "labo/strategies/newyorkobjectifr3.py",
+      "strategie_id": "newyorkobjectifr3"
+    },
+    {
+      "chemin": "labo/strategies/pausegainpause10.py",
+      "strategie_id": "pausegainpause10"
+    },
+    {
+      "chemin": "labo/strategies/pausegainpause20.py",
+      "strategie_id": "pausegainpause20"
+    },
+    {
+      "chemin": "labo/strategies/pausegainpause5.py",
+      "strategie_id": "pausegainpause5"
+    },
+    {
+      "chemin": "labo/strategies/pausegaintenue4.py",
+      "strategie_id": "pausegaintenue4"
+    },
+    {
+      "chemin": "labo/strategies/pullbackbufferatr0p65.py",
+      "strategie_id": "pullbackbufferatr0p65"
+    },
+    {
+      "chemin": "labo/strategies/pullbackobjectifr1p75.py",
+      "strategie_id": "pullbackobjectifr1p75"
+    },
+    {
+      "chemin": "labo/strategies/pullbackobjectifr2p25.py",
+      "strategie_id": "pullbackobjectifr2p25"
+    },
+    {
+      "chemin": "labo/strategies/pullbackobjectifr3.py",
+      "strategie_id": "pullbackobjectifr3"
+    },
+    {
+      "chemin": "labo/strategies/tjrbreakevenr0p875.py",
+      "strategie_id": "tjrbreakevenr0p875"
+    },
+    {
+      "chemin": "labo/strategies/tjrobjectifr1p75.py",
+      "strategie_id": "tjrobjectifr1p75"
+    },
+    {
+      "chemin": "labo/strategies/tjrobjectifr2p25.py",
+      "strategie_id": "tjrobjectifr2p25"
+    },
+    {
+      "chemin": "labo/strategies/tjrobjectifr3.py",
+      "strategie_id": "tjrobjectifr3"
+    }
+  ],
+  "skips_detail": [],
+  "chemins": [
+    "labo/strategies/barrefenetre30.py",
+    "labo/strategies/barrefenetre60.py",
+    "labo/strategies/barretenue4.py",
+    "labo/strategies/londresema175.py",
+    "labo/strategies/londresema75.py",
+    "labo/strategies/londresobjectifr2p5.py",
+    "labo/strategies/londresobjectifr3.py",
+    "labo/strategies/newyorkema75.py",
+    "labo/strategies/newyorkobjectifr1p25.py",
+    "labo/strategies/newyorkobjectifr2p5.py",
+    "labo/strategies/newyorkobjectifr3.py",
+    "labo/strategies/pausegainpause10.py",
+    "labo/strategies/pausegainpause20.py",
+    "labo/strategies/pausegainpause5.py",
+    "labo/strategies/pausegaintenue4.py",
+    "labo/strategies/pullbackbufferatr0p65.py",
+    "labo/strategies/pullbackobjectifr1p75.py",
+    "labo/strategies/pullbackobjectifr2p25.py",
+    "labo/strategies/pullbackobjectifr3.py",
+    "labo/strategies/tjrbreakevenr0p875.py",
+    "labo/strategies/tjrobjectifr1p75.py",
+    "labo/strategies/tjrobjectifr2p25.py",
+    "labo/strategies/tjrobjectifr3.py"
+  ],
+  "horodatage": "2026-12-11T10:44:53.566254+00:00",
+  "role": "materialiser",
+  "batch": true,
   "ecrit": true,
   "ordre": false,
-  "live": false,
-  "horodatage": "2026-12-11T09:46:54.726884+00:00",
-  "role": "materialiser"
+  "live": false
 }

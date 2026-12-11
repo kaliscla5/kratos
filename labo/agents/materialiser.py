@@ -1,8 +1,9 @@
-"""Matérialise `proposition.json` → famille un point dans le catalogue.
+"""Matérialise proposition(s) → familles un point dans le catalogue.
 
-Lit la proposition Faiseur, écrit un module `labo/strategies/<slug>.py`
-(grille d'un point = params ⊕ delta), soft-skip si déjà présent / famille
-inconnue / live-ordre. Live et ordre restent false. Pas d'INTERRUPTEUR.
+Lit `proposition.json` et/ou `prochaines` (dernier_passage), écrit jusqu'à N
+modules `labo/strategies/<slug>.py` (grille d'un point = params ⊕ delta).
+Soft-skip si déjà présent / déjà jugé / famille inconnue / live-ordre.
+Live et ordre restent false. Pas d'INTERRUPTEUR.
 
 Supporte les racines : pause*, barre*, londres*, newyork*, orc*, pullback*,
 sweep*, tjr*. Pause auto = journalier seulement ; les autres gardent l'unité source.
@@ -10,6 +11,7 @@ sweep*, tjr*. Pause auto = journalier seulement ; les autres gardent l'unité so
 Usage :
   python -m labo.agents.materialiser
   python -m labo.agents.materialiser --ecrire
+  python -m labo.agents.materialiser --ecrire --limite 8
 """
 
 from __future__ import annotations
@@ -22,8 +24,10 @@ from pathlib import Path
 
 from labo.agents.faiseur import (
     PropositionRefusee,
+    _cle_essai,
     _deja_juge,
     _essais_deja_juges,
+    construire_depuis_proche,
     lire_proposition,
     racine_logique,
     valider_proposition,
@@ -34,6 +38,12 @@ from labo.strategies.catalogue import catalogue
 RACINE_DEPOT = Path(__file__).resolve().parents[2]
 DOSSIER_STRATEGIES = Path("labo") / "strategies"
 CHEMIN_RAPPORT = Path("labo") / "sorties" / "materialisation.json"
+CHEMIN_PASSAGE = Path("labo") / "sorties" / "dernier_passage.json"
+
+# Débit Actions : 5–15 / run ; 12 ≈ taille file prochaines multi-famille.
+BATCH_DEFAUT = 12
+# Crans candidats à essayer par entrée prochaines avant de passer à la suivante.
+MAX_TENTATIVES_PAR_PROCHE = 16
 
 # Parent Python par racine logique : (module, classe, unités auto autorisées).
 PARENTS = {
@@ -372,6 +382,30 @@ def preparer(
     }
 
 
+def _ecrire_module(racine: Path, rapport: dict) -> dict:
+    """Écrit le .py stratégie + marque le rapport comme écrit."""
+    chemin = racine / rapport["chemin"]
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    tmp = chemin.with_suffix(".py.tmp")
+    tmp.write_text(rapport["source"], encoding="utf-8")
+    tmp.replace(chemin)
+    out = dict(rapport)
+    out["ecrit"] = True
+    out["etat"] = "ecrit"
+    return out
+
+
+def _sans_source(rapport: dict) -> dict:
+    return {k: v for k, v in rapport.items() if k != "source"}
+
+
+def _marquer_deja(deja: set[tuple], proposition: dict) -> None:
+    """Anti-doublon batch : le point (params ⊕ delta) ne sera plus re-proposé."""
+    sid = proposition.get("strategie_id") or ""
+    params = _params_finaux(proposition)
+    deja.add(_cle_essai(sid, params))
+
+
 def materialiser(
     racine_depot: Path | None = None,
     *,
@@ -384,57 +418,244 @@ def materialiser(
     rapport = preparer(racine, proposition=proposition)
     rapport["horodatage"] = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
     rapport["role"] = "materialiser"
+    rapport["batch"] = False
     if rapport.get("etat") != "pret" or not ecrire:
         if ecrire and rapport.get("etat") == "skip":
             _ecrire_atomique(
                 racine / CHEMIN_RAPPORT,
-                json.dumps({k: v for k, v in rapport.items() if k != "source"},
-                           ensure_ascii=False, indent=2) + "\n",
+                json.dumps(_sans_source(rapport), ensure_ascii=False, indent=2) + "\n",
             )
         return rapport
 
-    chemin = racine / rapport["chemin"]
-    chemin.parent.mkdir(parents=True, exist_ok=True)
-    # Fichier stratégie : écriture directe (source Python, pas JSON atomique).
-    tmp = chemin.with_suffix(".py.tmp")
-    tmp.write_text(rapport["source"], encoding="utf-8")
-    tmp.replace(chemin)
-    rapport["ecrit"] = True
-    rapport["etat"] = "ecrit"
-    publier = {k: v for k, v in rapport.items() if k != "source"}
+    rapport = _ecrire_module(racine, rapport)
     _ecrire_atomique(
         racine / CHEMIN_RAPPORT,
-        json.dumps(publier, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(_sans_source(rapport), ensure_ascii=False, indent=2) + "\n",
     )
+    return rapport
+
+
+def _lire_passage(racine: Path) -> dict | None:
+    chemin = racine / CHEMIN_PASSAGE
+    if not chemin.is_file():
+        return None
+    try:
+        brut = json.loads(chemin.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+    return brut if isinstance(brut, dict) else None
+
+
+def _essayer_proposition(
+    racine: Path,
+    proposition: dict,
+    *,
+    ecrire: bool,
+    deja: set[tuple],
+    noms_reserves: set[str],
+) -> dict:
+    """Prépare / écrit une prop ; marque toujours le point dans `deja` (anti-boucle)."""
+    _marquer_deja(deja, proposition)
+    rapport = preparer(racine, proposition=proposition)
+    nom = rapport.get("nom")
+    if (
+        rapport.get("etat") == "pret"
+        and isinstance(nom, str)
+        and nom in noms_reserves
+    ):
+        return {
+            "etat": "skip",
+            "motif": f"slug déjà réservé dans ce batch : {nom}",
+            "nom": nom,
+            "strategie_id": rapport.get("strategie_id"),
+            "params": rapport.get("params"),
+            "ecrit": False,
+            "ordre": False,
+            "live": False,
+        }
+    if rapport.get("etat") == "pret" and ecrire:
+        rapport = _ecrire_module(racine, rapport)
+    if rapport.get("etat") in ("pret", "ecrit") and isinstance(nom, str):
+        noms_reserves.add(nom)
+    return rapport
+
+
+def materialiser_batch(
+    racine_depot: Path | None = None,
+    *,
+    limite: int = BATCH_DEFAUT,
+    maintenant: datetime | None = None,
+    ecrire: bool = True,
+) -> dict:
+    """Matérialise jusqu'à `limite` points inédits (proposition + prochaines).
+
+    Ordre : proposition.json courante, puis chaque entrée de `prochaines`
+    (toutes racines). Pour une même prochaine, enchaîne les crans candidats
+    jusqu'à un écrit ou épuisement. Garde anti-doublon : déjà jugé, catalogue,
+    fichier présent, slug déjà pris dans ce batch, et points déjà marqués.
+    """
+    racine = Path(racine_depot) if racine_depot else RACINE_DEPOT
+    maintenant = maintenant or datetime.now(UTC)
+    limite = max(0, int(limite))
+    passage = _lire_passage(racine)
+    deja = _essais_deja_juges(racine, passage)
+    noms_reserves: set[str] = set()
+    ecrits: list[dict] = []
+    prets: list[dict] = []
+    skips: list[dict] = []
+
+    def _prendre(rapport: dict) -> bool:
+        """True si on a rempli un slot (écrit ou prêt dry-run)."""
+        slim = _sans_source(rapport)
+        if rapport.get("etat") == "ecrit":
+            ecrits.append(slim)
+            return True
+        if rapport.get("etat") == "pret":
+            prets.append(slim)
+            return True
+        skips.append({
+            "etat": "skip",
+            "motif": rapport.get("motif") or "",
+            "strategie_id": rapport.get("strategie_id"),
+            "params": rapport.get("params"),
+        })
+        return False
+
+    # 1) Proposition Faiseur courante (si présente).
+    prop_courante = lire_proposition(racine)
+    if prop_courante and len(ecrits) + len(prets) < limite:
+        if not _deja_juge(
+            prop_courante.get("strategie_id") or "",
+            _params_finaux(prop_courante),
+            deja,
+        ):
+            _prendre(_essayer_proposition(
+                racine, prop_courante, ecrire=ecrire, deja=deja,
+                noms_reserves=noms_reserves,
+            ))
+
+    # 2) File prochaines — toutes familles.
+    prochaines = (passage or {}).get("prochaines") or []
+    for proche in prochaines:
+        if len(ecrits) + len(prets) >= limite:
+            break
+        if not isinstance(proche, dict):
+            continue
+        for _ in range(MAX_TENTATIVES_PAR_PROCHE):
+            if len(ecrits) + len(prets) >= limite:
+                break
+            try:
+                prop = construire_depuis_proche(
+                    proche,
+                    horodatage_passage=(passage or {}).get("horodatage"),
+                    maintenant=maintenant,
+                    deja_juges=deja,
+                )
+            except PropositionRefusee as err:
+                skips.append({
+                    "etat": "skip",
+                    "motif": str(err),
+                    "strategie_id": proche.get("strategie_id"),
+                })
+                break
+            slot = _prendre(_essayer_proposition(
+                racine, prop, ecrire=ecrire, deja=deja,
+                noms_reserves=noms_reserves,
+            ))
+            if slot:
+                # Une réussite par entrée prochaines → diversité multi-famille.
+                break
+
+    horodatage = maintenant.astimezone(UTC).isoformat()
+    n_ok = len(ecrits) if ecrire else len(prets)
+    if ecrire and ecrits:
+        etat = "ecrit"
+        motif = f"{len(ecrits)} stratégie(s) matérialisée(s) (limite {limite})"
+    elif not ecrire and prets:
+        etat = "pret"
+        motif = f"{len(prets)} stratégie(s) prêtes dry-run (limite {limite})"
+    else:
+        etat = "skip"
+        motif = (
+            f"aucune inédite (limite {limite}, "
+            f"{len(skips)} skip(s), prochaines={len(prochaines)})"
+        )
+
+    rapport = {
+        "etat": etat,
+        "motif": motif,
+        "limite": limite,
+        "ecrits": len(ecrits),
+        "prets": len(prets),
+        "skips": len(skips),
+        "items": ecrits if ecrire else prets,
+        "skips_detail": skips[:20],
+        "chemins": [i.get("chemin") for i in (ecrits if ecrire else prets) if i.get("chemin")],
+        "horodatage": horodatage,
+        "role": "materialiser",
+        "batch": True,
+        "ecrit": bool(ecrits) if ecrire else False,
+        "ordre": False,
+        "live": False,
+    }
+    if ecrire:
+        _ecrire_atomique(
+            racine / CHEMIN_RAPPORT,
+            json.dumps(rapport, ensure_ascii=False, indent=2) + "\n",
+        )
     return rapport
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        description="Matérialise proposition.json → stratégie un point (multi-familles)"
+        description=(
+            "Matérialise proposition.json + prochaines → stratégies un point "
+            f"(batch multi-familles, défaut {BATCH_DEFAUT}/run)"
+        )
     )
     parser.add_argument(
         "--ecrire",
         action="store_true",
-        help="Écrit le fichier stratégie (sinon dry-run)",
+        help="Écrit les fichiers stratégie (sinon dry-run)",
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Alias inverse de --ecrire (défaut : dry-run si pas --ecrire)",
     )
+    parser.add_argument(
+        "--limite",
+        type=int,
+        default=BATCH_DEFAUT,
+        metavar="N",
+        help=f"Max stratégies / run (défaut {BATCH_DEFAUT}, fourchette utile 5–15)",
+    )
+    parser.add_argument(
+        "--une",
+        action="store_true",
+        help="Mode legacy : une seule proposition.json (ignore prochaines)",
+    )
     args = parser.parse_args(argv)
     ecrire = bool(args.ecrire) and not args.dry_run
-    rapport = materialiser(ecrire=ecrire)
-    affichable = {k: v for k, v in rapport.items() if k != "source"}
+    if args.une:
+        rapport = materialiser(ecrire=ecrire)
+        affichable = _sans_source(rapport)
+    else:
+        rapport = materialiser_batch(ecrire=ecrire, limite=args.limite)
+        affichable = rapport
     print(json.dumps(affichable, ensure_ascii=False, indent=2))
     if rapport.get("etat") == "ecrit":
+        n = rapport.get("ecrits") or 1
+        chemins = rapport.get("chemins") or ([rapport.get("chemin")] if rapport.get("chemin") else [])
         print(
-            f"écrit : {rapport['chemin']} — "
+            f"écrit : {n} fichier(s) — {', '.join(str(c) for c in chemins[:8])} — "
             "publier labo/strategies/** déclenche juge.yml. Live off."
         )
     elif rapport.get("etat") == "pret":
-        print("prêt (dry-run) — relancer avec --ecrire pour écrire.")
+        print(
+            f"prêt dry-run : {rapport.get('prets') or 1} — "
+            "relancer avec --ecrire pour écrire."
+        )
     else:
         print(f"skip : {rapport.get('motif')}")
 
