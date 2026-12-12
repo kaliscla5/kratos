@@ -151,7 +151,43 @@
       transition: border-color 200ms var(--ease-out);
     }
     .chart:focus-within { border-color: #3a4652; }
-    #view-lab .chart { min-height: 0; flex: 1.4; }
+    /* Lab : plot à hauteur bornée ; légende / explain restent dans la carte ; la vue scrolle si l’écran est court. */
+    #view-lab {
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    #view-lab .lab-dash {
+      flex: 0 0 auto;
+    }
+    #view-lab .chart {
+      /* Ne pas compresser sous le contenu : sinon légende/explain glissent sur les tuiles. */
+      flex: 0 0 auto;
+      height: auto;
+      overflow: hidden;
+      position: relative;
+      z-index: 0;
+    }
+    #view-lab .plot {
+      flex: 0 0 auto;
+      height: clamp(160px, 28vh, 380px);
+      min-height: 160px;
+    }
+    #view-lab .chart-head,
+    #view-lab .couts-hint,
+    #view-lab .legend,
+    #view-lab .explain {
+      flex: 0 0 auto;
+    }
+    #view-lab .tiles,
+    #view-lab .foot,
+    #view-lab .lab-more {
+      flex: 0 0 auto;
+      position: relative;
+      z-index: 2;
+      background: var(--bg);
+    }
+    #view-lab .tiles { padding-top: 2px; }
     .chart-head, .sheet-head {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
       padding: 14px 16px 8px;
@@ -177,17 +213,19 @@
       border-color: #3d4d42; background: #121a16; color: var(--text);
       box-shadow: inset 0 0 0 1px rgba(183, 240, 200, 0.12);
     }
-    .plot { position: relative; flex: 1; min-height: 280px; display: flex; flex-direction: column; }
+    .plot { position: relative; flex: 1 1 auto; min-height: 160px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
     .plot.dim-siblings .curve:not(.actif) { opacity: 0.08 !important; filter: none; }
     .plot.dim-siblings .curve.actif {
       opacity: 1 !important; filter: url(#glow-actif); stroke-width: 2.4 !important;
     }
     .plot-labels {
-      display: grid; grid-template-columns: 51.8% 1fr; padding: 0 12px;
+      display: grid; grid-template-columns: 51.8% 1fr; gap: 0 8px; padding: 0 12px 2px;
       font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+      flex: 0 0 auto; position: relative; z-index: 2; background: var(--panel);
     }
+    .plot-labels > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .plot-labels em { font-style: normal; color: var(--green); margin-left: 8px; letter-spacing: 0.14em; }
-    .plot svg { flex: 1; width: 100%; height: 100%; display: block; min-height: 280px; }
+    .plot svg { flex: 1 1 auto; width: 100%; height: 100%; display: block; min-height: 0; }
     #curves { mix-blend-mode: screen; transform-box: fill-box; transform-origin: center; }
     .curve {
       fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
@@ -317,7 +355,11 @@
       .plot:hover .knot { opacity: 1; }
     }
     .legend, .explain, .foot { color: var(--faint); font-size: 12px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 4px 16px 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 4px 16px 8px; position: relative; z-index: 1; background: var(--panel); }
+    .explain {
+      margin: 0; padding: 0 16px 12px; max-width: 920px;
+      position: relative; z-index: 1; background: var(--panel);
+    }
     .key {
       display: inline-flex; align-items: center; gap: 6px; cursor: default;
       min-height: 28px; padding: 4px 8px; border-radius: 3px;
@@ -333,7 +375,6 @@
     .swatch.passe { background: #b7f0c8; box-shadow: 0 0 6px rgba(183, 240, 200, 0.35); }
     .swatch.or { background: var(--gold); box-shadow: 0 0 6px rgba(230, 212, 138, 0.3); }
     .swatch.barre { background: repeating-linear-gradient(90deg, #5c6770 0 4px, transparent 4px 7px); }
-    .explain { margin: 0; padding: 0 16px 12px; max-width: 920px; }
     .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .tiles.four { grid-template-columns: repeat(4, 1fr); }
     .tile {
@@ -1040,9 +1081,15 @@
       .app { grid-template-columns: 1fr; height: auto; }
       .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
       .tiles, .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cols, .row, .plot-labels, .flux, .split-apercu, .strat,
+      .cols, .row, .flux, .split-apercu, .strat,
       .agents-cols, .agent-menu .am-stats,
       .lab-dash, .star-wrap, .strat-split, .check-card { grid-template-columns: 1fr; }
+      /* IS | OOS restent côte à côte alignés sur le trait de split — pas empilés à gauche. */
+      .plot-labels {
+        grid-template-columns: 51.8% 1fr;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+      }
       .top-chips { display: none; }
       .desk-card { display: none; }
       .noyau-centre { height: 240px; }
@@ -1810,6 +1857,21 @@
         if (!plot) return;
         plot.classList.toggle("dim-siblings", labCourbeIndex >= 0);
       }
+      function bandeLabelsPlot(plot) {
+        var labels = plot && plot.querySelector(".plot-labels");
+        return labels ? Math.ceil(labels.getBoundingClientRect().height) + 6 : 8;
+      }
+      function placerNomCourbe(nom, plot, left, top) {
+        var bande = bandeLabelsPlot(plot);
+        var maxLeft = Math.max(8, plot.clientWidth - Math.min(260, nom.offsetWidth || 240) - 8);
+        var maxTop = Math.max(bande, plot.clientHeight - Math.max(nom.offsetHeight, 64) - 8);
+        if (left < 8) left = 8;
+        if (left > maxLeft) left = maxLeft;
+        if (top < bande) top = bande;
+        if (top > maxTop) top = maxTop;
+        nom.style.left = left + "px";
+        nom.style.top = top + "px";
+      }
       function afficherNomCourbe(entree, index, clientX, clientY, svgX) {
         labCourbeIndex = index;
         labCourbes.forEach(function (c, i) {
@@ -1822,6 +1884,8 @@
           if (!labCourbeFixee) labCourbeFixee = false;
           nom.classList.remove("actif");
           nom.textContent = "";
+          nom.style.left = "";
+          nom.style.top = "";
           poserCrosshair(0, 0, false);
           return;
         }
@@ -1837,14 +1901,16 @@
           var rect = plot.getBoundingClientRect();
           var left = clientX - rect.left + 16;
           var top = clientY - rect.top - 42;
-          if (left + 240 > rect.width) left = Math.max(8, rect.width - 260);
-          if (top < 8) top = clientY - rect.top + 20;
-          nom.style.left = left + "px";
-          nom.style.top = top + "px";
+          if (top < bandeLabelsPlot(plot)) top = clientY - rect.top + 20;
+          placerNomCourbe(nom, plot, left, top);
         } else if (plot && entree.points) {
-          var ancre = entree.points[2];
-          nom.style.left = Math.max(8, Math.min(plot.clientWidth - 240, (ancre.x / 1000) * plot.clientWidth - 40)) + "px";
-          nom.style.top = Math.max(8, Math.min(plot.clientHeight - 64, (ancre.y / 480) * plot.clientHeight - 28)) + "px";
+          var ancre = entree.points[2] || entree.points[entree.points.length - 1];
+          placerNomCourbe(
+            nom,
+            plot,
+            (ancre.x / 1000) * plot.clientWidth - 40,
+            (ancre.y / 480) * plot.clientHeight - 28
+          );
         }
       }
       function courbeLaPlusProche(x, y) {
