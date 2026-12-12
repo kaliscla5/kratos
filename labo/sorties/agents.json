@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-12T22:48:47.082513+00:00",
+  "horodatage": "2026-12-12T23:10:57.716130+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -616,7 +616,7 @@
       "labo\\agents\\sources\\web-www-kitco-com-opinion.md",
       "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd-ideas.md"
     ],
-    "horodatage": "2026-12-12T22:22:45.555362+00:00",
+    "horodatage": "2026-12-12T23:10:41.016039+00:00",
     "llm": {
       "etat": "skip",
       "motif": "aucune nouvelle source à résumer",
