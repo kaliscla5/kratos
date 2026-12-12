@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-12T12:39:52.345289+00:00",
+  "horodatage": "2026-12-12T13:02:56.084427+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -47,6 +47,14 @@
       "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
     },
     {
+      "id": "barretenue4tenue3p5tenue7",
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+    },
+    {
+      "id": "barretenue4tenue6",
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+    },
+    {
       "id": "londres",
       "idee": "La première cassure du range asiatique, filtrée par la tendance horaire, se joue pendant la séance de Londres et se ferme le soir."
     },
@@ -79,12 +87,20 @@
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
+      "id": "londresema175objectifr1p5objectifr3",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
       "id": "londresema250",
       "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
     },
     {
       "id": "londresema75",
       "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+    },
+    {
+      "id": "londresheuresortie21p5",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
     },
     {
       "id": "londresobjectifr1p25",
@@ -191,6 +207,14 @@
       "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
     },
     {
+      "id": "pausegaintenue4p5",
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+    },
+    {
+      "id": "pausegaintenue7",
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+    },
+    {
       "id": "pausegaintenue8",
       "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
     },
@@ -251,6 +275,10 @@
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
+      "id": "pullbackobjectifr2p25swing4",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
+    },
+    {
       "id": "pullbackobjectifr3",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
@@ -260,6 +288,10 @@
     },
     {
       "id": "pullbackswing4",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
+    },
+    {
+      "id": "pullbackswing8",
       "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
     },
     {
@@ -281,6 +313,10 @@
     {
       "id": "tjrbreakevenr0p875objectifr2p25",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
+      "id": "tjrbreakevenr0p875objectifr2p25breakevenr0p8125",
+      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
     },
     {
       "id": "tjrbreakevenr0p875objectifr2p25objectifr2",
@@ -313,6 +349,10 @@
     {
       "id": "tjrobjectifr3",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
+      "id": "tjrswing13",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
     },
     {
       "id": "tjrswing6p5",

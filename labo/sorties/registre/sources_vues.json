@@ -68,5 +68,43 @@
     "url": "https://www.tradingview.com/symbols/XAUUSD/ideas",
     "empreinte_texte": "aaf167533d96025b05fb06e9781df59cc51aab388a8dcffae719b243cd0ad064",
     "vu_le": "2026-12-11T23:59:04.516570+00:00"
+  },
+  {
+    "chemin": "labo\\agents\\sources\\note-tenue.md",
+    "titre": "Note qualitative sur la tenue",
+    "empreinte": "0c5e18dd01a638db30b8a632c1753abf9df786f1a16a9550a5ef400c91e01345",
+    "vu_le": "2026-12-12T13:02:16.899787+00:00"
+  },
+  {
+    "chemin": "labo\\agents\\sources\\web-www-gold-org-about-gold.md",
+    "titre": "Source web (Éclaireur)",
+    "empreinte": "269badfad71968c2e32b9d591a86037556ae8201f7bfd3a3da23859b6fa08b8d",
+    "url": "https://www.gold.org/about-gold",
+    "empreinte_texte": "fe619e151d23ea270f913f53939c7e1c34f0506df3926839c969a90a65573337",
+    "vu_le": "2026-12-12T13:02:16.899787+00:00"
+  },
+  {
+    "chemin": "labo\\agents\\sources\\web-www-gold-org-goldhub-gold-focus.md",
+    "titre": "Source web (Éclaireur)",
+    "empreinte": "aded75545738d7aa8afb73ae5bb7f6873feddd72b4b498899e65686c4f85014b",
+    "url": "https://www.gold.org/goldhub/gold-focus",
+    "empreinte_texte": "059a2670c8cffcd7691344c683fa6fbf2e582cac38ba4e9f1466abc8f0ccab54",
+    "vu_le": "2026-12-12T13:02:16.899787+00:00"
+  },
+  {
+    "chemin": "labo\\agents\\sources\\web-www-kitco-com-news-category-precious-metals.md",
+    "titre": "Source web (Éclaireur)",
+    "empreinte": "5e053d44ebc0c8c5e508ad5e2f9373b6de008cf6c83754c813a3667821cd15fc",
+    "url": "https://www.kitco.com/news/category/precious-metals",
+    "empreinte_texte": "97457ea3594908f319f9aaee3d6713eb4e0828aa964ff60df1c54ebcb0e0cec3",
+    "vu_le": "2026-12-12T13:02:16.899787+00:00"
+  },
+  {
+    "chemin": "labo\\agents\\sources\\web-www-kitco-com-opinion.md",
+    "titre": "Source web (Éclaireur)",
+    "empreinte": "72861c2131595aee7f69a53d2564412e7247969e7637415f0f05334649cd3a64",
+    "url": "https://www.kitco.com/opinion",
+    "empreinte_texte": "55601957629142d7cf2f2963d968d666399bdbfbdf06c6b7478d6c7e7f8cae2c",
+    "vu_le": "2026-12-12T13:02:16.899787+00:00"
   }
 ]

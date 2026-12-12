@@ -1,9 +1,9 @@
 {
   "role": "resumeur",
   "sources": [
-    "labo/agents/sources/note-tenue.md",
+    "labo\\agents\\sources\\note-tenue.md",
     "labo/sorties/lecture.json",
-    "labo/strategies/CONTRAT.md"
+    "labo\\strategies\\CONTRAT.md"
   ],
   "idees": [
     "Une tenue trop longue laisse filer la plus mauvaise descente",
@@ -14,7 +14,7 @@
     "Pas de look-ahead : décider seulement avec les bougies déjà closes"
   ],
   "motif": "synthèse lecture + contrat, sans chiffre marché",
-  "horodatage": "2026-12-12T04:18:33.106289+00:00",
+  "horodatage": "2026-12-12T13:02:16.899787+00:00",
   "ordre": false,
   "live": false
 }

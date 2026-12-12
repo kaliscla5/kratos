@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-12T12:39:52.345289+00:00",
+  "horodatage": "2026-12-12T13:02:56.084427+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -353,30 +353,30 @@
     "strategie_id": "pausegain-1j",
     "famille": "pausegain",
     "delta_grille": {
-      "pause": 20
+      "amplitude": 1.9
     },
-    "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier pause=20 (saute le déjà jugé).",
-    "horodatage": "2026-12-12T04:18:33.106289+00:00",
+    "motif": "Variante de pausegain : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier amplitude=1.9 (saute le déjà jugé).",
+    "horodatage": "2026-12-12T13:02:16.899787+00:00",
     "ordre": false,
     "live": false
   },
   "lecture": {
-    "source": "labo/agents/sources/note-tenue.md",
+    "source": "labo\\agents\\sources\\note-tenue.md",
     "idees": [
       "Une tenue trop longue laisse filer la plus mauvaise descente",
       "Sortir quand le sens de la pause s'inverse évite de rendre le gain",
       "Filtrer les séances sans mouvement net réduit le bruit",
       "Une confirmation après la pause limite les fausses reprises"
     ],
-    "horodatage": "2026-12-12T04:18:33.106289+00:00",
+    "horodatage": "2026-12-12T13:02:16.899787+00:00",
     "ordre": false,
     "live": false
   },
   "resume": {
     "sources": [
-      "labo/agents/sources/note-tenue.md",
+      "labo\\agents\\sources\\note-tenue.md",
       "labo/sorties/lecture.json",
-      "labo/strategies/CONTRAT.md"
+      "labo\\strategies\\CONTRAT.md"
     ],
     "idees": [
       "Une tenue trop longue laisse filer la plus mauvaise descente",
@@ -386,29 +386,63 @@
       "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge",
       "Pas de look-ahead : décider seulement avec les bougies déjà closes"
     ],
-    "horodatage": "2026-12-12T04:18:33.106289+00:00",
+    "horodatage": "2026-12-12T13:02:16.899787+00:00",
     "ordre": false,
     "live": false
   },
   "eclaireur": {
-    "nouvelles": [],
-    "sautees": [
-      "labo/agents/sources/note-tenue.md",
-      "labo/agents/sources/web-andramarkets-com-dashboards-commodities.md",
-      "labo/agents/sources/web-andramarkets-com.md",
-      "labo/agents/sources/web-docs-polymarket-com-polymarket-101-md.md",
-      "labo/agents/sources/web-polymarket-com-llms-txt.md",
-      "labo/agents/sources/web-polymarket-com-search.md",
-      "labo/agents/sources/web-www-gold-org-goldhub.md",
-      "labo/agents/sources/web-www-kitco-com-news-b91d02d7.md",
-      "labo/agents/sources/web-www-kitco-com-news.md",
-      "labo/agents/sources/web-www-tradingview-com-symbols-xauusd-ideas.md"
+    "nouvelles": [
+      {
+        "chemin": "labo\\agents\\sources\\note-tenue.md",
+        "titre": "Note qualitative sur la tenue",
+        "empreinte": "0c5e18dd01a638db30b8a632c1753abf9df786f1a16a9550a5ef400c91e01345"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-gold-org-about-gold.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "269badfad71968c2e32b9d591a86037556ae8201f7bfd3a3da23859b6fa08b8d",
+        "url": "https://www.gold.org/about-gold",
+        "empreinte_texte": "fe619e151d23ea270f913f53939c7e1c34f0506df3926839c969a90a65573337"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-gold-org-goldhub-gold-focus.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "aded75545738d7aa8afb73ae5bb7f6873feddd72b4b498899e65686c4f85014b",
+        "url": "https://www.gold.org/goldhub/gold-focus",
+        "empreinte_texte": "059a2670c8cffcd7691344c683fa6fbf2e582cac38ba4e9f1466abc8f0ccab54"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-kitco-com-news-category-precious-metals.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "5e053d44ebc0c8c5e508ad5e2f9373b6de008cf6c83754c813a3667821cd15fc",
+        "url": "https://www.kitco.com/news/category/precious-metals",
+        "empreinte_texte": "97457ea3594908f319f9aaee3d6713eb4e0828aa964ff60df1c54ebcb0e0cec3"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-kitco-com-opinion.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "72861c2131595aee7f69a53d2564412e7247969e7637415f0f05334649cd3a64",
+        "url": "https://www.kitco.com/opinion",
+        "empreinte_texte": "55601957629142d7cf2f2963d968d666399bdbfbdf06c6b7478d6c7e7f8cae2c"
+      }
     ],
-    "horodatage": "2026-12-12T04:18:33.106289+00:00",
+    "sautees": [
+      "labo\\agents\\sources\\web-andramarkets-com-dashboards-commodities.md",
+      "labo\\agents\\sources\\web-andramarkets-com.md",
+      "labo\\agents\\sources\\web-docs-polymarket-com-polymarket-101-md.md",
+      "labo\\agents\\sources\\web-polymarket-com-llms-txt.md",
+      "labo\\agents\\sources\\web-polymarket-com-search.md",
+      "labo\\agents\\sources\\web-www-gold-org-goldhub.md",
+      "labo\\agents\\sources\\web-www-kitco-com-news-b91d02d7.md",
+      "labo\\agents\\sources\\web-www-kitco-com-news.md",
+      "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd-ideas.md"
+    ],
+    "horodatage": "2026-12-12T13:02:16.899787+00:00",
     "llm": {
-      "etat": "skip",
-      "motif": "aucune nouvelle source à résumer",
-      "resume": null
+      "etat": "ok",
+      "motif": "résumé LLM optionnel (propose-only)",
+      "resume": "Les pages du Conseil mondial de l’or décrivent une demande régionalement diverse, portée par des facteurs socioculturels, des conditions de marché et des moteurs macroéconomiques, au sein d’une structure d’offre, de flux et d’usages. Les extraits Goldhub et Kitco ne livrent ici que des menus de veille, sans fait développé. La note sur la tenue évoque qu’une position trop longue laisse filer une mauvaise descente, qu’une sortie à l’inversion d’une pause évite de rendre le gain, et que filtrer les séances sans mouvement net puis confirmer après la pause réduit le bruit et les fausses reprises.",
+      "modele": "grok-4.7"
     },
     "ordre": false,
     "live": false
