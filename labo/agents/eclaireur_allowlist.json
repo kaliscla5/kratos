@@ -15,7 +15,11 @@
     "https://andramarkets.com/",
     "https://andramarkets.com/dashboards/commodities/",
     "https://www.gold.org/goldhub",
+    "https://www.gold.org/goldhub/gold-focus",
+    "https://www.gold.org/about-gold",
     "https://www.kitco.com/news",
+    "https://www.kitco.com/opinion",
+    "https://www.kitco.com/news/category/precious-metals",
     "https://www.cmegroup.com/markets/metals/precious/gold.html",
     "https://www.reuters.com/markets/commodities/",
     "https://www.tradingview.com/symbols/XAUUSD/ideas/",
@@ -25,7 +29,9 @@
     "https://polymarket.com/finance",
     "https://polymarket.com/economy",
     "https://polymarket.com/search?q=gold",
-    "https://docs.polymarket.com/polymarket-101.md"
+    "https://docs.polymarket.com/polymarket-101.md",
+    "https://docs.polymarket.com/quickstart.md",
+    "https://docs.polymarket.com/changelog.md"
   ],
   "timeout_s": 15,
   "taille_max_octets": 786432,

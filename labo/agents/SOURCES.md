@@ -7,14 +7,26 @@ Allowlist : `labo/agents/eclaireur_allowlist.json`. Fetch HTTPS seul, soft-fail,
 | Domaine | Rôle or | Fetch typique | Limite |
 | --- | --- | --- | --- |
 | `andramarkets.com` | Notes / dashboards | OK | — |
-| `gold.org` | WGC Goldhub | OK | — |
-| `kitco.com` | News métaux | OK | — |
-| `cmegroup.com` | Futures or | OK | — |
-| `reuters.com` | Commodities | OK | — |
+| `gold.org` | WGC Goldhub + gold-focus + about-gold | OK | — |
+| `kitco.com` | News / opinion / precious-metals | OK | — |
+| `cmegroup.com` | Futures or | Souvent **timeout** | Soft-fail |
+| `reuters.com` | Commodities | Souvent **401** | Soft-fail |
 | `tradingview.com` | Idées XAUUSD | OK (pages app) | Pas de scrape massif |
 | `investing.com` | Gold / commodities news | Souvent **403** | Soft-fail ; **pas** de spoof UA |
-| `polymarket.com` | Prédiction finance / search gold | OK (robots Allow) | Pages lourdes ; `taille_max` 768 KiB |
+| `polymarket.com` | Prédiction + docs (`llms.txt`, quickstart, changelog) | OK (robots Allow) | Pages app lourdes ; `taille_max` 768 KiB |
 | `x.com` / `twitter.com` | Sentiment or / XAU | **Aucun seed HTML** | `robots` `User-agent:* Disallow:/` |
+
+## LLM `llm.etat=ok` (Grok / xAI)
+
+Le résumé Grok ne part **que** s’il y a des `nouvelles` (source inédite). Secret `XAI_API_KEY` déjà présent ≠ `ok` si tout est déjà dans `sources_vues`.
+
+**Déblocage exact (live / ordre / INTERRUPTEUR inchangés) :**
+
+1. Merger une allowlist avec seeds HTTPS inédites (ex. gold-focus, kitco opinion, docs Polymarket).
+2. Actions → workflow **Agents** → **Run workflow** → branche `main` → rôle `eclaireur` (ou attendre le cron `boucle`).
+3. Vérifier `labo/sorties/eclaireur.json` : `llm.etat=ok`, `resume` non vide, `live`/`ordre` false.
+
+Motifs `skip` utiles : `clé absente (XAI_API_KEY)` vs `aucune nouvelle source à résumer`.
 
 ## X
 
