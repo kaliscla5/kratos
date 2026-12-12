@@ -60,7 +60,9 @@ def _ecrire_atomique(chemin: Path, texte: str) -> None:
     chemin.parent.mkdir(parents=True, exist_ok=True)
     fd, temporaire = tempfile.mkstemp(dir=chemin.parent, prefix=f".{chemin.name}.", suffix=".tmp")
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
+        # newline='\n' : sous Windows, "w" seul traduit \n → \r\n ; le juge
+        # compare ensuite les octets au blob git (LF) → « registre non committé ».
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
             f.write(texte)
             f.flush()
             os.fsync(f.fileno())
