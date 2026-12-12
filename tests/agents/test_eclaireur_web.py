@@ -222,6 +222,11 @@ def test_charger_allowlist_depot():
         "docs.polymarket.com",
     }
     assert len(cfg["urls"]) >= 4
+    # Seeds inédites pour débloquer llm.etat=ok (clé déjà OK ≠ nouvelles vides).
+    seeds = set(cfg["urls"])
+    assert "https://www.gold.org/goldhub/gold-focus" in seeds
+    assert "https://www.kitco.com/opinion" in seeds
+    assert "https://docs.polymarket.com/quickstart.md" in seeds
     for url in cfg["urls"]:
         assert hote_autorise(url, cfg["domaines"])
     assert "example.com" not in cfg["domaines"]

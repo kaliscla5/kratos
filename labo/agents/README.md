@@ -12,10 +12,12 @@ Avec `--web` : fetch HTTPS **allowlist** (`labo/agents/eclaireur_allowlist.json`
 fichier sous `sources/` → même scan. Timeout + taille max. Dédup URL **ou** empreinte.
 Domaines hors liste refusés.
 
-**Résumé LLM optionnel** : si l'env `XAI_API_KEY` est définie (non vide), un résumé qualitatif
-sans chiffre est ajouté dans `eclaireur.json` → `llm` (et `agents.json`). Sans clé : soft-skip
-(`llm.etat=skip`, `resume=null`) — allowlist seule, **aucun faux résumé**. Erreur API = soft-fail
-(`etat=erreur`), le scan continue.
+**Résumé LLM optionnel** : si l'env `XAI_API_KEY` est définie (non vide) **et** qu'il y a des
+`nouvelles` (sources inédites), un résumé qualitatif sans chiffre est ajouté dans
+`eclaireur.json` → `llm` (et `agents.json`). Sans clé : soft-skip (`llm.etat=skip`, motif
+« clé absente ») — allowlist seule, **aucun faux résumé**. Clé OK mais aucune source inédite :
+soft-skip « aucune nouvelle source à résumer » (pas d'appel xAI). Erreur API = soft-fail
+(`etat=erreur`), le scan continue. Voir [`SOURCES.md`](SOURCES.md) § LLM pour le déblocage.
 
 ```bash
 python -m labo.agents.eclaireur
