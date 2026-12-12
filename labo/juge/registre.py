@@ -33,6 +33,25 @@ def _octets_source(contenu: bytes) -> bytes:
     return contenu.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
 
 
+def _copie_conforme(copie: Path) -> bool:
+    """Stem = sha256(LF). Un checkout Windows peut livrer du CRLF : on compare l'empreinte LF."""
+    return _sha256(_octets_source(copie.read_bytes())) == copie.stem
+
+
+def _recrire_copie_lf(copie: Path) -> bool:
+    """Si le stem est le hash LF mais le disque a d'autres fins de ligne, réécrit en LF. Rend True si écrit."""
+    brut = copie.read_bytes()
+    if _sha256(brut) == copie.stem:
+        return False
+    lf = _octets_source(brut)
+    if _sha256(lf) != copie.stem:
+        return False
+    temporaire = copie.with_name(f".{copie.name}.tmp")
+    temporaire.write_bytes(lf)
+    os.replace(temporaire, copie)
+    return True
+
+
 def _identite_contenu(contenu: bytes, strategie: Strategie, params: dict, source: str) -> str:
     contenu = _octets_source(contenu)
     empreinte = {
@@ -83,7 +102,8 @@ def _copier_source(contenu: bytes, dossier: Path) -> str:
     contenu = _octets_source(contenu)
     relatif = f"sources/{_sha256(contenu)}.py"
     copie = dossier / relatif
-    if copie.exists() and _sha256(copie.read_bytes()) == copie.stem:
+    if copie.exists() and _copie_conforme(copie):
+        _recrire_copie_lf(copie)  # aligne le disque sur LF si checkout Windows a livré du CRLF
         return relatif
     copie.parent.mkdir(parents=True, exist_ok=True)
     temporaire = copie.with_name(f".{copie.name}.tmp")
@@ -93,10 +113,11 @@ def _copier_source(contenu: bytes, dossier: Path) -> str:
 
 
 def reparer_copies(chemin: Path) -> int:
-    """Répare les copies nom=hash(CRLF) / blob LF (checkout Windows). Rend le nb d'entrées mises à jour."""
+    """Répare copies Windows : nom=hash(CRLF), ou nom=hash(LF) avec disque CRLF. Rend le nb de réparations."""
     chemin = Path(chemin)
     entrees = _lire(chemin)
     changements = 0
+    refs_modifiees = False
     for entree in entrees:
         ms = entree.get("module_source")
         if not ms:
@@ -108,19 +129,28 @@ def reparer_copies(chemin: Path) -> int:
         if _sha256(brut) == copie.stem:
             continue
         lf = _octets_source(brut)
+        # Cas post-#80 : stem déjà = hash(LF), checkout Windows a livré du CRLF → réécrire le disque.
+        if _sha256(lf) == copie.stem:
+            if _recrire_copie_lf(copie):
+                changements += 1
+            continue
+        # Cas pré-#80 : stem = hash(CRLF), blob / disque en LF → migrer le nom vers hash(LF).
         if _sha256(lf.replace(b"\n", b"\r\n")) != copie.stem:
             continue
         bon_rel = f"sources/{_sha256(lf)}.py"
         bon = chemin.parent / bon_rel
-        if not bon.exists():
+        if not bon.exists() or not _copie_conforme(bon):
             bon.parent.mkdir(parents=True, exist_ok=True)
             temporaire = bon.with_name(f".{bon.name}.tmp")
             temporaire.write_bytes(lf)
             os.replace(temporaire, bon)
+        else:
+            _recrire_copie_lf(bon)
         if entree["module_source"] != bon_rel:
             entree["module_source"] = bon_rel
+            refs_modifiees = True
             changements += 1
-    if changements:
+    if refs_modifiees:
         _ecrire_atomique(chemin, json.dumps(entrees, ensure_ascii=False, indent=2) + "\n")
     return changements
 
@@ -160,14 +190,16 @@ def enregistrer(essais: list[dict], barre: dict, chemin: Path) -> list[dict]:
             connues[ident] = entree
             nouvelles += 1
         else:
-            # Identité déjà connue : réparer une copie désynchronisée (ex. nom=hash CRLF, blob LF).
+            # Identité déjà connue : réparer une copie désynchronisée (EOL Windows ou nom CRLF).
             entree = connues[ident]
             copie = chemin.parent / entree["module_source"]
-            if not copie.exists() or _sha256(copie.read_bytes()) != copie.stem:
+            if not copie.exists() or not _copie_conforme(copie):
                 bon = _copier_source(contenu, chemin.parent)
                 if entree["module_source"] != bon:
                     entree["module_source"] = bon
                 nouvelles += 1
+            else:
+                _recrire_copie_lf(copie)
         passage[ident] = connues[ident]
     if nouvelles:
         _ecrire_atomique(chemin, json.dumps(registre, ensure_ascii=False, indent=2) + "\n")
@@ -184,8 +216,9 @@ def verifier(essais: list[dict], chemin: Path) -> None:
 def charger_strategie(entree: dict, racine: Path) -> Strategie:
     """Recrée la stratégie d'une entrée à partir de sa copie ; `racine` = dossier du registre."""
     copie = Path(racine) / entree["module_source"]
-    if _sha256(copie.read_bytes()) != copie.stem:
+    if not _copie_conforme(copie):
         raise SystemExit("copie de stratégie altérée")
+    _recrire_copie_lf(copie)  # disque LF pour les lectures suivantes / git status propre
     nom = f"labo_registre_{copie.stem}"
     module = sys.modules.get(nom)
     if module is None:
