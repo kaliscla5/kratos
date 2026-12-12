@@ -1,5 +1,12 @@
 # Kratos (lab Artémis)
 
+[![Dashboard Artémis](https://img.shields.io/badge/dashboard-Vercel-000000?logo=vercel&logoColor=white)](https://kratos-kalis11.vercel.app/)
+[![Artémis](https://img.shields.io/website?url=https%3A%2F%2Fkratos-kalis11.vercel.app%2F&up_message=up&down_message=down&label=Art%C3%A9mis)](https://kratos-kalis11.vercel.app/)
+
+**Dashboard (référence) :** [https://kratos-kalis11.vercel.app/](https://kratos-kalis11.vercel.app/) — auto-deploy depuis `main` (projet Vercel `kratos` / team `kalis11`). Chaque merge sur `main` met à jour cette URL. Live OFF.
+
+Ancien miroir GitHub Pages (secondaire) : https://kaliscla5.github.io/kratos/ — préférer Vercel.
+
 Kratos est le dépôt labo du produit **Artémis** : recherche papier sur l'or, instrument XAUUSD, lu sur un compte démo TradeLocker. Il ne passe aucun ordre, même en démo : le robot démo prépare des demandes avec stop, les fait contrôler par le garde-fou, et l'interrupteur d'ordre réel (éteint) les refuse toutes. Le juge teste des stratégies contre une barre écrite d'avance. La page à la racine affiche seulement des fichiers produits par le labo.
 
 Le dépôt est la seule référence. Ce qui n'y est pas n'existe pas pour le système.
