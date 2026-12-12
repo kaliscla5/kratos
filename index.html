@@ -1060,7 +1060,7 @@
       order: -1;
     }
     .noyau-centre canvas {
-      width: 100%; height: 360px; display: block; max-width: none;
+      width: 100%; height: 100%; display: block; max-width: none;
       background: transparent;
     }
     .noyau-band {
@@ -1275,7 +1275,6 @@
       }
       .top-chips { display: none; }
       .noyau-centre { height: 280px; }
-      .noyau-centre canvas { height: 280px; }
       .noyau { min-height: 320px; }
       .chart-head { flex-direction: column; }
       .topbar { gap: 12px; }
@@ -2675,11 +2674,13 @@
       }
 
       apresShow = function (id) {
-        if (id !== "lab") {
+        if (id === "lab") {
+          if (labCourbes.length && !labFanDrawing) demarrerLabAlive();
+        } else {
           arreterLabAlive();
-          return;
         }
-        if (labCourbes.length && !labFanDrawing) demarrerLabAlive();
+        // Sphère Aperçu : pause hors vue, reprise au retour (ne pas détruire).
+        if (id === "apercu") reprendreNoyau();
       };
 
       function sparklineSvg(isUsd, oosUsd, classe) {
@@ -2774,6 +2775,11 @@
       }
 
       var noyauAnim = null;
+      var noyauGen = 0;
+      function apercuVueActive() {
+        var view = document.getElementById("view-apercu");
+        return !!(view && !view.hidden);
+      }
       function arreterNoyau() {
         if (!noyauAnim) return;
         if (noyauAnim.stop) noyauAnim.stop();
@@ -2783,11 +2789,15 @@
         if (noyauAnim.mo) noyauAnim.mo.disconnect();
         noyauAnim = null;
       }
+      function reprendreNoyau() {
+        if (!noyauAnim || !noyauAnim.resume) return;
+        noyauAnim.resume();
+      }
       function pointsSphere(n) {
         var pts = [];
         var golden = Math.PI * (3 - Math.sqrt(5));
         for (var i = 0; i < n; i++) {
-          var y = 1 - (i / (n - 1)) * 2;
+          var y = 1 - (i / Math.max(1, n - 1)) * 2;
           var r = Math.sqrt(Math.max(0, 1 - y * y));
           var theta = golden * i;
           pts.push({ x: Math.cos(theta) * r, y: y, z: Math.sin(theta) * r });
@@ -2816,6 +2826,7 @@
         var pts = pointsSphere(nPts);
         var pulses = [];
         var t0 = performance.now();
+        var pausedAt = 0;
         var running = true;
         var lastSpawn = 0;
         var lastBw = 0;
@@ -2824,13 +2835,12 @@
         var BG = "#040608";
 
         function resize(force) {
-          var cssW = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || 0;
-          var cssH = canvas.clientHeight || (canvas.parentElement && canvas.parentElement.clientHeight) || 0;
-          if (cssW < 8 || cssH < 8) {
-            // Layout pas prêt : garder un buffer visible, pas 1×1 étiré.
-            cssW = Math.max(cssW, 320);
-            cssH = Math.max(cssH, 200);
-          }
+          // Hors vue (display:none) : ne pas figer un faux buffer 320×200 → orbe mal placée / étirée.
+          if (!apercuVueActive() || !canvas.isConnected) return false;
+          var parent = canvas.parentElement;
+          var cssW = canvas.clientWidth || (parent && parent.clientWidth) || 0;
+          var cssH = canvas.clientHeight || (parent && parent.clientHeight) || 0;
+          if (cssW < 8 || cssH < 8) return false;
           var dpr = Math.min(window.devicePixelRatio || 1, 2);
           var bw = Math.max(64, Math.floor(cssW * dpr));
           var bh = Math.max(64, Math.floor(cssH * dpr));
@@ -2885,15 +2895,26 @@
         }
 
         function draw(now) {
-          if (!running) return;
-          if (document.hidden) {
-            // Pause réelle hors onglet ; reprise via visibilitychange.
-            if (noyauAnim) noyauAnim.raf = 0;
+          if (!running || !noyauAnim) return;
+          // Pause hors onglet / hors Aperçu ; reprise via visibility / apresShow / MO.
+          if (document.hidden || !apercuVueActive() || !canvas.isConnected) {
+            if (!pausedAt) pausedAt = now;
+            noyauAnim.raf = 0;
             return;
           }
-          resize(false);
-          var w = canvas.clientWidth || lastBw;
-          var h = canvas.clientHeight || lastBh;
+          if (pausedAt) {
+            t0 += now - pausedAt;
+            lastSpawn += now - pausedAt;
+            pulses.forEach(function (pu) { pu.t += now - pausedAt; });
+            pausedAt = 0;
+            resize(true);
+          }
+          if (!resize(false) && lastBw < 64) {
+            noyauAnim.raf = requestAnimationFrame(draw);
+            return;
+          }
+          var w = canvas.clientWidth;
+          var h = canvas.clientHeight;
           if (w < 8 || h < 8) {
             noyauAnim.raf = requestAnimationFrame(draw);
             return;
@@ -2905,7 +2926,7 @@
           var breath = reduceMotion ? 1 : (1 + 0.07 * Math.sin(elapsed * 0.00185) + 0.02 * Math.sin(elapsed * 0.0044));
           var densPulse = reduceMotion ? (0.78 + densite * 0.16) : (0.72 + densite * 0.16 + 0.14 * Math.sin(elapsed * 0.0029));
           var cx = w * 0.5;
-          var cy = h * 0.52;
+          var cy = h * 0.5;
           var R = Math.min(w, h) * 0.40 * breath;
           var spin = 0.00042 + densite * 0.00032;
           var rotY = reduceMotion ? 0.55 : (elapsed * spin + 0.14 * Math.sin(elapsed * 0.0006));
@@ -2976,6 +2997,7 @@
           ctx.stroke();
 
           if (reduceMotion) {
+            noyauAnim.raf = 0;
             return; // frame statique — pas de boucle rAF
           }
 
@@ -3015,36 +3037,74 @@
           noyauAnim.raf = requestAnimationFrame(draw);
         }
 
+        function resumeNoyau() {
+          if (!running || !noyauAnim || document.hidden || !apercuVueActive() || !canvas.isConnected) return;
+          resize(true);
+          if (reduceMotion) {
+            draw(performance.now());
+            return;
+          }
+          if (noyauAnim.raf) return;
+          noyauAnim.raf = requestAnimationFrame(draw);
+        }
+
         var ro = null;
         if (typeof ResizeObserver !== "undefined") {
           ro = new ResizeObserver(function () {
+            if (!apercuVueActive()) return;
             resize(true);
             if (reduceMotion && running) draw(performance.now());
+            else resumeNoyau();
           });
           ro.observe(canvas);
           if (canvas.parentElement) ro.observe(canvas.parentElement);
         }
         function onVisNoyau() {
-          if (!running || !noyauAnim || document.hidden || noyauAnim.raf) return;
-          noyauAnim.raf = requestAnimationFrame(draw);
+          if (document.hidden) {
+            if (noyauAnim && noyauAnim.raf) {
+              cancelAnimationFrame(noyauAnim.raf);
+              noyauAnim.raf = 0;
+            }
+            if (!pausedAt) pausedAt = performance.now();
+            return;
+          }
+          resumeNoyau();
         }
         document.addEventListener("visibilitychange", onVisNoyau);
         noyauAnim = {
-          raf: requestAnimationFrame(draw),
+          raf: 0,
           ro: ro,
           onVis: onVisNoyau,
-          stop: function () { running = false; }
+          stop: function () { running = false; },
+          resume: resumeNoyau,
+          canvas: canvas
         };
         var vue = document.getElementById("view-apercu");
         if (vue) {
           var mo = new MutationObserver(function () {
-            if (vue.hidden || !canvas.isConnected) {
-              running = false;
+            if (!noyauAnim || !running) return;
+            if (!canvas.isConnected) {
               arreterNoyau();
+              return;
             }
+            if (vue.hidden) {
+              if (noyauAnim.raf) {
+                cancelAnimationFrame(noyauAnim.raf);
+                noyauAnim.raf = 0;
+              }
+              if (!pausedAt) pausedAt = performance.now();
+              return;
+            }
+            resumeNoyau();
           });
           mo.observe(vue, { attributes: true, attributeFilter: ["hidden"] });
-          if (noyauAnim) noyauAnim.mo = mo;
+          noyauAnim.mo = mo;
+        }
+        // Démarrer seulement si Aperçu est visible ; sinon attendre apresShow / MO.
+        if (apercuVueActive() && !document.hidden) {
+          noyauAnim.raf = requestAnimationFrame(draw);
+        } else if (!pausedAt) {
+          pausedAt = performance.now();
         }
       }
       function chipNoyau(lab, num, sub) {
@@ -3104,9 +3164,11 @@
         wrap.appendChild(band);
         corps.appendChild(wrap);
 
+        var gen = ++noyauGen;
         // Double rAF : attendre le layout réel avant de dimensionner le buffer (évite 1×1 → rectangle uni).
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
+            if (gen !== noyauGen || !canvas.isConnected) return;
             demarrerNoyau(canvas, {
               entrees: meta.entrees || [],
               sorties: meta.sorties || []
