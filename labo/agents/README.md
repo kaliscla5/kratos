@@ -104,7 +104,8 @@ Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire --limite 
 - soft-skip si déjà catalogue / déjà jugé / fichier présent / famille inconnue / live-ordre (anti-doublon in-batch)
 - `agents.yml` publie `labo/strategies/**` → **path trigger** `juge.yml` (un run = jusqu’à N essais)
 - live / ordre / `INTERRUPTEUR` **inchangés** (éteints)
-- LLM agents = **Grok / xAI** (`XAI_API_KEY`, `XAI_MODEL`) — Éclaireur aujourd’hui ; Lecteur / Résumeur / Faiseur restent déterministes
+- LLM agents = **Grok / xAI** (`XAI_API_KEY`, `XAI_MODEL`) par défaut — Éclaireur aujourd’hui ; Lecteur / Résumeur / Faiseur restent déterministes
+- POC optionnel (off) : `LLM_PROVIDER=apinex` + `APINEX_API_KEY` → OpenAI-compat APInex (`free/gpt-6-luna`). **Pas** le défaut prod.
 
 ```bash
 python -m labo.agents.materialiser                     # dry-run batch
@@ -151,8 +152,25 @@ Comment Kalis l'ajoute :
 
 Optionnel : secret / env `XAI_MODEL` (défaut `grok-4.7`) pour forcer un autre modèle chat.
 
+### POC free / routeur (feature flags, pas défaut prod)
+
+Local / lab seulement — **ne pas** activer en Actions sans GO explicite.
+
+| Env | Rôle |
+| --- | --- |
+| `LLM_PROVIDER=apinex` | Force Éclaireur → APInex (sans routeur) |
+| `LLM_ROUTER=1` | Active `llm_routeur` : volume Éclaireur → free (Apinex→Groq→OpenRouter) si clé, sinon xAI |
+| `APINEX_API_KEY` | Clé `sk-apx…` ([apinex.bond](https://apinex.bond)) |
+| `GROQ_API_KEY` / `OPENROUTER_API_KEY` | Free tiers alternatifs (routeur) |
+| `APINEX_MODEL` | Défaut `free/gpt-6-luna` |
+| `APINEX_BASE_URL` | Défaut `https://api.apinex.bond/v1` |
+
+Sans ces flags, le comportement reste **100 % xAI**. Soft-skip si clé absente.
+Juge / lab / materialiser : **jamais** de LLM. Faiseur / Lecteur / Résumeur : déterministes aujourd’hui ; si LLM un jour → Grok (haute/moyenne).
+
 ## Hors scope (plus tard)
 
 - toucher `INTERRUPTEUR`, barre, coûts
 - LLM sur Lecteur / Résumeur / Faiseur (si branché : **Grok / `XAI_*`**, même secret Éclaireur)
 - ordre réel / live
+- swap défaut LLM vers APInex / free-tier aggregator
