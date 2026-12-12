@@ -1,8 +1,10 @@
 name: Agents (Éclaireur / Lecteur / Résumeur / Faiseur)
 
-# Propose seulement. Pas de merge, pas d'ordre.
-# LLM Éclaireur optionnel : secret repo `XAI_API_KEY` (Settings → Secrets → Actions).
-# Absent / vide → soft-skip, allowlist seule (comportement actuel). Ne jamais committer la clé.
+# Propose seulement. Pas de merge, pas d'ordre. Live OFF.
+# LLM Éclaireur optionnel :
+#   - `LLM_ROUTER=1` + secret `APINEX_API_KEY` → volume free (Apinex→Groq→OpenRouter) sinon xAI
+#   - secret `XAI_API_KEY` → fallback / défaut sans routeur
+# Absent / vide → soft-skip, allowlist seule. Ne jamais committer une clé.
 # Cadence :
 #   - cron 3×/jour UTC → rôle `boucle` (Éclaireur web allowlist → Lecteur → Résumeur → Faiseur)
 #   - après juge réussi → Faiseur seul (rejets V4 → deltas depuis prochaines, sans spam fetch)
@@ -89,8 +91,12 @@ jobs:
         env:
           AGENT_ROLE: ${{ steps.choix.outputs.role }}
           AGENT_SOURCE: ${{ steps.choix.outputs.source }}
-          # Optionnel : Settings → Secrets and variables → Actions → New repository secret
-          # Nom exact : XAI_API_KEY (valeur = clé console.x.ai). Vide = soft-skip LLM.
+          # Routeur volume Éclaireur (GO) : free Apinex si secret présent, sinon xAI.
+          LLM_ROUTER: "1"
+          # Settings → Secrets and variables → Actions → New repository secret
+          # Nom exact : APINEX_API_KEY (valeur sk-apx…). Ne jamais coller la clé ici.
+          APINEX_API_KEY: ${{ secrets.APINEX_API_KEY }}
+          # Fallback / legacy : console.x.ai. Vide = soft-skip si pas d'Apinex non plus.
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
         run: |
           set -euo pipefail
@@ -99,10 +105,10 @@ jobs:
           elif [ "$AGENT_ROLE" = "resumeur" ]; then
             python -m labo.agents.resumeur
           elif [ "$AGENT_ROLE" = "eclaireur" ]; then
-            # Fetch allowlist → scan ; résumé LLM si XAI_API_KEY présent.
+            # Fetch allowlist → scan ; résumé LLM si APINEX_API_KEY / XAI_API_KEY.
             python -m labo.agents.eclaireur --web
           elif [ "$AGENT_ROLE" = "boucle" ]; then
-            # Éclaireur web (+ LLM opt.) → Lecteur → Résumeur → Faiseur. Soft-fail si rien d'inédit.
+            # Éclaireur web (+ LLM opt. via routeur) → Lecteur → Résumeur → Faiseur.
             python -m labo.agents.boucle
           else
             python -m labo.agents
@@ -133,6 +139,8 @@ jobs:
         env:
           AGENT_ROLE: ${{ steps.choix.outputs.role }}
           AGENT_SOURCE: ${{ steps.choix.outputs.source }}
+          LLM_ROUTER: "1"
+          APINEX_API_KEY: ${{ secrets.APINEX_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           MATERIALISER_ETAT: ${{ steps.materialiser.outputs.etat }}
         run: |
@@ -148,7 +156,7 @@ jobs:
             regen="python -m labo.agents.resumeur && python -m labo.sorties.ecrire"
             bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
           elif [ "$AGENT_ROLE" = "eclaireur" ]; then
-            msg="Sources Éclaireur web allowlist (+ LLM opt. si XAI_API_KEY)."
+            msg="Sources Éclaireur web allowlist (+ LLM routeur si APINEX/XAI)."
             regen="python -m labo.agents.eclaireur --web && python -m labo.sorties.ecrire"
             # sorties + dumps locaux pour que le Lecteur reste fichier-local.
             bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties labo/agents/sources

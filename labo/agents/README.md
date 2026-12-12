@@ -104,8 +104,8 @@ Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire --limite 
 - soft-skip si déjà catalogue / déjà jugé / fichier présent / famille inconnue / live-ordre (anti-doublon in-batch)
 - `agents.yml` publie `labo/strategies/**` → **path trigger** `juge.yml` (un run = jusqu’à N essais)
 - live / ordre / `INTERRUPTEUR` **inchangés** (éteints)
-- LLM agents = **Grok / xAI** (`XAI_API_KEY`, `XAI_MODEL`) par défaut — Éclaireur aujourd’hui ; Lecteur / Résumeur / Faiseur restent déterministes
-- POC optionnel (off) : `LLM_PROVIDER=apinex` + `APINEX_API_KEY` → OpenAI-compat APInex (`free/gpt-6-luna`). **Pas** le défaut prod.
+- LLM agents = Éclaireur seulement ; Lecteur / Résumeur / Faiseur restent déterministes
+- Actions (`agents.yml`) : `LLM_ROUTER=1` + secret `APINEX_API_KEY` → volume free Apinex ; fallback secret `XAI_API_KEY`. Live OFF.
 
 ```bash
 python -m labo.agents.materialiser                     # dry-run batch
@@ -139,34 +139,37 @@ python -m labo.sorties.ecrire
 Éclaireur / boucle : fetch allowlist + résumé LLM si secret présent.
 Amp `pause*-1j` = morte (Faiseur saute, passe à tenue/pause ou prochaine).
 
-### Secret LLM (optionnel)
+### Secrets LLM (Actions)
 
-Nom GitHub Actions attendu : **`XAI_API_KEY`** (même nom que l'env runtime).
+Workflow `agents.yml` injecte `LLM_ROUTER=1` + secrets (jamais committer une valeur).
 
-Comment Kalis l'ajoute :
+| Secret Actions | Rôle |
+| --- | --- |
+| **`APINEX_API_KEY`** | Volume Éclaireur via routeur (Apinex `free/gpt-6-luna`) — **à coller** |
+| `XAI_API_KEY` | Fallback si pas d’Apinex / soft-skip partiel |
 
-1. Créer une clé sur [console.x.ai](https://console.x.ai) (API Keys).
-2. Repo kratos → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
-3. Name : `XAI_API_KEY` — Value : la clé (jamais dans un fichier versionné ni un JSON).
-4. Relancer `agents.yml` (Éclaireur ou Boucle). Sans ce secret, le workflow passe une env vide → soft-skip.
+**Où coller `sk-apx…` (Kalis) :**
 
-Optionnel : secret / env `XAI_MODEL` (défaut `grok-4.7`) pour forcer un autre modèle chat.
+1. Repo [kaliscla5/kratos](https://github.com/kaliscla5/kratos) → **Settings** → **Secrets and variables** → **Actions**.
+2. **New repository secret** → Name exact : `APINEX_API_KEY` → Value : la clé Apinex (préfixe `sk-apx`).
+3. Ou CLI : `gh secret set APINEX_API_KEY -R kaliscla5/kratos` (colle la valeur dans le prompt local, pas dans le chat).
+4. Relancer **Agents** (rôle `eclaireur` ou `boucle`). Vérifier `labo/sorties/eclaireur.json` → `llm.etat=ok`, `live`/`ordre` false.
 
-### POC free / routeur (feature flags, pas défaut prod)
+Ne jamais coller la clé dans un issue, PR, chat agent, ni fichier versionné.
 
-Local / lab seulement — **ne pas** activer en Actions sans GO explicite.
+### Flags routeur (référence)
 
 | Env | Rôle |
 | --- | --- |
-| `LLM_PROVIDER=apinex` | Force Éclaireur → APInex (sans routeur) |
 | `LLM_ROUTER=1` | Active `llm_routeur` : volume Éclaireur → free (Apinex→Groq→OpenRouter) si clé, sinon xAI |
+| `LLM_PROVIDER=apinex` | Force Éclaireur → APInex (sans routeur) |
 | `APINEX_API_KEY` | Clé `sk-apx…` ([apinex.bond](https://apinex.bond)) |
 | `GROQ_API_KEY` / `OPENROUTER_API_KEY` | Free tiers alternatifs (routeur) |
 | `APINEX_MODEL` | Défaut `free/gpt-6-luna` |
 | `APINEX_BASE_URL` | Défaut `https://api.apinex.bond/v1` |
 
-Sans ces flags, le comportement reste **100 % xAI**. Soft-skip si clé absente.
-Juge / lab / materialiser : **jamais** de LLM. Faiseur / Lecteur / Résumeur : déterministes aujourd’hui ; si LLM un jour → Grok (haute/moyenne).
+Sans `LLM_ROUTER` / `LLM_PROVIDER`, défaut code = **xAI** (même si clé Apinex présente). Soft-skip si clé absente.
+Juge / lab / materialiser : **jamais** de LLM. Faiseur / Lecteur / Résumeur : déterministes.
 
 ## Hors scope (plus tard)
 
