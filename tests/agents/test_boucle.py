@@ -56,7 +56,7 @@ def test_boucle_sans_web_produit_proposition(tmp_path):
     assert rapport["ordre"] is False and rapport["live"] is False
     assert rapport["web"] is False
     assert rapport["faiseur"] is not None
-    assert rapport["faiseur"]["delta_grille"] == {"tenue": 5}
+    assert rapport["faiseur"]["delta_grille"] == {"tenue": 4}
     assert rapport["lecteur"] is not None
     assert rapport["resumeur"] is not None
     prop = json.loads((racine / "labo" / "sorties" / "proposition.json").read_text(encoding="utf-8"))
@@ -68,10 +68,13 @@ def test_boucle_soft_si_rien_inédit(tmp_path):
     params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
     juges = [
         {"strategie_id": "pause-1j", "params": {**params, "tenue": t}, "verdict": "jetee"}
-        for t in (5, 8, 13)
+        for t in (4, 5, 6, 7, 8, 13)
     ] + [
         {"strategie_id": "pause-1j", "params": {**params, "pause": p}, "verdict": "jetee"}
-        for p in (5, 10, 20)
+        for p in (4, 5, 10, 20)
+    ] + [
+        {"strategie_id": "pause-1j", "params": {**params, "amplitude": a}, "verdict": "jetee"}
+        for a in (1.6, 1.7, 1.8, 1.9, 2.0, 2.2)
     ]
     passage = json.loads(
         (racine / "labo" / "sorties" / "dernier_passage.json").read_text(encoding="utf-8")

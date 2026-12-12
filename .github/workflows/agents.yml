@@ -116,7 +116,8 @@ jobs:
           # Boucle rejet → props : batch N points (proposition + prochaines
           # jetee/hasard/retenue) → labo/strategies/. Soft-skip doublons / déjà jugé.
           # Live / ordre / INTERRUPTEUR inchangés. Path trigger juge.yml (N fichiers).
-          python -m labo.agents.materialiser --ecrire --limite 12
+          # 16 : file prochaines élargie (ultra-proches V4 + multi-famille).
+          python -m labo.agents.materialiser --ecrire --limite 16
           python -m labo.sorties.ecrire
           if [ -f labo/sorties/materialisation.json ]; then
             etat=$(python -c "import json; print(json.load(open('labo/sorties/materialisation.json')).get('etat',''))")
@@ -163,7 +164,7 @@ jobs:
           # Dernière étape : push stratégies → paths labo/strategies/** déclenche juge.yml.
           if [ "${MATERIALISER_ETAT:-}" = "ecrit" ]; then
             msg="Matérialiser batch → grilles (live off, déclenche juge)."
-            regen="python -m labo.agents.materialiser --ecrire --limite 12 && python -m labo.sorties.ecrire"
+            regen="python -m labo.agents.materialiser --ecrire --limite 16 && python -m labo.sorties.ecrire"
             bash .github/scripts/publier.sh "$msg" "$regen" \
               labo/strategies labo/sorties/materialisation.json labo/sorties
           fi

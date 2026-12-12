@@ -40,8 +40,8 @@ DOSSIER_STRATEGIES = Path("labo") / "strategies"
 CHEMIN_RAPPORT = Path("labo") / "sorties" / "materialisation.json"
 CHEMIN_PASSAGE = Path("labo") / "sorties" / "dernier_passage.json"
 
-# Débit Actions : 5–15 / run ; 12 ≈ taille file prochaines multi-famille.
-BATCH_DEFAUT = 12
+# Débit Actions : 5–16 / run ; 16 ≈ file prochaines (ultra-proches V4 + multi-famille).
+BATCH_DEFAUT = 16
 # Crans candidats à essayer par entrée prochaines avant de passer à la suivante.
 MAX_TENTATIVES_PAR_PROCHE = 16
 
