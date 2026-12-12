@@ -12,9 +12,15 @@ import pytest
 
 from labo.agents.eclaireur import explorer, valider_eclaireur
 from labo.agents.eclaireur_llm import (
+    APINEX_BASE_DEFAUT,
+    APINEX_MODELE_DEFAUT,
+    ENV_APINEX_CLE,
     ENV_CLE,
+    ENV_PROVIDER,
     LlmRefuse,
+    PROVIDER_APINEX,
     _nettoyer_resume,
+    lire_url_chat,
     resumer_sources,
     valider_bloc_llm,
 )
@@ -91,6 +97,49 @@ def test_ok_avec_mock():
     assert out["resume"]
     assert "pause" in out["resume"].lower()
     assert not any(ch.isdigit() for ch in out["resume"])
+    assert out.get("provider") == "xai"
+
+
+def test_apinex_flag_sans_cle_skip():
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ={ENV_PROVIDER: PROVIDER_APINEX},
+    )
+    assert out["etat"] == "skip"
+    assert out["resume"] is None
+    assert ENV_APINEX_CLE in out["motif"]
+
+
+def test_apinex_flag_ok_mock():
+    vu = {}
+
+    def _ouvrir(requete, timeout=None):  # noqa: ARG001
+        vu["url"] = requete.full_url
+        assert requete.headers["Authorization"].startswith("Bearer ")
+        return _FausseReponse({
+            "choices": [{"message": {"content": "Les sources evoquent une tenue calme."}}],
+        })
+
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ={
+            ENV_PROVIDER: PROVIDER_APINEX,
+            ENV_APINEX_CLE: "sk-apx-fake",
+        },
+        ouvrir=_ouvrir,
+    )
+    assert out["etat"] == "ok"
+    assert out["provider"] == PROVIDER_APINEX
+    assert out["modele"] == APINEX_MODELE_DEFAUT
+    assert vu["url"] == APINEX_BASE_DEFAUT.rstrip("/") + "/chat/completions"
+    assert "APInex" in out["motif"]
+
+
+def test_lire_url_chat_providers():
+    assert lire_url_chat({}) == "https://api.x.ai/v1/chat/completions"
+    assert lire_url_chat({ENV_PROVIDER: PROVIDER_APINEX}) == (
+        APINEX_BASE_DEFAUT.rstrip("/") + "/chat/completions"
+    )
 
 
 def test_soft_erreur_http():

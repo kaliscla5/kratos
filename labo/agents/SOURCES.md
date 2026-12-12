@@ -47,4 +47,4 @@ Seeds gold / commodities news présentes. Historique : 403 systématique avec UA
 - HTTPS only, allowlist hôte exact / suffixe
 - Timeout 15 s, taille max 768 KiB, `MAX_NOUVELLES=8`
 - Dédup URL + empreinte ; soft-skip déjà vu
-- LLM résumé optionnel = **Grok** (`XAI_API_KEY` / `XAI_MODEL`)
+- LLM résumé optionnel = **Grok** (`XAI_API_KEY` / `XAI_MODEL`) par défaut ; POC `LLM_PROVIDER=apinex` + `APINEX_API_KEY` (off en prod)

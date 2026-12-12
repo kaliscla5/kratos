@@ -1,8 +1,9 @@
 """Résumé LLM optionnel pour l'Éclaireur (propose-only).
 
-Lit `XAI_API_KEY` (et optionnellement `XAI_MODEL`). Sans clé : soft-skip,
-aucun faux résumé. Avec clé : un appel HTTPS à l'API xAI (compatible chat
-completions). Pas d'ordre, pas de live, pas de chiffre marché inventé.
+Défaut : Grok via xAI (`XAI_API_KEY`, optionnel `XAI_MODEL`).
+POC optionnel : `LLM_PROVIDER=apinex` + `APINEX_API_KEY` → gateway OpenAI-compat
+APInex (`free/gpt-6-luna` par défaut). Sans flag / sans clé : soft-skip,
+aucun faux résumé. Pas d'ordre, pas de live, pas de chiffre marché inventé.
 """
 
 from __future__ import annotations
@@ -16,8 +17,19 @@ from typing import Any
 
 ENV_CLE = "XAI_API_KEY"
 ENV_MODELE = "XAI_MODEL"
+ENV_PROVIDER = "LLM_PROVIDER"
+ENV_APINEX_CLE = "APINEX_API_KEY"
+ENV_APINEX_MODELE = "APINEX_MODEL"
+ENV_APINEX_BASE = "APINEX_BASE_URL"
+
+PROVIDER_XAI = "xai"
+PROVIDER_APINEX = "apinex"
+PROVIDERS = frozenset({PROVIDER_XAI, PROVIDER_APINEX})
+
 MODELE_DEFAUT = "grok-4.7"
 URL_CHAT = "https://api.x.ai/v1/chat/completions"
+APINEX_MODELE_DEFAUT = "free/gpt-6-luna"
+APINEX_BASE_DEFAUT = "https://api.apinex.bond/v1"
 TIMEOUT_S = 30.0
 MAX_RESUME_CHARS = 640
 MAX_EXTRAIT_SOURCE = 900
@@ -42,19 +54,48 @@ def _sans_chiffre(texte: str) -> bool:
     return not _CHIFFRE.search(texte or "")
 
 
-def lire_cle(environ: dict[str, str] | None = None) -> str:
-    """Clé API depuis l'env ; chaîne vide = absente (soft-skip)."""
+def lire_provider(environ: dict[str, str] | None = None) -> str:
+    """Provider LLM : `xai` (défaut) ou `apinex` (POC, feature flag)."""
     env = environ if environ is not None else os.environ
-    brut = env.get(ENV_CLE, "")
+    brut = env.get(ENV_PROVIDER, "")
+    if isinstance(brut, str) and brut.strip():
+        nom = brut.strip().lower()
+        if nom in PROVIDERS:
+            return nom
+    return PROVIDER_XAI
+
+
+def lire_cle(environ: dict[str, str] | None = None) -> str:
+    """Clé API selon le provider ; chaîne vide = absente (soft-skip)."""
+    env = environ if environ is not None else os.environ
+    provider = lire_provider(env)
+    cle_env = ENV_APINEX_CLE if provider == PROVIDER_APINEX else ENV_CLE
+    brut = env.get(cle_env, "")
     return brut.strip() if isinstance(brut, str) else ""
 
 
 def lire_modele(environ: dict[str, str] | None = None) -> str:
     env = environ if environ is not None else os.environ
+    provider = lire_provider(env)
+    if provider == PROVIDER_APINEX:
+        brut = env.get(ENV_APINEX_MODELE, "")
+        if isinstance(brut, str) and brut.strip():
+            return brut.strip()
+        return APINEX_MODELE_DEFAUT
     brut = env.get(ENV_MODELE, "")
     if isinstance(brut, str) and brut.strip():
         return brut.strip()
     return MODELE_DEFAUT
+
+
+def lire_url_chat(environ: dict[str, str] | None = None) -> str:
+    """URL chat completions selon le provider (OpenAI-compat)."""
+    env = environ if environ is not None else os.environ
+    if lire_provider(env) == PROVIDER_APINEX:
+        brut = env.get(ENV_APINEX_BASE, "")
+        base = brut.strip() if isinstance(brut, str) and brut.strip() else APINEX_BASE_DEFAUT
+        return base.rstrip("/") + "/chat/completions"
+    return URL_CHAT
 
 
 def _nettoyer_resume(texte: str) -> str:
@@ -129,12 +170,14 @@ def _appeler_chat(
     cle: str,
     corps: dict,
     *,
+    url: str | None = None,
     ouvrir=None,
     timeout_s: float = TIMEOUT_S,
 ) -> str:
     data = json.dumps(corps).encode("utf-8")
+    cible = url or URL_CHAT
     requete = urllib.request.Request(
-        URL_CHAT,
+        cible,
         data=data,
         headers={
             "Authorization": f"Bearer {cle}",
@@ -208,6 +251,11 @@ def valider_bloc_llm(donnees: Any) -> dict | None:
     modele = donnees.get("modele")
     if isinstance(modele, str) and modele.strip() and etat == "ok":
         out["modele"] = modele.strip()
+    provider = donnees.get("provider")
+    if isinstance(provider, str) and provider.strip() and etat == "ok":
+        nom = provider.strip().lower()
+        if nom in PROVIDERS:
+            out["provider"] = nom
     return out
 
 
@@ -224,12 +272,15 @@ def resumer_sources(
 
     Ne lève pas : le scan Éclaireur continue toujours (allowlist seule).
     """
+    env = environ if environ is not None else None
+    provider = lire_provider(env)
+    cle_attendue = ENV_APINEX_CLE if provider == PROVIDER_APINEX else ENV_CLE
     api_key = cle if cle is not None else lire_cle(environ)
     if not api_key:
         return {
             "etat": "skip",
             "resume": None,
-            "motif": f"clé absente ({ENV_CLE}) — allowlist seule",
+            "motif": f"clé absente ({cle_attendue}) — allowlist seule",
         }
     if not nouvelles:
         return {
@@ -239,15 +290,20 @@ def resumer_sources(
         }
 
     nom_modele = modele if modele is not None else lire_modele(environ)
+    url_chat = lire_url_chat(environ)
     try:
         corps = _payload_chat(nom_modele, nouvelles, racine_depot)
-        brut = _appeler_chat(api_key, corps, ouvrir=ouvrir)
+        brut = _appeler_chat(api_key, corps, url=url_chat, ouvrir=ouvrir)
         resume = _nettoyer_resume(brut)
+        motif = "résumé LLM optionnel (propose-only)"
+        if provider == PROVIDER_APINEX:
+            motif = "résumé LLM optionnel via APInex (propose-only, flag LLM_PROVIDER)"
         return {
             "etat": "ok",
             "resume": resume,
-            "motif": "résumé LLM optionnel (propose-only)",
+            "motif": motif,
             "modele": nom_modele,
+            "provider": provider,
         }
     except LlmRefuse as exc:
         return {
