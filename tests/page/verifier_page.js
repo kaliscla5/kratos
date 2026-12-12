@@ -229,10 +229,15 @@ async function principal() {
         if (densite.courbes > 0 && densite.champion < 1) {
           echecs.push("lab : courbe champion absente alors que des courbes sont dessinées");
         }
-        // Focus champion + Top 40 + zoom : pas de JS error, densité réduite, transform zoom.
+        // Top 40 est ON par défaut (allègement Vercel) : s’assurer qu’il est pressé, puis focus + zoom.
+        const topDeja = await page.evaluate(() =>
+          document.getElementById("lab-top40")?.getAttribute("aria-pressed") === "true"
+        );
+        if (!topDeja) {
+          await page.click("#lab-top40");
+          await page.waitForTimeout(80);
+        }
         await page.click("#lab-focus-champion");
-        await page.waitForTimeout(80);
-        await page.click("#lab-top40");
         await page.waitForTimeout(80);
         await page.click("#lab-zoom-in");
         await page.waitForTimeout(80);
@@ -242,16 +247,27 @@ async function principal() {
           const g = document.getElementById("curves");
           const focusOn = document.getElementById("lab-focus-champion")?.getAttribute("aria-pressed") === "true";
           const topOn = document.getElementById("lab-top40")?.getAttribute("aria-pressed") === "true";
+          const fibres = document.querySelectorAll("#curves .curve.fibre").length;
+          const courbes = document.querySelectorAll("#curves .curve:not(.fibre)").length;
           return {
             visibles,
             transform: g ? g.getAttribute("transform") : null,
             focusOn,
             topOn,
+            fibres,
+            courbes,
             dim: document.querySelector("#view-lab .plot")?.classList.contains("dim-siblings") || false,
           };
         });
         if (!apres.focusOn || !apres.topOn) {
           echecs.push("lab : focus champion / top 40 non activés");
+        }
+        // Cap brume + fibres allégées : le DOM ne doit plus fan-in ~416×3 chemins.
+        if (apres.courbes > 95) {
+          echecs.push("lab : trop de courbes dans le DOM (" + apres.courbes + " > 95) — caps brume/proches attendus");
+        }
+        if (apres.fibres > apres.courbes + 20) {
+          echecs.push("lab : trop de fibres (" + apres.fibres + " pour " + apres.courbes + " courbes)");
         }
         if (!apres.transform || !/scale\(1 /.test(apres.transform)) {
           echecs.push("lab : zoom vertical non appliqué sur #curves");
