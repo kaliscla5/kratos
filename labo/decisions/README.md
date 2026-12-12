@@ -33,4 +33,5 @@ python -m labo.sorties.ecrire
 
 - Un **oui** sur `suivi-papier` ouvre `labo/papier/journal.json`.
 - Un **non** le laisse fermé.
+- **Swap de grille** : si le oui cible une autre strat que la championne papier (`pausegain-1j` aujourd'hui), `appliquer` refuse sauf gate V4 (`labo/papier/champion.py`) — confirmée + score strictement meilleur. Une seule championne. Pas de swap auto.
 - Live verrouillé. Barre inchangée. Pas de clé dans le dépôt.

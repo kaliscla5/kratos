@@ -1,0 +1,311 @@
+"""Champion papier : une seule grille active ; swap seulement si une autre la bat sous V4.
+
+Invariants Artémis : `live` false, `ordre_reel` false, interrupteur OFF.
+Aujourd'hui le journal suit **pausegain-1j** (pause 3, amplitude 1,6, tenue 5).
+
+Règle minimale :
+1. Une seule championne papier à la fois (le journal ouvert, sinon le défaut ci-dessous).
+2. Swap autorisé seulement si la candidate a un verdict **confirmée** sur la barre
+   en vigueur (V4 : DD ≤ 9 %, hasard, trades min, plancher USD, coffre).
+3. Son `score` juge doit être **strictement supérieur** à celui de la championne
+   sur la même version de barre (jetée sans score → la championne compte −∞).
+4. Parmi les confirmées qui battent, on ne propose qu'**une** grille (meilleur score).
+5. Aucun ordre, aucun merge auto : la gate refuse ou autorise ; Kalis dit oui/non.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from labo.juge.barre import charger_barre
+from labo.juge.registre import _ecrire_atomique
+
+RACINE = Path(__file__).resolve().parents[2]
+
+# Champion papier actuel (décision suivi-papier). Ne pas changer sans passer la gate.
+CHAMPION_DEFAUT_ID = "pausegain-1j"
+CHAMPION_DEFAUT_PARAMS = {"pause": 3, "amplitude": 1.6, "tenue": 5}
+
+
+def _norm(valeur):
+    if isinstance(valeur, bool):
+        return valeur
+    if isinstance(valeur, (int, float)):
+        return float(valeur)
+    return valeur
+
+
+def cle_grille(strategie_id: str | None, params: dict | None) -> tuple:
+    """Identité logique d'une grille papier (stratégie + params)."""
+    return (
+        strategie_id or "",
+        tuple(sorted((k, _norm(v)) for k, v in (params or {}).items())),
+    )
+
+
+def meme_grille(
+    a_id: str | None, a_params: dict | None, b_id: str | None, b_params: dict | None
+) -> bool:
+    return cle_grille(a_id, a_params) == cle_grille(b_id, b_params)
+
+
+def champion_actuel(journal: dict | None = None) -> tuple[str, dict]:
+    """Grille suivie : journal ouvert, sinon défaut pausegain-1j."""
+    if journal and journal.get("etat") == "ouvert" and journal.get("strategie_id"):
+        params = journal.get("params") or dict(CHAMPION_DEFAUT_PARAMS)
+        return str(journal["strategie_id"]), dict(params)
+    return CHAMPION_DEFAUT_ID, dict(CHAMPION_DEFAUT_PARAMS)
+
+
+def _score(verdict: dict | None) -> float:
+    if not verdict:
+        return float("-inf")
+    score = verdict.get("score")
+    if score is None:
+        return float("-inf")
+    return float(score)
+
+
+def _verdicts_version(verdicts: list, version: int) -> list[dict]:
+    return [v for v in verdicts if isinstance(v, dict) and v.get("barre_version") == version]
+
+
+def meilleur_verdict(
+    verdicts: list,
+    strategie_id: str,
+    params: dict,
+    barre_version: int,
+) -> dict | None:
+    """Meilleur verdict de cette grille sur la barre demandée (confirmée > score)."""
+    rang = {"confirmee": 3, "retenue": 2, "gardee": 1, "jetee": 0}
+    candidats = [
+        v
+        for v in _verdicts_version(verdicts, barre_version)
+        if meme_grille(v.get("strategie_id"), v.get("params"), strategie_id, params)
+    ]
+    if not candidats:
+        return None
+    return max(
+        candidats,
+        key=lambda v: (rang.get(v.get("verdict") or "", -1), _score(v)),
+    )
+
+
+def confirmees(verdicts: list, barre_version: int) -> list[dict]:
+    """Confirmées de la barre, meilleur score d'abord (une entrée par grille)."""
+    par_grille: dict[tuple, dict] = {}
+    for v in _verdicts_version(verdicts, barre_version):
+        if v.get("verdict") != "confirmee":
+            continue
+        cle = cle_grille(v.get("strategie_id"), v.get("params"))
+        actuel = par_grille.get(cle)
+        if actuel is None or _score(v) > _score(actuel):
+            par_grille[cle] = v
+    return sorted(par_grille.values(), key=_score, reverse=True)
+
+
+def evaluer_candidat(
+    candidat: dict,
+    champion_verdict: dict | None,
+    barre: dict,
+    *,
+    champion_id: str,
+    champion_params: dict,
+) -> dict:
+    """Dit si `candidat` peut remplacer la championne sous la barre en vigueur."""
+    version = barre["version"]
+    sid = candidat.get("strategie_id")
+    params = candidat.get("params") or {}
+    base = {
+        "strategie_id": sid,
+        "params": params,
+        "barre_version": candidat.get("barre_version"),
+        "verdict": candidat.get("verdict"),
+        "score": candidat.get("score"),
+        "part_de_hasard": candidat.get("part_de_hasard"),
+        "motif_juge": candidat.get("motif"),
+    }
+    if meme_grille(sid, params, champion_id, champion_params):
+        return {**base, "autorise": True, "motif": "déjà la championne papier"}
+    if candidat.get("barre_version") != version:
+        return {
+            **base,
+            "autorise": False,
+            "motif": f"barre v{candidat.get('barre_version')} ≠ v{version} en vigueur",
+        }
+    if candidat.get("verdict") != "confirmee":
+        return {
+            **base,
+            "autorise": False,
+            "motif": (
+                "pas confirmée sous V4 (il faut DD ≤ "
+                f"{barre.get('perte_max_pct')} %, hasard, trades ≥ {barre.get('trades_min')}, coffre)"
+            ),
+        }
+    score_c = _score(candidat)
+    score_ch = _score(champion_verdict)
+    if score_c <= score_ch:
+        ref = "−∞ (pas de score V4)" if score_ch == float("-inf") else f"{score_ch:.2f}"
+        return {
+            **base,
+            "autorise": False,
+            "motif": f"score {score_c:.2f} ≤ championne ({ref})",
+            "score_championne": None if score_ch == float("-inf") else score_ch,
+        }
+    return {
+        **base,
+        "autorise": True,
+        "motif": (
+            f"confirmée V4 et score {score_c:.2f} > championne "
+            + ("(pas de score V4)" if score_ch == float("-inf") else f"({score_ch:.2f})")
+        ),
+        "score_championne": None if score_ch == float("-inf") else score_ch,
+    }
+
+
+def evaluer_swap(
+    strategie_id: str,
+    params: dict,
+    verdicts: list,
+    barre: dict,
+    journal: dict | None = None,
+) -> dict:
+    """Gate : autorise un changement de strat papier vers cette grille, ou non."""
+    champ_id, champ_params = champion_actuel(journal)
+    if meme_grille(strategie_id, params, champ_id, champ_params):
+        return {
+            "autorise": True,
+            "action": "garder",
+            "motif": "déjà la championne papier",
+            "championne": {"strategie_id": champ_id, "params": champ_params},
+            "candidate": {"strategie_id": strategie_id, "params": params},
+        }
+    version = barre["version"]
+    champ_v = meilleur_verdict(verdicts, champ_id, champ_params, version)
+    cand_v = meilleur_verdict(verdicts, strategie_id, params, version)
+    if cand_v is None:
+        return {
+            "autorise": False,
+            "action": "refuser",
+            "motif": f"aucun verdict v{version} pour cette grille",
+            "championne": {"strategie_id": champ_id, "params": champ_params},
+            "candidate": {"strategie_id": strategie_id, "params": params},
+        }
+    detail = evaluer_candidat(
+        cand_v, champ_v, barre, champion_id=champ_id, champion_params=champ_params
+    )
+    return {
+        "autorise": bool(detail["autorise"]),
+        "action": "swap" if detail["autorise"] else "refuser",
+        "motif": detail["motif"],
+        "championne": {
+            "strategie_id": champ_id,
+            "params": champ_params,
+            "verdict": None if champ_v is None else champ_v.get("verdict"),
+            "score": None if champ_v is None else champ_v.get("score"),
+        },
+        "candidate": detail,
+    }
+
+
+def scanner(
+    verdicts: list,
+    barre: dict,
+    journal: dict | None = None,
+) -> dict:
+    """Post-juge : y a-t-il une (seule) confirmée V4 qui bat la championne ?"""
+    champ_id, champ_params = champion_actuel(journal)
+    version = barre["version"]
+    champ_v = meilleur_verdict(verdicts, champ_id, champ_params, version)
+    batteuses = []
+    for cand in confirmees(verdicts, version):
+        if meme_grille(cand.get("strategie_id"), cand.get("params"), champ_id, champ_params):
+            continue
+        detail = evaluer_candidat(
+            cand, champ_v, barre, champion_id=champ_id, champion_params=champ_params
+        )
+        if detail["autorise"]:
+            batteuses.append(detail)
+    # Une seule championne proposée : le meilleur score.
+    proposee = batteuses[0] if batteuses else None
+    return {
+        "live": False,
+        "ordre_reel": False,
+        "barre_version": version,
+        "regle": (
+            "Swap papier seulement si une grille confirmée V4 "
+            f"(DD ≤ {barre.get('perte_max_pct')} %, hasard ≤ {barre.get('hasard_max')}, "
+            f"trades ≥ {barre.get('trades_min')}) bat clairement la championne au score. "
+            "Une seule championne."
+        ),
+        "championne": {
+            "strategie_id": champ_id,
+            "params": champ_params,
+            "verdict": None if champ_v is None else champ_v.get("verdict"),
+            "score": None if champ_v is None else champ_v.get("score"),
+            "motif": None if champ_v is None else champ_v.get("motif"),
+        },
+        "confirmees_v": len(confirmees(verdicts, version)),
+        "qui_battent": len(batteuses),
+        "proposee": proposee,
+        "swap_autorise": proposee is not None,
+        "motif": (
+            "aucune confirmée V4 ne bat la championne"
+            if proposee is None
+            else f"candidate {proposee['strategie_id']} — {proposee['motif']}"
+        ),
+    }
+
+
+def _lire(chemin: Path) -> dict | list | None:
+    if not chemin.exists():
+        return None
+    return json.loads(chemin.read_text(encoding="utf-8"))
+
+
+def charger_verdicts(racine: Path) -> list:
+    """Verdicts cumulés + dernier passage (les neufs peuvent n'être que là)."""
+    vus: dict[str, dict] = {}
+    for chemin in (
+        racine / "labo" / "sorties" / "registre" / "verdicts.json",
+        racine / "labo" / "sorties" / "dernier_passage.json",
+    ):
+        data = _lire(chemin)
+        if data is None:
+            continue
+        liste = data if isinstance(data, list) else (data.get("verdicts") or [])
+        for v in liste:
+            if not isinstance(v, dict) or not v.get("identite"):
+                continue
+            vus[v["identite"]] = v
+    return list(vus.values())
+
+
+def evaluer(racine: Path | None = None) -> dict:
+    """Lit journal + barre + verdicts ; renvoie le scan champion (sans écrire)."""
+    root = Path(racine) if racine else RACINE
+    journal = _lire(root / "labo" / "papier" / "journal.json")
+    if not isinstance(journal, dict):
+        journal = None
+    barre = charger_barre(root / "labo" / "juge" / "barre.json")
+    return scanner(charger_verdicts(root), barre, journal)
+
+
+def ecrire(racine: Path | None = None) -> dict:
+    """Écrit `labo/sorties/champion.json` (audit post-juge / page). Aucun swap auto."""
+    root = Path(racine) if racine else RACINE
+    resume = evaluer(root)
+    chemin = root / "labo" / "sorties" / "champion.json"
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    _ecrire_atomique(chemin, json.dumps(resume, ensure_ascii=False, indent=2) + "\n")
+    resume["chemin"] = str(chemin)
+    return resume
+
+
+def main() -> None:
+    print(json.dumps(ecrire(), ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

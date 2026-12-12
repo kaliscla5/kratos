@@ -23,6 +23,11 @@ Le coffre ne s'ouvre qu'une fois par identité (et une fois par stratégie+param
 
 `resultat_min_usd` est le plancher de stabilité OOS : un gain mince (ex. +10 USD au coffre) ne confirme plus. Le journal paper live n'a pas assez de trades clos pour servir de baseline chiffrée ; le proxy est ce plancher sur les trois zones du juge.
 
+## Champion papier (post-juge)
+
+Après un passage, `python -m labo.papier.champion` écrit `labo/sorties/champion.json` :
+swap papier **seulement** si une grille **confirmée** sous cette barre bat clairement la championne actuelle (`pausegain-1j` aujourd'hui) au score. Une seule championne. Aucun swap automatique — la gate refuse aussi un oui Décisions hors critère (`labo/decisions/appliquer.py`).
+
 ## Hors périmètre
 
 Pas d'activation live. L'interrupteur reste éteint. Pas de prix inventés.

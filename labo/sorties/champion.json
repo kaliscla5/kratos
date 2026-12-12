@@ -1,0 +1,22 @@
+{
+  "live": false,
+  "ordre_reel": false,
+  "barre_version": 4,
+  "regle": "Swap papier seulement si une grille confirmée V4 (DD ≤ 9 %, hasard ≤ 0.15, trades ≥ 40) bat clairement la championne au score. Une seule championne.",
+  "championne": {
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "pause": 3,
+      "amplitude": 1.6,
+      "tenue": 5
+    },
+    "verdict": "jetee",
+    "score": null,
+    "motif": "perte max 10,1 % > 9 % en recherche"
+  },
+  "confirmees_v": 0,
+  "qui_battent": 0,
+  "proposee": null,
+  "swap_autorise": false,
+  "motif": "aucune confirmée V4 ne bat la championne"
+}

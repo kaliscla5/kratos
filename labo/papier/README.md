@@ -2,6 +2,18 @@
 
 Ouvert seulement après un **oui** de Kalis dans `labo/decisions/` (écran Décisions). La décision est « Suivre pausegain-1j en papier ». Produit **Artémis**, dépôt lab **Kratos**.
 
+## Champion (une seule)
+
+Aujourd'hui : **pausegain-1j** (pause 3, amplitude 1,6, tenue 5). Live / `ordre_reel` / interrupteur restent OFF.
+
+On **ne change pas** la strat papier sauf si une grille jugée **confirmée sous V4** bat clairement cette championne :
+
+- barre en vigueur (v4) : DD ≤ 9 %, hasard ≤ 0,15, trades ≥ 40, plancher USD, coffre OK → verdict `confirmee` ;
+- `score` strictement supérieur à celui de la championne sur la même barre (sans score V4 → −∞) ;
+- **une seule** candidate proposée (meilleur score).
+
+Gate : `labo/papier/champion.py` (branchée dans `labo/decisions/appliquer.py`). Audit post-juge : `python -m labo.papier.champion` → `labo/sorties/champion.json`. Aucun swap automatique.
+
 - `journal.json` : stratégie suivie (`pausegain-1j`), paramètres, date d'ouverture, lignes de trades, position ouverte.
 - `suivre.py` : rejoue la stratégie avec le **moteur du juge** (`simuler_detail`) séance après séance :
   - **décision** seulement sur les bougies **1j closes** (calendrier NY / pause 17:00–18:00) ;
