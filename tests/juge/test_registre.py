@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -130,3 +131,79 @@ def test_copie_alteree_refusee(tmp_path):
     copie.write_text(copie.read_text(encoding="utf-8") + "\n# retouche\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="copie de stratégie altérée"):
         registre.charger_strategie(entree, tmp_path)
+
+
+def test_crlf_normalise_pour_identite_et_copie(tmp_path):
+    """Un .py lu en CRLF (checkout Windows) produit la même identité / copie qu'en LF."""
+    fichier = tmp_path / "strat_crlf.py"
+    corps = SOURCE_STRATEGIE.format(retour="None").replace("\n", "\r\n")
+    fichier.write_bytes(corps.encode("utf-8"))
+    assert b"\r\n" in fichier.read_bytes()
+
+    spec = importlib.util.spec_from_file_location("essai_registre_crlf", fichier)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["essai_registre_crlf"] = module
+    spec.loader.exec_module(module)
+    strat = module.Essai("1h")
+
+    fichier_lf = tmp_path / "strat_lf.py"
+    fichier_lf.write_bytes(corps.replace("\r\n", "\n").encode("utf-8"))
+    spec_lf = importlib.util.spec_from_file_location("essai_registre_lf", fichier_lf)
+    module_lf = importlib.util.module_from_spec(spec_lf)
+    sys.modules["essai_registre_lf"] = module_lf
+    spec_lf.loader.exec_module(module_lf)
+    strat_lf = module_lf.Essai("1h")
+
+    params, source = {"x": 1}, "tradelocker"
+    assert registre.identite(strat, params, source) == registre.identite(strat_lf, params, source)
+
+    chemin = tmp_path / "registre" / "v3.json"
+    (entree,) = registre.enregistrer(
+        [{"strategie": strat, "params": params, "source": source}], BARRE, chemin
+    )
+    copie = chemin.parent / entree["module_source"]
+    assert b"\r" not in copie.read_bytes()
+    assert registre._sha256(copie.read_bytes()) == copie.stem
+    rejouee = registre.charger_strategie(entree, chemin.parent)
+    assert rejouee.id == "essai-1h"
+
+
+def test_copie_existante_corrompue_est_reecrite(tmp_path):
+    a = _charger(tmp_path / "strat_fix.py", "essai_registre_fix")
+    chemin = tmp_path / "registre" / "v3.json"
+    (entree,) = registre.enregistrer([{"strategie": a, "params": {}, "source": "tl"}], BARRE, chemin)
+    copie = chemin.parent / entree["module_source"]
+    # Simule un blob git passé en LF alors que le nom était un hash CRLF… ici : contenu faux.
+    copie.write_bytes(b"# corrompu\n")
+    with pytest.raises(SystemExit, match="copie de stratégie altérée"):
+        registre.charger_strategie(entree, chemin.parent)
+    # Nouvel enregistrement du même fichier réécrit la copie sous le bon hash.
+    (entree2,) = registre.enregistrer([{"strategie": a, "params": {}, "source": "tl"}], BARRE, chemin)
+    assert entree2["module_source"] == entree["module_source"]
+    assert registre._sha256((chemin.parent / entree2["module_source"]).read_bytes()) == Path(
+        entree2["module_source"]
+    ).stem
+    registre.charger_strategie(entree2, chemin.parent)
+
+
+def test_reparer_copies_migre_nom_crlf_vers_lf(tmp_path):
+    a = _charger(tmp_path / "strat_mig.py", "essai_registre_mig")
+    chemin = tmp_path / "registre" / "v3.json"
+    (entree,) = registre.enregistrer([{"strategie": a, "params": {}, "source": "tl"}], BARRE, chemin)
+    copie = chemin.parent / entree["module_source"]
+    lf = copie.read_bytes()
+    assert b"\r" not in lf
+    # Comme après commit Windows : fichier LF, nom = hash(CRLF).
+    stem_crlf = registre._sha256(lf.replace(b"\n", b"\r\n"))
+    mauvais = chemin.parent / "sources" / f"{stem_crlf}.py"
+    mauvais.write_bytes(lf)
+    copie.unlink()
+    entree["module_source"] = f"sources/{stem_crlf}.py"
+    chemin.write_text(json.dumps([entree], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="copie de stratégie altérée"):
+        registre.charger_strategie(entree, chemin.parent)
+
+    assert registre.reparer_copies(chemin) == 1
+    migree = json.loads(chemin.read_text(encoding="utf-8"))[0]
+    assert migree["module_source"] == f"sources/{registre._sha256(lf)}.py"
+    registre.charger_strategie(migree, chemin.parent)
