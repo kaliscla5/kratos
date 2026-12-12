@@ -50,5 +50,115 @@
       "tenue": 5
     },
     "source": "tradelocker"
+  },
+  {
+    "identite": "51fdc7517f0c60de8d0ed65c1f9a3fe8bff03b8fb51e74c43807fec19904c261",
+    "ouvert_le": "2026-12-12T17:32:44+00:00",
+    "resultat": {
+      "passe": true,
+      "mesures": {
+        "trades": 44,
+        "resultat_usd": 336.5934727878864,
+        "resultat_pct": 3.3659347278788645,
+        "perte_max_pct": 5.720542489066436,
+        "gagnants_pct": 25.0
+      },
+      "motif": "coffre en gain"
+    },
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker"
+  },
+  {
+    "identite": "e969807dba035db1047f804204958bd0323a7d310f5e1f18c44e5bfa5a110c1a",
+    "ouvert_le": "2026-12-12T17:32:45+00:00",
+    "resultat": {
+      "passe": false,
+      "mesures": {
+        "trades": 68,
+        "resultat_usd": -1204.4244981470129,
+        "resultat_pct": -12.04424498147013,
+        "perte_max_pct": 14.768671627840376,
+        "gagnants_pct": 17.647058823529413
+      },
+      "motif": "coffre en perte"
+    },
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker"
+  },
+  {
+    "identite": "2d87ed34d216405c67463e3453efdc4a207affda3c7dd08662c8aa7c268bbb65",
+    "ouvert_le": "2026-12-12T17:32:45+00:00",
+    "resultat": {
+      "passe": false,
+      "mesures": {
+        "trades": 42,
+        "resultat_usd": 76.2543425718219,
+        "resultat_pct": 0.7625434257182189,
+        "perte_max_pct": 6.380228497216864,
+        "gagnants_pct": 21.428571428571427
+      },
+      "motif": "gain 76,3 USD < 100 USD au coffre"
+    },
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 4,
+      "tenue": 6
+    },
+    "source": "tradelocker"
+  },
+  {
+    "identite": "6a3dc7fb8a0ab3705fcfd631188ec6cd05edc1deac10afedf1d685096b545821",
+    "ouvert_le": "2026-12-12T17:32:45+00:00",
+    "resultat": {
+      "passe": false,
+      "mesures": {
+        "trades": 64,
+        "resultat_usd": -1231.294791024994,
+        "resultat_pct": -12.31294791024994,
+        "perte_max_pct": 14.34526485786513,
+        "gagnants_pct": 20.3125
+      },
+      "motif": "coffre en perte"
+    },
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker"
+  },
+  {
+    "identite": "370f8ccd103daa292ed925b7c06bee1a9afb91bc5c158f46fb70d3f8dd10544b",
+    "ouvert_le": "2026-12-12T17:32:45+00:00",
+    "resultat": {
+      "passe": true,
+      "mesures": {
+        "trades": 48,
+        "resultat_usd": 258.7792671683426,
+        "resultat_pct": 2.5877926716834256,
+        "perte_max_pct": 5.546243678326036,
+        "gagnants_pct": 25.0
+      },
+      "motif": "coffre en gain"
+    },
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 5,
+      "tenue": 4
+    },
+    "source": "tradelocker"
   }
 ]
