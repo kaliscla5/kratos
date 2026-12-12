@@ -198,30 +198,39 @@ def test_explorer_web_propose_et_dedup(tmp_path):
 def test_charger_allowlist_depot():
     racine = Path(__file__).resolve().parents[2]
     cfg = charger_allowlist(racine)
-    # Prod : domaines utiles qui fetchent — plus de smoke IANA / investing (403).
-    # Comparaisons d'égalité sur hostname parseé — jamais « domaine in url ».
+    # Prod : domaines utiles qui fetchent — plus de smoke IANA.
+    # CodeQL py/incomplete-url-substring-sanitization : jamais « domaine in url »
+    # ni « domaine in hotes_seed » — uniquement égalité de sets / hostname parseé.
     attendus = {
         "andramarkets.com", "gold.org", "kitco.com",
         "cmegroup.com", "reuters.com", "tradingview.com",
         "investing.com", "polymarket.com", "x.com", "twitter.com",
     }
     assert set(cfg["domaines"]) == attendus
-    assert all(u.startswith("https://") for u in cfg["urls"])
+    assert all(urlparse(u).scheme == "https" for u in cfg["urls"])
     hotes_seed = {(urlparse(u).hostname or "").lower() for u in cfg["urls"]}
-    assert "andramarkets.com" in hotes_seed
-    assert "www.gold.org" in hotes_seed
-    assert "www.kitco.com" in hotes_seed
-    assert "www.investing.com" in hotes_seed
-    assert "polymarket.com" in hotes_seed
-    # X : domaine allowlisté mais aucun seed HTML (robots Disallow:/).
-    assert "x.com" not in hotes_seed and "twitter.com" not in hotes_seed
+    # Seeds HTML (X/twitter allowlistés sans seed — robots Disallow:/).
+    assert hotes_seed == {
+        "andramarkets.com",
+        "www.gold.org",
+        "www.kitco.com",
+        "www.cmegroup.com",
+        "www.reuters.com",
+        "www.tradingview.com",
+        "www.investing.com",
+        "polymarket.com",
+        "docs.polymarket.com",
+    }
     assert len(cfg["urls"]) >= 4
     for url in cfg["urls"]:
         assert hote_autorise(url, cfg["domaines"])
     assert "example.com" not in cfg["domaines"]
-    assert all("example.com" not in u for u in cfg["urls"])
+    assert not any(
+        hote == "example.com" or hote.endswith(".example.com")
+        for hote in hotes_seed
+    )
     assert isinstance(cfg.get("limites"), dict)
-    assert "x.com" in cfg["limites"]
+    assert cfg["limites"].get("x.com")
     assert cfg["taille_max_octets"] >= 512 * 1024
 
 
