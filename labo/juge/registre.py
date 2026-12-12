@@ -28,7 +28,13 @@ def _sha256(contenu: bytes) -> str:
     return hashlib.sha256(contenu).hexdigest()
 
 
+def _octets_source(contenu: bytes) -> bytes:
+    """LF canonique : sous Windows, un hash CRLF nomme la copie puis git stocke du LF → « copie altérée »."""
+    return contenu.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 def _identite_contenu(contenu: bytes, strategie: Strategie, params: dict, source: str) -> str:
+    contenu = _octets_source(contenu)
     empreinte = {
         "fichier": _sha256(contenu),
         "classe": type(strategie).__qualname__,
@@ -74,14 +80,49 @@ def _ecrire_atomique(chemin: Path, texte: str) -> None:
 
 def _copier_source(contenu: bytes, dossier: Path) -> str:
     """Copie le fichier de la stratégie dans `sources/<sha256>.py` ; rend ce chemin relatif."""
+    contenu = _octets_source(contenu)
     relatif = f"sources/{_sha256(contenu)}.py"
     copie = dossier / relatif
-    if not copie.exists():
-        copie.parent.mkdir(parents=True, exist_ok=True)
-        temporaire = copie.with_name(f".{copie.name}.tmp")
-        temporaire.write_bytes(contenu)
-        os.replace(temporaire, copie)
+    if copie.exists() and _sha256(copie.read_bytes()) == copie.stem:
+        return relatif
+    copie.parent.mkdir(parents=True, exist_ok=True)
+    temporaire = copie.with_name(f".{copie.name}.tmp")
+    temporaire.write_bytes(contenu)
+    os.replace(temporaire, copie)
     return relatif
+
+
+def reparer_copies(chemin: Path) -> int:
+    """Répare les copies nom=hash(CRLF) / blob LF (checkout Windows). Rend le nb d'entrées mises à jour."""
+    chemin = Path(chemin)
+    entrees = _lire(chemin)
+    changements = 0
+    for entree in entrees:
+        ms = entree.get("module_source")
+        if not ms:
+            continue
+        copie = chemin.parent / ms
+        if not copie.exists():
+            continue
+        brut = copie.read_bytes()
+        if _sha256(brut) == copie.stem:
+            continue
+        lf = _octets_source(brut)
+        if _sha256(lf.replace(b"\n", b"\r\n")) != copie.stem:
+            continue
+        bon_rel = f"sources/{_sha256(lf)}.py"
+        bon = chemin.parent / bon_rel
+        if not bon.exists():
+            bon.parent.mkdir(parents=True, exist_ok=True)
+            temporaire = bon.with_name(f".{bon.name}.tmp")
+            temporaire.write_bytes(lf)
+            os.replace(temporaire, bon)
+        if entree["module_source"] != bon_rel:
+            entree["module_source"] = bon_rel
+            changements += 1
+    if changements:
+        _ecrire_atomique(chemin, json.dumps(entrees, ensure_ascii=False, indent=2) + "\n")
+    return changements
 
 
 def enregistrer(essais: list[dict], barre: dict, chemin: Path) -> list[dict]:
@@ -92,13 +133,15 @@ def enregistrer(essais: list[dict], barre: dict, chemin: Path) -> list[dict]:
     chemin = Path(chemin)
     if chemin.name != f"v{barre['version']}.json":
         raise ValueError(f"registre {chemin.name} pour la barre v{barre['version']}")
+    reparer_copies(chemin)
     registre = _lire(chemin)
     connues = {e["identite"]: e for e in registre}
     passage: dict[str, dict] = {}
     nouvelles = 0
     for essai in essais:
         strategie = essai["strategie"]
-        contenu = _fichier_source(strategie).read_bytes()  # lu une fois : identité et copie concordent
+        # lu une fois (LF) : identité et copie concordent, y compris après checkout Windows
+        contenu = _octets_source(_fichier_source(strategie).read_bytes())
         ident = _identite_contenu(contenu, strategie, essai["params"], essai["source"])
         if ident in passage:
             continue
@@ -116,6 +159,15 @@ def enregistrer(essais: list[dict], barre: dict, chemin: Path) -> list[dict]:
             registre.append(entree)
             connues[ident] = entree
             nouvelles += 1
+        else:
+            # Identité déjà connue : réparer une copie désynchronisée (ex. nom=hash CRLF, blob LF).
+            entree = connues[ident]
+            copie = chemin.parent / entree["module_source"]
+            if not copie.exists() or _sha256(copie.read_bytes()) != copie.stem:
+                bon = _copier_source(contenu, chemin.parent)
+                if entree["module_source"] != bon:
+                    entree["module_source"] = bon
+                nouvelles += 1
         passage[ident] = connues[ident]
     if nouvelles:
         _ecrire_atomique(chemin, json.dumps(registre, ensure_ascii=False, indent=2) + "\n")

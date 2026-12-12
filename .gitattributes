@@ -1,0 +1,3 @@
+# Copies de stratégies : hash = octets du fichier. Forcer LF pour éviter
+# hash(CRLF) en nom + blob LF après commit Windows → « copie de stratégie altérée ».
+labo/sorties/registre/sources/*.py text eol=lf
