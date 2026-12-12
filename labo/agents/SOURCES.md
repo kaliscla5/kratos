@@ -45,7 +45,8 @@ Seeds gold / commodities news présentes. Historique : 403 systématique avec UA
 ## Garde-fous
 
 - HTTPS only, allowlist hôte exact / suffixe
-- Timeout 15 s, taille max 768 KiB, `MAX_NOUVELLES=8`
+- Timeout 15 s, taille max 768 KiB, `MAX_NOUVELLES=12`
 - Dédup URL + empreinte ; soft-skip déjà vu
-- LLM résumé optionnel : Actions = `LLM_ROUTER=1` + secret `APINEX_API_KEY` (fallback `XAI_API_KEY`)
+- Notes locales multi-familles (`note-familles-or.md`, sessions, structure) pour le Lecteur
+- LLM résumé optionnel : Actions = `LLM_ROUTER=1` + secret `APINEX_API_KEY` (fallback `XAI_API_KEY`) ; relie aux familles Artémis
 - Live / ordre OFF ; soft-skip si clé absente

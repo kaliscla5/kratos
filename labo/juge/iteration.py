@@ -104,7 +104,7 @@ def prochaines(
     proximites: dict[str, dict],
     limite: int = 16,
     max_par_racine: int = 2,
-    max_ultra_par_racine: int = 4,
+    max_ultra_par_racine: int = 2,
     note_ultra: float = 0.9,
 ) -> list[dict]:
     """Liste ordonnée d'hypothèses suivantes (proches d'abord, multi-familles).
@@ -113,9 +113,9 @@ def prochaines(
     `limite` + `max_par_racine` évitent que pause* monopolise la file :
     barre / londres / newyork / orc / … restent visibles pour le Faiseur.
 
-    Ultra-proches (note ≥ `note_ultra`, ex. pausegain DD 9,3 %) : plafond
-    `max_ultra_par_racine` pour ne pas étouffer le levier champion V4 tout en
-    gardant la diversité sur le reste de la file.
+    Ultra-proches (note ≥ `note_ultra`, ex. pausegain DD 9,3 %) : même plafond
+    `max_ultra_par_racine` (= max_par_racine) — le champion V4 garde des crans,
+    sans étouffer les autres racines dans le batch Faiseur.
     """
     candidats = []
     for v in verdicts:

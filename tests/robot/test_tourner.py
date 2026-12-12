@@ -18,7 +18,9 @@ def test_tourner_ecrit_battement_sans_ordre(tmp_path, monkeypatch):
     monkeypatch.setattr("labo.robot.tourner._prix_spot_public", lambda timeout=8.0: (3610.0, "spot_public"))
     monkeypatch.setattr(
         "labo.robot.tourner.suivre_papier",
-        lambda racine=None, maintenant=None: {"etat": "a_jour", "lignes_ajoutees": 0},
+        lambda racine=None, maintenant=None, prix_mark=None: {
+            "etat": "a_jour", "lignes_ajoutees": 0, "position": None,
+        },
     )
 
     (tmp_path / "labo" / "sorties").mkdir(parents=True)
@@ -60,7 +62,9 @@ def test_tourner_retombe_sur_labo_si_spot_indisponible(tmp_path, monkeypatch):
     monkeypatch.setattr("labo.robot.tourner._prix_spot_public", lambda timeout=8.0: None)
     monkeypatch.setattr(
         "labo.robot.tourner.suivre_papier",
-        lambda racine=None, maintenant=None: {"etat": "a_jour", "lignes_ajoutees": 0},
+        lambda racine=None, maintenant=None, prix_mark=None: {
+            "etat": "a_jour", "lignes_ajoutees": 0, "position": None,
+        },
     )
 
     (tmp_path / "labo" / "sorties").mkdir(parents=True)

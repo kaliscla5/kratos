@@ -26,9 +26,9 @@ def test_id():
 
 def test_grille_multi_points():
     g = Orc("15min").grille
-    assert g["ema"] == [100, 200]
-    assert g["objectif_r"] == [1.5, 2.0, 2.5]
-    assert g["breakeven_r"] == [0.5, 1.0]
+    assert g["ema"] == [50, 100, 150, 200]
+    assert g["objectif_r"] == [1.5, 2.0, 2.5, 3.0]
+    assert g["breakeven_r"] == [0.5, 0.75, 1.0]
     assert g["heure_sortie"] == [22]
 
 

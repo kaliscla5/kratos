@@ -27,8 +27,8 @@ RACINE_DEPOT = Path(__file__).resolve().parents[2]
 DOSSIER_SOURCES = Path("labo") / "agents" / "sources"
 CHEMIN_ECLAIREUR = Path("labo") / "sorties" / "eclaireur.json"
 CHEMIN_VUES = Path("labo") / "sorties" / "registre" / "sources_vues.json"
-# Volume allowlist élargi : plus de sources inédites par scan (toujours soft-skip déjà vu).
-MAX_NOUVELLES = 8
+# Volume allowlist + notes familles : plus de sources inédites par scan (soft-skip déjà vu).
+MAX_NOUVELLES = 12
 _CHIFFRE = re.compile(r"\d")
 
 CHAMPS_INTERDITS = frozenset({

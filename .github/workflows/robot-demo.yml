@@ -39,18 +39,20 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Le robot ne collecte plus : donnees.yml est le seul à écrire les bougies.
-          # Papier : décisions sur closes 1j ; fills/stops aussi sur la séance courante.
+          # Le robot ne collecte plus : donnees.yml (horaire lun–ven) écrit les bougies.
+          # Papier : décisions sur closes 1j ; fills/stops + mark latent sur séance courante.
           regenerer="python -m labo.robot.tourner && python -m labo.sorties.ecrire"
           fin=$((SECONDS + 50 * 60))
-          dernier=-3600
+          # Publier souvent : latent / robot.json / papier.json doivent remonter au dashboard.
+          dernier=-300
           while [ "$SECONDS" -lt "$fin" ]; do
             # Repartir de la branche distante : les fichiers locaux sont tous produits, rien ne se perd.
             git fetch -q origin "${GITHUB_REF_NAME}"
             git reset -q --hard FETCH_HEAD
             bash -c "$regenerer"
-            # Un commit si le journal papier ou la config change, sinon un battement par heure au plus.
-            if ! git diff --quiet -- labo/papier labo/robot || [ $((SECONDS - dernier)) -ge 3600 ]; then
+            # Commit si journal, config OU sorties (papier latent) bougent ; sinon filet 5 min.
+            if ! git diff --quiet -- labo/papier labo/robot labo/sorties \
+              || [ $((SECONDS - dernier)) -ge 300 ]; then
               bash .github/scripts/publier.sh "Battement robot démo (aucun ordre réel)." "$regenerer" \
                 labo/robot/config.json labo/papier labo/sorties
               dernier=$SECONDS

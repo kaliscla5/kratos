@@ -199,3 +199,22 @@ def test_sortie_executee_a_l_ouverture_de_la_seance_courante(tmp_path, brancher)
     assert [l["evenement"] for l in journal["lignes"]] == ["entree", "sortie"]
     assert journal["lignes"][1]["motif_sortie"] == "strategie"
     assert journal["position"] is None
+
+
+def test_mark_latent_sur_position_ouverte(tmp_path, brancher):
+    """Sans nouvelle close : le mark spot met à jour le latent (mouvements visibles)."""
+    chemin = _journal(tmp_path)
+    bougies = _jours([(100, 101, 99, 100), (100, 101, 99, 100.5)])
+    brancher(bougies, {0: Entree(-1, stop=110)}, decisions_jusqua_index=0)
+    out = suivre(
+        racine=tmp_path,
+        maintenant=datetime(2026, 12, 6, tzinfo=UTC),
+        journal_chemin=chemin,
+        prix_mark=95.0,
+    )
+    assert out["position"] is not None
+    pos = _lire(chemin)["position"]
+    assert pos["prix_mark"] == 95.0
+    assert pos["resultat_latent_usd"] is not None
+    assert pos["resultat_latent_usd"] > 0  # short + prix bas
+    assert "mark_horodatage" in pos

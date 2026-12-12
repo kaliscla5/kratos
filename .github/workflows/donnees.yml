@@ -4,6 +4,9 @@ on:
   schedule:
     # Juste après minuit UTC : le jour UTC qui vient de finir est clos et collecté tout de suite.
     - cron: "35 0 * * *"
+    # Intraday (lun–ven) : complète les jours clos manquants + rafraîchit la séance
+    # ouverte pour que le papier avance presque en réel (fills/stops / mark).
+    - cron: "20 * * * 1-5"
   workflow_dispatch:
 
 permissions:

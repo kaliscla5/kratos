@@ -138,6 +138,53 @@ def _plancher_sonde(chemin: Path) -> date | None:
     return pd.Timestamp(plus).tz_convert("UTC").date()
 
 
+def rafraichir_jour_ouvert(
+    source, racine: Path, nom_source: str, maintenant: datetime, cal: dict
+) -> dict | None:
+    """Écrit / remplace le jour UTC **en cours** (minutes réelles jusqu'à maintenant).
+
+    Sert le papier : séance courante pour fills/stops + avance bougie sans attendre
+    minuit. Live off. Pas de clôture inventée — seulement les minutes présentes.
+    """
+    maint = pd.Timestamp(maintenant)
+    maint = maint.tz_localize("UTC") if maint.tzinfo is None else maint.tz_convert("UTC")
+    jour = maint.date()
+    debut, fin = _debut_jour(jour), maint
+    if not len(minutes_ouvertes(debut, fin, cal)):
+        return None
+    bougies = source.bougies(debut, fin)
+    retenues, rapport = controler(bougies, maint, cal, debut=debut)
+    if retenues.empty:
+        return {
+            "jour": jour.isoformat(),
+            "bougies": 0,
+            "trous": rapport.get("trous") or [],
+            "ecartees": rapport.get("ecartees") or [],
+            "ecrit": False,
+            "ouvert": True,
+        }
+    deja = lire(racine, nom_source, debut, debut + pd.Timedelta(days=1))
+    # Réécrit seulement s'il y a plus de minutes (avance séance).
+    if not deja.empty and len(retenues) <= len(deja) and retenues["t"].max() <= deja["t"].max():
+        return {
+            "jour": jour.isoformat(),
+            "bougies": int(len(retenues)),
+            "trous": rapport.get("trous") or [],
+            "ecartees": rapport.get("ecartees") or [],
+            "ecrit": False,
+            "ouvert": True,
+        }
+    ecrit = ecrire_jour(racine, nom_source, jour, retenues, remplacer=True)
+    return {
+        "jour": jour.isoformat(),
+        "bougies": int(len(retenues)),
+        "trous": rapport.get("trous") or [],
+        "ecartees": rapport.get("ecartees") or [],
+        "ecrit": ecrit,
+        "ouvert": True,
+    }
+
+
 def principal() -> None:
     from labo.donnees.tradelocker_source import SourceTradeLocker, client_depuis_environnement
 
@@ -148,8 +195,16 @@ def principal() -> None:
     depuis = choisir_depuis(stockes, maintenant, _plancher_sonde(RACINE_DEPOT / "labo" / "sorties" / "sonde.json"))
     source = SourceTradeLocker(client_depuis_environnement())
     rapport = collecter(source, racine, NOM_SOURCE, maintenant, cal, depuis)
+    seance = rafraichir_jour_ouvert(source, racine, NOM_SOURCE, maintenant, cal)
+    if seance is not None:
+        rapport.setdefault("jours", []).append(seance)
     precedent = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else None
     resume = resumer(racine, NOM_SOURCE, rapport, precedent, maintenant)
+    if seance and seance.get("ecrit"):
+        resume["texte"] = (
+            f"{resume['texte']} Séance UTC {seance['jour']} rafraîchie "
+            f"({seance['bougies']} minutes) pour le papier."
+        )
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(json.dumps(resume, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(resume["texte"])

@@ -33,6 +33,15 @@ def _famille(strategie) -> str:
     return type(strategie).__name__.lower()
 
 
+def _racine_carte(nom: str) -> str:
+    """Racine logique pour le dashboard (pause* → pause, etc.)."""
+    try:
+        from labo.agents.faiseur import racine_logique
+    except ImportError:
+        return nom
+    return racine_logique(f"{nom}-x")
+
+
 def _familles() -> dict[str, list]:
     """Famille -> instances du catalogue (une par unité)."""
     familles = defaultdict(list)
@@ -97,7 +106,18 @@ def _recherche(sonde, donnees) -> dict:
 
 
 def _cartes(familles) -> dict:
-    return {"cartes": [{"id": nom, "idee": type(s[0]).idee} for nom, s in familles.items()]}
+    """Cartes = idée + mécanisme lisible (comment ça marche), sans chiffre inventé."""
+    cartes = []
+    for nom, instances in familles.items():
+        classe = type(instances[0])
+        cartes.append({
+            "id": nom,
+            "idee": classe.idee,
+            "description": classe.description,
+            "racine": _racine_carte(nom),
+            "mecanisme": classe.description,
+        })
+    return {"cartes": cartes}
 
 
 def _strategies(familles, passage) -> dict:
@@ -118,7 +138,15 @@ def _strategies(familles, passage) -> dict:
             unites[s.unite] = None if v is None else {
                 k: v[k] for k in ("params", "verdict", "score", "recherche", "validation", "motif")
             }
-        sortie.append({"id": nom, "description": classe.description, "unites": unites, "grille": classe.grille})
+        sortie.append({
+            "id": nom,
+            "description": classe.description,
+            "idee": classe.idee,
+            "racine": _racine_carte(nom),
+            "mecanisme": classe.description,
+            "unites": unites,
+            "grille": classe.grille,
+        })
     return {"strategies": sortie, "source_horodatage": (passage or {}).get("horodatage")}
 
 
@@ -569,9 +597,12 @@ def _trades_papier(journal: dict, racine: Path | None = None) -> tuple[list[dict
         prix = position.get("prix_entree")
         stop = position.get("stop")
         onces = float(position.get("onces") or 0)
-        prix_mark = _prix_mark_labo(racine) if racine is not None else None
-        latent = None
-        if prix is not None and prix_mark is not None and onces:
+        # Prefer journal mark (robot spot, mis à jour souvent) puis last labo.
+        prix_mark = position.get("prix_mark")
+        if prix_mark is None and racine is not None:
+            prix_mark = _prix_mark_labo(racine)
+        latent = position.get("resultat_latent_usd")
+        if latent is None and prix is not None and prix_mark is not None and onces:
             latent = _brut_usd(sens, float(prix), float(prix_mark), onces)
         if latent is None:
             montant_txt = None
@@ -652,6 +683,7 @@ def _papier(passage, racine: Path) -> dict:
     else:
         etat = "pas encore branché"
         texte = "Pas de stratégie confirmée. Le live reste verrouillé."
+    cible_mois = _cible_mensuelle_papier(journal, trades)
     return {
         "etat": etat,
         "texte": texte,
@@ -679,6 +711,7 @@ def _papier(passage, racine: Path) -> dict:
                 {"lignes": len(journal["archive_1h"].get("lignes") or []), "motif": journal["archive_1h"].get("motif")}
                 if journal.get("archive_1h") else None
             ),
+            **cible_mois,
         },
         "live": {
             "etat": "verrouillé",
@@ -686,6 +719,62 @@ def _papier(passage, racine: Path) -> dict:
         },
         "source_horodatage": (passage or {}).get("horodatage"),
     }
+
+
+def _cible_mensuelle_papier(journal: dict, trades: list[dict]) -> dict:
+    """Métriques paper pour la cible ≥1 % / mois (mesurées, pas inventées).
+
+    `mensuel_estime_pct` = rendement net depuis l'ouverture, annualisé sur 30 j
+    calendaires si assez d'historique (≥7 j). Sinon null + motif.
+    """
+    out = {
+        "cible_mensuelle_pct": 1.0,
+        "mensuel_estime_pct": None,
+        "jours_ouverts": None,
+        "compte_ref_usd": None,
+        "motif_mensuel": "pas de journal papier",
+    }
+    if not journal or journal.get("etat") not in {"ouvert", "fermé"}:
+        return out
+    ouvert = journal.get("ouvert_le")
+    if not ouvert:
+        out["motif_mensuel"] = "ouvert_le manquant"
+        return out
+    try:
+        debut = datetime.fromisoformat(str(ouvert).replace("Z", "+00:00"))
+        if debut.tzinfo is None:
+            debut = debut.replace(tzinfo=UTC)
+    except ValueError:
+        try:
+            debut = datetime.strptime(str(ouvert)[:10], "%Y-%m-%d").replace(tzinfo=UTC)
+        except ValueError:
+            out["motif_mensuel"] = "ouvert_le illisible"
+            return out
+    maintenant = datetime.now(UTC)
+    jours = max(0, (maintenant.date() - debut.astimezone(UTC).date()).days)
+    out["jours_ouverts"] = jours
+    compte = None
+    for ligne in journal.get("lignes") or []:
+        if isinstance(ligne, dict) and ligne.get("compte_avant") is not None:
+            try:
+                compte = float(ligne["compte_avant"])
+                break
+            except (TypeError, ValueError):
+                continue
+    if compte is None or compte <= 0:
+        compte = 10_000.0
+    out["compte_ref_usd"] = round(compte, 2)
+    net = round(sum(t["resultat_usd"] for t in trades if t.get("net_de_couts")), 2)
+    if jours < 7:
+        out["motif_mensuel"] = f"historique court ({jours} j) — besoin ≥7 j pour estimer"
+        return out
+    brut = (net / compte) * (30.0 / jours) * 100.0
+    out["mensuel_estime_pct"] = round(brut, 2)
+    out["motif_mensuel"] = (
+        "estimé depuis résultat net paper / compte_ref × 30 j "
+        "(cible informative ; la barre V4 reste DD / hasard / trades)"
+    )
+    return out
 
 
 def _params_texte(params: dict | None) -> str:
