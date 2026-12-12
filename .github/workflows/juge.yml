@@ -48,8 +48,10 @@ jobs:
           bash .github/scripts/publier.sh "Rendre le verdict du juge." "" \
             labo/sorties/registre labo/sorties/dernier_passage.json labo/juge/ancres.json
           python -m labo.sorties.ecrire
+          # Gate champion papier : documente si une confirmée V4 bat pausegain-1j (pas de swap auto).
+          python -m labo.papier.champion
           bash .github/scripts/publier.sh "Rafraîchir les sorties après le verdict." \
-            "python -m labo.sorties.ecrire" labo/sorties
+            "python -m labo.sorties.ecrire && python -m labo.papier.champion" labo/sorties
       - name: Garder la trace des coffres ouverts
         if: always()
         run: |
