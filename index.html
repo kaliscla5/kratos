@@ -1506,7 +1506,7 @@
             </div>
             <div class="lab-tools" id="lab-tools" role="toolbar" aria-label="Densité equity">
               <button class="lab-tool" type="button" id="lab-focus-champion" aria-pressed="false">Focus champion</button>
-              <button class="lab-tool" type="button" id="lab-top40" aria-pressed="false">Top 40 OOS</button>
+              <button class="lab-tool" type="button" id="lab-top40" aria-pressed="true">Top 40 OOS</button>
               <div class="lab-zoom" role="group" aria-label="Zoom vertical">
                 <button class="lab-tool" type="button" id="lab-zoom-out" aria-label="Zoomer moins">−</button>
                 <span class="lab-zoom-label" id="lab-zoom-label">1×</span>
@@ -1561,6 +1561,7 @@
         pause: "#e7d48a", pausegain: "#b7f0c8", pausestop: "#c9e8a8", pauseproche: "#d5eebb", barre: "#9fd4ff", pullback: "#c8d4e0",
         londres: "#f0c8b7", newyork: "#c8e0f0", sweep: "#e0d4b8", tjr: "#c8f0d8", orc: "#f0e0b8"
       };
+      var apresShow = function () {};
       function show(id) {
         if (ids.indexOf(id) < 0) id = "lab";
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1586,6 +1587,7 @@
           }
         });
         if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+        apresShow(id);
       }
       document.querySelectorAll("[data-nav]").forEach(function (btn) {
         btn.addEventListener("click", function () { show(btn.getAttribute("data-nav")); });
@@ -1849,15 +1851,20 @@
       var labCourbeFixee = false;
       var labFiltre = null;
       var labFiltreRang = null;
-      var labTop40 = false;
+      var labTop40 = true;
       var labFocusChampion = false;
       var labChampion = null;
       var labZoom = 1;
       var LAB_ZOOM_MIN = 1;
       var LAB_ZOOM_MAX = 3.5;
+      var LAB_CAP_FAN = 20;
+      var LAB_CAP_BRUME = 56;
+      var LAB_CAP_PROCHES = 24;
+      var LAB_CAP_PART = 8;
       var labFanAnims = [];
       var labFanDrawing = false;
       var labAlive = null;
+      var labPlotObserver = null;
       function paramsEgaux(a, b) {
         if (!a && !b) return true;
         if (!a || !b) return false;
@@ -1911,34 +1918,39 @@
         lead.textContent = bits.join(" · ");
       }
       function arreterLabAlive() {
-        if (!labAlive) return;
-        if (labAlive.raf) cancelAnimationFrame(labAlive.raf);
-        if (labAlive.onVis) document.removeEventListener("visibilitychange", labAlive.onVis);
-        labAlive = null;
+        if (labAlive) {
+          if (labAlive.raf) cancelAnimationFrame(labAlive.raf);
+          if (labAlive.onVis) document.removeEventListener("visibilitychange", labAlive.onVis);
+          labAlive = null;
+        }
         var pg = document.getElementById("lab-particles");
         if (pg) pg.textContent = "";
+      }
+      function labVueActive() {
+        var view = document.getElementById("view-lab");
+        return !!(view && !view.hidden);
       }
       function demarrerLabAlive() {
         arreterLabAlive();
         var plot = document.querySelector("#view-lab .plot");
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (plot) plot.classList.toggle("lab-alive", !reduce);
-        if (reduce) return;
+        if (reduce || !labVueActive()) return;
         var pg = document.getElementById("lab-particles");
         if (!pg) return;
         pg.textContent = "";
         var visibles = labCourbes.filter(function (c) { return c.path.style.display !== "none"; });
         var sources = visibles.filter(function (c) { return c.baseOpacity >= 0.35; });
-        if (sources.length < 6) sources = visibles.slice();
+        if (sources.length < 4) sources = visibles.slice();
         // Échantillonner l’éventail (haut / milieu / bas) pour des particules non monotones.
-        if (sources.length > 12) {
+        if (sources.length > LAB_CAP_PART) {
           var picks = [];
-          var step = Math.max(1, Math.floor(sources.length / 12));
+          var step = Math.max(1, Math.floor(sources.length / LAB_CAP_PART));
           for (var s = 0; s < sources.length; s += step) picks.push(sources[s]);
-          sources = picks.slice(0, 14);
+          sources = picks.slice(0, LAB_CAP_PART);
         }
         if (!sources.length) return;
-        var nPart = Math.min(20, Math.max(12, sources.length + 4));
+        var nPart = Math.min(LAB_CAP_PART, Math.max(4, sources.length));
         var parts = [];
         for (var i = 0; i < nPart; i++) {
           var src = sources[i % sources.length];
@@ -1957,17 +1969,17 @@
             speed: 0.00011 + (i % 5) * 0.000028 + (i % 2) * 0.00002
           });
         }
-        labAlive = { raf: 0, parts: parts, t0: performance.now(), skip: false, onVis: null };
+        labAlive = { raf: 0, parts: parts, t0: performance.now(), skip: 0, onVis: null };
         function tick(now) {
           if (!labAlive) return;
-          // Onglet caché : stopper le rAF (pas de spin idle). Reprise via visibilitychange.
-          if (document.hidden) {
+          // Onglet / vue Lab hors écran : stopper le rAF (pas de spin idle).
+          if (document.hidden || !labVueActive()) {
             labAlive.raf = 0;
             return;
           }
-          // Alterner une frame sur deux : assez fluide, moitié moins de getPointAtLength.
-          labAlive.skip = !labAlive.skip;
-          if (labAlive.skip) {
+          // 1 frame sur 4 : assez fluide, ~4× moins de getPointAtLength.
+          labAlive.skip = (labAlive.skip + 1) % 4;
+          if (labAlive.skip !== 0) {
             labAlive.raf = requestAnimationFrame(tick);
             return;
           }
@@ -1977,7 +1989,7 @@
             return;
           }
           parts.forEach(function (p, idx) {
-            p.t += p.speed * 33.4;
+            p.t += p.speed * 66.8;
             if (p.t > 1) p.t -= 1;
             var wobble = 0.012 * Math.sin(now * 0.0017 + idx * 1.7);
             var u = Math.max(0, Math.min(1, p.t + wobble));
@@ -1991,10 +2003,23 @@
           labAlive.raf = requestAnimationFrame(tick);
         }
         labAlive.onVis = function () {
-          if (!labAlive || document.hidden || labAlive.raf) return;
+          if (!labAlive || document.hidden || !labVueActive() || labAlive.raf) return;
           labAlive.raf = requestAnimationFrame(tick);
         };
         document.addEventListener("visibilitychange", labAlive.onVis);
+        if (!labPlotObserver && typeof IntersectionObserver === "function" && plot) {
+          labPlotObserver = new IntersectionObserver(function (entries) {
+            var hit = entries[0];
+            if (!labAlive) return;
+            if (hit && hit.isIntersecting && labVueActive() && !document.hidden && !labAlive.raf) {
+              labAlive.raf = requestAnimationFrame(tick);
+            } else if (hit && !hit.isIntersecting && labAlive.raf) {
+              cancelAnimationFrame(labAlive.raf);
+              labAlive.raf = 0;
+            }
+          }, { threshold: 0.05 });
+          labPlotObserver.observe(plot);
+        }
         labAlive.raf = requestAnimationFrame(tick);
       }
       function arreterFanAnims(finir) {
@@ -2063,13 +2088,12 @@
           if (c.path.style.display === "none") return;
           visibles.push(c);
         });
-        // Cap : animer ~48 chemins max ; le reste apparaît tout de suite (416 courbes sinon = jank).
-        var CAP_FAN = 40;
+        // Cap fan : animer peu de chemins ; le reste apparaît net (sinon jank Vercel / mobile).
         var ranked = visibles.slice().sort(function (a, b) {
           return (b.baseOpacity != null ? b.baseOpacity : 1) - (a.baseOpacity != null ? a.baseOpacity : 1);
         });
-        var animables = ranked.slice(0, CAP_FAN);
-        ranked.slice(CAP_FAN).forEach(function (c) {
+        var animables = ranked.slice(0, LAB_CAP_FAN);
+        ranked.slice(LAB_CAP_FAN).forEach(function (c) {
           var op = c.baseOpacity != null ? c.baseOpacity : 1;
           c.path.style.strokeDasharray = "";
           c.path.style.strokeDashoffset = "";
@@ -2082,14 +2106,14 @@
           c.path.style.strokeDasharray = String(len);
           c.path.style.strokeDashoffset = String(len);
           c.path.style.opacity = "0";
-          var delay = Math.min(i, 36) * 8;
+          var delay = Math.min(i, 18) * 6;
           var anim = c.path.animate(
             [
               { strokeDashoffset: len, opacity: 0 },
               { strokeDashoffset: 0, opacity: targetOp }
             ],
             {
-              duration: c.fibre ? 720 : 640,
+              duration: c.fibre ? 520 : 460,
               delay: delay,
               easing: "cubic-bezier(0.23, 1, 0.32, 1)",
               fill: "forwards"
@@ -2601,36 +2625,62 @@
             ajouterFibre(v, isUsd, oosUsd, filtre, Math.max(0.28, epaisseur * 0.45), Math.min(0.3, opacite * 0.55), jitter, (f * 180 + Math.abs(Math.round(isUsd)) % 400), rang, champion, parentIdx);
           }
         }
-        // Couches : brume morts/loin → fibres → proches lumineux → survivants.
-        jetables.forEach(function (v, i) {
+        // Couches : brume morts/loin (échantillon) → proches → survivants. Moins de fibres = fluide Vercel.
+        var brume = jetables.filter(function (v) {
           var rang = v.proximite && v.proximite.rang;
-          if (rang === "proche" || rang === "garde") return;
+          return rang !== "proche" && rang !== "garde";
+        });
+        if (brume.length > LAB_CAP_BRUME) {
+          var echantillon = [];
+          var pas = brume.length / LAB_CAP_BRUME;
+          for (var bi = 0; bi < LAB_CAP_BRUME; bi++) {
+            echantillon.push(brume[Math.min(brume.length - 1, Math.floor(bi * pas))]);
+          }
+          brume = echantillon;
+        }
+        brume.forEach(function (v, i) {
+          var rang = v.proximite && v.proximite.rang;
           var mort = rang === "mort" || !rang;
           var opac = mort ? (0.26 + (i % 9) * 0.02) : (0.34 + (i % 7) * 0.024);
-          ajouter(v, mort ? 0.7 : 0.82, Math.min(mort ? 0.48 : 0.56, opac), mort ? 2 : 2);
+          // Morts : pas de fibre. Loin : 1 filament max.
+          ajouter(v, mort ? 0.7 : 0.82, Math.min(mort ? 0.48 : 0.56, opac), mort ? 0 : 1);
         });
-        proches.forEach(function (v, i) {
-          ajouter(v, 1.35, 0.95, 3);
-          // Halo cyan supplémentaire (même IS/OOS) pour profondeur Jesse.
+        var prochesDessin = proches.slice();
+        if (prochesDessin.length > LAB_CAP_PROCHES) {
+          prochesDessin.sort(function (a, b) {
+            return Math.abs((b.validation || {}).resultat_usd || 0) - Math.abs((a.validation || {}).resultat_usd || 0);
+          });
+          prochesDessin = prochesDessin.slice(0, LAB_CAP_PROCHES);
+        }
+        prochesDessin.forEach(function (v, i) {
+          ajouter(v, 1.35, 0.95, 1);
+          // Un seul halo (au lieu de 2) pour garder la profondeur Jesse sans doubler le DOM.
           var isUsd = (v.recherche || {}).resultat_usd;
           var oosUsd = (v.validation || {}).resultat_usd;
           var parentIdx = labCourbes.length - 1;
           var rangP = (v.proximite && v.proximite.rang) || "proche";
           var champP = estChampionVerdict(v);
-          ajouterFibre(v, isUsd, oosUsd, "jetee", 2.1, 0.28, (i % 2 === 0 ? 1 : -1) * 2.2, i * 120, rangP, champP, parentIdx);
-          ajouterFibre(v, isUsd, oosUsd, "jetee", 0.9, 0.2, (i % 2 === 0 ? -1 : 1) * 7.5, i * 90 + 40, rangP, champP, parentIdx);
+          ajouterFibre(v, isUsd, oosUsd, "jetee", 1.6, 0.24, (i % 2 === 0 ? 1 : -1) * 3.2, i * 100, rangP, champP, parentIdx);
         });
         nonJet.sort(function (a, b) {
           var ordre = { confirmee: 3, retenue: 2, gardee: 1 };
           return (ordre[a.verdict] || 0) - (ordre[b.verdict] || 0);
         }).forEach(function (v) {
-          ajouter(v, v.verdict === "confirmee" ? 1.85 : 1.4, 1, 1);
+          ajouter(v, v.verdict === "confirmee" ? 1.85 : 1.4, 1, 0);
         });
         appliquerFiltreLegende();
         requestAnimationFrame(function () {
           requestAnimationFrame(animerFanEntree);
         });
       }
+
+      apresShow = function (id) {
+        if (id !== "lab") {
+          arreterLabAlive();
+          return;
+        }
+        if (labCourbes.length && !labFanDrawing) demarrerLabAlive();
+      };
 
       function sparklineSvg(isUsd, oosUsd, classe) {
         var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
