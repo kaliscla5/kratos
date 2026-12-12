@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-12T23:10:57.716130+00:00",
+  "horodatage": "2026-12-12T23:11:44.396472+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -83,6 +83,10 @@
       "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
     },
     {
+      "id": "londresema175objectifr1p5heuresortie21p5",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+    },
+    {
       "id": "londresema175objectifr1p5objectifr1p25",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
@@ -112,6 +116,10 @@
     },
     {
       "id": "londresheuresortie21p5",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+    },
+    {
+      "id": "londresheuresortie23",
       "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
     },
     {
@@ -179,11 +187,19 @@
       "idee": "La petite range du début de New York, cassée dans le sens de la tendance horaire, porte souvent la continuation de la matinée américaine."
     },
     {
+      "id": "orcbreakevenr0p75",
+      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
+    },
+    {
       "id": "orcobjectifr1p75",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
       "id": "orcobjectifr2p25",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
+      "id": "orcobjectifr3",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
@@ -267,6 +283,10 @@
       "idee": "Quand la tendance horaire est claire, un retour quinze minutes sur la moyenne rapide offre souvent une reprise dans le même sens."
     },
     {
+      "id": "pullbackatr10p5",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+    },
+    {
       "id": "pullbackbufferatr0p65",
       "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
     },
@@ -327,6 +347,10 @@
       "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
     },
     {
+      "id": "pullbackswing8objectifr1p5",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
       "id": "pullbackswing8objectifr1p75",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
@@ -343,6 +367,10 @@
       "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
     },
     {
+      "id": "tjrbreakevenr0p75objectifr2",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
       "id": "tjrbreakevenr0p75objectifr2p25",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
@@ -357,6 +385,10 @@
     {
       "id": "tjrbreakevenr0p875objectifr2p25breakevenr0p8125",
       "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
+    },
+    {
+      "id": "tjrbreakevenr0p875objectifr2p25breakevenr0p8125objectifr2",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
       "id": "tjrbreakevenr0p875objectifr2p25breakevenr0p8125objectifr2p125",
