@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-12T03:50:14.157816+00:00",
+  "horodatage": "2026-12-12T04:18:50.530140+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -27,8 +27,16 @@
       "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
     },
     {
+      "id": "barretenue4fenetre60",
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
+    },
+    {
       "id": "barretenue4tenue3p5",
       "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+    },
+    {
+      "id": "barretenue4tenue3p5fenetre20",
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
     },
     {
       "id": "barretenue4tenue3p5fenetre30",
@@ -67,6 +75,14 @@
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
+      "id": "londresema175objectifr1p5objectifr2p5",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
+      "id": "londresema250",
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+    },
+    {
       "id": "londresema75",
       "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
     },
@@ -96,6 +112,10 @@
     },
     {
       "id": "newyorkheuresortie21p5",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+    },
+    {
+      "id": "newyorkheuresortie23",
       "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
     },
     {
@@ -223,12 +243,20 @@
       "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
     },
     {
+      "id": "pullbackobjectifr2p25bufferatr1",
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
+    },
+    {
       "id": "pullbackobjectifr2p25objectifr2p125",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
       "id": "pullbackobjectifr3",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
+      "id": "pullbackswing3",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
     },
     {
       "id": "pullbackswing4",
@@ -263,6 +291,10 @@
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
     },
     {
+      "id": "tjrbreakevenr0p875objectifr2p25objectifr3",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
       "id": "tjrbreakevenr1p5",
       "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
     },
@@ -281,6 +313,10 @@
     {
       "id": "tjrobjectifr3",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+    },
+    {
+      "id": "tjrswing6p5",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
     }
   ]
 }
