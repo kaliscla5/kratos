@@ -176,6 +176,7 @@
     #view-lab .chart-head,
     #view-lab .couts-hint,
     #view-lab .legend,
+    #view-lab .lab-tools,
     #view-lab .explain {
       flex: 0 0 auto;
     }
@@ -233,7 +234,12 @@
       transition: opacity 160ms var(--ease-out), stroke 220ms var(--ease-out), stroke-width 160ms var(--ease-out);
     }
     .curve.fibre { filter: url(#glow-fibre); }
+    .curve.champion {
+      stroke-width: 2.15 !important; opacity: 1 !important;
+      stroke: #ffe9a8 !important; filter: url(#glow-actif);
+    }
     .curve.actif { stroke-width: 2.4 !important; opacity: 1 !important; filter: url(#glow-actif); stroke: #fff !important; }
+    .curve.champion.actif { stroke: #fff !important; }
     /* CONTINUE idle — breath / sway / shimmer / knot (off si reduced-motion / draw-in / dim) */
     .plot.lab-alive .knot {
       transform-box: fill-box;
@@ -354,8 +360,37 @@
     @media (hover: hover) and (pointer: fine) {
       .plot:hover .knot { opacity: 1; }
     }
-    .legend, .explain, .foot { color: var(--faint); font-size: 12px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 4px 16px 8px; position: relative; z-index: 1; background: var(--panel); }
+    .legend, .explain, .foot, .lab-tools { color: var(--faint); font-size: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 4px 16px 4px; position: relative; z-index: 1; background: var(--panel); }
+    .lab-tools {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+      padding: 2px 16px 10px; position: relative; z-index: 1; background: var(--panel);
+    }
+    .lab-tools .lab-tool {
+      border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
+      border-radius: 99px; padding: 5px 10px; font-size: 11px; flex: none;
+      transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+    .lab-tools .lab-tool[aria-pressed="true"] {
+      border-color: #4a4630; background: #16140e; color: #ffe9a8;
+      box-shadow: inset 0 0 0 1px rgba(230, 212, 138, 0.14);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .lab-tools .lab-tool:hover { border-color: #4a5560; color: #fff; }
+    }
+    .lab-tools .lab-tool:active { transform: scale(0.97); }
+    .lab-zoom {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-left: auto;
+    }
+    .lab-zoom .lab-tool {
+      min-width: 32px; padding-left: 8px; padding-right: 8px;
+      border-radius: 8px; font-variant-numeric: tabular-nums;
+    }
+    .lab-zoom-label {
+      min-width: 2.6em; text-align: center; font-size: 11px;
+      color: var(--muted); font-variant-numeric: tabular-nums;
+    }
     .explain {
       margin: 0; padding: 0 16px 12px; max-width: 920px;
       position: relative; z-index: 1; background: var(--panel);
@@ -369,8 +404,8 @@
     @media (hover: hover) and (pointer: fine) {
       .key:hover { background: #12161c; color: var(--text); }
     }
-    .key[data-filter] { cursor: pointer; }
-    .key[data-filter]:active { transform: scale(0.97); }
+    .key[data-filter], .key[data-rang] { cursor: pointer; }
+    .key[data-filter]:active, .key[data-rang]:active { transform: scale(0.97); }
     .swatch { width: 16px; height: 2px; border-radius: 2px; background: #e7ebf0; }
     .swatch.passe { background: #b7f0c8; box-shadow: 0 0 6px rgba(183, 240, 200, 0.35); }
     .swatch.or { background: var(--gold); box-shadow: 0 0 6px rgba(230, 212, 138, 0.3); }
@@ -1255,7 +1290,7 @@
                 <span>Dans l’échantillon (IS) <em>vu</em></span>
                 <span>Hors échantillon (OOS)</span>
               </div>
-              <svg id="lab-svg" viewBox="0 0 1000 480" preserveAspectRatio="none" role="group" aria-label="Courbes IS vers OOS. Survole, clique pour figer, flèches pour parcourir, Échap pour tout relâcher." tabindex="0">
+              <svg id="lab-svg" viewBox="0 0 1000 480" preserveAspectRatio="none" role="group" aria-label="Courbes IS vers OOS. Survole, clique pour figer, molette pour zoomer, flèches pour parcourir, Échap pour tout relâcher." tabindex="0">
                 <defs>
                   <filter id="glow-curve" x="-60%" y="-60%" width="220%" height="220%">
                     <feGaussianBlur stdDeviation="2.1" result="b" />
@@ -1306,7 +1341,20 @@
               <button class="key" type="button" data-filter="confirmee" aria-pressed="false"><i class="swatch passe"></i> Confirmée</button>
               <button class="key" type="button" data-filter="retenue" aria-pressed="false"><i class="swatch or"></i> Retenue / gardée</button>
               <button class="key" type="button" data-filter="jetee" aria-pressed="false"><i class="swatch"></i> Jetée (échantillon)</button>
+              <button class="key" type="button" data-rang="proche" aria-pressed="false"><i class="swatch passe"></i> Proche</button>
+              <button class="key" type="button" data-rang="loin" aria-pressed="false"><i class="swatch"></i> Loin</button>
+              <button class="key" type="button" data-rang="mort" aria-pressed="false"><i class="swatch"></i> Mort</button>
               <span class="key"><i class="swatch barre"></i> Zéro</span>
+            </div>
+            <div class="lab-tools" id="lab-tools" role="toolbar" aria-label="Densité equity">
+              <button class="lab-tool" type="button" id="lab-focus-champion" aria-pressed="false">Focus champion</button>
+              <button class="lab-tool" type="button" id="lab-top40" aria-pressed="false">Top 40 OOS</button>
+              <div class="lab-zoom" role="group" aria-label="Zoom vertical">
+                <button class="lab-tool" type="button" id="lab-zoom-out" aria-label="Zoomer moins">−</button>
+                <span class="lab-zoom-label" id="lab-zoom-label">1×</span>
+                <button class="lab-tool" type="button" id="lab-zoom-in" aria-label="Zoomer plus">+</button>
+                <button class="lab-tool" type="button" id="lab-zoom-reset" aria-label="Réinitialiser le zoom">Reset</button>
+              </div>
             </div>
             <p class="explain" id="lab-explain">Chaque trait est à sa propre échelle, zéro sur le trait vert IS \| OOS. Coûts inclus. Aucun ordre.</p>
           </div>
@@ -1634,9 +1682,68 @@
       var labCourbeIndex = -1;
       var labCourbeFixee = false;
       var labFiltre = null;
+      var labFiltreRang = null;
+      var labTop40 = false;
+      var labFocusChampion = false;
+      var labChampion = null;
+      var labZoom = 1;
+      var LAB_ZOOM_MIN = 1;
+      var LAB_ZOOM_MAX = 3.5;
       var labFanAnims = [];
       var labFanDrawing = false;
       var labAlive = null;
+      function paramsEgaux(a, b) {
+        if (!a && !b) return true;
+        if (!a || !b) return false;
+        var ka = Object.keys(a).sort(), kb = Object.keys(b).sort();
+        if (ka.length !== kb.length) return false;
+        for (var i = 0; i < ka.length; i++) {
+          if (ka[i] !== kb[i]) return false;
+          if (a[ka[i]] !== b[ka[i]]) return false;
+        }
+        return true;
+      }
+      function estChampionVerdict(v) {
+        if (!labChampion || !v) return false;
+        if (v.strategie_id !== labChampion.strategie_id) return false;
+        return paramsEgaux(v.params || {}, labChampion.params || {});
+      }
+      function yZoom(y) {
+        return 230 + (y - 230) * labZoom;
+      }
+      function appliquerTransformZoom() {
+        var g = document.getElementById("curves");
+        var label = document.getElementById("lab-zoom-label");
+        if (g) {
+          if (labZoom <= 1.001) g.removeAttribute("transform");
+          else g.setAttribute("transform", "translate(518 230) scale(1 " + labZoom.toFixed(3) + ") translate(-518 -230)");
+        }
+        if (label) label.textContent = (Math.round(labZoom * 10) / 10).toString().replace(".", ",") + "×";
+      }
+      function poserZoom(z) {
+        var next = Math.max(LAB_ZOOM_MIN, Math.min(LAB_ZOOM_MAX, z));
+        if (Math.abs(next - labZoom) < 0.001) {
+          appliquerTransformZoom();
+          return;
+        }
+        labZoom = next;
+        appliquerTransformZoom();
+        if (labCourbeIndex >= 0 && labCourbes[labCourbeIndex]) {
+          afficherNomCourbe(labCourbes[labCourbeIndex], labCourbeIndex);
+        }
+      }
+      function majLeadDensite() {
+        var lead = document.getElementById("lab-lead");
+        if (!lead || !lead.dataset.base) return;
+        var vis = courbesVisibles().length;
+        var bits = [lead.dataset.base, vis + " courbe" + (vis > 1 ? "s" : "") + " visibles"];
+        if (labFiltre) bits.push("verdict " + labFiltre);
+        if (labFiltreRang) bits.push("rang " + labFiltreRang);
+        if (labTop40) bits.push("top 40 OOS");
+        if (labFocusChampion) bits.push("focus champion");
+        if (labZoom > 1.001) bits.push("zoom " + (Math.round(labZoom * 10) / 10).toString().replace(".", ",") + "×");
+        lead.textContent = bits.join(" · ");
+      }
       function arreterLabAlive() {
         if (!labAlive) return;
         if (labAlive.raf) cancelAnimationFrame(labAlive.raf);
@@ -1895,7 +2002,7 @@
         if (entree.motif) nom.appendChild(el("span", "lab-nom-motif", entree.motif));
         nom.classList.add("actif");
         var xSvg = svgX != null ? svgX : 518;
-        var ySvg = ySurCourbe(entree.points, xSvg);
+        var ySvg = yZoom(ySurCourbe(entree.points, xSvg));
         poserCrosshair(xSvg, ySvg, true);
         if (plot && clientX != null && clientY != null) {
           var rect = plot.getBoundingClientRect();
@@ -1919,15 +2026,17 @@
           if (c.path.style.display === "none") return;
           for (var s = 0; s < c.points.length - 1; s++) {
             var a = c.points[s], b = c.points[s + 1];
-            var dx = b.x - a.x, dy = b.y - a.y;
+            var ax = a.x, ay = yZoom(a.y), bx = b.x, by = yZoom(b.y);
+            var dx = bx - ax, dy = by - ay;
             var len2 = dx * dx + dy * dy || 1;
-            var t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / len2));
-            var px = a.x + t * dx, py = a.y + t * dy;
+            var t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len2));
+            var px = ax + t * dx, py = ay + t * dy;
             var d = (x - px) * (x - px) + (y - py) * (y - py);
             if (d < distMin) { distMin = d; meilleur = c; idx = i; }
           }
         });
-        if (distMin > 900) return null;
+        var seuil = 900 * Math.max(1, labZoom * labZoom);
+        if (distMin > seuil) return null;
         return { entree: meilleur, index: idx };
       }
       function svgPointDepuisEvent(svg, evt) {
@@ -1955,26 +2064,61 @@
       }
       function appliquerFiltreLegende() {
         if (labFanDrawing) finaliserFanEntree();
-        function okFiltre(c) {
+        function okVerdict(c) {
           return !labFiltre || c.filtre === labFiltre ||
             (labFiltre === "retenue" && (c.filtre === "retenue" || c.filtre === "gardee"));
         }
-        labCourbes.forEach(function (c) {
-          var ok = okFiltre(c);
+        function okRang(c) {
+          if (!labFiltreRang) return true;
+          var r = c.rang || "mort";
+          if (labFiltreRang === "mort") return r === "mort" || !c.rang;
+          return r === labFiltreRang;
+        }
+        var candidats = labCourbes.filter(function (c) {
+          if (labFocusChampion && c.champion) return true;
+          return okVerdict(c) && okRang(c);
+        });
+        if (labTop40 && !labFocusChampion) {
+          candidats = candidats.slice().sort(function (a, b) {
+            return Math.abs(b.oosUsd || 0) - Math.abs(a.oosUsd || 0);
+          }).slice(0, 40);
+        } else if (labTop40 && labFocusChampion) {
+          var hors = candidats.filter(function (c) { return !c.champion; }).sort(function (a, b) {
+            return Math.abs(b.oosUsd || 0) - Math.abs(a.oosUsd || 0);
+          }).slice(0, 39);
+          candidats = labCourbes.filter(function (c) {
+            return c.champion || hors.indexOf(c) >= 0;
+          });
+        }
+        var visiblesSet = {};
+        candidats.forEach(function (c, i) { visiblesSet[labCourbes.indexOf(c)] = true; });
+        labCourbes.forEach(function (c, i) {
+          var ok = !!visiblesSet[i];
+          if (labFocusChampion && c.champion) ok = true;
           c.path.style.display = ok ? "" : "none";
           if (c.hit) c.hit.style.display = ok ? "" : "none";
           if (ok && c.baseOpacity != null) c.path.style.opacity = String(c.baseOpacity);
         });
         labFibres.forEach(function (c) {
-          var ok = okFiltre(c);
+          var parent = c.parentIdx >= 0 ? labCourbes[c.parentIdx] : null;
+          var ok = parent ? parent.path.style.display !== "none" : (okVerdict(c) && okRang(c));
+          if (labFocusChampion && c.champion) ok = true;
           c.path.style.display = ok ? "" : "none";
-          if (ok && c.baseOpacity != null && !c.path.classList.contains("fibre")) {
-            c.path.style.opacity = String(c.baseOpacity);
-          }
         });
-        if (labCourbeIndex >= 0 && labCourbes[labCourbeIndex] && labCourbes[labCourbeIndex].path.style.display === "none") {
+        if (labFocusChampion) {
+          var idxChamp = -1;
+          for (var ci = 0; ci < labCourbes.length; ci++) {
+            if (labCourbes[ci].champion) { idxChamp = ci; break; }
+          }
+          if (idxChamp >= 0) {
+            labCourbeFixee = true;
+            afficherNomCourbe(labCourbes[idxChamp], idxChamp);
+          }
+        } else if (labCourbeIndex >= 0 && labCourbes[labCourbeIndex] && labCourbes[labCourbeIndex].path.style.display === "none") {
+          labCourbeFixee = false;
           afficherNomCourbe(null, -1);
         }
+        majLeadDensite();
         if (!labFanDrawing) demarrerLabAlive();
       }
       function brancherLabNoms() {
@@ -2032,8 +2176,17 @@
             evt.preventDefault();
             naviguerCourbe(-1);
           } else if (evt.key === "Escape") {
-            labCourbeFixee = false;
-            afficherNomCourbe(null, -1);
+            if (labFocusChampion) {
+              labFocusChampion = false;
+              var btnChampEsc = document.getElementById("lab-focus-champion");
+              if (btnChampEsc) btnChampEsc.setAttribute("aria-pressed", "false");
+              labCourbeFixee = false;
+              afficherNomCourbe(null, -1);
+              appliquerFiltreLegende();
+            } else {
+              labCourbeFixee = false;
+              afficherNomCourbe(null, -1);
+            }
           } else if (evt.key === "Enter" || evt.key === " ") {
             evt.preventDefault();
             if (labCourbeIndex >= 0) labCourbeFixee = !labCourbeFixee;
@@ -2067,6 +2220,66 @@
               appliquerFiltreLegende();
             });
           });
+          legende.querySelectorAll("[data-rang]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var r = btn.getAttribute("data-rang");
+              var on = btn.getAttribute("aria-pressed") !== "true";
+              legende.querySelectorAll("[data-rang]").forEach(function (b) {
+                b.setAttribute("aria-pressed", "false");
+              });
+              if (on) {
+                btn.setAttribute("aria-pressed", "true");
+                labFiltreRang = r;
+              } else {
+                labFiltreRang = null;
+              }
+              appliquerFiltreLegende();
+            });
+          });
+        }
+        var tools = document.getElementById("lab-tools");
+        if (tools && !tools._toolsBranches) {
+          tools._toolsBranches = true;
+          var btnChamp = document.getElementById("lab-focus-champion");
+          var btnTop = document.getElementById("lab-top40");
+          var btnIn = document.getElementById("lab-zoom-in");
+          var btnOut = document.getElementById("lab-zoom-out");
+          var btnReset = document.getElementById("lab-zoom-reset");
+          if (btnChamp) {
+            btnChamp.addEventListener("click", function () {
+              if (!labChampion) {
+                btnChamp.setAttribute("aria-pressed", "false");
+                labFocusChampion = false;
+                return;
+              }
+              labFocusChampion = btnChamp.getAttribute("aria-pressed") !== "true";
+              btnChamp.setAttribute("aria-pressed", labFocusChampion ? "true" : "false");
+              if (!labFocusChampion) {
+                labCourbeFixee = false;
+                afficherNomCourbe(null, -1);
+              }
+              appliquerFiltreLegende();
+            });
+          }
+          if (btnTop) {
+            btnTop.addEventListener("click", function () {
+              labTop40 = btnTop.getAttribute("aria-pressed") !== "true";
+              btnTop.setAttribute("aria-pressed", labTop40 ? "true" : "false");
+              appliquerFiltreLegende();
+            });
+          }
+          if (btnIn) btnIn.addEventListener("click", function () { poserZoom(labZoom + 0.35); });
+          if (btnOut) btnOut.addEventListener("click", function () { poserZoom(labZoom - 0.35); });
+          if (btnReset) btnReset.addEventListener("click", function () { poserZoom(1); });
+        }
+        if (plot && !plot._zoomBranche) {
+          plot._zoomBranche = true;
+          plot.addEventListener("wheel", function (evt) {
+            if (!labCourbes.length) return;
+            evt.preventDefault();
+            var delta = evt.deltaY > 0 ? -0.2 : 0.2;
+            poserZoom(labZoom + delta);
+          }, { passive: false });
         }
       }
       function dessinerCourbes(pas) {
@@ -2080,6 +2293,22 @@
         labCourbeFixee = false;
         afficherNomCourbe(null, -1);
         brancherLabNoms();
+        appliquerTransformZoom();
+        var btnChamp = document.getElementById("lab-focus-champion");
+        if (btnChamp) {
+          btnChamp.disabled = !labChampion;
+          btnChamp.title = labChampion
+            ? ("Focus " + labChampion.strategie_id + " " + params(labChampion.params || {}))
+            : "Championne papier absente";
+          if (!labChampion) {
+            labFocusChampion = false;
+            btnChamp.setAttribute("aria-pressed", "false");
+          } else {
+            btnChamp.setAttribute("aria-pressed", labFocusChampion ? "true" : "false");
+          }
+        }
+        var btnTop = document.getElementById("lab-top40");
+        if (btnTop) btnTop.setAttribute("aria-pressed", labTop40 ? "true" : "false");
         if (!pas || !(pas.verdicts || []).length) return;
         var nonJet = (pas.verdicts || []).filter(function (v) { return v.verdict !== "jetee"; });
         var proches = (pas.verdicts || []).filter(function (v) {
@@ -2095,10 +2324,10 @@
           return ((a.validation || {}).resultat_usd || 0) - ((b.validation || {}).resultat_usd || 0);
         });
         var vus = {};
-        function ajouterFibre(v, isUsd, oosUsd, filtre, epaisseur, opacite, jitter, delayMs) {
+        function ajouterFibre(v, isUsd, oosUsd, filtre, epaisseur, opacite, jitter, delayMs, rang, champion, parentIdx) {
           var dPath = cheminIsOos(isUsd, oosUsd, jitter);
           var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          path.setAttribute("class", "curve fibre");
+          path.setAttribute("class", "curve fibre" + (champion ? " champion" : ""));
           path.setAttribute("d", dPath);
           path.setAttribute("stroke-width", String(epaisseur));
           path.setAttribute("opacity", String(opacite));
@@ -2109,6 +2338,10 @@
           g.appendChild(path);
           labFibres.push({
             filtre: filtre,
+            rang: rang || ((v.proximite && v.proximite.rang) || "mort"),
+            oosUsd: oosUsd,
+            champion: !!champion,
+            parentIdx: parentIdx == null ? -1 : parentIdx,
             path: path,
             baseOpacity: opacite,
             fibre: true
@@ -2123,10 +2356,11 @@
           if (isUsd === undefined || oosUsd === undefined) return;
           var pts = pointsCourbe(isUsd, oosUsd);
           var dPath = cheminIsOos(isUsd, oosUsd, 0);
+          var champion = estChampionVerdict(v);
           var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          path.setAttribute("class", "curve");
+          path.setAttribute("class", "curve" + (champion ? " champion" : ""));
           path.setAttribute("d", dPath);
-          path.setAttribute("stroke-width", String(epaisseur));
+          path.setAttribute("stroke-width", String(champion ? Math.max(epaisseur, 2.05) : epaisseur));
           path.setAttribute("opacity", String(opacite));
           path.style.setProperty("--result", resultStroke(v));
           path.style.setProperty("--type", TYPE_COULEURS[famille(v.strategie_id)] || "#e7ebf0");
@@ -2144,23 +2378,28 @@
           });
           g.appendChild(hit);
           var filtre = v.verdict === "gardee" ? "retenue" : v.verdict;
+          var rang = (v.proximite && v.proximite.rang) || (v.verdict === "jetee" ? "mort" : "");
           var motifTxt = (v.motif || (v.proximite && v.proximite.motif) || "").trim();
           labCourbes.push({
-            nom: v.strategie_id || "stratégie",
+            nom: (v.strategie_id || "stratégie") + (champion ? " · champion" : ""),
             meta: "IS " + nombre(isUsd) + " USD · OOS " + nombre(oosUsd) + " USD · " + verdict(v.verdict) +
-              (v.proximite && v.proximite.rang ? " · " + v.proximite.rang : ""),
+              (rang ? " · " + rang : ""),
             motif: motifTxt ? ("Motif · " + motifTxt) : "",
             filtre: filtre,
+            rang: rang,
+            oosUsd: oosUsd,
+            champion: champion,
             path: path,
             hit: hit,
             points: pts,
             baseOpacity: opacite
           });
+          var parentIdx = labCourbes.length - 1;
           var nFib = fibres || 0;
           for (var f = 0; f < nFib; f++) {
             var sign = f % 2 === 0 ? 1 : -1;
             var jitter = sign * (5.5 + f * 4.2 + (Math.abs(oosUsd) % 7) * 0.35);
-            ajouterFibre(v, isUsd, oosUsd, filtre, Math.max(0.28, epaisseur * 0.45), Math.min(0.3, opacite * 0.55), jitter, (f * 180 + Math.abs(Math.round(isUsd)) % 400));
+            ajouterFibre(v, isUsd, oosUsd, filtre, Math.max(0.28, epaisseur * 0.45), Math.min(0.3, opacite * 0.55), jitter, (f * 180 + Math.abs(Math.round(isUsd)) % 400), rang, champion, parentIdx);
           }
         }
         // Couches : brume morts/loin → fibres → proches lumineux → survivants.
@@ -2176,8 +2415,11 @@
           // Halo cyan supplémentaire (même IS/OOS) pour profondeur Jesse.
           var isUsd = (v.recherche || {}).resultat_usd;
           var oosUsd = (v.validation || {}).resultat_usd;
-          ajouterFibre(v, isUsd, oosUsd, "jetee", 2.1, 0.28, (i % 2 === 0 ? 1 : -1) * 2.2, i * 120);
-          ajouterFibre(v, isUsd, oosUsd, "jetee", 0.9, 0.2, (i % 2 === 0 ? -1 : 1) * 7.5, i * 90 + 40);
+          var parentIdx = labCourbes.length - 1;
+          var rangP = (v.proximite && v.proximite.rang) || "proche";
+          var champP = estChampionVerdict(v);
+          ajouterFibre(v, isUsd, oosUsd, "jetee", 2.1, 0.28, (i % 2 === 0 ? 1 : -1) * 2.2, i * 120, rangP, champP, parentIdx);
+          ajouterFibre(v, isUsd, oosUsd, "jetee", 0.9, 0.2, (i % 2 === 0 ? -1 : 1) * 7.5, i * 90 + 40, rangP, champP, parentIdx);
         });
         nonJet.sort(function (a, b) {
           var ordre = { confirmee: 3, retenue: 2, gardee: 1 };
@@ -2777,6 +3019,15 @@
         },
         lab: function (corps, d) {
           var don = d["donnees.json"], pas = d["dernier_passage.json"];
+          var champJson = d["champion.json"] || {};
+          var papLab = d["papier.json"] || {};
+          var champ = (champJson.championne) || null;
+          if ((!champ || !champ.strategie_id) && papLab.suivi && papLab.suivi.strategie_id) {
+            champ = { strategie_id: papLab.suivi.strategie_id, params: papLab.suivi.params || {} };
+          }
+          labChampion = champ && champ.strategie_id
+            ? { strategie_id: champ.strategie_id, params: champ.params || {} }
+            : null;
           var tiles = document.getElementById("lab-tiles");
           var foot = document.getElementById("lab-foot");
           var explain = document.getElementById("lab-explain");
@@ -2886,13 +3137,19 @@
           if (!pas) {
             explain.textContent = "Le juge n’a pas encore produit de passage.";
             foot.textContent = "Papier uniquement. Interrupteur éteint. Aucun ordre.";
-            if (lead) lead.textContent = "Pas encore de passage.";
+            if (lead) {
+              delete lead.dataset.base;
+              lead.textContent = "Pas encore de passage.";
+            }
           } else {
-            explain.textContent = "Barre v" + pas.barre_version + ". Chaque trait = une unité IS→OOS à sa propre échelle, zéro sur le trait vert. Échantillon de jetées + proches + gardées. Coûts inclus. Aucun ordre.";
+            explain.textContent = "Barre v" + pas.barre_version + ". Densité ~" +
+              ((pas.verdicts || []).length || pas.essais || 0) +
+              " courbes : filtre verdict/rang, Top 40 OOS, focus champion, zoom vertical (molette). Coûts inclus. Aucun ordre.";
             foot.textContent = (pas.texte || "") + " Papier uniquement. Interrupteur éteint.";
             if (lead) {
-              lead.textContent = pluriel(pas.essais || 0, "essai") + " · barre v" + pas.barre_version +
+              lead.dataset.base = pluriel(pas.essais || 0, "essai") + " · barre v" + pas.barre_version +
                 " · " + quand(pas.horodatage) + " (Paris)";
+              majLeadDensite();
             }
           }
 
@@ -4560,13 +4817,18 @@
       }
       var FICHIERS = {
         apercu: ["apercu.json", "cartes.json", "agents.json", "eclaireur.json", "banque.json", "papier.json", "decisions.json", "dernier_passage.json"],
-        lab: ["donnees.json", "dernier_passage.json"],
+        lab: ["donnees.json", "dernier_passage.json", "champion.json", "papier.json"],
         recherche: ["recherche.json", "cartes.json", "agents.json", "eclaireur.json", "lecture.json", "resume.json"],
         cartes: ["cartes.json"], strategies: ["strategies.json"], banque: ["banque.json"], agents: ["agents.json"],
         papier: ["papier.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json", "robot.json"]
       };
       var NOMS_MACHINES = { "machines.json": "Machines", "robot.json": "Robot" };
-      var NOMS_LAB = { "donnees.json": "Données", "dernier_passage.json": "Passage" };
+      var NOMS_LAB = {
+        "donnees.json": "Données",
+        "dernier_passage.json": "Passage",
+        "champion.json": "Champion",
+        "papier.json": "Papier"
+      };
       var NOMS_APERCU = {
         "apercu.json": "Aperçu", "cartes.json": "Cartes", "agents.json": "Agents",
         "banque.json": "Banque", "papier.json": "Papier", "decisions.json": "Décisions",

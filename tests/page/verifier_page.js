@@ -139,6 +139,56 @@ async function principal() {
       }
       if (id === "lab") {
         await verifierOverlapLab(page, echecs, "lab " + LARGEUR + "×800");
+        const densite = await page.evaluate(() => {
+          const tools = document.getElementById("lab-tools");
+          const legend = document.getElementById("lab-legend");
+          return {
+            tools: !!tools,
+            focus: !!document.getElementById("lab-focus-champion"),
+            top40: !!document.getElementById("lab-top40"),
+            zoomIn: !!document.getElementById("lab-zoom-in"),
+            rangProche: !!(legend && legend.querySelector('[data-rang="proche"]')),
+            courbes: document.querySelectorAll("#curves .curve:not(.fibre)").length,
+            champion: document.querySelectorAll("#curves .curve.champion:not(.fibre)").length,
+          };
+        });
+        if (!densite.tools || !densite.focus || !densite.top40 || !densite.zoomIn || !densite.rangProche) {
+          echecs.push("lab : contrôles densité equity manquants (filtres rang / focus / zoom)");
+        }
+        if (densite.courbes > 0 && densite.champion < 1) {
+          echecs.push("lab : courbe champion absente alors que des courbes sont dessinées");
+        }
+        // Focus champion + Top 40 + zoom : pas de JS error, densité réduite, transform zoom.
+        await page.click("#lab-focus-champion");
+        await page.waitForTimeout(80);
+        await page.click("#lab-top40");
+        await page.waitForTimeout(80);
+        await page.click("#lab-zoom-in");
+        await page.waitForTimeout(80);
+        const apres = await page.evaluate(() => {
+          const visibles = Array.from(document.querySelectorAll("#curves .curve:not(.fibre)"))
+            .filter((p) => p.style.display !== "none").length;
+          const g = document.getElementById("curves");
+          const focusOn = document.getElementById("lab-focus-champion")?.getAttribute("aria-pressed") === "true";
+          const topOn = document.getElementById("lab-top40")?.getAttribute("aria-pressed") === "true";
+          return {
+            visibles,
+            transform: g ? g.getAttribute("transform") : null,
+            focusOn,
+            topOn,
+            dim: document.querySelector("#view-lab .plot")?.classList.contains("dim-siblings") || false,
+          };
+        });
+        if (!apres.focusOn || !apres.topOn) {
+          echecs.push("lab : focus champion / top 40 non activés");
+        }
+        if (!apres.transform || !/scale\(1 /.test(apres.transform)) {
+          echecs.push("lab : zoom vertical non appliqué sur #curves");
+        }
+        if (apres.visibles < 1 || apres.visibles > 41) {
+          echecs.push("lab : top 40 + focus doit laisser 1–41 courbes (vu " + apres.visibles + ")");
+        }
+        await verifierOverlapLab(page, echecs, "lab densité " + LARGEUR + "×800");
         // Survol haut : le badge ne doit pas masquer les labels IS/OOS.
         const box = await page.locator("#lab-svg").boundingBox();
         if (box) {
