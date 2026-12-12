@@ -6,7 +6,8 @@
   <title>Artémis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" /></noscript>
   <!-- Vercel Speed Insights -->
   <script>
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
@@ -37,7 +38,6 @@
       --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
       --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
       --radius: 6px;
-      --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -51,13 +51,6 @@
       font: 13px/1.45 var(--sans);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-    }
-    body::before {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      opacity: 0.035;
-      background-image: var(--noise);
-      background-size: 180px 180px;
     }
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
     button:focus-visible { outline: 1px solid var(--green); outline-offset: 2px; }
@@ -154,19 +147,12 @@
       background:
         radial-gradient(ellipse 50% 70% at 78% 20%, rgba(126, 182, 212, 0.07), transparent 70%),
         radial-gradient(ellipse 40% 60% at 22% 40%, rgba(183, 240, 200, 0.04), transparent 70%);
-      animation: atmosphere-drift 18s var(--ease-in-out) infinite alternate;
       opacity: 0.9;
-    }
-    @keyframes atmosphere-drift {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(-1.4%, 1.2%, 0) scale(1.03); }
     }
     .topbar, .global-ticker, .stage { position: relative; z-index: 1; }
     .topbar {
       justify-content: flex-end; gap: 18px;
-      background: rgba(5, 7, 10, 0.55);
-      backdrop-filter: blur(10px) saturate(140%);
-      -webkit-backdrop-filter: blur(10px) saturate(140%);
+      background: rgba(5, 7, 10, 0.82);
     }
     .stat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
     .stat b, .clock div {
@@ -1286,7 +1272,7 @@
       .strat.strat-enter { opacity: 1; transform: none; }
       .tile.tile-enter { animation: none !important; opacity: 1; transform: none; }
       .word { animation: none !important; }
-      .main::before, .noyau::before { animation: none !important; }
+      .noyau::before { animation: none !important; }
       .desk-bot, .desk-bot.actif { animation: none !important; }
       .dot, .desk-status.on { animation: none !important; }
       .agents-ticker .tk-inner,
@@ -1316,11 +1302,7 @@
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
       }
-      .topbar {
-        background: #05070a;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
+      .topbar { background: #05070a; }
       #curves { mix-blend-mode: normal; }
     }
   </style>
@@ -1639,9 +1621,14 @@
       }
       function lire(nom) {
         var chemin = DOSSIER + nom;
-        return fetch(apiDepot(chemin), { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
+        // Same-origin d’abord (Vercel / Pages) — évite 27 appels GitHub API lents + rate-limit.
+        // API GitHub seulement en secours (ex. ouverture file://).
+        return fetch(chemin, { cache: "no-cache" })
           .then(lireJson)
-          .catch(function () { return fetch(chemin, { cache: "no-store" }).then(lireJson); })
+          .catch(function () {
+            return fetch(apiDepot(chemin), { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
+              .then(lireJson);
+          })
           .catch(function () { return null; });
       }
 
@@ -1926,16 +1913,26 @@
             speed: 0.00011 + (i % 5) * 0.000028 + (i % 2) * 0.00002
           });
         }
-        labAlive = { raf: 0, parts: parts, t0: performance.now() };
+        labAlive = { raf: 0, parts: parts, t0: performance.now(), skip: false };
         function tick(now) {
           if (!labAlive) return;
+          if (document.hidden) {
+            labAlive.raf = requestAnimationFrame(tick);
+            return;
+          }
+          // Alterner une frame sur deux : assez fluide, moitié moins de getPointAtLength.
+          labAlive.skip = !labAlive.skip;
+          if (labAlive.skip) {
+            labAlive.raf = requestAnimationFrame(tick);
+            return;
+          }
           if (labFanDrawing || (plot && plot.classList.contains("dim-siblings"))) {
             parts.forEach(function (p) { p.el.setAttribute("opacity", "0"); });
             labAlive.raf = requestAnimationFrame(tick);
             return;
           }
           parts.forEach(function (p, idx) {
-            p.t += p.speed * 16.7;
+            p.t += p.speed * 33.4;
             if (p.t > 1) p.t -= 1;
             var wobble = 0.012 * Math.sin(now * 0.0017 + idx * 1.7);
             var u = Math.max(0, Math.min(1, p.t + wobble));
@@ -2011,22 +2008,38 @@
         labFanDrawing = true;
         if (plot) plot.classList.add("lab-drawing");
         var pending = 0;
-        tous.forEach(function (c, i) {
+        var visibles = [];
+        tous.forEach(function (c) {
           if (c.path.style.display === "none") return;
+          visibles.push(c);
+        });
+        // Cap : animer ~48 chemins max ; le reste apparaît tout de suite (416 courbes sinon = jank).
+        var CAP_FAN = 48;
+        var ranked = visibles.slice().sort(function (a, b) {
+          return (b.baseOpacity != null ? b.baseOpacity : 1) - (a.baseOpacity != null ? a.baseOpacity : 1);
+        });
+        var animables = ranked.slice(0, CAP_FAN);
+        ranked.slice(CAP_FAN).forEach(function (c) {
+          var op = c.baseOpacity != null ? c.baseOpacity : 1;
+          c.path.style.strokeDasharray = "";
+          c.path.style.strokeDashoffset = "";
+          c.path.style.opacity = String(op);
+        });
+        animables.forEach(function (c, i) {
           var len = 1100;
           try { len = Math.max(80, c.path.getTotalLength()); } catch (err) { /* approx */ }
           var targetOp = c.baseOpacity != null ? c.baseOpacity : 1;
           c.path.style.strokeDasharray = String(len);
           c.path.style.strokeDashoffset = String(len);
           c.path.style.opacity = "0";
-          var delay = Math.min(i, 64) * 11;
+          var delay = Math.min(i, 36) * 8;
           var anim = c.path.animate(
             [
               { strokeDashoffset: len, opacity: 0 },
               { strokeDashoffset: 0, opacity: targetOp }
             ],
             {
-              duration: c.fibre ? 920 : 820,
+              duration: c.fibre ? 720 : 640,
               delay: delay,
               easing: "cubic-bezier(0.23, 1, 0.32, 1)",
               fill: "forwards"
@@ -5060,15 +5073,37 @@
 
       var tous = [];
       Object.keys(FICHIERS).forEach(function (id) { tous = tous.concat(FICHIERS[id]); });
+      var uniques = [];
+      var vuFichier = {};
+      tous.forEach(function (f) {
+        if (!vuFichier[f]) { vuFichier[f] = true; uniques.push(f); }
+      });
       var lectureEnCours = false;
       function charger() {
         if (lectureEnCours) return;
         lectureEnCours = true;
-        Promise.all(tous.map(lire)).then(function (contenus) {
+        var vue = (location.hash || "#lab").slice(1);
+        if (ids.indexOf(vue) < 0) vue = "lab";
+        var prio = [];
+        var prioVu = {};
+        (FICHIERS[vue] || []).forEach(function (f) {
+          if (!prioVu[f]) { prioVu[f] = true; prio.push(f); }
+        });
+        // Premier paint : fichiers de la vue active ; le reste en arrière-plan (sans re-remplir la vue → pas de 2e fan-in).
+        Promise.all(prio.map(lire)).then(function (contenusPrio) {
           var d = {};
-          tous.forEach(function (f, i) { d[f] = contenus[i]; });
-          ids.forEach(function (id) { remplir(id, d); });
+          prio.forEach(function (f, i) { d[f] = contenusPrio[i]; });
+          remplir(vue, d);
           compteurs(d);
+          var reste = uniques.filter(function (f) { return !prioVu[f]; });
+          if (!reste.length) return null;
+          return Promise.all(reste.map(lire)).then(function (contenusReste) {
+            reste.forEach(function (f, i) { d[f] = contenusReste[i]; });
+            ids.forEach(function (id) {
+              if (id !== vue) remplir(id, d);
+            });
+            compteurs(d);
+          });
         }).then(function () { lectureEnCours = false; }, function () { lectureEnCours = false; });
       }
       document.getElementById("recharger").addEventListener("click", charger);
