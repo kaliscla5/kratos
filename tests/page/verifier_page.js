@@ -46,6 +46,40 @@ async function attendreServeur(url) {
   throw new Error("serveur local injoignable : " + url);
 }
 
+function chevauche(a, b) {
+  return !(a.right <= b.x || b.right <= a.x || a.bottom <= b.y || b.bottom <= a.y);
+}
+
+async function verifierOverlapLab(page, echecs, libelle) {
+  const info = await page.evaluate(() => {
+    function boite(el) {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, w: r.width, h: r.height };
+    }
+    return {
+      legend: boite(document.getElementById("lab-legend")),
+      explain: boite(document.getElementById("lab-explain")),
+      tiles: boite(document.getElementById("lab-tiles")),
+      chart: boite(document.querySelector("#view-lab .chart")),
+      labels: boite(document.querySelector("#view-lab .plot-labels")),
+      svg: boite(document.getElementById("lab-svg")),
+    };
+  });
+  if (info.legend && info.tiles && chevauche(info.legend, info.tiles)) {
+    echecs.push(libelle + " : légende equity chevauche les tuiles");
+  }
+  if (info.explain && info.tiles && chevauche(info.explain, info.tiles)) {
+    echecs.push(libelle + " : texte explain equity chevauche les tuiles");
+  }
+  if (info.chart && info.tiles && info.chart.bottom > info.tiles.y + 1) {
+    echecs.push(libelle + " : carte equity déborde sur les tuiles");
+  }
+  if (info.labels && info.svg && info.labels.bottom > info.svg.y + 1) {
+    echecs.push(libelle + " : labels IS/OOS chevauchent le SVG");
+  }
+}
+
 async function principal() {
   const captures = process.argv[2] || "/tmp";
   fs.mkdirSync(captures, { recursive: true });
@@ -59,6 +93,19 @@ async function principal() {
     const base = "http://127.0.0.1:" + port + "/";
     await attendreServeur(base + "index.html");
     navigateur = await chromium.launch();
+
+    // Régression overlap Lab (légende / explain vs tuiles) sur viewport bureau court.
+    const pageDesk = await navigateur.newPage({ viewport: { width: 1280, height: 800 } });
+    await pageDesk.route("https://api.github.com/**", (route) => route.abort());
+    pageDesk.on("pageerror", (e) => echecs.push("erreur JavaScript (desk) : " + e.message));
+    await pageDesk.goto(base + "index.html#lab", { waitUntil: "networkidle" });
+    await pageDesk.waitForTimeout(400);
+    await verifierOverlapLab(pageDesk, echecs, "lab 1280×800");
+    const deskPlot = path.join(captures, "page-lab-desk.png");
+    await pageDesk.locator("#view-lab .chart").screenshot({ path: deskPlot }).catch(() => {});
+    console.log("capture : " + deskPlot);
+    await pageDesk.close();
+
     const page = await navigateur.newPage({ viewport: { width: LARGEUR, height: 800 } });
     // L'API GitHub n'est pas joignable depuis le test : la page doit se replier sur le chemin relatif.
     await page.route("https://api.github.com/**", (route) => route.abort());
@@ -88,6 +135,31 @@ async function principal() {
           }
         } else if (!/Rien de neuf/.test(texte)) {
           echecs.push("agents : statut « rien de neuf » attendu sans piste");
+        }
+      }
+      if (id === "lab") {
+        await verifierOverlapLab(page, echecs, "lab " + LARGEUR + "×800");
+        // Survol haut : le badge ne doit pas masquer les labels IS/OOS.
+        const box = await page.locator("#lab-svg").boundingBox();
+        if (box) {
+          await page.mouse.move(box.x + box.width * 0.72, box.y + box.height * 0.12);
+          await page.waitForTimeout(120);
+          const hover = await page.evaluate(() => {
+            function boite(el) {
+              if (!el) return null;
+              const r = el.getBoundingClientRect();
+              return { x: r.x, y: r.y, right: r.right, bottom: r.bottom };
+            }
+            const nom = document.getElementById("lab-nom");
+            const labels = document.querySelector("#view-lab .plot-labels");
+            if (!nom || !nom.classList.contains("actif") || !labels) return { actif: false };
+            const a = boite(nom), b = boite(labels);
+            const ov = !(a.right <= b.x || b.right <= a.x || a.bottom <= b.y || b.bottom <= a.y);
+            return { actif: true, overlap: ov };
+          });
+          if (hover.actif && hover.overlap) {
+            echecs.push("lab : badge courbe chevauche labels IS/OOS");
+          }
         }
       }
       const html = await page.content();
