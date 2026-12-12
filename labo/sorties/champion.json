@@ -14,9 +14,24 @@
     "score": null,
     "motif": "perte max 10,1 % > 9 % en recherche"
   },
-  "confirmees_v": 0,
-  "qui_battent": 0,
-  "proposee": null,
-  "swap_autorise": false,
-  "motif": "aucune confirmée V4 ne bat la championne"
+  "confirmees_v": 2,
+  "qui_battent": 2,
+  "proposee": {
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 5,
+      "tenue": 5
+    },
+    "barre_version": 4,
+    "verdict": "confirmee",
+    "score": 1059.1841821965197,
+    "part_de_hasard": "5/100",
+    "motif_juge": "coffre en gain",
+    "autorise": true,
+    "motif": "confirmée V4 et score 1059.18 > championne (pas de score V4)",
+    "score_championne": null
+  },
+  "swap_autorise": true,
+  "motif": "candidate pausegain-1j — confirmée V4 et score 1059.18 > championne (pas de score V4)"
 }
