@@ -102,14 +102,20 @@ def _suggestion(v: dict, prox: dict) -> str:
 def prochaines(
     verdicts: list[dict],
     proximites: dict[str, dict],
-    limite: int = 12,
+    limite: int = 16,
     max_par_racine: int = 2,
+    max_ultra_par_racine: int = 4,
+    note_ultra: float = 0.9,
 ) -> list[dict]:
     """Liste ordonnée d'hypothèses suivantes (proches d'abord, multi-familles).
 
     Inclut les rejets V4 itérables (jetee, hasard-gardee, retenue coffre).
-    `limite` haute + `max_par_racine` évitent que pause* monopolise la file :
+    `limite` + `max_par_racine` évitent que pause* monopolise la file :
     barre / londres / newyork / orc / … restent visibles pour le Faiseur.
+
+    Ultra-proches (note ≥ `note_ultra`, ex. pausegain DD 9,3 %) : plafond
+    `max_ultra_par_racine` pour ne pas étouffer le levier champion V4 tout en
+    gardant la diversité sur le reste de la file.
     """
     candidats = []
     for v in verdicts:
@@ -139,7 +145,12 @@ def prochaines(
     par_racine: dict[str, int] = {}
     for c in candidats:
         racine = racine_logique(c["strategie_id"])
-        if par_racine.get(racine, 0) >= max_par_racine:
+        try:
+            note = float(c.get("note") or 0)
+        except (TypeError, ValueError):
+            note = 0.0
+        plafond = max_ultra_par_racine if note >= note_ultra else max_par_racine
+        if par_racine.get(racine, 0) >= plafond:
             continue
         choisis.append(c)
         par_racine[racine] = par_racine.get(racine, 0) + 1

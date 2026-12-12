@@ -14,6 +14,15 @@ On **ne change pas** la strat papier sauf si une grille jugée **confirmée sous
 
 Gate : `labo/papier/champion.py` (branchée dans `labo/decisions/appliquer.py`). Audit post-juge : `python -m labo.papier.champion` → `labo/sorties/champion.json`. Aucun swap automatique.
 
+### Leviers pour ≥1 confirmée V4 (sans forcer le swap)
+
+Diagnostic registre (559 V4 / 0 confirmée) : le plus proche est **pausegain amp 1,8** (DD 9,3 % — 0,3 pt au-dessus). Chaîne lab :
+
+1. **Catalogue** `pausegain` densifié (amp 1,7–2,2, pause 4, tenue 6) → juge au push `labo/strategies/**`.
+2. **Faiseur** : élargir amplitude sur DD pause*-1j (plus seulement tenue/pause) ; trades pause = amp large / pause courte.
+3. **prochaines** : ultra-proches (note ≥ 0,9) jusqu’à 4 / racine ; materialiser batch **16**.
+4. Ops : laisser tourner juge self-hosted PC tour ; ne pas swap hors critère gate #72.
+
 - `journal.json` : stratégie suivie (`pausegain-1j`), paramètres, date d'ouverture, lignes de trades, position ouverte.
 - `suivre.py` : rejoue la stratégie avec le **moteur du juge** (`simuler_detail`) séance après séance :
   - **décision** seulement sur les bougies **1j closes** (calendrier NY / pause 17:00–18:00) ;

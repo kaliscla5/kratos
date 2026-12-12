@@ -58,8 +58,8 @@ def test_proposition_unique_depuis_prochaines(tmp_path):
     assert prop["strategie_id"] == "pause-1j"
     assert prop["famille"] == "pause"
     assert prop["params"] == {"amplitude": 1.5, "pause": 3, "tenue": 3}
-    # Tenue avant amplitude : cran 5 (pausegain) entre 3 et 8 catalogue.
-    assert prop["delta_grille"] == {"tenue": 5}
+    # Tenue avant amplitude : cran 4 (densifié) puis 5… entre 3 et 8 catalogue.
+    assert prop["delta_grille"] == {"tenue": 4}
     assert prop["ordre"] is False and prop["live"] is False
     assert prop["role"] == "faiseur"
     assert "perte max" in prop["motif_source"]
@@ -85,11 +85,11 @@ def test_saute_amplitude_deja_jugee(tmp_path):
     })
     racine = _depot(tmp_path, verdicts=juges)
     prop = proposer(racine, maintenant=MAINTENANT)
-    # Leviers tenue/pause avant amp : cran tenue 5 inédit même si amp morts.
-    assert prop["delta_grille"] == {"tenue": 5}
+    # Leviers tenue/pause avant amp : cran tenue 4 inédit même si amp morts.
+    assert prop["delta_grille"] == {"tenue": 4}
     proposes = {**prop["params"], **prop["delta_grille"]}
     assert proposes["amplitude"] == 1.5
-    assert proposes["tenue"] == 5
+    assert proposes["tenue"] == 4
 
 
 def test_saute_cousin_pausestop_meme_params(tmp_path):
@@ -104,7 +104,7 @@ def test_saute_cousin_pausestop_meme_params(tmp_path):
         },
     ])
     prop = proposer(racine, maintenant=MAINTENANT)
-    assert prop["delta_grille"] == {"tenue": 5}
+    assert prop["delta_grille"] == {"tenue": 4}
 
 
 def test_priorite_tenue_avant_amplitude(tmp_path):
@@ -112,7 +112,7 @@ def test_priorite_tenue_avant_amplitude(tmp_path):
     racine = _depot(tmp_path)
     prop = proposer(racine, maintenant=MAINTENANT)
     assert "amplitude" not in prop["delta_grille"]
-    assert prop["delta_grille"] == {"tenue": 5}
+    assert prop["delta_grille"] == {"tenue": 4}
 
 
 def test_refuse_live_et_ordre():
@@ -198,16 +198,16 @@ def test_passe_a_la_prochaine_si_tous_crans_epuises(tmp_path):
     params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
     juges = [
         {"strategie_id": "pause-1j", "params": {**params, "amplitude": amp}, "verdict": "jetee"}
-        for amp in (1.4, 1.3, 1.2, 1.1, 1.25, 1.0, 0.5)
+        for amp in (1.4, 1.3, 1.2, 1.1, 1.25, 1.0, 0.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.2)
     ]
-    # Candidats restants typiques : pause plus longue / tenue plus haute (dont cran 5).
+    # Candidats restants typiques : pause / tenue densifiées — tous épuisés ici.
     juges += [
-        {"strategie_id": "pause-1j", "params": {**params, "pause": 5}, "verdict": "jetee"},
-        {"strategie_id": "pause-1j", "params": {**params, "pause": 10}, "verdict": "jetee"},
-        {"strategie_id": "pause-1j", "params": {**params, "pause": 20}, "verdict": "jetee"},
-        {"strategie_id": "pause-1j", "params": {**params, "tenue": 5}, "verdict": "jetee"},
-        {"strategie_id": "pause-1j", "params": {**params, "tenue": 8}, "verdict": "jetee"},
-        {"strategie_id": "pause-1j", "params": {**params, "tenue": 13}, "verdict": "jetee"},
+        {"strategie_id": "pause-1j", "params": {**params, "pause": p}, "verdict": "jetee"}
+        for p in (4, 5, 10, 20)
+    ] + [
+        {"strategie_id": "pause-1j", "params": {**params, "tenue": t}, "verdict": "jetee"}
+        for t in (4, 5, 6, 7, 8, 13)
+    ] + [
         {"strategie_id": "pause-1j", "params": {**params, "amplitude": 1.5}, "verdict": "jetee"},
     ]
     racine = _depot(
@@ -228,49 +228,42 @@ def test_passe_a_la_prochaine_si_tous_crans_epuises(tmp_path):
     assert len(prop["delta_grille"]) == 1
 
 
-def test_amp_morte_1j_passe_a_prochaine_tenue(tmp_path):
-    """pause*-1j : ne pas rejouer amp ; passer à un cousin avec tenue inédite."""
+def test_amp_morte_1j_elargit_sans_resserrer(tmp_path):
+    """pause*-1j : tenue/pause épuisés → élargir amp (1.6), jamais resserrer < 1.5."""
     params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
     juges = [
         {"strategie_id": "pause-1j", "params": {**params, "tenue": t}, "verdict": "jetee"}
-        for t in (5, 8, 13)
+        for t in (4, 5, 6, 7, 8, 13)
     ] + [
         {"strategie_id": "pause-1j", "params": {**params, "pause": p}, "verdict": "jetee"}
-        for p in (5, 10, 20)
+        for p in (4, 5, 10, 20)
     ] + [
-        # Amp déjà serrée / morte — ne doit pas sortir amplitude=1.1.
+        # Amp déjà serrée / morte — ne doit pas sortir amplitude=1.1 / 1.4.
         {"strategie_id": "pausestop-1j", "params": {**params, "amplitude": 1.4}, "verdict": "jetee"},
     ]
     racine = _depot(
         tmp_path,
-        prochaines=[
-            _proche(),
-            _proche(
-                strategie_id="pauseproche-1j",
-                identite="xyz",
-                params={"amplitude": 1.4, "pause": 3, "tenue": 3},
-                motif="perte max 10 %",
-            ),
-        ],
+        prochaines=[_proche()],
         verdicts=juges,
     )
     prop = proposer(racine, maintenant=MAINTENANT)
-    assert prop["strategie_id"] == "pauseproche-1j"
-    assert prop["delta_grille"] == {"tenue": 5}
-    assert "amplitude" not in prop["delta_grille"]
+    assert prop["strategie_id"] == "pause-1j"
+    assert prop["delta_grille"] == {"amplitude": 1.6}
+    assert float(prop["delta_grille"]["amplitude"]) >= 1.5
 
 
 def test_tous_crans_tenue_superieurs(tmp_path):
-    """Après tenue=5 jugée, proposer tenue=8 (pas seulement le cran suivant une fois)."""
+    """Après tenue=4 et 5 jugées, proposer tenue=6 (paliers densifiés)."""
     params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
     racine = _depot(
         tmp_path,
         verdicts=[
+            {"strategie_id": "pausetenue-1j", "params": {**params, "tenue": 4}, "verdict": "jetee"},
             {"strategie_id": "pausetenue-1j", "params": {**params, "tenue": 5}, "verdict": "confirmee"},
         ],
     )
     prop = proposer(racine, maintenant=MAINTENANT)
-    assert prop["delta_grille"] == {"tenue": 8}
+    assert prop["delta_grille"] == {"tenue": 6}
 
 
 def test_delta_cible_hasard_priorise_objectif():
@@ -296,6 +289,7 @@ def test_delta_cible_hasard_priorise_objectif():
 
 
 def test_delta_cible_trades_assouplit():
+    """Pause : plus de trades = élargir amplitude (pas allonger la pause)."""
     proche = {
         "strategie_id": "pause-1j",
         "params": {"amplitude": 1.5, "pause": 3, "tenue": 3},
@@ -308,7 +302,55 @@ def test_delta_cible_trades_assouplit():
     prop = construire_depuis_proche(
         proche, horodatage_passage="t", maintenant=MAINTENANT
     )
-    assert prop["delta_grille"] == {"pause": 5}
+    assert prop["delta_grille"] == {"amplitude": 1.6}
+
+
+def test_delta_dd_pausegain_elargit_amplitude():
+    """Quasi-miss V4 (DD 9,3 %) : après tenue/pause épuisés, élargir amp 1.8 → 1.9."""
+    params = {"amplitude": 1.8, "pause": 3, "tenue": 5}
+    juges = [
+        {"strategie_id": "pausegain-1j", "params": {**params, "tenue": t}, "verdict": "jetee"}
+        for t in (3, 4, 6, 7, 8, 13)
+    ] + [
+        {"strategie_id": "pausegain-1j", "params": {**params, "pause": p}, "verdict": "jetee"}
+        for p in (4, 5, 10, 20)
+    ]
+    # Cousins déjà vus pour tenue/pause — on force le levier amplitude.
+    deja = {
+        ("pausegain-1j", tuple(sorted((k, float(v)) for k, v in {**params, **d}.items())))
+        for d in (
+            [{"tenue": t} for t in (3, 4, 6, 7, 8, 13)]
+            + [{"pause": p} for p in (4, 5, 10, 20)]
+        )
+    }
+    proche = {
+        "strategie_id": "pausegain-1j",
+        "identite": "near",
+        "params": params,
+        "note": 0.997,
+        "motif": "perte max 9,3 % > 9 % en recherche",
+        "suggestion": (
+            "Variante de pausegain : stop plus près ou moins de trades "
+            "pour tenir la perte max en recherche."
+        ),
+    }
+    lot = generer_propositions(
+        [proche],
+        horodatage_passage="t",
+        maintenant=MAINTENANT,
+        deja_juges=deja,
+        limite=3,
+    )
+    assert lot
+    assert all(p["live"] is False and p["ordre"] is False for p in lot)
+    amps = [
+        {**p["params"], **p["delta_grille"]}.get("amplitude")
+        for p in lot
+        if "amplitude" in p["delta_grille"]
+    ]
+    assert 1.9 in amps
+    # Ultra-proche : plusieurs crans amp (1.9, 2.0, …) dans le même lot.
+    assert len(amps) >= 2
 
 
 def test_generer_propositions_evite_cousins_et_limite():

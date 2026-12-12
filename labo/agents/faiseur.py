@@ -33,11 +33,12 @@ CHAMPS_INTERDITS = frozenset({
 })
 
 # Paliers catalogue (toutes familles) — un levier unique, pas de chiffre marché inventé.
-# tenue 5 = cran déjà validé côté backtest (pausegain confirmée), entre 3 et 8 catalogue.
+# Amplitude / pause / tenue densifiés autour du quasi-miss V4 (pausegain amp 1.8 → DD 9,3 %).
+# Serrage amp < 1.5 sur pause*-1j reste « mort » (skip resserrer) ; élargir amp reste ouvert.
 PALIERS = {
-    "amplitude": [0.5, 1.0, 1.5],
-    "pause": [3, 5, 10, 20],
-    "tenue": [3, 5, 8, 13],
+    "amplitude": [0.5, 1.0, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.2],
+    "pause": [3, 4, 5, 10, 20],
+    "tenue": [3, 4, 5, 6, 7, 8, 13],
     "fenetre": [5, 10, 20, 40, 60],
     "objectif_r": [1.0, 1.5, 2.0, 2.5, 3.0],
     "objectif_r_max": [1.0, 1.5, 2.0, 2.5, 3.0],
@@ -84,7 +85,12 @@ def _famille(strategie_id: str) -> str:
 
 
 def _amp_morte_1j(strategie_id: str) -> bool:
-    """Serrage amp journalier déjà exploré : ne pas rejouer amplitude sur pause*-1j."""
+    """Serrage amp < paliers hauts déjà exploré sur pause*-1j.
+
+    Ne bloque que le *resserrage* (crans vers le bas). Élargir l'amplitude reste
+    autorisé : sur pausegain, amp 1.6 → 1.8 a baissé le DD (10,1 % → 9,3 %),
+    donc 1.9 / 2.0 / 2.2 sont le levier champion V4 — pas un rejeu des morts.
+    """
     return strategie_id.startswith("pause") and strategie_id.endswith("-1j")
 
 
@@ -231,6 +237,7 @@ def _candidats_delta(
     def crans_resserrer(cle: str) -> None:
         if cle not in params:
             return
+        # pause*-1j : ne pas rejouer le serrage amp déjà mort (< 1.5 exploré).
         if cle == "amplitude" and skip_amp:
             return
         courant = params[cle]
@@ -255,9 +262,8 @@ def _candidats_delta(
             _ajouter_delta(candidats, {cle: round(courant / 2, 4)})
 
     def crans_elargir(cle: str) -> None:
+        """Crans catalogue au-dessus — y compris amplitude sur pause*-1j (levier V4)."""
         if cle not in params or cle not in PALIERS:
-            return
-        if cle == "amplitude" and skip_amp:
             return
         for suivant in _crans_superieurs(cle, params[cle]):
             _ajouter_delta(candidats, {cle: suivant})
@@ -267,14 +273,26 @@ def _candidats_delta(
         leviers_resserrer.append("amplitude")
 
     if rejet_dd:
-        # Tenue / pause avant amplitude : ne pas rejouer le levier amp déjà skippé.
+        # Tenue / pause avant amplitude serrée ; élargir amp = levier DD pausegain V4.
         for cle in leviers_resserrer:
             crans_resserrer(cle)
+        if strategie_id and _logique_pause(strategie_id):
+            crans_elargir("amplitude")
 
     if rejet_trades:
-        # Assouplir l'entrée : pause plus longue, amplitude plus large, fenetre…
-        for cle in ("pause", "amplitude", "fenetre", "swing", "tenue"):
-            crans_elargir(cle)
+        if strategie_id and _logique_pause(strategie_id):
+            # Pause : plus d'entrées = amplitude plus large OU pause plus courte.
+            # (pause plus longue diminue les trades — à éviter en premier.)
+            crans_elargir("amplitude")
+            crans_resserrer("pause")
+            for cle in ("fenetre", "swing", "tenue"):
+                crans_elargir(cle)
+            # Secours si plus de cran court : pause plus longue (autre profil).
+            crans_elargir("pause")
+        else:
+            # Autres familles : assouplir filtre (fenetre / swing / …).
+            for cle in ("pause", "amplitude", "fenetre", "swing", "tenue"):
+                crans_elargir(cle)
 
     if rejet_hasard:
         # Diversifier le profil (objectif / filtres), pas seulement resserrer le stop.
@@ -323,10 +341,35 @@ def _candidats_delta(
     if rejet_hasard:
         ordre_prio = list(LEVIERS_HASARD) + list(LEVIERS_PRIORITAIRES)
     elif rejet_trades:
-        # Assouplir l'entrée : pause / fenetre / swing avant tenue ou amplitude.
-        ordre_prio = ["pause", "fenetre", "swing", "tenue"] + [
-            c for c in LEVIERS_PRIORITAIRES if c not in ("pause", "fenetre", "swing", "tenue")
-        ]
+        if strategie_id and _logique_pause(strategie_id):
+            # Amplitude élargie d'abord (plus d'entrées), puis pause plus courte.
+            ordre_prio = ["amplitude", "pause", "fenetre", "swing", "tenue"] + [
+                c for c in LEVIERS_PRIORITAIRES
+                if c not in ("amplitude", "pause", "fenetre", "swing", "tenue")
+            ]
+        else:
+            ordre_prio = ["pause", "fenetre", "swing", "tenue"] + [
+                c for c in LEVIERS_PRIORITAIRES if c not in ("pause", "fenetre", "swing", "tenue")
+            ]
+    elif rejet_dd and strategie_id and _logique_pause(strategie_id):
+        # DD pausegain : si amp déjà ≥ 1.6 (zone quasi-miss) et un cran
+        # supérieur existe, prioriser l'élargissement (1.8 → 1.9 → 2.0).
+        # Sous 1.6 : tenue/pause d'abord (exploration historique catalogue).
+        amp = params.get("amplitude")
+        peut_elargir_amp = (
+            isinstance(amp, (int, float))
+            and not isinstance(amp, bool)
+            and float(amp) >= 1.6 - 1e-9
+            and bool(_crans_superieurs("amplitude", amp))
+        )
+        if peut_elargir_amp:
+            ordre_prio = ["amplitude", "tenue", "pause"] + [
+                c for c in LEVIERS_PRIORITAIRES if c not in ("amplitude", "tenue", "pause")
+            ]
+        else:
+            ordre_prio = ["tenue", "pause", "amplitude"] + [
+                c for c in LEVIERS_PRIORITAIRES if c not in ("tenue", "pause", "amplitude")
+            ]
     else:
         ordre_prio = list(LEVIERS_PRIORITAIRES)
     vus_nom: set[str] = set()
@@ -336,8 +379,8 @@ def _candidats_delta(
         vus_nom.add(nom)
         _prend(lambda c, n=nom: c == n)
     _prend(lambda c: c not in vus_nom and c != "amplitude")
-    if not skip_amp:
-        _prend(lambda c: c == "amplitude")
+    # Élargir amp reste candidat même si le serrage pause*-1j est mort.
+    _prend(lambda c: c == "amplitude")
     return ordonnes
 
 
@@ -460,8 +503,16 @@ def generer_propositions(
             break
         if not isinstance(proche, dict):
             continue
+        # Ultra-proches V4 (note ≥ 0,9, ex. pausegain DD 9,3 %) : jusqu'à 3 crans
+        # avant de passer à une autre famille — augmente la chance d'une confirmée.
+        try:
+            note = float(proche.get("note") or 0)
+        except (TypeError, ValueError):
+            note = 0.0
+        quota = 3 if note >= 0.9 else 1
+        pris = 0
         for _ in range(max(1, int(max_par_proche))):
-            if len(out) >= limite:
+            if len(out) >= limite or pris >= quota:
                 break
             try:
                 prop = construire_depuis_proche(
@@ -478,9 +529,7 @@ def generer_propositions(
             )
             deja.add(_cle_essai(prop.get("strategie_id") or "", params_finaux))
             out.append(prop)
-            # Une réussite par rejet → diversité ; le materialiser peut rappeler
-            # construire_depuis_proche pour d'autres crans du même proche.
-            break
+            pris += 1
     return out
 
 

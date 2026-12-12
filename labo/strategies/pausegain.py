@@ -19,8 +19,13 @@ class Pausegain(Pause):
         "peut garder le gain en limitant la plus mauvaise descente."
     )
     unites = ("1j",)
-    # Autour du champion (amp 1.6/1.8, tenue 5) : pause 5 + tenue 4 (cousins non rejoués).
-    grille = {"pause": [3, 5], "amplitude": [1.6, 1.8], "tenue": [4, 5]}
+    # Autour du quasi-miss V4 (amp 1.8 → DD 9,3 %) : densifier amp / pause / tenue
+    # pour le juge (points déjà jugés sautés). Live off — pas d'assouplir la barre.
+    grille = {
+        "pause": [3, 4, 5],
+        "amplitude": [1.6, 1.7, 1.8, 1.9, 2.0, 2.2],
+        "tenue": [4, 5, 6],
+    }
 
     def __init__(self, unite: str):
         super().__init__(unite)

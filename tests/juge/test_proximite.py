@@ -67,7 +67,7 @@ def test_prochaines_priorise_les_proches():
 
 
 def test_prochaines_diversifie_par_racine():
-    """pause* ne monopolise plus la file : max 2 par racine, limite 12."""
+    """pause* ultra-proches : jusqu'à 4 ; le reste reste plafonné à 2 + multi-famille."""
     verdicts = []
     for i in range(6):
         verdicts.append({
@@ -91,10 +91,11 @@ def test_prochaines_diversifie_par_racine():
     prox = {v["identite"]: proximite(v, BARRE) for v in verdicts}
     suite = prochaines(verdicts, prox)
     racines = [s["strategie_id"].rsplit("-", 1)[0] for s in suite]
-    assert sum(1 for r in racines if r.startswith("pause")) <= 2
+    n_pause = sum(1 for r in racines if r.startswith("pause"))
+    assert 2 <= n_pause <= 4  # boost ultra-proches, pas monopole total
     assert any(r.startswith("londres") for r in racines)
     assert any(r.startswith("barre") for r in racines)
-    assert len(suite) <= 12
+    assert len(suite) <= 16
 
 
 def test_est_rejet_iterable_dd_hasard_trades():
