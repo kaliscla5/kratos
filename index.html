@@ -698,7 +698,8 @@
     /* os-tabs retirés : faux contrôles Plancher/Vue/Flux (passe Apple #2). */
     .open-space {
       position: relative; margin: 0 0 10px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: var(--radius);
-      min-height: 440px; overflow: hidden;
+      /* Hauteur mini : place pour desk-cards (~80px) au-dessus des desks sans clip ni collision. */
+      min-height: 560px; overflow: hidden;
       background:
         radial-gradient(ellipse 48% 36% at 72% 18%, rgba(70, 110, 140, 0.14), transparent 70%),
         radial-gradient(ellipse 70% 55% at 48% 78%, rgba(28, 52, 68, 0.34), transparent 68%),
@@ -1209,6 +1210,10 @@
       text-align: left; pointer-events: none; z-index: 4;
       box-shadow: 0 8px 18px rgba(0,0,0,0.45);
     }
+    /* Cards 118px : sous ~1100px l’open-space est trop étroit → collision ; desks restent. */
+    @media (max-width: 1100px) {
+      .desk-card { display: none; }
+    }
     .desk-card strong {
       display: block; color: #fff; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
       margin-bottom: 2px;
@@ -1237,7 +1242,6 @@
         letter-spacing: 0.06em;
       }
       .top-chips { display: none; }
-      .desk-card { display: none; }
       .noyau-centre { height: 280px; }
       .noyau-centre canvas { height: 280px; }
       .noyau { min-height: 320px; }
@@ -4070,19 +4074,20 @@
           floorSvg.setAttribute("preserveAspectRatio", "none");
           floorSvg.setAttribute("aria-hidden", "true");
           function peindreSol(avecPipes) {
+            // Coordonnées alignées sur `places` (évite desk-cards qui se chevauchent / clip haut).
             var dots =
-              '<circle cx="18" cy="22" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
-              '<circle cx="32" cy="40" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
-              '<circle cx="22" cy="58" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
-              '<circle cx="48" cy="48" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
-              '<circle cx="62" cy="30" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
-              '<circle cx="78" cy="58" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
-              '<circle cx="18" cy="22" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
-              '<circle cx="32" cy="40" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
-              '<circle cx="22" cy="58" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
-              '<circle cx="48" cy="48" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
-              '<circle cx="62" cy="30" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
-              '<circle cx="78" cy="58" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>';
+              '<circle cx="12" cy="46" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
+              '<circle cx="44" cy="30" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
+              '<circle cx="32" cy="78" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
+              '<circle cx="62" cy="56" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
+              '<circle cx="78" cy="30" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
+              '<circle cx="90" cy="76" r="1.1" fill="rgba(200,230,250,0.28)"/>' +
+              '<circle cx="12" cy="46" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
+              '<circle cx="44" cy="30" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
+              '<circle cx="32" cy="78" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
+              '<circle cx="62" cy="56" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
+              '<circle cx="78" cy="30" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>' +
+              '<circle cx="90" cy="76" r="2.4" fill="none" stroke="rgba(180,210,235,0.12)" stroke-width="0.35"/>';
             var pipes = "";
             if (avecPipes) {
               pipes =
@@ -4091,16 +4096,16 @@
                 '<stop offset="50%" stop-color="#c44dff" stop-opacity="0.45"/>' +
                 '<stop offset="100%" stop-color="#3d92ef" stop-opacity="0.2"/>' +
                 '</linearGradient></defs>' +
-                '<path d="M18 22 C26 30, 28 36, 32 40" fill="none" stroke="url(#pipeG)" stroke-width="0.55" opacity="0.9"/>' +
-                '<path class="os-pipe-pulse" d="M18 22 C26 30, 28 36, 32 40" fill="none" stroke="#b7f0c8" stroke-width="0.35" opacity="0.7"/>' +
-                '<path d="M32 40 C28 48, 24 54, 22 58" fill="none" stroke="url(#pipeG)" stroke-width="0.55"/>' +
-                '<path class="os-pipe-pulse" d="M32 40 C28 48, 24 54, 22 58" fill="none" stroke="#c44dff" stroke-width="0.35" opacity="0.65"/>' +
-                '<path d="M32 40 C40 44, 44 46, 48 48" fill="none" stroke="url(#pipeG)" stroke-width="0.55"/>' +
-                '<path class="os-pipe-pulse" d="M32 40 C40 44, 44 46, 48 48" fill="none" stroke="#f0c040" stroke-width="0.35" opacity="0.65"/>' +
-                '<path d="M48 48 C54 40, 58 34, 62 30" fill="none" stroke="url(#pipeG)" stroke-width="0.55"/>' +
-                '<path class="os-pipe-pulse" d="M48 48 C54 40, 58 34, 62 30" fill="none" stroke="#ff3d5a" stroke-width="0.35" opacity="0.6"/>' +
-                '<path d="M62 30 C70 42, 74 52, 78 58" fill="none" stroke="url(#pipeG)" stroke-width="0.55"/>' +
-                '<path class="os-pipe-pulse" d="M62 30 C70 42, 74 52, 78 58" fill="none" stroke="#3d92ef" stroke-width="0.35" opacity="0.65"/>';
+                '<path d="M12 46 C26 38, 36 32, 44 30" fill="none" stroke="url(#pipeG)" stroke-width="0.55" opacity="0.9"/>' +
+                '<path class="os-pipe-pulse" d="M12 46 C26 38, 36 32, 44 30" fill="none" stroke="#b7f0c8" stroke-width="0.35" opacity="0.7"/>' +
+                '<path d="M44 30 C40 50, 36 68, 32 78" fill="none" stroke="url(#pipeG)" stroke-width="0.55"/>' +
+                '<path class="os-pipe-pulse" d="M44 30 C40 50, 36 68, 32 78" fill="none" stroke="#c44dff" stroke-width="0.35" opacity="0.65"/>' +
+                '<path d="M44 30 C52 40, 58 50, 62 56" fill="none" stroke="url(#pipeG)" stroke-width="0.55"/>' +
+                '<path class="os-pipe-pulse" d="M44 30 C52 40, 58 50, 62 56" fill="none" stroke="#f0c040" stroke-width="0.35" opacity="0.65"/>' +
+                '<path d="M62 56 C68 44, 74 34, 78 30" fill="none" stroke="url(#pipeG)" stroke-width="0.55"/>' +
+                '<path class="os-pipe-pulse" d="M62 56 C68 44, 74 34, 78 30" fill="none" stroke="#ff3d5a" stroke-width="0.35" opacity="0.6"/>' +
+                '<path d="M78 30 C82 48, 86 64, 90 76" fill="none" stroke="url(#pipeG)" stroke-width="0.55"/>' +
+                '<path class="os-pipe-pulse" d="M78 30 C82 48, 86 64, 90 76" fill="none" stroke="#3d92ef" stroke-width="0.35" opacity="0.65"/>';
             }
             floorSvg.innerHTML = pipes + dots;
           }
@@ -4144,14 +4149,15 @@
           menu.setAttribute("aria-live", "polite");
           space.appendChild(menu);
 
-          // Positions isométriques / clusters (frame Jour 1 ~35s) — ordre pipeline 6 rôles
+          // Positions open space : aucun desk presque sous un autre (cards 118×~80 au-dessus).
+          // Règle : si |Δleft| < 20%, |Δtop| doit laisser > hauteur card+demi-desk. Style inchangé.
           var places = [
-            { left: "18%", top: "22%" }, // Éclaireur
-            { left: "32%", top: "40%" }, // Lecteur
-            { left: "22%", top: "58%" }, // Résumeur
-            { left: "48%", top: "48%" }, // Faiseur
-            { left: "62%", top: "30%" }, // Moteur
-            { left: "78%", top: "58%" }  // Filtre
+            { left: "12%", top: "46%" }, // Éclaireur — colonne gauche seule
+            { left: "44%", top: "30%" }, // Lecteur — haute, hors hint
+            { left: "32%", top: "78%" }, // Résumeur — bas, Δleft ≥20% vs Éclaireur
+            { left: "62%", top: "56%" }, // Faiseur — centre-bas, hors Lecteur
+            { left: "78%", top: "30%" }, // Moteur — haute droite
+            { left: "90%", top: "76%" }  // Filtre — bas droite, Δleft vs Moteur
           ];
           var glowColors = ["#2af07a", "#c44dff", "#ff7a28", "#f0c040", "#ff3d5a", "#3d92ef"];
 

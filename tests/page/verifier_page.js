@@ -80,6 +80,61 @@ async function verifierOverlapLab(page, echecs, libelle) {
   }
 }
 
+async function verifierOverlapAgents(page, echecs, libelle) {
+  const info = await page.evaluate(() => {
+    function boite(el) {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      const style = window.getComputedStyle(el);
+      if (style.display === "none" || r.width < 1 || r.height < 1) return null;
+      return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, name: (el.closest(".desk")?.querySelector(".desk-float")?.textContent || "").trim() };
+    }
+    const space = document.querySelector("#view-agents .open-space");
+    const hint = document.querySelector("#view-agents .open-hint");
+    const sr = space ? space.getBoundingClientRect() : null;
+    const cards = Array.from(document.querySelectorAll("#view-agents .desk-card")).map(boite).filter(Boolean);
+    const desks = Array.from(document.querySelectorAll("#view-agents .desk")).map((el) => {
+      const r = el.getBoundingClientRect();
+      const label = el.querySelector(".desk-float");
+      const lr = label ? label.getBoundingClientRect() : null;
+      return {
+        name: (label?.textContent || "").trim(),
+        x: r.x, y: r.y, right: r.right, bottom: r.bottom,
+        label: lr ? { x: lr.x, y: lr.y, right: lr.right, bottom: lr.bottom } : null,
+      };
+    });
+    return {
+      cards,
+      desks,
+      hint: hint ? (() => { const r = hint.getBoundingClientRect(); return { x: r.x, y: r.y, right: r.right, bottom: r.bottom }; })() : null,
+      spaceTop: sr ? sr.top : 0,
+    };
+  });
+  const cards = info.cards || [];
+  for (let i = 0; i < cards.length; i++) {
+    for (let j = i + 1; j < cards.length; j++) {
+      if (chevauche(cards[i], cards[j])) {
+        echecs.push(libelle + " : desk-cards chevauchent (" + cards[i].name + " / " + cards[j].name + ")");
+      }
+    }
+    if (cards[i].y < info.spaceTop - 0.5) {
+      echecs.push(libelle + " : desk-card clip haut (" + cards[i].name + ")");
+    }
+    if (info.hint && chevauche(cards[i], info.hint)) {
+      echecs.push(libelle + " : desk-card masque le hint (" + cards[i].name + ")");
+    }
+    for (const d of info.desks) {
+      if (d.name === cards[i].name) continue;
+      if (d.label && chevauche(cards[i], d.label)) {
+        echecs.push(libelle + " : desk-card masque label (" + cards[i].name + " → " + d.name + ")");
+      }
+      if (chevauche(cards[i], d)) {
+        echecs.push(libelle + " : desk-card chevauche desk (" + cards[i].name + " → " + d.name + ")");
+      }
+    }
+  }
+}
+
 async function principal() {
   const captures = process.argv[2] || "/tmp";
   fs.mkdirSync(captures, { recursive: true });
@@ -104,6 +159,22 @@ async function principal() {
     const deskPlot = path.join(captures, "page-lab-desk.png");
     await pageDesk.locator("#view-lab .chart").screenshot({ path: deskPlot }).catch(() => {});
     console.log("capture : " + deskPlot);
+
+    // Régression Agents : desk-cards sans chevauchement / clip (bureau ≥1101).
+    await pageDesk.click('[data-nav="agents"]');
+    await pageDesk.waitForTimeout(400);
+    const nCards = await pageDesk.locator("#view-agents .desk-card").evaluateAll((els) =>
+      els.filter((el) => {
+        const s = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return s.display !== "none" && r.width > 0 && r.height > 0;
+      }).length
+    );
+    if (nCards !== 6) echecs.push("agents 1280×800 : " + nCards + " desk-cards visibles (attendu 6)");
+    await verifierOverlapAgents(pageDesk, echecs, "agents 1280×800");
+    const agentsShot = path.join(captures, "page-agents-desk.png");
+    await pageDesk.locator("#view-agents .open-space").screenshot({ path: agentsShot }).catch(() => {});
+    console.log("capture : " + agentsShot);
     await pageDesk.close();
 
     const page = await navigateur.newPage({ viewport: { width: LARGEUR, height: 800 } });
