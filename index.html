@@ -3633,10 +3633,13 @@
             var body = el("div");
             body.appendChild(el("h3", null, x.id));
             body.appendChild(el("p", null, x.idee || ""));
+            if (x.mecanisme || x.description) {
+              body.appendChild(el("p", "lede", "Comment ça marche : " + (x.mecanisme || x.description)));
+            }
             var tags = el("div");
-            var fam = (x.id || "").replace(/(cran|tenue\d*|gain|stop|proche|serre).*$/i, "").replace(/-+$/, "") || "idée";
-            if (/^pause/i.test(x.id || "")) fam = "pause";
-            ["idée", fam, "à la main"].forEach(function (t) {
+            var fam = x.racine || (x.id || "").replace(/(cran|tenue\d*|gain|stop|proche|serre).*$/i, "").replace(/-+$/, "") || "idée";
+            if (/^pause/i.test(x.id || "") && !x.racine) fam = "pause";
+            ["idée", fam, "mécanisme"].forEach(function (t) {
               var sp = el("span", "pill-tag");
               sp.textContent = t;
               tags.appendChild(sp);
@@ -3649,7 +3652,7 @@
         strategies: function (corps, d) {
           var s = d["strategies.json"];
           if (etatVide(s)) return direEtat(corps, s, "Stratégies");
-          corps.appendChild(el("p", "rule", "Grille figée avant les résultats. Equity / DD = USD et perte_max_pct du JSON. Première stratégie à la main avant tout autopilote."));
+          corps.appendChild(el("p", "rule", "Grille figée avant les résultats. Equity / DD = USD et perte_max_pct du JSON. Première stratégie à la main avant tout autopilote. Chaque fiche expose le mécanisme (comment ça marche)."));
           var split = el("div", "strat-split");
           var liste = el("div", "strat-list");
           var reduceStrat = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3660,8 +3663,9 @@
             var row = el("article", "strat");
             if (!reduceStrat) row.classList.add("strat-enter");
             var gauche = el("div");
-            gauche.appendChild(el("h3", null, x.id));
-            gauche.appendChild(el("p", "desc", x.description || ""));
+            gauche.appendChild(el("h3", null, x.id + (x.racine ? " · " + x.racine : "")));
+            gauche.appendChild(el("p", "desc", x.description || x.mecanisme || ""));
+            if (x.idee) gauche.appendChild(el("p", "lede", x.idee));
             row.appendChild(gauche);
             if (premiere && premiere.recherche && premiere.validation) {
               row.appendChild(sparklineSvg(
@@ -4887,6 +4891,16 @@
                 var sT = tot > 0 ? "+" : (tot < 0 ? "−" : "");
                 corps.appendChild(ligne("Total", "Somme des trades fermés, nette de tous les coûts du juge.",
                   sT + nombre(Math.abs(tot)) + " USD", tot > 0 ? "ok" : (tot < 0 ? "no" : "")));
+              }
+              if (meta.cible_mensuelle_pct != null) {
+                var est = meta.mensuel_estime_pct;
+                var txtM = meta.motif_mensuel || "cible paper informative";
+                if (meta.jours_ouverts != null) txtM = meta.jours_ouverts + " j ouverts · " + txtM;
+                var valM = est != null
+                  ? (nombre(est) + " % / mois (cible ≥ " + nombre(meta.cible_mensuelle_pct) + " %)")
+                  : ("cible ≥ " + nombre(meta.cible_mensuelle_pct) + " % / mois");
+                var okM = est != null && Number(est) >= Number(meta.cible_mensuelle_pct);
+                corps.appendChild(ligne("Cible 1 %/mois", txtM, valM, okM ? "ok" : (est != null ? "no" : "")));
               }
             } else if (!p.position_ouverte) {
               corps.appendChild(el("p", "vide", "Ouvert, encore aucun trade fermé. Le robot démo écrira les résultats ici. Aucun ordre réel."));

@@ -40,9 +40,11 @@ def test_grille_et_unites():
     assert Sweep("15min").id == "sweep-15min"
     assert Sweep("1h").id == "sweep-1h"
     assert Sweep.unites == ("15min", "1h")
-    assert Sweep.grille["impulsion"] == [1.5, 2.0]
+    assert Sweep.grille["impulsion"] == [1.0, 1.5, 2.0]
+    assert Sweep.grille["corps_ref"] == [10, 20]
     assert Sweep.grille["objectif_r_max"] == [1.5, 2.0, 2.5]
     assert Sweep.grille["breakeven_r"] == [0.5, 1.0]
+    assert Sweep.grille["haut_ref"] == [10, 20]
     assert Sweep.idee and not any(ch.isdigit() for ch in Sweep.idee)
     with pytest.raises(ValueError, match="15min ou 1h"):
         Sweep("1j")

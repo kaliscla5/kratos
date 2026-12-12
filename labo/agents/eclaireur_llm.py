@@ -45,10 +45,12 @@ _CHIFFRE = re.compile(r"\d")
 
 _SYSTEME = (
     "Tu es l'Éclaireur Artémis : résumé qualitatif de sources de recherche "
-    "papier sur l'or. Propose seulement. Interdits : prix, spreads, PnL, "
-    "Sharpe, scores, pourcentages, dates chiffrées, tickers numériques, "
-    "tout chiffre arabe. Français, deux ou trois phrases courtes, sans "
-    "liste, sans inventer de fait absent des sources."
+    "papier sur l'or. Propose seulement. Si une source évoque une idée de "
+    "setup, relie-la clairement à une famille Artémis parmi : pause, barre, "
+    "londres, newyork, orc, pullback, sweep, tjr — sans inventer de grille. "
+    "Interdits : prix, spreads, PnL, Sharpe, scores, pourcentages, dates "
+    "chiffrées, tickers numériques, tout chiffre arabe. Français, deux ou "
+    "trois phrases courtes, sans liste, sans inventer de fait absent des sources."
 )
 
 
@@ -178,7 +180,9 @@ def _extraits_sources(nouvelles: list[dict], racine_depot=None) -> str:
 def _payload_chat(modele: str, nouvelles: list[dict], racine_depot=None) -> dict:
     user = (
         "Résume qualitativement ces sources inédites pour le Lecteur. "
-        "Aucun chiffre. Pas de conseil d'ordre.\n\n"
+        "Dis comment l'idée pourrait marcher (mécanisme) et quelle famille "
+        "Artémis elle touche si c'est clair. Aucun chiffre. Pas de conseil "
+        "d'ordre.\n\n"
         + _extraits_sources(nouvelles, racine_depot)
     )
     return {

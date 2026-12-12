@@ -103,12 +103,15 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     }
     assert coeur <= ids_cartes and all(c["idee"] for c in cartes)
     assert ids_cartes == set(_familles())
+    assert all(c.get("mecanisme") and c.get("racine") for c in cartes)
+    assert next(c for c in cartes if c["id"] == "pausegain")["racine"] == "pause"
 
     strat = {s["id"]: s for s in _lire(tmp_path, "strategies")["strategies"]}
     meilleur = strat["pause"]["unites"]["1j"]
     assert meilleur["verdict"] == "confirmee" and meilleur["score"] == 50
     assert strat["pause"]["unites"]["1h"] is None
     assert strat["pause"]["grille"] and strat["pause"]["description"]
+    assert strat["pause"]["idee"] and strat["pause"]["mecanisme"] and strat["pause"]["racine"] == "pause"
 
     banque = _lire(tmp_path, "banque")
     assert [e["strategie_id"] for e in banque["confirmees"]] == ["pause-1j"]

@@ -17,14 +17,20 @@
     "https://www.gold.org/goldhub",
     "https://www.gold.org/goldhub/gold-focus",
     "https://www.gold.org/about-gold",
+    "https://www.gold.org/goldhub/research",
     "https://www.kitco.com/news",
     "https://www.kitco.com/opinion",
     "https://www.kitco.com/news/category/precious-metals",
+    "https://www.kitco.com/charts/livesilver",
     "https://www.cmegroup.com/markets/metals/precious/gold.html",
+    "https://www.cmegroup.com/education/courses/introduction-to-metals/gold.html",
     "https://www.reuters.com/markets/commodities/",
     "https://www.tradingview.com/symbols/XAUUSD/ideas/",
+    "https://www.tradingview.com/symbols/XAUUSD/technicals/",
+    "https://www.tradingview.com/symbols/OANDA-XAUUSD/ideas/",
     "https://www.investing.com/commodities/gold",
     "https://www.investing.com/news/commodities-news",
+    "https://www.investing.com/technical/commodities/gold",
     "https://polymarket.com/llms.txt",
     "https://polymarket.com/finance",
     "https://polymarket.com/economy",
@@ -53,6 +59,6 @@
     "investing.com": "403 fréquent avec UA Éclaireur — reste en refusees, scan continue. Pas de spoof navigateur.",
     "polymarket.com": "Pages app parfois lourdes ; taille_max 768 KiB. Prix = probabilités implicites, pas PnL inventé.",
     "secrets": "Aucun token Investing / X / Polymarket dans le repo. Live off. INTERRUPTEUR off.",
-    "volume": "MAX_NOUVELLES=8 ; dédup URL/empreinte ; 4 boucles cron / jour max."
+    "volume": "MAX_NOUVELLES=12 ; dédup URL/empreinte ; 4 boucles cron / jour max ; notes locales familles."
   }
 }

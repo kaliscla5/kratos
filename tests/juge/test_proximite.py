@@ -67,7 +67,7 @@ def test_prochaines_priorise_les_proches():
 
 
 def test_prochaines_diversifie_par_racine():
-    """pause* ultra-proches : jusqu'à 4 ; le reste reste plafonné à 2 + multi-famille."""
+    """pause* ultra-proches : plafond = max_par_racine (2) ; multi-famille intact."""
     verdicts = []
     for i in range(6):
         verdicts.append({
@@ -92,7 +92,7 @@ def test_prochaines_diversifie_par_racine():
     suite = prochaines(verdicts, prox)
     racines = [s["strategie_id"].rsplit("-", 1)[0] for s in suite]
     n_pause = sum(1 for r in racines if r.startswith("pause"))
-    assert 2 <= n_pause <= 4  # boost ultra-proches, pas monopole total
+    assert n_pause == 2  # même plafond que les autres racines
     assert any(r.startswith("londres") for r in racines)
     assert any(r.startswith("barre") for r in racines)
     assert len(suite) <= 16
