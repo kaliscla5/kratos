@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-12T23:12:31.322992+00:00",
+  "horodatage": "2026-12-12T23:28:54.653265+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 3, amplitude 1,6, tenue 5). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -117,7 +117,7 @@
     "lot": 0.5957,
     "bougie_entree": "2026-12-10T23:00:00+00:00",
     "unite": "1j",
-    "prix_mark": 3731.419922,
+    "prix_mark": 3731.42,
     "resultat_latent_usd": -28.41,
     "montant_usd": "−28,41 USD",
     "texte": "Latent −28,41 USD brut · vente @ 3683,72 → mark 3731,42 · 0,6 onces · stop 3854,14 — pas un résultat fermé, avant coûts de sortie",
@@ -137,7 +137,12 @@
     "archive_1h": {
       "lignes": 7,
       "motif": "Ancien suivi sur bougies 1h, abandonné le 2026-12-06 : le stop n'était pas lu (un trade stoppé s'affichait en gain), l'entrée se faisait au prix de clôture du signal, sans spread ni frais, et l'unité n'était pas celle de la stratégie jugée (1j). Gardé pour mémoire, hors résultat."
-    }
+    },
+    "cible_mensuelle_pct": 1.0,
+    "mensuel_estime_pct": 5.61,
+    "jours_ouverts": 10,
+    "compte_ref_usd": 10000.0,
+    "motif_mensuel": "estimé depuis résultat net paper / compte_ref × 30 j (cible informative ; la barre V4 reste DD / hasard / trades)"
   },
   "live": {
     "etat": "verrouillé",

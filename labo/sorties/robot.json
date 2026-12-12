@@ -25,8 +25,21 @@
     "lignes_ajoutees": 0,
     "derniere_bougie_traitee": "2026-12-10T23:00:00+00:00",
     "derniere_bougie_dispo": "2026-12-10T23:00:00+00:00",
+    "derniere_bougie_fermee": "2026-12-10T23:00:00+00:00",
+    "seance_courante": null,
+    "position": {
+      "sens": -1,
+      "prix_entree": 3683.72,
+      "stop": 3854.14,
+      "bougie_entree": "2026-12-10T23:00:00+00:00",
+      "unite": "1j",
+      "onces": 0.5957,
+      "prix_mark": 3731.42,
+      "resultat_latent_usd": -28.41,
+      "mark_horodatage": "2026-12-12T23:28:53.706668+00:00"
+    },
     "motif": "aucune entrée ni sortie nouvelle jusqu'à la bougie 2026-12-10T23:00:00+00:00"
   },
-  "horodatage": "2026-12-12T22:48:45.503590+00:00",
+  "horodatage": "2026-12-12T23:28:53.706668+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
 }

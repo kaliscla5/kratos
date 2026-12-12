@@ -84,7 +84,10 @@
     "stop": 3854.14,
     "bougie_entree": "2026-12-10T23:00:00+00:00",
     "unite": "1j",
-    "onces": 0.5957
+    "onces": 0.5957,
+    "prix_mark": 3731.42,
+    "resultat_latent_usd": -28.41,
+    "mark_horodatage": "2026-12-12T23:28:53.706668+00:00"
   },
   "unite_papier": "1j",
   "archive_1h": {
@@ -231,6 +234,6 @@
   },
   "en_attente": null,
   "derniere_bougie_traitee": "2026-12-10T23:00:00+00:00",
-  "derniere_bougie_fermee": "2026-12-09T23:00:00+00:00",
-  "seance_courante": "2026-12-10T23:00:00+00:00"
+  "derniere_bougie_fermee": "2026-12-10T23:00:00+00:00",
+  "seance_courante": null
 }

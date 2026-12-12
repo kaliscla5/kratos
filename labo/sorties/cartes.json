@@ -1,438 +1,762 @@
 {
-  "horodatage": "2026-12-12T23:12:31.322992+00:00",
+  "horodatage": "2026-12-12T23:28:54.653265+00:00",
   "etape": 1,
   "cartes": [
     {
       "id": "barre",
-      "idee": "Quand le prix s'écarte du milieu d'une fenêtre sans en sortir, il tend à y revenir."
+      "idee": "Quand le prix s'écarte du milieu d'une fenêtre sans en sortir, il tend à y revenir.",
+      "description": "Entrer vers le milieu de la fenêtre récente ; stop juste au-delà de son bord.",
+      "racine": "barre",
+      "mecanisme": "Entrer vers le milieu de la fenêtre récente ; stop juste au-delà de son bord."
     },
     {
       "id": "barrefenetre30",
-      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barrefenetre60",
-      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4fenetre20",
-      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4fenetre30",
-      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4fenetre60",
-      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4tenue3p5",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4tenue3p5fenetre20",
-      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4tenue3p5fenetre30",
-      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4tenue3p5fenetre60",
-      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque."
+      "idee": "Une fenêtre un peu différente peut changer le milieu et les bords sans toucher au reste du risque.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4tenue3p5tenue3p25",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4tenue3p5tenue7",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "barretenue4tenue6",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "barre",
+      "mecanisme": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londres",
-      "idee": "La première cassure du range asiatique, filtrée par la tendance horaire, se joue pendant la séance de Londres et se ferme le soir."
+      "idee": "La première cassure du range asiatique, filtrée par la tendance horaire, se joue pendant la séance de Londres et se ferme le soir.",
+      "description": "Première cassure du range asiatique 00:00–07:00 UTC, jusqu'à 10:00 UTC, dans le sens de la moyenne horaire. Stop au milieu du range. Sortie le soir à l'heure de la grille si le stop et l'objectif sont intacts.",
+      "racine": "londres",
+      "mecanisme": "Première cassure du range asiatique 00:00–07:00 UTC, jusqu'à 10:00 UTC, dans le sens de la moyenne horaire. Stop au milieu du range. Sortie le soir à l'heure de la grille si le stop et l'objectif sont intacts."
     },
     {
       "id": "londresema125",
-      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema150",
-      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema175",
-      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema175objectifr1p5",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema175objectifr1p5ema162p5",
-      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema175objectifr1p5heuresortie21p5",
-      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema175objectifr1p5objectifr1p25",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema175objectifr1p5objectifr2",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema175objectifr1p5objectifr2p5",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema175objectifr1p5objectifr3",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema250",
-      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresema75",
-      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresheuresortie21",
-      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresheuresortie21p5",
-      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresheuresortie23",
-      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresobjectifr1p25",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresobjectifr2p5",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "londresobjectifr3",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "londres",
+      "mecanisme": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyork",
-      "idee": "La cassure du range asiatique, filtrée par la tendance horaire, se joue à l'ouverture de New York et se ferme le soir."
+      "idee": "La cassure du range asiatique, filtrée par la tendance horaire, se joue à l'ouverture de New York et se ferme le soir.",
+      "description": "Cassure du range asiatique 00:00–07:00 UTC pendant 08:00–10:00 America/New_York, dans le sens de la moyenne horaire. Stop au milieu du range. Plusieurs cassures valides possibles. Sortie le soir à l'heure de la grille si le stop et l'objectif sont intacts.",
+      "racine": "newyork",
+      "mecanisme": "Cassure du range asiatique 00:00–07:00 UTC pendant 08:00–10:00 America/New_York, dans le sens de la moyenne horaire. Stop au milieu du range. Plusieurs cassures valides possibles. Sortie le soir à l'heure de la grille si le stop et l'objectif sont intacts."
     },
     {
       "id": "newyorkema50",
-      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkema75",
-      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkheuresortie21p5",
-      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkheuresortie23",
-      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkobjectifr1p25",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkobjectifr2p5",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkobjectifr2p5ema250",
-      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range."
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkobjectifr2p5heuresortie21",
-      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkobjectifr2p5objectifr2p25",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkobjectifr3",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "newyorkobjectifr3objectifr2p75",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "newyork",
+      "mecanisme": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "orc",
-      "idee": "La petite range du début de New York, cassée dans le sens de la tendance horaire, porte souvent la continuation de la matinée américaine."
+      "idee": "La petite range du début de New York, cassée dans le sens de la tendance horaire, porte souvent la continuation de la matinée américaine.",
+      "description": "Continuation hors de la range d'ouverture New York (08:00–08:30 America/New_York), filtrée par la moyenne horaire. Stop à l'autre bord de l'OR, objectif en R, breakeven, sortie du soir.",
+      "racine": "orc",
+      "mecanisme": "Continuation hors de la range d'ouverture New York (08:00–08:30 America/New_York), filtrée par la moyenne horaire. Stop à l'autre bord de l'OR, objectif en R, breakeven, sortie du soir."
     },
     {
       "id": "orcbreakevenr0p75",
-      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
+      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade.",
+      "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "orc",
+      "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "orcobjectifr1p75",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "orc",
+      "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "orcobjectifr2p25",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "orc",
+      "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "orcobjectifr3",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "orc",
+      "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pause",
-      "idee": "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède."
+      "idee": "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède.",
+      "description": "Entrer dans le sens d'une pause étroite ; stop au côté opposé de la pause.",
+      "racine": "pause",
+      "mecanisme": "Entrer dans le sens d'une pause étroite ; stop au côté opposé de la pause."
     },
     {
       "id": "pausecran",
-      "idee": "Un cran d'amplitude entre deux morts peut encore limiter la plus mauvaise descente sans trop couper les entrées."
+      "idee": "Un cran d'amplitude entre deux morts peut encore limiter la plus mauvaise descente sans trop couper les entrées.",
+      "description": "Même idée que pause, en journalier seulement : amplitude entre le 1.25 et le 1.4 déjà jetés, pour tenter de tenir la perte max.",
+      "racine": "pause",
+      "mecanisme": "Même idée que pause, en journalier seulement : amplitude entre le 1.25 et le 1.4 déjà jetés, pour tenter de tenir la perte max."
     },
     {
       "id": "pausegain",
-      "idee": "Une pause journalière un peu plus large, tenue un peu plus longue, peut garder le gain en limitant la plus mauvaise descente."
+      "idee": "Une pause journalière un peu plus large, tenue un peu plus longue, peut garder le gain en limitant la plus mauvaise descente.",
+      "description": "Même idée que pause, en journalier seulement : grille courte autour du quasi-miss pour viser un gain sous la barre sans l'assouplir.",
+      "racine": "pause",
+      "mecanisme": "Même idée que pause, en journalier seulement : grille courte autour du quasi-miss pour viser un gain sous la barre sans l'assouplir."
     },
     {
       "id": "pausegaincran",
-      "idee": "Une tenue un peu plus courte que le gain journalier peut aider à tenir la perte max sans resserrer encore le stop."
+      "idee": "Une tenue un peu plus courte que le gain journalier peut aider à tenir la perte max sans resserrer encore le stop.",
+      "description": "Même idée que pausegain, en journalier seulement : tenue un cran sous le cinq déjà jugé, pour tenter de tenir la perte max en recherche.",
+      "racine": "pause",
+      "mecanisme": "Même idée que pausegain, en journalier seulement : tenue un cran sous le cinq déjà jugé, pour tenter de tenir la perte max en recherche."
     },
     {
       "id": "pausegainpause10",
-      "idee": "Une fenêtre de pause un peu différente peut limiter les entrées trop fréquentes tout en gardant le sens."
+      "idee": "Une fenêtre de pause un peu différente peut limiter les entrées trop fréquentes tout en gardant le sens.",
+      "description": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegainpause20",
-      "idee": "Une fenêtre de pause un peu différente peut limiter les entrées trop fréquentes tout en gardant le sens."
+      "idee": "Une fenêtre de pause un peu différente peut limiter les entrées trop fréquentes tout en gardant le sens.",
+      "description": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegainpause3p5",
-      "idee": "Une fenêtre de pause un peu différente peut limiter les entrées trop fréquentes tout en gardant le sens."
+      "idee": "Une fenêtre de pause un peu différente peut limiter les entrées trop fréquentes tout en gardant le sens.",
+      "description": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegainpause5",
-      "idee": "Une fenêtre de pause un peu différente peut limiter les entrées trop fréquentes tout en gardant le sens."
+      "idee": "Une fenêtre de pause un peu différente peut limiter les entrées trop fréquentes tout en gardant le sens.",
+      "description": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegaintenue13",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegaintenue3",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Pause journalière générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause journalière générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegaintenue4",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegaintenue4p5",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegaintenue5p5",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegaintenue7",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pausegaintenue8",
-      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop."
+      "idee": "Une tenue un peu plus courte ou plus longue peut aider à tenir la perte max sans retoucher le stop.",
+      "description": "Variante Pause journalière générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pause",
+      "mecanisme": "Variante Pause journalière générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pauseproche",
-      "idee": "Un cran d'amplitude juste sous le quasi-miss peut tenir la perte max sans trop couper les entrées."
+      "idee": "Un cran d'amplitude juste sous le quasi-miss peut tenir la perte max sans trop couper les entrées.",
+      "description": "Même idée que pause, en journalier seulement : amplitude un peu sous le quasi-miss, plus serrée que 1.5 mais moins que le 1.25 déjà jeté.",
+      "racine": "pause",
+      "mecanisme": "Même idée que pause, en journalier seulement : amplitude un peu sous le quasi-miss, plus serrée que 1.5 mais moins que le 1.25 déjà jeté."
     },
     {
       "id": "pauseserre",
-      "idee": "Une amplitude un peu plus serrée que les crans déjà morts peut encore limiter la plus mauvaise descente sans trop couper les entrées."
+      "idee": "Une amplitude un peu plus serrée que les crans déjà morts peut encore limiter la plus mauvaise descente sans trop couper les entrées.",
+      "description": "Même idée que pause, en journalier seulement : amplitude un cran sous le 1.25 déjà jeté, pour tenter de tenir la perte max.",
+      "racine": "pause",
+      "mecanisme": "Même idée que pause, en journalier seulement : amplitude un cran sous le 1.25 déjà jeté, pour tenter de tenir la perte max."
     },
     {
       "id": "pausestop",
-      "idee": "Une pause journalière un peu plus serrée peut limiter la plus mauvaise descente tout en gardant assez d'entrées."
+      "idee": "Une pause journalière un peu plus serrée peut limiter la plus mauvaise descente tout en gardant assez d'entrées.",
+      "description": "Même idée que pause, en journalier seulement : un cran d'amplitude sous le quasi-miss pour tenir la perte max sans retomber sous les trades min.",
+      "racine": "pause",
+      "mecanisme": "Même idée que pause, en journalier seulement : un cran d'amplitude sous le quasi-miss pour tenir la perte max sans retomber sous les trades min."
     },
     {
       "id": "pausetenue",
-      "idee": "Une tenue un peu plus longue que le quasi-miss peut aider à tenir la perte max sans resserrer encore le stop."
+      "idee": "Une tenue un peu plus longue que le quasi-miss peut aider à tenir la perte max sans resserrer encore le stop.",
+      "description": "Même idée que pause, en journalier seulement : tenue un cran au-dessus du quasi-miss, sans retoucher l'amplitude déjà explorée.",
+      "racine": "pause",
+      "mecanisme": "Même idée que pause, en journalier seulement : tenue un cran au-dessus du quasi-miss, sans retoucher l'amplitude déjà explorée."
     },
     {
       "id": "pullback",
-      "idee": "Quand la tendance horaire est claire, un retour quinze minutes sur la moyenne rapide offre souvent une reprise dans le même sens."
+      "idee": "Quand la tendance horaire est claire, un retour quinze minutes sur la moyenne rapide offre souvent une reprise dans le même sens.",
+      "description": "Pullback 15 minutes sur l'EMA21 dans le sens de la tendance 1h (EMA50/200), fenêtres Londres ou New York UTC, stop ATR, objectif 2R, une entrée par jour.",
+      "racine": "pullback",
+      "mecanisme": "Pullback 15 minutes sur l'EMA21 dans le sens de la tendance 1h (EMA50/200), fenêtres Londres ou New York UTC, stop ATR, objectif 2R, une entrée par jour."
     },
     {
       "id": "pullbackatr10p5",
-      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackbufferatr0p65",
-      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackbufferatr0p9",
-      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackbufferatr1",
-      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackobjectifr1p75",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackobjectifr2p25",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackobjectifr2p25bufferatr0p5",
-      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackobjectifr2p25bufferatr0p65",
-      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackobjectifr2p25bufferatr1",
-      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback."
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackobjectifr2p25objectifr2p125",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackobjectifr2p25swing4",
-      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackobjectifr3",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackswing13",
-      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackswing3",
-      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackswing4",
-      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackswing8",
-      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackswing8objectifr1p5",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "pullbackswing8objectifr1p75",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "sweep",
-      "idee": "Un order block de quatre heures balayé puis repris donne souvent le début du vrai mouvement, avec un stop serré sous la mèche et une cible sur l'ancien extrême."
+      "idee": "Un order block de quatre heures balayé puis repris donne souvent le début du vrai mouvement, avec un stop serré sous la mèche et une cible sur l'ancien extrême.",
+      "description": "Balayage d'un order block H4 : mèche hors zone puis clôture dedans, sur quinze minutes ou une heure. Stop à la mèche, objectif l'ancien extrême H4 plafonné, breakeven une fois le trade parti.",
+      "racine": "sweep",
+      "mecanisme": "Balayage d'un order block H4 : mèche hors zone puis clôture dedans, sur quinze minutes ou une heure. Stop à la mèche, objectif l'ancien extrême H4 plafonné, breakeven une fois le trade parti."
     },
     {
       "id": "tjr",
-      "idee": "Quand la liquidité asiatique est balayée à New York puis le marché bascule, le retour dans le trou d'inefficience donne souvent le vrai départ."
+      "idee": "Quand la liquidité asiatique est balayée à New York puis le marché bascule, le retour dans le trou d'inefficience donne souvent le vrai départ.",
+      "description": "Balayage du range asiatique en killzone New York, retournement MSS, puis entrée sur retour dans le FVG. Stop sous/sur le balayage, objectif en R, breakeven, sortie du soir.",
+      "racine": "tjr",
+      "mecanisme": "Balayage du range asiatique en killzone New York, retournement MSS, puis entrée sur retour dans le FVG. Stop sous/sur le balayage, objectif en R, breakeven, sortie du soir."
     },
     {
       "id": "tjrbreakevenr0p75",
-      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
+      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p75objectifr2",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p75objectifr2p25",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p875",
-      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
+      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p875objectifr2p25",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p875objectifr2p25breakevenr0p8125",
-      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
+      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p875objectifr2p25breakevenr0p8125objectifr2",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p875objectifr2p25breakevenr0p8125objectifr2p125",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p875objectifr2p25objectifr2",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p875objectifr2p25objectifr2p125",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr0p875objectifr2p25objectifr3",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrbreakevenr1p5",
-      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade."
+      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrobjectifr1p75",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrobjectifr2p25",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrobjectifr2p25objectifr2p125",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrobjectifr3",
-      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée."
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrswing13",
-      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
       "id": "tjrswing6p5",
-      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif."
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     }
   ]
 }
