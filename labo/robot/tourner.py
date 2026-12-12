@@ -118,7 +118,8 @@ def tourner(maintenant: datetime | None = None) -> dict:
         motif_ordre = str(exc)
         statut_ordre = "refusé"
 
-    papier = suivre_papier(racine=RACINE, maintenant=now)
+    # Mark spot/labo → journal papier (latent visible sans attendre une close 1j).
+    papier = suivre_papier(racine=RACINE, maintenant=now, prix_mark=prix)
 
     # La config ne change que si l'état change : le battement va dans robot.json, pas ici.
     avant = dict(config)
@@ -152,6 +153,9 @@ def tourner(maintenant: datetime | None = None) -> dict:
             "lignes_ajoutees": papier.get("lignes_ajoutees", 0),
             "derniere_bougie_traitee": papier.get("derniere_bougie_traitee"),
             "derniere_bougie_dispo": papier.get("derniere_bougie_dispo"),
+            "derniere_bougie_fermee": papier.get("derniere_bougie_fermee"),
+            "seance_courante": papier.get("seance_courante"),
+            "position": papier.get("position"),
             "motif": papier.get("motif"),
         },
         "horodatage": now.astimezone(UTC).isoformat(),

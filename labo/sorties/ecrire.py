@@ -597,9 +597,12 @@ def _trades_papier(journal: dict, racine: Path | None = None) -> tuple[list[dict
         prix = position.get("prix_entree")
         stop = position.get("stop")
         onces = float(position.get("onces") or 0)
-        prix_mark = _prix_mark_labo(racine) if racine is not None else None
-        latent = None
-        if prix is not None and prix_mark is not None and onces:
+        # Prefer journal mark (robot spot, mis à jour souvent) puis last labo.
+        prix_mark = position.get("prix_mark")
+        if prix_mark is None and racine is not None:
+            prix_mark = _prix_mark_labo(racine)
+        latent = position.get("resultat_latent_usd")
+        if latent is None and prix is not None and prix_mark is not None and onces:
             latent = _brut_usd(sens, float(prix), float(prix_mark), onces)
         if latent is None:
             montant_txt = None

@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 import pytest
 
 from labo.donnees.calendrier import charger_calendrier
-from labo.donnees.collecter import choisir_depuis, collecter, resumer
+from labo.donnees.collecter import choisir_depuis, collecter, rafraichir_jour_ouvert, resumer
 import pandas as pd
 
 from labo.donnees.stockage import ecrire_jour, jours_stockes, lire
@@ -120,3 +120,24 @@ def test_heure_manquante_dans_un_jour_est_signalee(tmp_path):
     rapport = collecter(source, tmp_path, "tl", datetime(2025, 1, 9, 1, 0, tzinfo=UTC), CAL, date(2025, 1, 7))
     trous = [t for j in rapport["jours"] for t in j["trous"]]
     assert [t["minutes"] for t in trous] == [60, 60]
+
+
+def test_rafraichir_jour_ouvert_ecrit_la_seance(tmp_path):
+    """Jour UTC non clos : minutes écrites pour le papier (remplace si plus de data)."""
+    source = SourceTradeLocker(FauxClient())
+    maintenant = datetime(2025, 1, 8, 15, 0, tzinfo=UTC)
+    premier = rafraichir_jour_ouvert(source, tmp_path, "tl", maintenant, CAL)
+    assert premier is not None
+    assert premier["ouvert"] is True
+    assert premier["ecrit"] is True
+    assert premier["bougies"] > 0
+    assert jours_stockes(tmp_path, "tl") == [date(2025, 1, 8)]
+    # Même horodatage → pas de réécriture inutile.
+    second = rafraichir_jour_ouvert(source, tmp_path, "tl", maintenant, CAL)
+    assert second["ecrit"] is False
+    # Plus tard dans la séance → plus de minutes → réécrit.
+    plus_tard = rafraichir_jour_ouvert(
+        source, tmp_path, "tl", datetime(2025, 1, 8, 18, 0, tzinfo=UTC), CAL
+    )
+    assert plus_tard["ecrit"] is True
+    assert plus_tard["bougies"] > premier["bougies"]

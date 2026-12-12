@@ -191,12 +191,21 @@ def _archiver_1h(journal: dict) -> bool:
     return True
 
 
+def _latent_brut(sens: int, prix_entree: float, prix_mark: float, onces: float) -> float:
+    return round(float(sens) * (float(prix_mark) - float(prix_entree)) * float(onces), 2)
+
+
 def suivre(
     racine: Path | None = None,
     maintenant: datetime | None = None,
     journal_chemin: Path | None = None,
+    prix_mark: float | None = None,
 ) -> dict:
-    """Rejoue la stratégie suivie avec le moteur et ajoute au journal les entrées et sorties nouvelles."""
+    """Rejoue la stratégie suivie avec le moteur et ajoute au journal les entrées et sorties nouvelles.
+
+    `prix_mark` (spot / labo) met à jour le latent de la position ouverte pour que le
+    dashboard voie les mouvements sans attendre une nouvelle close 1j.
+    """
     root = Path(racine) if racine else RACINE
     chemin = Path(journal_chemin) if journal_chemin else root / "labo" / "papier" / "journal.json"
     journal = _lire(chemin)
@@ -266,6 +275,21 @@ def suivre(
     n_fermees = (decisions_jusqua + 1) if decisions_jusqua is not None and decisions_jusqua >= 0 else 0
     derniere_fermee = _iso(bougies["t"].iloc[n_fermees - 1]) if n_fermees else None
     seance_ouverte = bool(decisions_jusqua is not None and decisions_jusqua < len(bougies) - 1)
+
+    # Mark latent : spot/labo passé par le robot, sinon clôture de la séance courante.
+    mark = float(prix_mark) if prix_mark is not None else None
+    if mark is None and seance_ouverte and not bougies.empty:
+        try:
+            mark = float(bougies["c"].iloc[-1])
+        except (TypeError, ValueError):
+            mark = None
+    if position is not None and mark is not None:
+        position["prix_mark"] = round(mark, 2)
+        position["resultat_latent_usd"] = _latent_brut(
+            position["sens"], position["prix_entree"], mark, position["onces"]
+        )
+        position["mark_horodatage"] = now.isoformat()
+
     avant = (journal.get("derniere_bougie_traitee"), journal.get("position"), journal.get("en_attente"))
     journal["lignes"] = lignes
     journal["position"] = position
