@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-11T23:59:22.319041+00:00",
+  "horodatage": "2026-12-12T00:02:42.082841+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -203,6 +203,21 @@
       }
     },
     {
+      "id": "barretenue4fenetre20",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "1j": null
+      },
+      "grille": {
+        "fenetre": [
+          20
+        ],
+        "tenue": [
+          4
+        ]
+      }
+    },
+    {
       "id": "barretenue4fenetre30",
       "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
@@ -248,6 +263,21 @@
       "grille": {
         "fenetre": [
           40
+        ],
+        "tenue": [
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "barretenue4tenue3p5fenetre30",
+      "description": "Variante Barre générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "1j": null
+      },
+      "grille": {
+        "fenetre": [
+          30
         ],
         "tenue": [
           3.5
@@ -312,6 +342,24 @@
         ],
         "heure_sortie": [
           22
+        ]
+      }
+    },
+    {
+      "id": "londresema125",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "ema": [
+          125
+        ],
+        "heure_sortie": [
+          22
+        ],
+        "objectif_r": [
+          1.5
         ]
       }
     },
@@ -453,6 +501,24 @@
         ],
         "objectif_r": [
           1.25
+        ]
+      }
+    },
+    {
+      "id": "londresema175objectifr1p5objectifr2",
+      "description": "Variante Londres générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "ema": [
+          175
+        ],
+        "heure_sortie": [
+          22
+        ],
+        "objectif_r": [
+          2.0
         ]
       }
     },
@@ -703,6 +769,24 @@
       }
     },
     {
+      "id": "newyorkheuresortie21p5",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "ema": [
+          100
+        ],
+        "heure_sortie": [
+          21.5
+        ],
+        "objectif_r": [
+          2.5
+        ]
+      }
+    },
+    {
       "id": "newyorkobjectifr1p25",
       "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
@@ -796,6 +880,24 @@
         ],
         "heure_sortie": [
           22
+        ],
+        "objectif_r": [
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "newyorkobjectifr2p5heuresortie21",
+      "description": "Variante Newyork générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "ema": [
+          100
+        ],
+        "heure_sortie": [
+          21
         ],
         "objectif_r": [
           2.5
@@ -1992,6 +2094,39 @@
       }
     },
     {
+      "id": "pullbackobjectifr2p25bufferatr0p5",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "atr": [
+          14
+        ],
+        "buffer_atr": [
+          0.5
+        ],
+        "cap_atr": [
+          2.0
+        ],
+        "ema_lente": [
+          200
+        ],
+        "ema_pullback": [
+          21
+        ],
+        "ema_rapide": [
+          50
+        ],
+        "objectif_r": [
+          2.25
+        ],
+        "swing": [
+          5
+        ]
+      }
+    },
+    {
       "id": "pullbackobjectifr2p25bufferatr0p65",
       "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
@@ -2143,6 +2278,39 @@
         ],
         "swing": [
           5
+        ]
+      }
+    },
+    {
+      "id": "pullbackswing4",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "atr": [
+          14
+        ],
+        "buffer_atr": [
+          1.0
+        ],
+        "cap_atr": [
+          2.0
+        ],
+        "ema_lente": [
+          200
+        ],
+        "ema_pullback": [
+          21
+        ],
+        "ema_rapide": [
+          50
+        ],
+        "objectif_r": [
+          2.0
+        ],
+        "swing": [
+          4
         ]
       }
     },
@@ -2402,6 +2570,30 @@
       }
     },
     {
+      "id": "tjrbreakevenr0p875objectifr2p25objectifr2",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "breakeven_r": [
+          0.875
+        ],
+        "heure_sortie": [
+          22
+        ],
+        "mss_barres": [
+          8
+        ],
+        "objectif_r": [
+          2.0
+        ],
+        "swing": [
+          8
+        ]
+      }
+    },
+    {
       "id": "tjrbreakevenr0p875objectifr2p25objectifr2p125",
       "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
@@ -2419,6 +2611,30 @@
         ],
         "objectif_r": [
           2.125
+        ],
+        "swing": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "tjrbreakevenr1p5",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "breakeven_r": [
+          1.5
+        ],
+        "heure_sortie": [
+          22
+        ],
+        "mss_barres": [
+          5
+        ],
+        "objectif_r": [
+          2.5
         ],
         "swing": [
           8

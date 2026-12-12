@@ -1,46 +1,21 @@
 {
   "role": "eclaireur",
   "dossier": "labo/agents/sources",
-  "nouvelles": [
-    {
-      "chemin": "labo/agents/sources/web-docs-polymarket-com-polymarket-101-md.md",
-      "titre": "Source web (Éclaireur)",
-      "empreinte": "42a6d1c3d481321ef23faf0e44ec52423629403ac1863baa8f7380a958bfb70a",
-      "url": "https://docs.polymarket.com/polymarket-101.md",
-      "empreinte_texte": "314971fb72edcd5e18fe281fefaef35e46b8a255f3421e11795d7f8f5a0337cb"
-    },
-    {
-      "chemin": "labo/agents/sources/web-polymarket-com-llms-txt.md",
-      "titre": "Source web (Éclaireur)",
-      "empreinte": "e02ca13e658a0d31ea9b4c86e788e5ef044fe708d35fb31eba7243c8872f200b",
-      "url": "https://polymarket.com/llms.txt",
-      "empreinte_texte": "766d249349f58eeaa4c4fafae1c9e85623b330b4269c43670b289a8aa94aa243"
-    },
-    {
-      "chemin": "labo/agents/sources/web-polymarket-com-search.md",
-      "titre": "Source web (Éclaireur)",
-      "empreinte": "1a93f153b554dd663ef804d759572e7c21718bb6698820df5b6bb45cbd89d044",
-      "url": "https://polymarket.com/search?q=gold",
-      "empreinte_texte": "aac2032c9dac00d22ec36931fca88a479b8141180c03ccda687af0a694f05c97"
-    },
-    {
-      "chemin": "labo/agents/sources/web-www-tradingview-com-symbols-xauusd-ideas.md",
-      "titre": "Source web (Éclaireur)",
-      "empreinte": "eec2791048f0cdde832aab9a8054d90c43e628905dce7e8e956ad0f2674e9db0",
-      "url": "https://www.tradingview.com/symbols/XAUUSD/ideas",
-      "empreinte_texte": "aaf167533d96025b05fb06e9781df59cc51aab388a8dcffae719b243cd0ad064"
-    }
-  ],
+  "nouvelles": [],
   "sautees": [
     "labo/agents/sources/note-tenue.md",
     "labo/agents/sources/web-andramarkets-com-dashboards-commodities.md",
     "labo/agents/sources/web-andramarkets-com.md",
+    "labo/agents/sources/web-docs-polymarket-com-polymarket-101-md.md",
+    "labo/agents/sources/web-polymarket-com-llms-txt.md",
+    "labo/agents/sources/web-polymarket-com-search.md",
     "labo/agents/sources/web-www-gold-org-goldhub.md",
     "labo/agents/sources/web-www-kitco-com-news-b91d02d7.md",
-    "labo/agents/sources/web-www-kitco-com-news.md"
+    "labo/agents/sources/web-www-kitco-com-news.md",
+    "labo/agents/sources/web-www-tradingview-com-symbols-xauusd-ideas.md"
   ],
   "motif": "fetch allowlist + sources locales ; déjà vu / URL sauté",
-  "horodatage": "2026-12-11T23:59:04.516570+00:00",
+  "horodatage": "2026-12-12T00:02:24.525300+00:00",
   "ordre": false,
   "live": false,
   "web": {
@@ -48,7 +23,11 @@
       "https://andramarkets.com/",
       "https://andramarkets.com/dashboards/commodities",
       "https://www.gold.org/goldhub",
-      "https://www.kitco.com/news"
+      "https://www.kitco.com/news",
+      "https://www.tradingview.com/symbols/XAUUSD/ideas",
+      "https://polymarket.com/llms.txt",
+      "https://polymarket.com/search?q=gold",
+      "https://docs.polymarket.com/polymarket-101.md"
     ],
     "refusees": [
       "https://www.cmegroup.com/markets/metals/precious/gold.html (timeout (15.0s) : https://www.cmegroup.com/markets/metals/precious/gold.html)",
@@ -72,8 +51,8 @@
     ]
   },
   "llm": {
-    "etat": "erreur",
-    "motif": "LLM soft-fail : HTTP 400: {\"code\":\"invalid-argument\",\"error\":\"Incorrect API key provided. You can obtain an API key from https://console.x.ai.\"}",
+    "etat": "skip",
+    "motif": "aucune nouvelle source à résumer",
     "resume": null
   }
 }
