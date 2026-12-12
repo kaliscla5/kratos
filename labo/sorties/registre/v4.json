@@ -8012,5 +8012,5871 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-11T12:32:30+00:00"
+  },
+  {
+    "identite": "0a90b31d93f6310b57c6411ab9e677851ee99df5427edc33f6b7fc8dd9c13e6e",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "9b34c3defef717c32a304bf22f71420615b22b68cf6cf74a48bbd2af128864c5",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7a6410eef8ed771dafcbf2f47af4c6281acb57cb12793a438f2f73f98f2250cc",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "98ae57ce96649af315bccc063702b2be21ca058b1e3c8387bca6f041e8114b9d",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "56272400f52b38de70249790b43cc55044922318ad52e665f4b1e8050999958d",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c33e500c923fd8283a9ba8e79b9877d7c24c58c937e6923212bd116354f01b01",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6fed306dfff616360e5e2f0b4ab7b892b7e3d7f6ee792a663df86747c5fd084d",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "43e0a2f9566523da8f45ca093852f9be49af3af0fe4739944032f5df04463057",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "88ee3fd8eace7b8009e7381f0ffac99b567264bf97f1fb966a46eabadb329581",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 40,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a584ab95b47a6d052e941bdfb1c58f18fcc0bec17c2e298b9e8823da9d380c1b",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 40,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a34a8fbff5e8ce5f34db57cd98de4c8cbe438e25098f0fca5b64c28a80248c26",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 40,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "639f519cc46b4cf84386391f669612d5f62983a82c53bcf64cb2360aee5ec8d9",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 40,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b56085ac810323d3d8f8fc2abae71e2bbd118e0fdcf2257fcbdb01371642b550",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 60,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3597e5c73160652b4e435626daa0a7233140e012065af98ee0ce4e4f8ad6e0e9",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 60,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e705ba974af0dac87252040d6c654600065a199b66916356250595aad8b532b3",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 60,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "efff44a9bdebedd4007c1bfe23269345a0c6a06efbc5057a552539c47e343089",
+    "strategie_id": "barre-1j",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 60,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "8941793008948f4c75d98ae5acde17bbfb89ffaecca1ee3e0a1c589cae7b6a22",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a8c009c72df9541f9b2703580add88f89411193cfe9a2c215ea81e1e261ac961",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "dd7032f7a5432eb9c00348ad3d0a61ea773cbc3a222cabb5cb47429eb6efe650",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a9abcabf09f27d33e13f30baad8499070e902eff65aaa19a428e90d3d16379ed",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "233c8c9988f23fe506f43607936069bfb5d6b4d13ce2212a42964c67965bffd8",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "200cb7ddcb5712e1b10967b208eba04045451d35461449403e2d3cf6955a6093",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b7dbb790cf76e21f1ee7008bf1fddfdda70c4f1defe2f2223e584fe8ff1c0757",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "acaa73974518a52e9625986e454f74629668b4eb44a343f90ce564cb18eb227b",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f5a8fe70c9899af883a1900c185e608255132b2e7a5cf115575e38b7b1dc1c73",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 40,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "33c2d26f759fc387cfd11d158565240995fc7561fc3bdef15b9a42be80241ed6",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 40,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ffdcfe0b2875d606eb7bffab23fb3bd8287649c08b7315c11f2f097a0cd274c1",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 40,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "beb7fa146cb80c9827d3880dc3ab1d3d881fbfb00f83d20fe490b5607d324a7f",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 40,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "484e365fef294b1047b42f5bd771c0570fec43463f0bb77de3d7d54aead0a100",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 60,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "1255a75cf96e7090ab302e722831bfdeacc7f29c4171d35be8ff530405920955",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 60,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4fca5b8df1ce80b48bf7fb514a012c021d12e1b8ff62ed779924e2e67036f2f3",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 60,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "20db96d6c0c9186b94f373d94484a54b5b4c485ce3789199a41f971a275431f0",
+    "strategie_id": "barre-1h",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "1h",
+    "params": {
+      "fenetre": 60,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "25f5e2a93d1af091b77287b3bbef6566f26fdfe164d6e767b792b847589455c1",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7aff0770aa4a79f3435fe9f0a202974c3b1d543286b4cce4f7e4706b63d70d5c",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "99430c62882cf2ecbfbaa497d9c24fac881612492a990c3d288d837e40094cd3",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "042cc79dbd59e5c2fc70a72f89a21aed5ecc06a585b86c951b3b257c9c7485b4",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "99e7d8e373630666d5b90bd6b751f4b9e048e7bf9a14c69c66dbb8f0b05439a4",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d7af67a5c5ef1fd751f84b51d9971e62f14fde4538b2b22206a95a4369d61bd4",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "36390ab99145967441fa0faa3715b08d54e40bb6717a6468e114096065c6a97e",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6e481716d386febacc084ec4a220ebd4cc33a9008fb7080660e3a6ac151defdc",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ccda85f08ccbfc3b576413631fb2842ce367fc4d49bd68b34211702b56ce6824",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 40,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4f186d314e049d600f24a1e7d3f1dcfc0e0cfa5b0684ec2564d1240fccc33392",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 40,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "174af6eedcf219919ff4988d40b0c79306bb3b8e461d62dfffde58d5a3775b5d",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 40,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7c445b22b7e21c0b56bef7413d23afc235a4cdaacc1d4b05f9ff4b0b7525aad1",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 40,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "fe84b9b8e677e641cb01c9f84d173c5b87fffc65680d9e2502f726b9a89802a4",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 60,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "660edddda782bc72f47377e344423fc6fce029ec5c0d442e22e57dc7c656f4f2",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 60,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "8b711e919467935d9866f12af104cd7d5b4ba887dd32b687ef5ca96a6ac4daec",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 60,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "be9bbadb0ed44a1696b5619f0a0e1e55c4295b5b48c35070d5ebd1898976dba2",
+    "strategie_id": "barre-15min",
+    "famille": "Barre",
+    "module_source": "sources/00d2c3b03f7b755c90d39284de9b7f9b9546c38cc8286134e7e2af15e702cd7f.py",
+    "unite": "15min",
+    "params": {
+      "fenetre": 60,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ba2a2c13c6c12890e9d9bff01bea1491e4475edb25bf9e1f777bd0f2efc22687",
+    "strategie_id": "barrefenetre30-1j",
+    "famille": "Barrefenetre30",
+    "module_source": "sources/3ae6aee5ccf92d77c3b7830b58d8c1a5ecca4eca820bc28c021299e0eea741d6.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 30,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ce827c7c6a2df707000e6a046c61d5afa7c9bd396c91d5f3fd1edda5303c43f0",
+    "strategie_id": "barrefenetre60-1j",
+    "famille": "Barrefenetre60",
+    "module_source": "sources/f118505d128fb9bc6f1c81309a2d5607978d21e0766a83ae4972aefd47380193.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 60,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "978ee5a1bb82b493d3644aea37d7c0aad4748a5f05b889591981c48d91a5b94e",
+    "strategie_id": "barretenue4-1j",
+    "famille": "Barretenue4",
+    "module_source": "sources/aec6251ac9eb9561d5c4541c059757b1d270a488529cbc81b2aa17ff72993e20.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 40,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ad170c805cae76999836bfc5ff627a76849df7de24dd5559baa0a3ae44ee1266",
+    "strategie_id": "barretenue4fenetre20-1j",
+    "famille": "Barretenue4fenetre20",
+    "module_source": "sources/27664831ff6d3e0af078833be56bbcc926309d80ce1fc51164c1ad8208c98c25.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 20,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7baaecb744bdebb151f03a9cbba92e2a0d1b815cc23c56de300d6c4e7df5f626",
+    "strategie_id": "barretenue4fenetre30-1j",
+    "famille": "Barretenue4fenetre30",
+    "module_source": "sources/111370699cc3d4e9727107d02fd237d9139f789ea8ac6524475f46de529bdcf6.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 30,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e9f9f187d65b91ddee5a9f2b241897ad367d4ebe8f4454a72d9c6d7793b27bfb",
+    "strategie_id": "barretenue4fenetre60-1j",
+    "famille": "Barretenue4fenetre60",
+    "module_source": "sources/87c72340641642dd8f6726d62362864c38f08ac9e4c9bb5ff0229d20cb6e4cdd.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 60,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b2ad58869129bfd16feae42adc59c0d1fcd74032ab69e5b5860dd107c3991b57",
+    "strategie_id": "barretenue4tenue3p5-1j",
+    "famille": "Barretenue4tenue3p5",
+    "module_source": "sources/f8e51ad71e966b98e4b4efc8853a125403f608aac57a40afced2a6fc1b56de28.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 40,
+      "tenue": 3.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "1c8e01ce57bc10105749dc4ca20fc47b24f19ad0e4b9b7eb582b18fec90f4245",
+    "strategie_id": "barretenue4tenue3p5fenetre20-1j",
+    "famille": "Barretenue4tenue3p5fenetre20",
+    "module_source": "sources/63fcdeb45831c7180310edb314da5291aebb6fa4c4fb2ac73abce956cc0212f2.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 20,
+      "tenue": 3.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e8932e1cd48a7553a818599ec59f9222683295bf1638e27931793fc2f613057f",
+    "strategie_id": "barretenue4tenue3p5fenetre30-1j",
+    "famille": "Barretenue4tenue3p5fenetre30",
+    "module_source": "sources/fe5e44687add24637cd1fdd52331c6c35cd8b57677ecfe604c9e6777f689c1eb.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 30,
+      "tenue": 3.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5554986fcb2c6edd260af41ddb848e8f433e7a416b33cb738cf11fb5c3a3c1eb",
+    "strategie_id": "barretenue4tenue3p5tenue3p25-1j",
+    "famille": "Barretenue4tenue3p5tenue3p25",
+    "module_source": "sources/c5bf29c2d0027756dd5566f4b23d2f63ae8c296c65369d8b0fdf41c49aefb2e7.py",
+    "unite": "1j",
+    "params": {
+      "fenetre": 40,
+      "tenue": 3.25
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d7cff7e423a671ab1ea039cb95de39dab526732429f1e44f422fcfc4fb8a0620",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 1.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "062e9ddd4cb768bb146892fa21e0993dc4c3c8446e258373da320ba6720316f9",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b5e22f94dfc027186ab92844291a7b13b0cbc6fdf2f49987618720cfe14286bc",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "82a60fecd89ab80f66ad056ab794f0d68ad592a4f06c2a1cffe52b5c491e58fd",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "676274015dc13da6c7ff0cca65ad0d309d2d2ff8189896d041e74161b41a398b",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 1.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "edf141ec124b0912dcc04aab099d2355e97f6393257f75f44416380c592bb323",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7a631ba6ee4a113f1b6dd2f326898a9dd77b5c5182572fee1460b79363db89f5",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c9c63a902b652febbc3371d1c2a22f954fd52eeb83554c491780f8d5b4cfa712",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "008fa11c12ebaf22aa38cdfc632f7c68d809e2a37e816db05ddc058cdaf9f8cd",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 1.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0bfb236bb63d3324b907dace030cb32ab7bd94840097d6b359c2240e9bfe2abd",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3f8b682400c0a48e5ea396966e0df5b154cc3dd722b03df28a2bb271c391d2d6",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b86a84420c9534b2a0d78ee9c0adfa33b80e1c24f2509bd5d906411a93d83436",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/c77c2a76dd4df2fdcec1dcf26219e2bd18634234c34b3465b830fec682c24c79.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4b53ba0666d0d1699d90c2bce4cf1841b347305a10167fdfe62df215e3c10410",
+    "strategie_id": "londresema125-15min",
+    "famille": "Londresema125",
+    "module_source": "sources/114b318a87c6fe556d3078b6f725ca9e18a15397b2511423525acd11affe58b0.py",
+    "unite": "15min",
+    "params": {
+      "ema": 125,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ed0da254bb212a53d37c35c462843b05cd8099934b8d6015f978b18897a0fdc4",
+    "strategie_id": "londresema150-15min",
+    "famille": "Londresema150",
+    "module_source": "sources/c12fa31c4eecd6b7f02e68f318c873b1dfe3805fac16539c6a41b472009a5632.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 1.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3aadd1e3db4fce2e5c4b100eb3be91c59d09be30874d498016004eb4be8d7e4e",
+    "strategie_id": "londresema175-15min",
+    "famille": "Londresema175",
+    "module_source": "sources/4df28e3d29e87e42ad4635b72b2b3e4b81b8d45d34c747876ff3dba2e97ccfea.py",
+    "unite": "15min",
+    "params": {
+      "ema": 175,
+      "heure_sortie": 22,
+      "objectif_r": 1.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d12e84238a62505c8e0c88e73357dab8b0f7c140ad12be77c60abbab580a779b",
+    "strategie_id": "londresema175objectifr1p5-15min",
+    "famille": "Londresema175objectifr1p5",
+    "module_source": "sources/4180ff34b41c01e2dfd84d349be693de5f59c86beedc74cc5f212fad864e0ea3.py",
+    "unite": "15min",
+    "params": {
+      "ema": 175,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e887449b7bbc50ffecfafcfaf67ad4e70520681ddfe40796bddf311aad2df2cb",
+    "strategie_id": "londresema175objectifr1p5objectifr1p25-15min",
+    "famille": "Londresema175objectifr1p5objectifr1p25",
+    "module_source": "sources/a0e916583b068a8f68fb9d16c8b332dff2113aeb89980c78ff4c88700c2868ff.py",
+    "unite": "15min",
+    "params": {
+      "ema": 175,
+      "heure_sortie": 22,
+      "objectif_r": 1.25
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "66a64e29aab2399d1539243e71d13649a38599a879194f00b623bcdf40489a97",
+    "strategie_id": "londresema175objectifr1p5objectifr2-15min",
+    "famille": "Londresema175objectifr1p5objectifr2",
+    "module_source": "sources/7d6536b882039d6035fb8d15bafcb38bffc8db602eb20cb1c9c2374e94e6256c.py",
+    "unite": "15min",
+    "params": {
+      "ema": 175,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2d2748cbe0ca310343139d18d148f1dd1234879cdd6048f7befd3adb327ee5da",
+    "strategie_id": "londresema175objectifr1p5objectifr2p5-15min",
+    "famille": "Londresema175objectifr1p5objectifr2p5",
+    "module_source": "sources/064e4cbe661a4f2553e7bcd99a9353c756deede9f9b78c64383692e514410887.py",
+    "unite": "15min",
+    "params": {
+      "ema": 175,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b2ab8218bcb69541066ff0181121555ce2b6983b09c6104efc4d6d5615c7d130",
+    "strategie_id": "londresema250-15min",
+    "famille": "Londresema250",
+    "module_source": "sources/4c42274670887caaef4a38940ac239754f7118d15ac12d5d812371aefff854b1.py",
+    "unite": "15min",
+    "params": {
+      "ema": 250,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4e4d1a6088039a54f942bf9887842ffc7712cde64e0af2f2245fabd3a44d54e3",
+    "strategie_id": "londresema75-15min",
+    "famille": "Londresema75",
+    "module_source": "sources/8a36a8e63d14c5aa59a7942ac13104c5f2db698ad3322393cd2e4454bae01ba8.py",
+    "unite": "15min",
+    "params": {
+      "ema": 75,
+      "heure_sortie": 22,
+      "objectif_r": 1.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4708e14d5871e31657bdc92e8ce459753b376f584299cf2a805cd59747b03c45",
+    "strategie_id": "londresobjectifr1p25-15min",
+    "famille": "Londresobjectifr1p25",
+    "module_source": "sources/58836197b65f7f3bf4f9f56886c34020fdb1ff26821e078fca19e7367c93100c.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 1.25
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "24ea6b3be3570cea5ad9762e2c03c454b9af94eeced6ab45f1e1d86c4c2c66b3",
+    "strategie_id": "londresobjectifr2p5-15min",
+    "famille": "Londresobjectifr2p5",
+    "module_source": "sources/2f78b9cd8c9d817b641da97e2c7e53ac3921acd93e5a12f0b6dd1eb3ec14b450.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "16985498f7d72221b49871d64e45423b636070a1caf892e7dfacd2687a60575f",
+    "strategie_id": "londresobjectifr3-15min",
+    "famille": "Londresobjectifr3",
+    "module_source": "sources/03568b6bd5311c280f0ee61500cdab99583dd99a82d733486ae025fa6710d98c.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 3.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "46c414ad9327f56859b89a73656c98f507a77eedfaf5165e7f78bf7328c107d4",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 1.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4c01d1761ca1e81ab892de6221fc9ff45c5d51ead2cb6b2654f5b3b6a1f51610",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "1d208423674ebfdd85c8e6c96fe7603e9403c67f321ef3c8eef89bfe094438c1",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b2533e575e3fc1846fb05a31520e60086014fd24f13681974b6a85ee14c85d15",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5bf2292b0a087e1c50dd61516a90d5eb051e0f489e4aa962218a97f0cffcb5d3",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 1.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6c2be46e8c6672c2fac2024f45b7a6c66990b6ca5d344c99b19efdfab166e1e8",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "797e2ff4c00a2e9df1935dd980768239138ecd326ca46ff76ea0df7d3bf8138e",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "9bdb485891735706998b73e42f7d35e75704a7f9766a93e7a2bba592c783a2d4",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 150,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0898e9fd0782d902b11443bc10b3f801882ae679545ba6e5ec2660ca70b5e47e",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 1.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4d99f7c8e267e9eb3776aa41449468d4fcb8dc569635971181c93569b6c4434c",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f50ed4dc783680033650bf61dcabdf2528203a25cfbb0f022ad700ffb3541c03",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "fe0fd63615b528443e6b2078e2616773bb03dc3d12da6e0e71e3e6bed108af6d",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/2b0814296574b267716762be22da410c3f757d508fc7456296c28f4cc7256267.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "210300cfd97c5ea66cd3b9fd28d40afe5c935e1b1e0e7726262f96075ee4dda7",
+    "strategie_id": "newyorkema50-15min",
+    "famille": "Newyorkema50",
+    "module_source": "sources/a707a82f899f7472d9f041fe20172357f8c17bf4cd5491bfe65acdf05950c8cd.py",
+    "unite": "15min",
+    "params": {
+      "ema": 50,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "82d79001bfe2075698a592b08cedf8ff54ac2a76bb249c4c483edbdcc81fd8ba",
+    "strategie_id": "newyorkema75-15min",
+    "famille": "Newyorkema75",
+    "module_source": "sources/38d10868c5fad372f99439a5571ac45dc676e746dc933aa013e56a70a4d81074.py",
+    "unite": "15min",
+    "params": {
+      "ema": 75,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "864ff486c9fe0d68edc2fe6c41b9405f047ff97f691f028621f730e8eb267ff1",
+    "strategie_id": "newyorkheuresortie21p5-15min",
+    "famille": "Newyorkheuresortie21p5",
+    "module_source": "sources/36d4de3d125902b8a5d70881c048c6ef53c9fc74d0c3fd82957ed37c59461c7c.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 21.5,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0e235167c22d48d10337240e9a6d97f9bd5706b724b7a39a2e1f57809902e860",
+    "strategie_id": "newyorkheuresortie23-15min",
+    "famille": "Newyorkheuresortie23",
+    "module_source": "sources/17404c6296ebd6ffc6982f2c2797498e97971bb89be99ac4ed30bb5f2edb5245.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 23,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "1eff8c9bab96845b29fa65a9230f11224c877ecf7efd601b709457d0187af4f2",
+    "strategie_id": "newyorkobjectifr1p25-15min",
+    "famille": "Newyorkobjectifr1p25",
+    "module_source": "sources/27ee8400d3f602a1a8ac1ca3d3614940de623d21e24fd49e0e2357d65d4f9508.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 1.25
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c060645b60f257b8d84bf7e4c8f6eb8f5f467d076ccda8fab3c849384561e168",
+    "strategie_id": "newyorkobjectifr2p5-15min",
+    "famille": "Newyorkobjectifr2p5",
+    "module_source": "sources/ca855343d8063f666ce40495f3630fe250aa59b3e7cd4d6c3353c7cdfc1d62cf.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "1610f216e6f98c90c2f8e2a15384a52e22d9323cc3a7ec05eff44cb4af39c68d",
+    "strategie_id": "newyorkobjectifr2p5ema250-15min",
+    "famille": "Newyorkobjectifr2p5ema250",
+    "module_source": "sources/c8a2e66fd9f5fb7a0edb9f0f1284fa2923f7c2d30707e0add8c7ef818718a86c.py",
+    "unite": "15min",
+    "params": {
+      "ema": 250,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e722e8d6b7c026949c684aa74ad86fce1688be97277bf57cdbfbcebcf7fb39bd",
+    "strategie_id": "newyorkobjectifr2p5heuresortie21-15min",
+    "famille": "Newyorkobjectifr2p5heuresortie21",
+    "module_source": "sources/1bb2b2ded25ed103b24e9291b532f443b8e98d9468e718df21c18fd99250f7ca.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 21,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "9c0c88758c7134f01d6d90d9dcb5dd5b2e64c99512ac328f44547d6b63af8252",
+    "strategie_id": "newyorkobjectifr2p5objectifr2p25-15min",
+    "famille": "Newyorkobjectifr2p5objectifr2p25",
+    "module_source": "sources/80c364ea88eb1716e9816f6b72634a2a23e8c57b5ae4a2547e566c4f841f306c.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.25
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "78956f2030bf58eb367f1469e2f1ffb916b254d61e360cddbe4b599b79a1a33f",
+    "strategie_id": "newyorkobjectifr3-15min",
+    "famille": "Newyorkobjectifr3",
+    "module_source": "sources/cabf372f40cbd002f48678a3be3ae4010a641b7427e932b7068f6bff4eba97a1.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 3.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "10f200eb49afea8d87ebfde9a74f260529eed4ff99ca3fc5abf2c7565434629c",
+    "strategie_id": "newyorkobjectifr3objectifr2p75-15min",
+    "famille": "Newyorkobjectifr3objectifr2p75",
+    "module_source": "sources/0d3fd5af992df25f541e6ac696443f4445b6598ea218490850747b96f0a501df.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.75
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "1712af580b9b64f58ebf29879c2c408e7428a14f25e3374511eab6a7d5a7f2dc",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e9750769137b5b9a68b78f772fe8fdcc9d099033248e4097b4f4f2023317fdbe",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f0cd05f8db3ceddf0bdfcd56c5209187aa243ab82164ca9d13ca9c949f734a7b",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "911af4e3446ac108fa7167bccd1ad3801932c3ff98f06da6ff51d46af031adac",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f742798fb1cc23850ec3b7d7a9f231e86bf6d34abf835edd6156a8a1f40573cf",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "8bdd022a4cf25d5e67e51f0e09a3d0df8d3669734586e37626720bf99d879e1d",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "cca4e7f8c5c6c4c62fe54c951bf40256b5a3b458bf412ad3a20bd3f7d54cf1e3",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4047b19953a671bc841faa5cf8e573ebde8d7d950479a4993bdcad39c5ca5be8",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c72ed5f4b92418342b8ca7840620171eeea9322b8b0f6f23508788b9dae828e2",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c0ebc57ac75a4b3fb3c5bbee84c3793ec4550ed7230f53aff6de9ed50e69eaae",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e378b1c9eeae48b9df85881a7a10a10eacd300d2e65deb37b4c01068ce132c9d",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4a029452b02d1fe17a83bac45ba7f4e09a9d70c7833a3e1e1149a52638f51bc4",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/0fc6083a37302968ad774993640e4162c4034cb3d8151f120a17fa294d53745f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a5871ba888a1c7fa59a739a291bda3308bbfff255977617fbce9b637e3c1526e",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "41a8121a90015b662ae28ffdbb4a9c903bbe61c00665d47c889d4ee128ee8dea",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "cdad8b87c4b400105b1d130c3f886599e15a1f9d4550934310df324fed2dda2a",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7afabbcb53f7103388bbb0406e665c5bd3c5ac6823a4162b3b4895f80e6b3784",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ebb8f94a87e0e996178f6a3054bbeda03594c7a1fd658f8c5311f75dfd6ca606",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "1c9256facf4cd98e392d70f8b948fbd8a165a954aa147f89a68cb1636414fcbb",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b21b6d68f1660cdfffad61164fb90f4f5d6a6c28e012b4a197b57eb699f0fce7",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7b355c6bbdbcd5a31951aea06fe69c2e1551e36c59c900fd01eef4ed80b5954c",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "036794ff7f16bf9dc70f3a95d4a8b95e18c08a9daf98ccd7c7d6fd7eee17682c",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "69fd7d2f0076b1f951ba89e397de99e4da13a53e2d45376042776beb2ff282aa",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b4b5e506b33026de7abf9b5826354430af641fe6fdb435a000fc0ad355c6b36a",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f46719688e34cdf004a1018c550d618d32d97ba8a2ed9fd5269abb1cf95c7ea1",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "011bf0b9d728db12bf5b3a90d2aefd93fc0efeefc8921deb1a0248a13c0ed598",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ae7e5963e49b65b9273480542dc48bfe532b724da421ee6a099b5c9c211a8a43",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f0f5a5e4fb0ed835bcdb6661016aec6df2ecc88d41f0028284274785ef1515d5",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d3e6c7330bec9903f411add883c5abba8ac66b71f673e2fd764e72a7070da762",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "50e701f4f6ae1bff97107359e888816873554aaa8d2b70b3b97af0b6a48658a8",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b3e532f47a5c55b8f40b056f395f122a3821705c51072c35ccd7ff91e1d8ae73",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "aa2c7667620c84ac9a6258aaf81e09fd37476e1004f493381587a0f249973e8a",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "696ee37fa55d2f2de4927cc795c0d385721f59301df7daae6243b546b4e7d4cc",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "473eff597dab83dc3d97593a8cae35a427d9c5460c7945c94627996efaa1a6cb",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0dc60f9f0e461c2b5bb2a6f8fc35d72f0e707c190e032ab1e869e8de1946985a",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0da1c0d566402c6fd9dba255cc05b86d199edb75e17f7223f864cb6fe4033f9d",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "806321816a42249241c1aecce5c6d952c6a90cfdcca5cd2b60102d406fe589e5",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f35c9a1bfbffafccc86452cf0f2da78dbd3251700fd6c67ab9be6036013663a7",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5f746ffe0d95e8c1b1cda2f7ab9c7fee8ce892ea41640a8485eceeae799a2e67",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e420b8d92464a520ffd6d8ae7685d6d66d4bcb0c37be839b55690fa4f666537d",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "942f202fd3c02a27cdd6ba4e62acf1d25956f10ea35ec2491f79250cdd1e67d9",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7dfc70d37a9e07a5ff3ef791af9d8387ff245a81dd76514f78675ef02f6acc0f",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c24ef205fd3c427946a1a5fdabc858a4d5988e9c8cf7d1a1d436e4ab4adae845",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "11afc39696f50f1cf173b0fd71c3b1ba09a8540b4107fa9a65e4de8ec44835a8",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "337cb4506db0c53f26e02c08196de2559fe50188e882aaea3a9c0f0f585e04de",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "10dd7293e2e5e110a6acdb36e5e51b6d5bd6b656a9fb68625970f53386daea88",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2845e39513e124f1f082c05057324e7d04068907e264a98111ec032c0e5a2112",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "66490268ea26ab7728b1dc88f45e7a684d8552792e5ef1e72a2bf49a0ae78cab",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "230d9a4a013bb632e464813927a09e5dc23195165ceb1cc91fa13704ad6be462",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "677827a3352cd008bc7695327a20ed56f173b02ce88d9b3e1bd92dfbd0b98ca1",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "192710119a9a6210928b044556010f33666494f3abb0666bc7349c48492f1e9f",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e59a0ea84daa1f2e735ae25aec7b2da35b4adecf3818b31b45e4aa0c743b9161",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6ebf6155adc2ffd9e50a19dcbf8b2c0093465095c04de4c002159c6ca86ec8f6",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "48eef79e7643633f0ca5effa5ba85de71c19b3e0e4039def3635078481300d35",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4bb7e34e4f93eada11975b6e3cf66b2b23b64400dcd520cca9aa506a863110bd",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d6fd26b02cf858cbd524f0951faa24a553503d8dbd75a53eff651ed57525eafa",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "38e2a3666d0753bed31064419537dedeea206e4bd00bc760abd566db1a91fdfb",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "cb01cf6c0bb5ab65b7edd23a38bd5ac8aef6b1613d7097cfbfaf77288632a4a0",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d67189a414cc64da5199fd69973569a116f2e4d0cd04b337389834717718ee30",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "39725401f709763fe1256b94cd01b2d12c1219408c674203e3421c2f844fa26f",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "da066b5701269a41d6bed21903402ff9fe97027f57f91119c1732a8189ff2079",
+    "strategie_id": "pause-1j",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7c95af93f8b36a0c738e557eea5e1ccd227f8d066e748ad8497ce3354a18a32d",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "df89339a24fe3881869bcc8120c5b295b8e3ddb125a8986fa3471f186a0469c9",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e0016a1cc8bcaa48595defec355218190a10e97ab10fc9da8c6e16b3f0ce2a18",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2da49bc49d3df09e394321d7c5f7b4295177591f6868fdddc949305d387f95ff",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "25b1c7a4d5d91943415bd1f47145413e6074a3812b6e51788027fa8f1ed1818d",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "9fc12fdcdc00c66ac71eeda20e210c793a315e06123dd76ac04001b9a43863f3",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "042d2aeeaf17d51b0ab2bf539e31d33a851a9637af84c7492f97442f17034a6b",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "20dae3d4f8339b8bc5dcaf96acffc80c6a937e8df668e2563f882a0968581f24",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "081e0027c8deb2b64960f41d8c0ddc862c1e5a196c03d1e7e8c1ff2b9f3184e1",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "464ecc6897e25de4e06dd9aec6ba687aae81b4f3fa30603be881d5832fed39d4",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "504abea36512640fb8c641eb958e5b478cb8b731129c6b31e678f52051f985bf",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d2aa11f19631e014c2cea598065240a6e92b3ee2b2a8fd05a2a2d09882462873",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "48ef9d781422cdd667502b5638ad0607681b14091682386f5079868da2db9cf7",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f07dd650ed416494077d70798731a6d102d049251b199f2faf8abd2965504e10",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "df0d5c7c9df46a003c754a5f5c3387c8ef0f840796910778d82b86a4d8e04a6a",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "48683908117f8e093682aff1d1926eec071539ff648afc171d635146db6c6046",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "596f8b1cd687ce38ccfde36711ccd10e687dd15f63c2a01e3dbaaf9db2a0269e",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b17adb29e6a4577e2cb71eb0ba3e95d46c5383a350393c16400cf4524ddd0057",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0c78858fa3f9876d4d65f6d551350ba7f52d44e1604320e19182c4cb5260dcb0",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e07ae7a837ec750ce5f5060fae7d42e3a9e81097047817e2bc3a1435ead9bf50",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "89733acad030134a3c2a0040b28f9037728ed22f1c3c4a0bd58d49e13e3a9519",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ceb91bad10e33952ae6d9e0127d5d31db4a51094bb759b673e32aca6b82a2ee8",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7a09d4fa1c84f943378814f1222c051229bbbe2be8e1ddef50ee4a2cf761f63e",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "db90b3df36b11983f3af34b265ba580a88e1308eee5a224aaeb6709b98bc6080",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2e6355fe26dc7232c0c33302415dcd825eb31c908b536e9a3110fb83206e5cdc",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "61bb107adb7192ed00ff709928350a0e3b864721f3064ba497c33d0dd33e761f",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6e18347dce6a05187203b66ceee544c5b3303e1a71b689c5d324c0a8ecc47650",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e67ab23dee1d09037352aafe91e89b0bc6e17bfd1dac650ec3819f8288097e95",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "88f7dd9676e102694fb7cef62bad1dd468099abc6e652b66106ca7b7c402ac40",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5cd11a97d22a4570fc738bcf15c312d5606e3a702897efcfb3882e4a12a02adc",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b736ef87bdc48d5200e77fc4e6a9d8cfd65ff3d7d261ed777b1158e57f5bddf3",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "839a21c8596c3ec73b404df81c038f2a2da6abf4d6d8a89f73fe0f02a4c3c69d",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "814f04f071a00dc60188c71462b81632218ebcc582b7e9e9b9a65935fe15dbe3",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "772da4169fdbcfb5765ac88079565c05b091d710f76ff0fa1f1426a770155af3",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "275aa2e8d564f1083a1ce2f400c471b02450367157c0ed411a81c2cbf476c764",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a17f8639c8992665d5a868a79470bc92312bde54eba8b993e64364792bb6615e",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6043cbc849f69e30f7f3825eae03941a54b932371c1dcdb4fc2c6f0e86bd6fcf",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "61719cddb8c04e876699405a97515719bdb621c48ade14f3703f550353240c31",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b88a97c64bd36bf6566c3f82140357449bec96ad68dbc3ff73e18486c6179153",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e2bbf506decfc30d14bc5327cd76b44f21b0df4bde6d2eef755959b4649147bb",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "08cebf7666a92dd087fcbbcf15b0881d3a18f9479cac3a0bb46d30cd5ee72c6e",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e4ce7c0939ee8d805cbbf674f279f745c5bb7c2e331336be14f69aefd4e6076e",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e4f51e99785979dee5ed9b9844f90c7b3dfa24dba8bc5f0015d6f3cf47b97a99",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7ef711c4695855ffc7899e9918764ff04ae3fb48e25e034c944b782979f20f84",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "aeae5c5496c5deb7cf7fcd8020a20fc0db5ca97f7efb8edb1be552955970f0ef",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "372b2069ad432e5aab0c84bf6d9c49e5db7728237deb536411ac892fa6805f20",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "82bbdbe7288665d0402fc71e0ffac8ca372ab1b87a4dd63569227ad690bc7607",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ee338484d1c4c5282c7b16578999ce36ba322cfb561c3c31b497f0a4c5452a5d",
+    "strategie_id": "pause-1h",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "1h",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "bb08d6dff820da68a363c294c6a513f5b7513630dd4ed1ab4b519b9b15e3de5a",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "acee2e05d2c1bbb90073556f9c984710792a50c6f5b201a46fb6ac5c3d7cc8a0",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "77e40815583e0dc62c46edbffc6924151ffb3c4ded714179749a47df865e73a5",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d1402606c5f9ae920bd57d28087cc71277637b53133e9109e6f4474ae35791ca",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "cc5db0015d66e18ac81e2f30cc9681cd1d2285d3da3c7db844af9b2f05fcd2b8",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d9de2214e24fc5b8fd28ed96e94fe871bc625ef185b7fd4b608376883cfec90b",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2466374f8a369cc43f41099874cdd3109ecea59077475a3b8cef9722b93a39af",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "daa07ff65f719acc0e489b772511bea614981850bf9d12a5e06f64e9ef5c7442",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 5,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7f8468a28c6634be989f52d8882a8175d8d1a31c5b045f3bb18f54a67a669335",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6f9279ecf12fc127369c83bdc3bc7953652a9393555b4dd4c4cda73f802833e7",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "91f297523a4f2d208a75ebf8690b10cdb94015450d05bed017ca79ff2194d0ca",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a4c7e360f29fde8fba732f0106566b456de9afaf71a8c08404e0602555a30f36",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "41787d1e8dbe1ee766e64b065ee41fd6ae4a16f36eab902212cc689575c082ae",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "bdb01dcd83d1d7dacb0ae039e354909c96531c6633c2a8c4c78889b0857b7bc1",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "09eb515772acedffbe62a7fabf644ddbe7b5af2167ce61323076ceb0f47950cb",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "34852caff9328da91ca54b1037244f83ab8600c872095423891380e93b4d17e0",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 0.5,
+      "pause": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d0e0499b85b6d35b2853b798d831c51129b8ca6b36dd90bf565dae34f6c6861f",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "eb4696771dd36b08d9d7930a2b2b67f647125e6dcd6e9ea4c909820067ae1408",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "9f3f6f9ecbeda9c58eeb9275505c7620519cc8d9cb54dbb6768703d5aadc2da5",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "af13bfe39959a3c4a1629fd9518b5a19cd9a18f8de6689fc9efcded8a7bb89ad",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0d57ffb375c770cfc74adf6e672f137f77ed04b3eae7a0e2d2c82b8214d20037",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3f11ec7c86b421b6f4e05467e8ed7ac74afd35ce98d8043171f0b996c2707b41",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d9fe02d26a6c7a1a8649a5c9c9306fb18ddd802cbddbb8f8be945be167b4de0e",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f075d4ea14a3b99c94a9b135b985171657e85ba62fb4d252a9d591bf5205f455",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 5,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ad183cd80f084ac5e50b88786314d3b55eb669462f6d1a5e04cafc9cfe65ddcf",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7cdd6b1b08656ee8384c4baf59b89b7e2f0d9b9f8ad409297a3589725b164a12",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "322fe26c127fc12f8cfbbc30707541344f2f9dd6622071e801af62779ee29057",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "cf32b01fd0ed7e1bba2dc04baccfe8b6dd839db093f47b52e7a37024158ef4de",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e09be98d5d0b0479d5780c4a9f7cdb9af9dfda8eb6574c628a26849d0f8e93de",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5386817df73340c352c786541eb612a3ee38b8283c430c9c21a6d3b67f5f0241",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "95615eba01daf19c3b3848c5c8ba2bc413261242ec1855368379765c937e67b5",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "454504ecaf127c42971a1e74483b5712ac202ae33b597185e2d1f82f4aba98c4",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1,
+      "pause": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "8932a0195d8a17b63acf0ae19ef13158e38df6e6c0b1c996ecb03a86408be406",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ffa308a7a9b099b0eb85a9cc2d8ab3832132a96c09018999a9c0ebc3ad635a6c",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "56ab1b2541bd384d7196a723f9b0cb15abea93900e3da3b83eb8fd8f223f07a4",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b6fb775b62eff2598f315c431ed6d40eae9a53326f8c6caa5907e60e17fc99e1",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "dceac693df37c5e6279c303245342c2e978d702522598df440552fbebe091090",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "04f4b9a2f1ae8bcd3ce64c75fb70416a62c4388b6a64bf45f852a7a19e377305",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "030631a13c72ab479fa7d4acd9bda1c041158e09286cc92bb10fdbf0306fe4f4",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "54198f352f3a8aa287ac0d23d25aadc8a91f613ac1d1bc59af2037b2496cfab8",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 5,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "dd9a2483232e0baeb6787d0eefca0b4ec4d70711736f895206f2f24fd4925c79",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f4d5de8cfb56c40ee3f742c624ae8cb4e599919d7f2b6b2b2c202656d545a00f",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a3776a6ab24dd843b9a59fcc42c8fb69dcfbb371909ce8cf886e03354a15ccb3",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "188d257a18e75c48ba41b7d858d72fc8850b19dbe99bf507a60ddeef275de1a3",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 10,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b258fe174bf338ed2a0615ad1150634f7056c8dc8c00a0e6a1e7190695409cfe",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "117bab971015495107bd442df870738647858ffaf780134cd08412daf4644198",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "03fc516aab4f4bfc5852cec654afa23cb2bdf6f78bcd895d74f0acfc8d80ced6",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d4226455c6982c59c79abcf1fcc40c01db35d7644c6f2d9bc15b84c5712516eb",
+    "strategie_id": "pause-15min",
+    "famille": "Pause",
+    "module_source": "sources/ef23789bbdbd1ed10e79687f1b6c95ca27db77a54766b594d01873758f2b5d65.py",
+    "unite": "15min",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 20,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "35e00a50ee66779608cb99132bab14082e4aa729d46585b9d37616f3e9b64333",
+    "strategie_id": "pausecran-1j",
+    "famille": "Pausecran",
+    "module_source": "sources/6e47259b383ff9053b3fa229a323d2dd9f94533b61f121572ff548a53af501d4.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.3,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "8149eade427a9e05a326b58d6408d4f8e09df82b9439b50072ca204549af7b4b",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 3,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "13bf1a2e101aa81a6639c30d10039675126f47200c3c49b602df2b773ec51148",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "09365ae121f2023c2f10cc97025884c8c5ae869d1e961bf371d941929958ef70",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 3,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "73cf1658193bfebb888aed303a79a816c65e06d1ac31d2ed45e0e18db878bb30",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 4,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "8233b0fda44cf4408edd47877818038f334dea7412ffc2eac045c038164ea464",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 4,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5f9a67fe737329a2424a2fb10d16105f94ebacd739d6da174fc7e4792c75e273",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 4,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "50e2d5ad830a2deb0e6aacb469129bb83a8506c203c5a84226911fbb0e3c9cc4",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 5,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a43c756dd2d2bdb5d45bf073d81a8fe99b8bb70f824ae7eefb294c54f738787a",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f2096f2b2c8853c45e9349b678377bd484ef7ce75a068c95fce9e21f1c22c229",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 5,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "173162e409966ee8710d2fda1330ff16fd479ae00ec362c230d8d4d315dfeb0d",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 3,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d8ecb7d1e0db77d9175f866d14ba2871c00b2cb70c94ef9d288a822e99959090",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0d8fe0e27888b0334ccfa10f604b3c8f72fb67705b1662a5a5d92db63f86896e",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 3,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7fe54e650e34a38970bd0c8243ebf935999d84240030ce60da3d4822dc754e87",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 4,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3e496837c382aaf8b9c97af31f767f7a2597202d3ec1e4309f9807e546c44a0d",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 4,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "db0150cf9b7a47300b4882b8c07cc333d2f970ce167d4ee9cdfca5f4ec6566bc",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 4,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c052633d86bae11be3a2eeb861509a49f85daf52c7a9398a92bb6f7a92e4c057",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 5,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4c2b0cdf228395c2c84b59a5f1a922a8d8361c0bad25a14d86b27af16140b110",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "617c93b4ea30b3a7d2efba855a4390caa83d77451b2315de2c9e4e0e4fc28617",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.7,
+      "pause": 5,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "430fd3d1354d0bf4112cf10f274727ce197f9ef05857e6ec5bcace787642fc07",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "75b26b0d877e1be0e56388df860d99dd895eaff0bde0622c7692f267668c731a",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ce8a2172b2316da6e6907ec900351562a44ae79b3508c71b75fd7a91ba4a82d7",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d88fe1e1edbe042e8a76564e81e57ed535560bf7a0a7300da5befe56e2458cd8",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 4,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "77a083be70215a7228790cca32588275ea855b00bd4f03337220d554b2c06c13",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 4,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "efe4561d6a3b8fc22fb9c628778e955e90be1c6a0d727c05418315f75cc187c4",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 4,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "37878b5888accb6040ca929da849b2a14e5ffc1f6f78892445ef692e8d14b9c0",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 5,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "852e3186662e6fce458aaf8958fd513f4cde65c027a133ddfcb6dd1ecfefab7a",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a6facf64ceee5054b2826db9a331782ccebcd02b44ce67772be7550eef2debb3",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 5,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6e4d78543619e7b09f88b13a4b45f737dffffcfcc7db7117a4fe38b85ff0ee62",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.9,
+      "pause": 3,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6630a7c881d8b44f7b0773107f9b99197031763c01fe04cecc4f074773fc7125",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.9,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "1da6a019d52ea12f4608d8c2c9e5cf3fbaf249f585ffbbb3d41c317baabca3c8",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.9,
+      "pause": 3,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f1a105ef933db958997de91078f91b36f29142af24d597233cbd1d7cf63ba24b",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.9,
+      "pause": 4,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ad7da192c8cdd75610c1e0d2fc0b11f7f7d6643e085f0a956b56b0ec7ea9a8a0",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.9,
+      "pause": 4,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5d6413583f5a9f4e33cfaa612fefab6e81098f821142a7d2c770c901ef8c00cc",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.9,
+      "pause": 4,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5330e65dd4c1ea4d0bc2eb87b10b763d91f90d0c65e3a0dfd81a1ea58934b025",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.9,
+      "pause": 5,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5cdd8dd487edd261ad04e69e27fb9be79d0142219c429f47c0f27005ea3917f2",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.9,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "332f239cb2139de58328b87453de1493779d114f06d6df180b950f64d36c5e08",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.9,
+      "pause": 5,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b9274506e80ab8fcd47efa67612953b9dee39f33e09da9beeb5dfad948078bec",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 3,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0131ec0a6cf2894b2bb4d93d8a0ef6f9d31a059a2991bafe8654e35cfa3d44eb",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "d4a4f0f6124561cc526bd02a8653a107bf75870a917bfab470b3be4bd9a172e6",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 3,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f78390aaeef479f3981dd318aa520e1637c7d638379ad9690ed86fe58c3f79e6",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 4,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "66bce640ee4925ca4ead0a50143693f20b776aad1b80667f9432fab115c8a811",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 4,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f6f265a647c0b93a037cb7946ed97ae5915ecdf7aacecafb761452b44bbcd130",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 4,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c9d1c412c8a9aa1fd72628cad155b4da5089d17cb8f8f1f029d8289cb027c276",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 5,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "802c8a9d2ac5c0dd7d4077ecbdcf46c710805898a6ff535c5d22490574de2aa3",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "9e50d3a8a6b98b4fc573f8f060cfd66496bb8e990a2eb09328280798c0b6b628",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.0,
+      "pause": 5,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "cf8e77c78a073661b5229c7dd7af55a20bac19824d6d1e552367e2e0764c7d75",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 3,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a920f18d02e40befcc134760edd64d6771ead146ff83843b68765e92f588310d",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c3cc9769b259a31760e1a7b23e634bf33beb443176eed77ef58a68a471589efb",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 3,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "79b4e8353e5e24118ad657c1a99227137911b73a54acf2b5706ebd4501204469",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 4,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4ddd31776a6fc6821fd9cb327a395cc284407687c16436ef94bbdf95e9f1fa7f",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 4,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "52213c9eddff2634b585c337aec699d0db0957561c607fef0c30ad8851a9982a",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 4,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a4048accb04c3d4c573781500ebda18e27863be3df8dc362e81c4c568b7c6e72",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 5,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "60ef2407bdf304b20858d01e7a6bb58f8213a3e4a232e7f78f3435a61cf6cf9f",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "33273ce2aa119f327a355e37e7ecca35602fbd22ab44c2ae92e718ab32bc8903",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/e05c6de976eb84e2d730f68b5232f0e37b468d291081800a80c0d1bd85d1b948.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 5,
+      "tenue": 6
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b0a760c4e60c0e3be8d21be6dda429a62756f89dc25af1036f9dd39366d821cd",
+    "strategie_id": "pausegaincran-1j",
+    "famille": "Pausegaincran",
+    "module_source": "sources/4cd28e7e18917f620d9ba6f128c5df90223e1ccf0d22a2c309b298a2c18f7425.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "fa1734e76dcda039dca72e00daa568883d7fb320bd2aebc770e9ec46f8dbc758",
+    "strategie_id": "pausegainpause10-1j",
+    "famille": "Pausegainpause10",
+    "module_source": "sources/d79d3b313085c5956c5be25910b90de9985ec530f0f7160f090a04c882a90027.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 10,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "fdb0773370bcabec67032aa4857ad87c5e13fa32b6726512558a40910a25af82",
+    "strategie_id": "pausegainpause20-1j",
+    "famille": "Pausegainpause20",
+    "module_source": "sources/8222ac182b90fdb0e97d178fb8c0aae6595de4a3d3f84f4b63408f4d8fe13015.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 20,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "9ba88a9396fd41f1961fc9bcc424da1f45cb78e0dbf0d335c1a5b1de3081fca7",
+    "strategie_id": "pausegainpause5-1j",
+    "famille": "Pausegainpause5",
+    "module_source": "sources/501a426f82f680ad193c0ebd1901712c9014455d9956fa331f480421315f850b.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f04e20bd51c062bcf51e6427804e8a827118c07e27a736d0c6c2f140589cdb96",
+    "strategie_id": "pausegaintenue13-1j",
+    "famille": "Pausegaintenue13",
+    "module_source": "sources/885474adcd4662aaf7dd46b8cdb193d0f898c1ca16ae139f0647a2e2db379df0.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3471c023c54e5b8d66cb61fc37d8d547770ce68ef0f81181042cd167dd2ba875",
+    "strategie_id": "pausegaintenue3-1j",
+    "famille": "Pausegaintenue3",
+    "module_source": "sources/cbff90ffe063afada73ef7e7a884c62da451591d44aaef6780f0dbc2d47d2ece.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "dcd10004699d47f7f44213a559db98437de177b5a0ed2e6e7319726cfbafe049",
+    "strategie_id": "pausegaintenue4-1j",
+    "famille": "Pausegaintenue4",
+    "module_source": "sources/ec0bd2b547f430e8ab183b194c6d42c160e4f8918d81d589d745d4e3a968e47e.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 3,
+      "tenue": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e931e2652fdb0b6056b31bf7015bed5ed95882d26901e567da3479c0615ecab9",
+    "strategie_id": "pausegaintenue8-1j",
+    "famille": "Pausegaintenue8",
+    "module_source": "sources/f07f3f3640151d6f3ec43e744b0efcae78a8919eb18138c23cb596bedd513fd3.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e18bf0ff74bb8c3d9f25e812cd15190cb9b7feb37eeb9942d27dc8c738eedaab",
+    "strategie_id": "pauseproche-1j",
+    "famille": "Pauseproche",
+    "module_source": "sources/5395d0f3bcb15726392cad5bf8f2b398a08b5bb0124d96f8e497f452f778ab10.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.4,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f3488d4b0bdc0c0e5deac064a1395684ece1ccf4ada85076228d004fff2df1b2",
+    "strategie_id": "pauseserre-1j",
+    "famille": "Pauseserre",
+    "module_source": "sources/0784f5a22344939496645c261da0803077232c8c02cbe1dccab70c58a7885a67.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.2,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "37e26921d19bd05e3eb0851ad28b15c87f4d1cafe278fbead14c92cb309a6f1d",
+    "strategie_id": "pausestop-1j",
+    "famille": "Pausestop",
+    "module_source": "sources/bf43faef9c331be61aeaf72459d11c8b2816b8ff9fe562bdc688bbaff8517364.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.25,
+      "pause": 3,
+      "tenue": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "997bfd56492b899105c371e1780109af69355681479547ff861d589d68c820ff",
+    "strategie_id": "pausetenue-1j",
+    "famille": "Pausetenue",
+    "module_source": "sources/ba393497b816d7e03084c11b2858a5ad13156cbbd0c8a2c4b63f6203080a994d.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.5,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "099f79ac576120c2b299e5e633a3df3687e3eadb7a2e180fb2d0da6a5554e2a6",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.3,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 1.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "dd10a240b7b4b8af43f89e1886bd4c25018db94d2512b50ff351c3588da291a6",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.3,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2b9eac8fc3001a0a0694b6a7208c7301e9de946ea228ee1a83498b8f54d0e4cf",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.3,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e1eec8bdfa7c28f8c7363179bd2aaec4dd136ad2fef0f839c076b075ea16c858",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.5,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 1.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "df3c71ee742d72cc89d70c0548cf354ffeb1113405a6ebeaba25855f71c8267b",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.5,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2301ccc1d145e9a27260ffac351fd5e25e5084b02619c2d6b8a24885c36676ac",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.5,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0d634df97816298ec1463ff6a4732a2e110af2729a98f38d6f44b17410dd0b63",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.8,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 1.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "9e453233a87cb0cc90e2a5246fecd2fcbceddaefe4f5b8ae984ed8432a45f0ad",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.8,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "042f60c68432f65f9ce2713fd6812689ba1b70278cbfc46e526008d09b432d2f",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.8,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "382ade9b77c50d48a0543ab28c88b90d5082a617751952ddb7e36fdc94e8ce3e",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 1.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "baef83193748652fd8c2cc63f70c0706e585fff4601058e475f22bf5ced8521f",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "915f6134b54fd04454f84cb8707f8a26516aa67dcf00684ff3d2522e7f9c108e",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/70d02b721ba9ebb8f83b335dc52d806c83c9061eb8d2b9fc610ecc8a539bfe08.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "cea30b5cb1e12d9496c2178a4a2f960ef02168dda85a82256939f5f185a4f5ae",
+    "strategie_id": "pullbackbufferatr0p65-15min",
+    "famille": "Pullbackbufferatr0p65",
+    "module_source": "sources/3ec1c3d0c5d255ceada8b3141c2db17dc16a0b667031b0dfbab5a005e006e71a.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.65,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2e56a1eb440d7912eb465f3b4fc2b9cd2847d52d46cd6bd8dfff8a22491ec67b",
+    "strategie_id": "pullbackbufferatr0p9-15min",
+    "famille": "Pullbackbufferatr0p9",
+    "module_source": "sources/d221610fa4b9b0415695963bdc153d4822dddb36beea4615e058fb98b53c5585.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.9,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "eb867db46e8940d99356cc04b1e58fdeb3b819a5bf679f24a8ad12fd012b099a",
+    "strategie_id": "pullbackbufferatr1-15min",
+    "famille": "Pullbackbufferatr1",
+    "module_source": "sources/f73f90e6d445398185ef377f863af4e7819cb710de6e265bd6d2882278aeb178.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "744f62051335dc217259d76b808f75e48fa1e0c982033518a84774055996c205",
+    "strategie_id": "pullbackobjectifr1p75-15min",
+    "famille": "Pullbackobjectifr1p75",
+    "module_source": "sources/86c0444ba33ec9de45edffd6a5938056fd676a2e64effbb4ffcbed4e49616986.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.8,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 1.75,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "61395b45c18cc9bd4adea850899663f386642cccba050ad498eb008b17b0f945",
+    "strategie_id": "pullbackobjectifr2p25-15min",
+    "famille": "Pullbackobjectifr2p25",
+    "module_source": "sources/9246abd07e7933eead1d7d5836d8a6aed5f8475107cbbc19ce1c45e48de2e392.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.8,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.25,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6d13c7e1dd28204f2be3b20ee23b749d9c19a34ecce33a81ea04f46e9222ea76",
+    "strategie_id": "pullbackobjectifr2p25bufferatr0p5-15min",
+    "famille": "Pullbackobjectifr2p25bufferatr0p5",
+    "module_source": "sources/7ddcfe7401bb7fda9f3fe51ff8c3e0128efdd186e9ac95cd9c0e920d2b13d0be.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.5,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.25,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "005fc3b075aff815e79bd4a300f27f0c3437234da522c577b272220fe5a6fd97",
+    "strategie_id": "pullbackobjectifr2p25bufferatr0p65-15min",
+    "famille": "Pullbackobjectifr2p25bufferatr0p65",
+    "module_source": "sources/03e7991f60705b0a0091fcd9e02bde4d2c4ac49a127908a241c44509398e00b5.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.65,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.25,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "16fca52f6e9942d88f1275994430cb61b6b340e89b111493d7c0676333ae855d",
+    "strategie_id": "pullbackobjectifr2p25bufferatr1-15min",
+    "famille": "Pullbackobjectifr2p25bufferatr1",
+    "module_source": "sources/262080fadfebe2475cdfa01e32c1d8b87c763634c517c269b21419b7c1a6cb39.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.25,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "81b53e3c202ead0c9718071832482f194121256e923f3fa3d337c6e1d165845e",
+    "strategie_id": "pullbackobjectifr2p25objectifr2p125-15min",
+    "famille": "Pullbackobjectifr2p25objectifr2p125",
+    "module_source": "sources/60ac78fb9e5f0099e7aad90f5bbf9712d764a2f3057d146b3d366a4943342696.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.8,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.125,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "741f02112b656ca059de3cb2ceb66795c9ef745fef2d549e1429b5b8f5d0cf65",
+    "strategie_id": "pullbackobjectifr3-15min",
+    "famille": "Pullbackobjectifr3",
+    "module_source": "sources/2c52242de9deddc2b73863460adb67c2ab15f2d92ca29e04bafc7967f45837b9.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.8,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 3.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "805c38e64f3f3f2a45037ccbd45906f849d5ea4c451d566d448daaf2ec857aff",
+    "strategie_id": "pullbackswing3-15min",
+    "famille": "Pullbackswing3",
+    "module_source": "sources/05057c2199cc6e29b9d68b0386b79fd21f868699e1d1d9157b17c0b0fb8fb79e.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.0,
+      "swing": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0167dad27582910a2403003bf34f9451c3d4bd4dfee3adb4296d775c3051946d",
+    "strategie_id": "pullbackswing4-15min",
+    "famille": "Pullbackswing4",
+    "module_source": "sources/e64b5669b82d2863920bab33c9b7b6bc91cc6c7e3a7d2942482178463bf16744.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.0,
+      "swing": 4
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a8f8f902ed5ddcfca8a815ceceb560bcc04846664e2e0b42506b535d536842cc",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f4b93f1f1fc5a748998c92bd2948b6d832e3818dabfa08a535e4886796671d9c",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2f8cbc02fe464ee4172bb7c47d9b5d056a26364ef98f3ab0bfe4de82346dd1c4",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "468a76faa1c6b357b113c504a6f89e81364fd0018fb765be7e91a9b65af003a2",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3bdfc51bd01f3d3b1e6a7d72daef54b1d180d2ddaa4effa4f912fab8b2d9bd74",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4b9c837d706925c2f78819c4aa5452d7f8de77de07539a6fd8801eda7bdc360f",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "81abbd2e35811e774fe2d2c15ad73c8a0451c0e9575a8fe9e2ab9c1de64e2499",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e5887c5a9a94ce219e2dc2b2bc2ab9796c711bf56444e427c0d9eb9810f17260",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4470b785dd6a79aaebfb2e246e7f18e334fc74aeffb9cdb61f5bb8d5588d93fc",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b4cbe43852e64c99ef6968b3288c6532b4b9fabe56acda766faaf5c246fd5242",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "7b7e72df96ced3213616fcd052f923f721c492fd47d39156a82e9c2d9b04b43a",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0117d19ddca03f050cf7523d94a2a4b278970cac50d115131ed8b8d5bc751a38",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "f74a791705fad658103aefdfde1ac8a6cf5f4ffccf0605abf23b8e9862759c0f",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "ba879d67629a129b48f41b99f4860822ab3fb3626143268d15e7cf2246989c29",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3da9e265ef026b3e03972c012107e3f54c38c2dcc50f4d5d77acb806e9aed4d5",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "bea13a83869c14aae15aa17c2c8b288a615b536174397bedd1c6740fafe812a1",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "81a7ad98243fa182abf14933230f74ee8b78cdd6c8a2412b6b46740cde1a3d95",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "32a5691500b177bdb2a6749dfea2c9d3683cc34590817242d3582d6c885f60e0",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 0.5,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "1ae9da8cac46b5c0bdc0d7f7313ef9cf100a41cb957ef2666c7c9491b2bdc0df",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "97e558bf92a74058c377fbb574c85173b6fbcfaee71bbf14359ed734fb98d28b",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0fd906260fe33467250debc7daeb1f3d1d1af3ea4244a65fb049f0ac91e8919f",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e06bce53055f97a29dca7ff5c674f802af99fe8bb86fd8b9f907cc8ec3b33ce6",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "58942752e3fb1ad55563f35c9ae0534aa18869bb089b9377b75570093059b51c",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "0548d003e88f6a9383492431dafe5b9d189acc312b35c813686f0530ea4c829c",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/a454a93a17af7c0bcde85016bd92d3e564d58f71569e58e5c3d5616f53b2c489.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 2.0,
+      "objectif_r_max": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c14443368f64968b674c22109ce15bae2e38fa92f838ca726c99ca3b8d8d9c32",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 1.5,
+      "swing": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c9a76295c7cbc289df6f15c66d012781d9e0fd9a9341657a4bef614c876f3725",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 1.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "70b002eaea45140fc329f3953630a0eb5246ec9895cc77cdaf66e5f10bfe8ffb",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 1.5,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "e4a1cb290090ebb17dcd911503f69e39cef865cdf91d8ae8fedbfbb933cb4dd3",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.0,
+      "swing": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "81a6af4fa85f5e7d151798fbad04151e3fd0af0241c87fc8f2e1a6ad5e4d78bc",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "88767f78d617b8aa6a17ee7060fec36f0d263c11ef94e63974511dee80dcbbfb",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.0,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "a022ea48dcf50956bbfdf75620e7e28ab4b42ccc387ecc107cce05a4fd871c2d",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.5,
+      "swing": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "34cd1f77e702cd09ca729cfa60b1d3ecdd46636e27947ce884ffb43c438dad3e",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "5b6016bb5f7fb23dc8b168f4306ebda49b8f6d5f76baba1e793f68c5bc1a6eb9",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.5,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3ae969df725016917e41e42b9fe1373c00d96a6f6c23a7bb65ccfc888c334816",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 1.5,
+      "swing": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "07daaa33c858bacaed7ed14ae50ea03cfb8a5b10ab52442520c3630d663a1c2e",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 1.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "4ab433199cef06d88cb7e6f9046aec1c3949b10f5f7891f8b6cdcf02131565d3",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 1.5,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "3b3724cc8b1b5e7c7b6f559460acbcfe714ed1d66aba70c1e1434aac5acae0fc",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.0,
+      "swing": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "af974134173a72b4ca1d8bb276886a535fd7f48cde6e7437ab82feaefeead8f5",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "787cca4483c3941e38eeb6c56a181b89650ea0ccddac131c254840be080f0d35",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.0,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "93a2ad36699b2de622e117de55ca036c738d77c05e0d80903737d88cea4f204b",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.5,
+      "swing": 3
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "dfe6abba47421129d339b1abca8be2c0a91b81fe743e22120052319b49c679ec",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "8923fd8b3bd83085e22f608746c06f4a623e43e001be97f081c629fc083754f5",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/7a3f46b65615b9a1bebc05444b9f224b3ce506f1c6a0d004529c4c75a7a7f977.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.5,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "b4acb9cd3b6cab3e0695334788f8bf9921a4e0ebe72464cc2eab105a30b04e7b",
+    "strategie_id": "tjrbreakevenr0p75-15min",
+    "famille": "Tjrbreakevenr0p75",
+    "module_source": "sources/efda68adf8f8fbba928ab475c130ab2fc3e6c62c19288e401510d6ab9e22917b.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.75,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.5,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "45e58b7dc4f3104a6b4ff7574d1920c905ab6aa358ffaa9c5da0f2b3e48f0f5e",
+    "strategie_id": "tjrbreakevenr0p875-15min",
+    "famille": "Tjrbreakevenr0p875",
+    "module_source": "sources/556b7da940edb63d9cd061b11b44eebd9e80e56305573e608b809c39ea053fea.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.875,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.5,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "35f22d41868fd8bc09a9b87099c5fd6c16321d529ad9253fd25a3d134f8e8d6a",
+    "strategie_id": "tjrbreakevenr0p875objectifr2p25-15min",
+    "famille": "Tjrbreakevenr0p875objectifr2p25",
+    "module_source": "sources/91300af35b030079744559cdc4a208ff4e98279e3b4e3c0a5137812209b01300.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.875,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.25,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "8fa7c4e6f360abdedd8d9089cb5581ccdd363a20b35ce087fc1ae1ac6fa84a4d",
+    "strategie_id": "tjrbreakevenr0p875objectifr2p25objectifr2-15min",
+    "famille": "Tjrbreakevenr0p875objectifr2p25objectifr2",
+    "module_source": "sources/fc5a8cfe86cff299e33239c492dba52f99e49a2bc1ad39bc4417c831bb7e57cb.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.875,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.0,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "766ff5b7cbcf7acae684be94a8278ac64d2a2cdbcf5260994a2282a8ac4e689d",
+    "strategie_id": "tjrbreakevenr0p875objectifr2p25objectifr2p125-15min",
+    "famille": "Tjrbreakevenr0p875objectifr2p25objectifr2p125",
+    "module_source": "sources/fb7406209a0f2ad2793861ae03eaf7f2fa9931e07efa739129496beb1dfbbbc9.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.875,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.125,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2ea1254b8184c0b8ea6ddf7f099e011fb077eb535e85342170abe1397ff3e415",
+    "strategie_id": "tjrbreakevenr0p875objectifr2p25objectifr3-15min",
+    "famille": "Tjrbreakevenr0p875objectifr2p25objectifr3",
+    "module_source": "sources/aabfe5be5e3613ab8b1165d57da70d3e56d5d44af1e6cb8be624f48cad6d5f8c.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.875,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 3.0,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c60258ec7d8e58c808e55d8ddd65f481e40bec8f643381c615089e05d5c0cc36",
+    "strategie_id": "tjrbreakevenr1p5-15min",
+    "famille": "Tjrbreakevenr1p5",
+    "module_source": "sources/d0a9665ed768e83c83acc71c017a7dc947a5ddf8cfa6233a684c537b91cf816b.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.5,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.5,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "2f0cc093cec449881e87676933261e828fcca1d63c67d0d60b64e26b71f2ca2a",
+    "strategie_id": "tjrobjectifr1p75-15min",
+    "famille": "Tjrobjectifr1p75",
+    "module_source": "sources/5d637d0b68e62dc210c32810be96d3d54e40e632b3bf89d7f3083d64a2e233c9.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 1.75,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "6f7435faf74b5242aada327f4eeff75a28ac96d18f1b001940cb9f1b202c3b50",
+    "strategie_id": "tjrobjectifr2p25-15min",
+    "famille": "Tjrobjectifr2p25",
+    "module_source": "sources/5c769c61d1d0a30b76656b726c6a850bf056783ca04e1b9bef088d28fadaef85.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.25,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "498cec3b24a142c5005d9b9ce065f0baa575a2ec91ebf36194665befba877971",
+    "strategie_id": "tjrobjectifr2p25objectifr2p125-15min",
+    "famille": "Tjrobjectifr2p25objectifr2p125",
+    "module_source": "sources/9076b259096ea20b7b475d159070969256908e9f33b26207ef0af8caf0834e4d.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.125,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "92d76d4de6137d0fc59dc83f70188fc801aa7860901f662ca572092e337ff06d",
+    "strategie_id": "tjrobjectifr3-15min",
+    "famille": "Tjrobjectifr3",
+    "module_source": "sources/6c767d5dbb6ade119c4caa25c893ff32e7c31f555c7ee816673780313dce2a60.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 3.0,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
+  },
+  {
+    "identite": "c40e6b1d0811008d91e02c5ec7db4b70ed2534518d53221cc87d3a9c20684069",
+    "strategie_id": "tjrswing6p5-15min",
+    "famille": "Tjrswing6p5",
+    "module_source": "sources/014b17fc7645b552ac30ceb2523829c474b75723840d68e40e01750ca410b0b2.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.5,
+      "swing": 6.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-12T12:08:29+00:00"
   }
 ]
