@@ -1,9 +1,12 @@
 """Résumé LLM optionnel pour l'Éclaireur (propose-only).
 
-Défaut : Grok via xAI (`XAI_API_KEY`, optionnel `XAI_MODEL`).
-POC optionnel : `LLM_PROVIDER=apinex` + `APINEX_API_KEY` → gateway OpenAI-compat
-APInex (`free/gpt-6-luna` par défaut). Sans flag / sans clé : soft-skip,
-aucun faux résumé. Pas d'ordre, pas de live, pas de chiffre marché inventé.
+Défaut prod : Grok via xAI (`XAI_API_KEY`, optionnel `XAI_MODEL`).
+Flags (off en prod sans GO) :
+- `LLM_PROVIDER=apinex` + `APINEX_API_KEY` → APInex `free/gpt-6-luna`
+- `LLM_ROUTER=1` → `labo.agents.llm_routeur` (free volume si clé, sinon xAI)
+
+Sans flag / sans clé : soft-skip, aucun faux résumé.
+Pas d'ordre, pas de live, pas de chiffre marché inventé.
 """
 
 from __future__ import annotations
@@ -15,16 +18,19 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+from labo.agents import llm_routeur as routeur
+
 ENV_CLE = "XAI_API_KEY"
 ENV_MODELE = "XAI_MODEL"
 ENV_PROVIDER = "LLM_PROVIDER"
+ENV_ROUTER = "LLM_ROUTER"
 ENV_APINEX_CLE = "APINEX_API_KEY"
 ENV_APINEX_MODELE = "APINEX_MODEL"
 ENV_APINEX_BASE = "APINEX_BASE_URL"
 
 PROVIDER_XAI = "xai"
 PROVIDER_APINEX = "apinex"
-PROVIDERS = frozenset({PROVIDER_XAI, PROVIDER_APINEX})
+PROVIDERS = frozenset(routeur.PROVIDERS)
 
 MODELE_DEFAUT = "grok-4.7"
 URL_CHAT = "https://api.x.ai/v1/chat/completions"
@@ -54,8 +60,24 @@ def _sans_chiffre(texte: str) -> bool:
     return not _CHIFFRE.search(texte or "")
 
 
+def _router_actif(environ: dict[str, str] | None = None) -> bool:
+    env = environ if environ is not None else os.environ
+    brut = env.get(ENV_ROUTER, "")
+    return isinstance(brut, str) and brut.strip() in {"1", "true", "yes", "on"}
+
+
+def _route_eclaireur(environ: dict[str, str] | None = None):
+    """Route via llm_routeur si LLM_ROUTER=1 ; sinon None (chemin legacy)."""
+    if not _router_actif(environ):
+        return None
+    return routeur.choisir_route(routeur.TACHE_ECLAIREUR, environ=environ)
+
+
 def lire_provider(environ: dict[str, str] | None = None) -> str:
-    """Provider LLM : `xai` (défaut) ou `apinex` (POC, feature flag)."""
+    """Provider LLM : `xai` (défaut) ; `apinex` si flag ; routeur si `LLM_ROUTER=1`."""
+    route = _route_eclaireur(environ)
+    if route is not None and route.provider:
+        return route.provider
     env = environ if environ is not None else os.environ
     brut = env.get(ENV_PROVIDER, "")
     if isinstance(brut, str) and brut.strip():
@@ -67,35 +89,39 @@ def lire_provider(environ: dict[str, str] | None = None) -> str:
 
 def lire_cle(environ: dict[str, str] | None = None) -> str:
     """Clé API selon le provider ; chaîne vide = absente (soft-skip)."""
+    route = _route_eclaireur(environ)
+    if route is not None:
+        if not route.autorise or not route.cle_env:
+            return ""
+        env = environ if environ is not None else os.environ
+        brut = env.get(route.cle_env, "")
+        return brut.strip() if isinstance(brut, str) else ""
     env = environ if environ is not None else os.environ
     provider = lire_provider(env)
-    cle_env = ENV_APINEX_CLE if provider == PROVIDER_APINEX else ENV_CLE
+    cle_env, _, _ = routeur.specs_provider(provider, env)
     brut = env.get(cle_env, "")
     return brut.strip() if isinstance(brut, str) else ""
 
 
 def lire_modele(environ: dict[str, str] | None = None) -> str:
+    route = _route_eclaireur(environ)
+    if route is not None and route.modele:
+        return route.modele
     env = environ if environ is not None else os.environ
     provider = lire_provider(env)
-    if provider == PROVIDER_APINEX:
-        brut = env.get(ENV_APINEX_MODELE, "")
-        if isinstance(brut, str) and brut.strip():
-            return brut.strip()
-        return APINEX_MODELE_DEFAUT
-    brut = env.get(ENV_MODELE, "")
-    if isinstance(brut, str) and brut.strip():
-        return brut.strip()
-    return MODELE_DEFAUT
+    _, modele, _ = routeur.specs_provider(provider, env)
+    return modele
 
 
 def lire_url_chat(environ: dict[str, str] | None = None) -> str:
     """URL chat completions selon le provider (OpenAI-compat)."""
+    route = _route_eclaireur(environ)
+    if route is not None and route.url:
+        return route.url
     env = environ if environ is not None else os.environ
-    if lire_provider(env) == PROVIDER_APINEX:
-        brut = env.get(ENV_APINEX_BASE, "")
-        base = brut.strip() if isinstance(brut, str) and brut.strip() else APINEX_BASE_DEFAUT
-        return base.rstrip("/") + "/chat/completions"
-    return URL_CHAT
+    provider = lire_provider(env)
+    _, _, url = routeur.specs_provider(provider, env)
+    return url
 
 
 def _nettoyer_resume(texte: str) -> str:
@@ -273,8 +299,12 @@ def resumer_sources(
     Ne lève pas : le scan Éclaireur continue toujours (allowlist seule).
     """
     env = environ if environ is not None else None
+    route = _route_eclaireur(env)
     provider = lire_provider(env)
-    cle_attendue = ENV_APINEX_CLE if provider == PROVIDER_APINEX else ENV_CLE
+    if route is not None and route.cle_env:
+        cle_attendue = route.cle_env
+    else:
+        cle_attendue, _, _ = routeur.specs_provider(provider, env or {})
     api_key = cle if cle is not None else lire_cle(environ)
     if not api_key:
         return {
@@ -295,9 +325,12 @@ def resumer_sources(
         corps = _payload_chat(nom_modele, nouvelles, racine_depot)
         brut = _appeler_chat(api_key, corps, url=url_chat, ouvrir=ouvrir)
         resume = _nettoyer_resume(brut)
-        motif = "résumé LLM optionnel (propose-only)"
-        if provider == PROVIDER_APINEX:
+        if route is not None:
+            motif = f"résumé LLM via routeur ({route.motif})"
+        elif provider == PROVIDER_APINEX:
             motif = "résumé LLM optionnel via APInex (propose-only, flag LLM_PROVIDER)"
+        else:
+            motif = "résumé LLM optionnel (propose-only)"
         return {
             "etat": "ok",
             "resume": resume,

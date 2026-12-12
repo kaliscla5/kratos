@@ -17,6 +17,7 @@ from labo.agents.eclaireur_llm import (
     ENV_APINEX_CLE,
     ENV_CLE,
     ENV_PROVIDER,
+    ENV_ROUTER,
     LlmRefuse,
     PROVIDER_APINEX,
     _nettoyer_resume,
@@ -140,6 +141,50 @@ def test_lire_url_chat_providers():
     assert lire_url_chat({ENV_PROVIDER: PROVIDER_APINEX}) == (
         APINEX_BASE_DEFAUT.rstrip("/") + "/chat/completions"
     )
+
+
+def test_router_flag_choisit_apinex_sans_llm_provider():
+    vu = {}
+
+    def _ouvrir(requete, timeout=None):  # noqa: ARG001
+        vu["url"] = requete.full_url
+        return _FausseReponse({
+            "choices": [{"message": {"content": "Tenue calme evoquee par les sources."}}],
+        })
+
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ={
+            ENV_ROUTER: "1",
+            ENV_APINEX_CLE: "sk-apx-fake",
+            ENV_CLE: "xai-also-present",
+        },
+        ouvrir=_ouvrir,
+    )
+    assert out["etat"] == "ok"
+    assert out["provider"] == PROVIDER_APINEX
+    assert vu["url"] == APINEX_BASE_DEFAUT.rstrip("/") + "/chat/completions"
+    assert "routeur" in out["motif"]
+
+
+def test_sans_router_apinex_key_ignoree_defaut_xai():
+    """Sans LLM_ROUTER / LLM_PROVIDER, défaut reste xAI même si APINEX_API_KEY présente."""
+    vu = {}
+
+    def _ouvrir(requete, timeout=None):  # noqa: ARG001
+        vu["url"] = requete.full_url
+        return _FausseReponse({
+            "choices": [{"message": {"content": "Tenue calme evoquee par les sources."}}],
+        })
+
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ={ENV_APINEX_CLE: "sk-apx-fake", ENV_CLE: "xai-key"},
+        ouvrir=_ouvrir,
+    )
+    assert out["etat"] == "ok"
+    assert out["provider"] == "xai"
+    assert vu["url"] == "https://api.x.ai/v1/chat/completions"
 
 
 def test_soft_erreur_http():

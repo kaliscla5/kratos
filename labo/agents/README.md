@@ -152,18 +152,21 @@ Comment Kalis l'ajoute :
 
 Optionnel : secret / env `XAI_MODEL` (défaut `grok-4.7`) pour forcer un autre modèle chat.
 
-### POC APInex (feature flag, pas défaut)
+### POC free / routeur (feature flags, pas défaut prod)
 
-Local / lab seulement — **ne pas** activer en Actions sans GO explicite :
+Local / lab seulement — **ne pas** activer en Actions sans GO explicite.
 
 | Env | Rôle |
 | --- | --- |
-| `LLM_PROVIDER=apinex` | Bascule le client Éclaireur vers APInex |
+| `LLM_PROVIDER=apinex` | Force Éclaireur → APInex (sans routeur) |
+| `LLM_ROUTER=1` | Active `llm_routeur` : volume Éclaireur → free (Apinex→Groq→OpenRouter) si clé, sinon xAI |
 | `APINEX_API_KEY` | Clé `sk-apx…` ([apinex.bond](https://apinex.bond)) |
+| `GROQ_API_KEY` / `OPENROUTER_API_KEY` | Free tiers alternatifs (routeur) |
 | `APINEX_MODEL` | Défaut `free/gpt-6-luna` |
 | `APINEX_BASE_URL` | Défaut `https://api.apinex.bond/v1` |
 
-Sans `LLM_PROVIDER=apinex`, le comportement reste 100 % xAI. Soft-skip si clé absente.
+Sans ces flags, le comportement reste **100 % xAI**. Soft-skip si clé absente.
+Juge / lab / materialiser : **jamais** de LLM. Faiseur / Lecteur / Résumeur : déterministes aujourd’hui ; si LLM un jour → Grok (haute/moyenne).
 
 ## Hors scope (plus tard)
 
