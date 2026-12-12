@@ -207,3 +207,31 @@ def test_reparer_copies_migre_nom_crlf_vers_lf(tmp_path):
     migree = json.loads(chemin.read_text(encoding="utf-8"))[0]
     assert migree["module_source"] == f"sources/{registre._sha256(lf)}.py"
     registre.charger_strategie(migree, chemin.parent)
+
+
+def test_charger_accepte_checkout_crlf_si_stem_hash_lf(tmp_path):
+    """Post-#80 : stem = hash(LF), disque Windows en CRLF — contenu logique intact, pas « altérée »."""
+    a = _charger(tmp_path / "strat_eol.py", "essai_registre_eol")
+    chemin = tmp_path / "registre" / "v3.json"
+    (entree,) = registre.enregistrer([{"strategie": a, "params": {}, "source": "tl"}], BARRE, chemin)
+    copie = chemin.parent / entree["module_source"]
+    lf = copie.read_bytes()
+    assert registre._sha256(lf) == copie.stem
+    copie.write_bytes(lf.replace(b"\n", b"\r\n"))
+    assert registre._sha256(copie.read_bytes()) != copie.stem
+    # Intégrité LF : OK ; réécrit le disque en LF.
+    rejouee = registre.charger_strategie(entree, chemin.parent)
+    assert rejouee.id == "essai-1h"
+    assert b"\r" not in copie.read_bytes()
+
+
+def test_reparer_copies_reecrit_disque_crlf_stem_lf(tmp_path):
+    a = _charger(tmp_path / "strat_rep_eol.py", "essai_registre_rep_eol")
+    chemin = tmp_path / "registre" / "v3.json"
+    (entree,) = registre.enregistrer([{"strategie": a, "params": {}, "source": "tl"}], BARRE, chemin)
+    copie = chemin.parent / entree["module_source"]
+    lf = copie.read_bytes()
+    copie.write_bytes(lf.replace(b"\n", b"\r\n"))
+    assert registre.reparer_copies(chemin) == 1
+    assert copie.read_bytes() == lf
+    assert json.loads(chemin.read_text(encoding="utf-8"))[0]["module_source"] == entree["module_source"]

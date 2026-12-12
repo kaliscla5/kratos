@@ -26,6 +26,12 @@ jobs:
         # Git Bash requis sur le PC tour Windows (scripts publier.sh).
         shell: bash
     steps:
+      # Avant checkout : sinon PC-KALIS (autocrlf souvent true) livre sources/*.py en CRLF
+      # alors que les stems sont sha256(LF) → « copie de stratégie altérée » au juger.
+      - name: Pas de conversion CRLF
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -38,6 +44,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Windows self-hosted : éviter CRLF sur les JSON du registre (octet-identiques au blob).
           git config core.autocrlf false
+          git config core.eol lf
       - name: Enregistrer les essais avant calcul
         run: |
           # Repartir de main à jour : un autre dispatch peut avoir poussé le registre entre-temps.

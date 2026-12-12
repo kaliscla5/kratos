@@ -185,6 +185,8 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
     chemin_registre = chemins.registre_version(barre)
     if verifier_commit:
         _verifier_commit(chemins, chemin_registre)
+    # Avant ancres / hasard : aligner le working tree Windows (CRLF) sur les stems hash(LF).
+    registre.reparer_copies(chemin_registre)
     registre.verifier(essais, chemin_registre)
     tout_le_registre = json.loads(chemin_registre.read_text(encoding="utf-8"))
     par_identite = {e["identite"]: e for e in tout_le_registre}
