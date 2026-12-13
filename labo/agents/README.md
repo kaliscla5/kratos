@@ -102,7 +102,8 @@ Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire --limite 
 - lit `proposition.json` **et** `prochaines` (toutes racines : pause*, barre, londres, newyork, orc, pullback, sweep, tjr)
 - écrit jusqu’à **N** familles **un point** sous `labo/strategies/<slug>.py` (défaut N=12, fourchette utile 5–15)
 - soft-skip si déjà catalogue / déjà jugé / fichier présent / famille inconnue / live-ordre (anti-doublon in-batch)
-- `agents.yml` publie `labo/strategies/**` → **path trigger** `juge.yml` (un run = jusqu’à N essais)
+- **pause anti-spam juge** : env / var repo `KRATOS_PAUSE_MATERIALISER` ∈ `{1,true,oui,on}` → `etat=pause`, **0** fichier (pas de path trigger). Actions : défaut `1` si var absente. Reprise : var = `0`. Faiseur peut encore écrire `proposition.json`.
+- `agents.yml` publie `labo/strategies/**` → **path trigger** `juge.yml` (un run = jusqu’à N essais) — seulement si `etat=ecrit`
 - live / ordre / `INTERRUPTEUR` **inchangés** (éteints)
 - LLM agents = Éclaireur seulement ; Lecteur / Résumeur / Faiseur restent déterministes
 - Actions (`agents.yml`) : `LLM_ROUTER=1` + secret `APINEX_API_KEY` → volume free Apinex ; fallback secret `XAI_API_KEY`. Live OFF.
@@ -167,6 +168,7 @@ Ne jamais coller la clé dans un issue, PR, chat agent, ni fichier versionné.
 | `GROQ_API_KEY` / `OPENROUTER_API_KEY` | Free tiers alternatifs (routeur) |
 | `APINEX_MODEL` | Défaut `free/gpt-6-luna` |
 | `APINEX_BASE_URL` | Défaut `https://api.apinex.bond/v1` |
+| `KRATOS_PAUSE_MATERIALISER` | `1`/`true`/`oui`/`on` = pause Faiseur→materialiser (anti-spam juge). Actions : var repo, défaut `1`. `0` = reprendre |
 
 Sans `LLM_ROUTER` / `LLM_PROVIDER`, défaut code = **xAI** (même si clé Apinex présente). Soft-skip si clé absente.
 Juge / lab / materialiser : **jamais** de LLM. Faiseur / Lecteur / Résumeur : déterministes.
