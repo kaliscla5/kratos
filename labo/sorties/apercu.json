@@ -22,6 +22,12 @@
     "retenue": 3,
     "confirmee": 2
   },
+  "surapprentissage": {
+    "is_positifs": 80,
+    "tombes": 13,
+    "taux": 0.1625,
+    "definition": "IS+ (recherche.resultat_usd > 0) qui tombent OOS (validation.resultat_usd ≤ 0)"
+  },
   "passage_horodatage": "2026-12-12T17:32:45+00:00",
   "interrupteur": "éteint"
 }

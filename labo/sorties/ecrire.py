@@ -15,6 +15,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from labo.juge.registre import _ecrire_atomique
+from labo.juge.surapprentissage import mesurer_surapprentissage
 from labo.moteur.couts import Couts
 from labo.strategies.catalogue import catalogue
 
@@ -64,13 +65,19 @@ def _apercu(donnees, passage, nb_strategies: int) -> dict:
             "bougies": source.get("bougies"),
         }
     verdicts = None
+    surapp = mesurer_surapprentissage(None)
     if passage is not None:
-        verdicts = {k: sum(v["verdict"] == k for v in passage["verdicts"]) for k in VERDICTS}
+        liste = passage.get("verdicts") or []
+        verdicts = {k: sum(v["verdict"] == k for v in liste) for k in VERDICTS}
+        # Reprise du bloc passage si déjà calculé par le juge ; sinon mesure locale.
+        brut = passage.get("surapprentissage")
+        surapp = brut if isinstance(brut, dict) and "taux" in brut else mesurer_surapprentissage(liste)
     return {
         "donnees": resume,
         "source_horodatage": (donnees or {}).get("horodatage"),
         "strategies": nb_strategies,
         "verdicts": verdicts,
+        "surapprentissage": surapp,
         "passage_horodatage": (passage or {}).get("horodatage"),
         "interrupteur": "éteint",
     }
