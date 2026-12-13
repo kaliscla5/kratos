@@ -86,9 +86,31 @@ def test_refuse_si_mauvaise_barre():
     assert "barre" in out["motif"]
 
 
-def test_autorise_confirmee_qui_bat_championne_sans_score_v4():
-    # pausegain-1j est jetée sous V4 (pas de score) → toute confirmée V4 la bat.
+def test_refuse_confirmee_si_championne_sans_score_v4():
+    # Championne jetée / sans score V4 → aucune confirmée ne la bat (comparaison absente).
     champ = _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, verdict="jetee", score=None)
+    cand = _v("rivale-1j", {"pause": 2, "amplitude": 1.0, "tenue": 4}, score=120.0)
+    out = evaluer_candidat(
+        cand, champ, BARRE_V4,
+        champion_id=CHAMPION_DEFAUT_ID, champion_params=CHAMPION_DEFAUT_PARAMS,
+    )
+    assert out["autorise"] is False
+    assert "sans score V4 comparable" in out["motif"]
+    assert out["score_championne"] is None
+
+
+def test_refuse_si_championne_sans_verdict_v4():
+    cand = _v("rivale-1j", {"pause": 2}, score=900.0)
+    out = evaluer_candidat(
+        cand, None, BARRE_V4,
+        champion_id=CHAMPION_DEFAUT_ID, champion_params=CHAMPION_DEFAUT_PARAMS,
+    )
+    assert out["autorise"] is False
+    assert "sans score V4 comparable" in out["motif"]
+
+
+def test_autorise_confirmee_meilleur_score_comparable():
+    champ = _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, score=100.0)
     cand = _v("rivale-1j", {"pause": 2, "amplitude": 1.0, "tenue": 4}, score=120.0)
     out = evaluer_candidat(
         cand, champ, BARRE_V4,
@@ -96,6 +118,7 @@ def test_autorise_confirmee_qui_bat_championne_sans_score_v4():
     )
     assert out["autorise"] is True
     assert out["score"] == 120.0
+    assert out["score_championne"] == 100.0
 
 
 def test_refuse_si_score_pas_meilleur():
@@ -111,7 +134,7 @@ def test_refuse_si_score_pas_meilleur():
 
 def test_scanner_une_seule_proposee():
     verdicts = [
-        _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, verdict="jetee", score=None),
+        _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, score=50.0),
         _v("faible-1j", {"a": 1}, score=100.0),
         _v("forte-1j", {"a": 2}, score=800.0),
         _v("forte-1j", {"a": 2}, score=750.0),  # même grille, score plus bas → ignoré
@@ -122,6 +145,17 @@ def test_scanner_une_seule_proposee():
     assert scan["qui_battent"] == 2
     assert scan["proposee"]["strategie_id"] == "forte-1j"
     assert scan["proposee"]["score"] == 800.0
+
+
+def test_scanner_rien_si_championne_sans_score_v4():
+    verdicts = [
+        _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, verdict="jetee", score=None),
+        _v("forte-1j", {"a": 2}, score=800.0),
+    ]
+    scan = scanner(verdicts, BARRE_V4, journal=None)
+    assert scan["swap_autorise"] is False
+    assert scan["qui_battent"] == 0
+    assert scan["proposee"] is None
 
 
 def test_scanner_rien_si_aucune_confirmee():
@@ -213,9 +247,22 @@ def test_appliquer_refuse_swap_sans_confirmee(tmp_path):
     assert len(journal["lignes"]) == 1
 
 
-def test_appliquer_autorise_swap_confirmee_meilleure(tmp_path):
+def test_appliquer_refuse_swap_si_championne_sans_score_v4(tmp_path):
     _depot(tmp_path, verdicts=[
         _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, verdict="jetee", score=None),
+        _v("rivale-1j", {"pause": 2}, score=250.0),
+    ])
+    resume = appliquer(tmp_path)
+    assert resume["etat"] == "refuse"
+    assert "sans score V4 comparable" in resume["motif"]
+    journal = json.loads((tmp_path / "labo" / "papier" / "journal.json").read_text())
+    assert journal["strategie_id"] == CHAMPION_DEFAUT_ID
+    assert len(journal["lignes"]) == 1
+
+
+def test_appliquer_autorise_swap_confirmee_meilleure(tmp_path):
+    _depot(tmp_path, verdicts=[
+        _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, score=100.0),
         _v("rivale-1j", {"pause": 2}, score=250.0),
     ])
     resume = appliquer(tmp_path)
