@@ -5,10 +5,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import labo.papier.champion as champion_mod
 from labo.decisions.appliquer import appliquer
 from labo.papier.champion import (
     CHAMPION_DEFAUT_ID,
     CHAMPION_DEFAUT_PARAMS,
+    MOTIF_GEL,
     champion_actuel,
     ecrire,
     evaluer_candidat,
@@ -132,7 +134,8 @@ def test_refuse_si_score_pas_meilleur():
     assert "≤" in out["motif"]
 
 
-def test_scanner_une_seule_proposee():
+def test_scanner_une_seule_proposee(monkeypatch):
+    monkeypatch.setattr(champion_mod, "GEL_BASCULE", False)
     verdicts = [
         _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, score=50.0),
         _v("faible-1j", {"a": 1}, score=100.0),
@@ -158,6 +161,36 @@ def test_scanner_rien_si_championne_sans_score_v4():
     assert scan["proposee"] is None
 
 
+def test_scanner_gel_bloque_swap_meme_si_proposee():
+    """Gel : proposee visible (ex. 2,2/5/5) mais swap_autorise false."""
+    assert champion_mod.GEL_BASCULE is True
+    params_2255 = {"amplitude": 2.2, "pause": 5, "tenue": 5}
+    # Championne avec score comparable (durcir) + 2,2/5/5 meilleure → proposee, gel bloque.
+    verdicts = [
+        _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, score=100.0),
+        _v(CHAMPION_DEFAUT_ID, params_2255, score=1059.0),
+    ]
+    scan = scanner(verdicts, BARRE_V4, journal=None)
+    assert scan["gel_bascule"] is True
+    assert scan["proposee"] is not None
+    assert scan["proposee"]["params"]["amplitude"] == 2.2
+    assert scan["proposee"]["params"]["pause"] == 5
+    assert scan["proposee"]["params"]["tenue"] == 5
+    assert scan["swap_autorise"] is False
+    assert "preuve stats" in scan["motif"]
+
+
+def test_scanner_preuve_stats_leve_le_gel(monkeypatch):
+    monkeypatch.setattr(champion_mod, "GEL_BASCULE", True)
+    verdicts = [
+        _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, score=50.0),
+        _v("forte-1j", {"a": 2}, score=800.0),
+    ]
+    scan = scanner(verdicts, BARRE_V4, journal=None, preuve_stats=True)
+    assert scan["swap_autorise"] is True
+    assert scan["preuve_stats"] is True
+
+
 def test_scanner_rien_si_aucune_confirmee():
     verdicts = [
         _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, verdict="jetee", score=None),
@@ -174,6 +207,20 @@ def test_evaluer_swap_garde_la_championne():
     )
     assert out["autorise"] is True
     assert out["action"] == "garder"
+
+
+def test_evaluer_swap_gel_refuse_sans_preuve_stats():
+    out = evaluer_swap(
+        "rivale-1j",
+        {"pause": 2},
+        [_v("rivale-1j", {"pause": 2}, score=250.0)],
+        BARRE_V4,
+        journal=None,
+    )
+    assert out["autorise"] is False
+    assert out["action"] == "refuser"
+    assert out["gel_bascule"] is True
+    assert out["motif"] == MOTIF_GEL
 
 
 def _depot(tmp: Path, *, decision_sid="rivale-1j", decision_params=None, verdicts=None):
@@ -247,7 +294,9 @@ def test_appliquer_refuse_swap_sans_confirmee(tmp_path):
     assert len(journal["lignes"]) == 1
 
 
-def test_appliquer_refuse_swap_si_championne_sans_score_v4(tmp_path):
+def test_appliquer_refuse_swap_si_championne_sans_score_v4(tmp_path, monkeypatch):
+    # Gel OFF pour isoler la règle durcir (score comparable).
+    monkeypatch.setattr(champion_mod, "GEL_BASCULE", False)
     _depot(tmp_path, verdicts=[
         _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, verdict="jetee", score=None),
         _v("rivale-1j", {"pause": 2}, score=250.0),
@@ -260,7 +309,8 @@ def test_appliquer_refuse_swap_si_championne_sans_score_v4(tmp_path):
     assert len(journal["lignes"]) == 1
 
 
-def test_appliquer_autorise_swap_confirmee_meilleure(tmp_path):
+def test_appliquer_autorise_swap_confirmee_meilleure(tmp_path, monkeypatch):
+    monkeypatch.setattr(champion_mod, "GEL_BASCULE", False)
     _depot(tmp_path, verdicts=[
         _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, score=100.0),
         _v("rivale-1j", {"pause": 2}, score=250.0),
@@ -274,6 +324,44 @@ def test_appliquer_autorise_swap_confirmee_meilleure(tmp_path):
     assert journal["lignes"] == []
     assert journal["champion_precedent"]["strategie_id"] == CHAMPION_DEFAUT_ID
     assert journal["champion_precedent"]["lignes_archivees"] == 1
+
+
+def test_appliquer_gel_refuse_swap_2_2_5_5(tmp_path):
+    """Gel actif : oui vers 2,2/5/5 confirmée → refuse, journal inchangé."""
+    params_2255 = {"amplitude": 2.2, "pause": 5, "tenue": 5}
+    _depot(
+        tmp_path,
+        decision_sid=CHAMPION_DEFAUT_ID,
+        decision_params=params_2255,
+        verdicts=[
+            _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, score=100.0),
+            _v(CHAMPION_DEFAUT_ID, params_2255, score=1059.0),
+        ],
+    )
+    resume = appliquer(tmp_path)
+    assert resume["etat"] == "refuse"
+    assert "preuve stats" in resume["motif"]
+    journal = json.loads((tmp_path / "labo" / "papier" / "journal.json").read_text())
+    assert journal["strategie_id"] == CHAMPION_DEFAUT_ID
+    assert journal["params"] == CHAMPION_DEFAUT_PARAMS
+    assert len(journal["lignes"]) == 1
+
+
+def test_appliquer_preuve_stats_autorise_swap(tmp_path, monkeypatch):
+    monkeypatch.setattr(champion_mod, "GEL_BASCULE", True)
+    _depot(tmp_path, verdicts=[
+        _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, score=100.0),
+        _v("rivale-1j", {"pause": 2}, score=250.0),
+    ])
+    chemin = tmp_path / "labo" / "decisions" / "suivi-papier.json"
+    data = json.loads(chemin.read_text(encoding="utf-8"))
+    data["preuve_stats"] = True
+    chemin.write_text(json.dumps(data), encoding="utf-8")
+    resume = appliquer(tmp_path)
+    assert resume["etat"] == "ouvert"
+    assert resume["gate"]["action"] == "swap"
+    journal = json.loads((tmp_path / "labo" / "papier" / "journal.json").read_text())
+    assert journal["strategie_id"] == "rivale-1j"
 
 
 def test_appliquer_garde_championne_sans_barre(tmp_path):
@@ -308,3 +396,4 @@ def test_ecrire_champion_json(tmp_path):
     assert data["championne"]["strategie_id"] == CHAMPION_DEFAUT_ID
     assert data["swap_autorise"] is False
     assert data["live"] is False
+    assert data.get("gel_bascule") is True

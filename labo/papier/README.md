@@ -11,7 +11,8 @@ On **ne change pas** la strat papier sauf si une grille jugée **confirmée sous
 - barre en vigueur (v4) : DD ≤ 9 %, hasard ≤ 0,15, trades ≥ 40, plancher USD, coffre OK → verdict `confirmee` ;
 - la championne a elle-même un **score V4 comparable** (même barre) ; sans score → aucune confirmée ne la bat ;
 - `score` candidate **strictement supérieur** à celui de la championne ;
-- **une seule** candidate proposée (meilleur score).
+- **une seule** candidate proposée (meilleur score) ;
+- **gel bascule** (`GEL_BASCULE`) : même une confirmée (ex. pausegain 2,2/5/5) ne passe pas sans `preuve_stats: true` sur le oui Décisions — preuve stats papier hors juge.
 
 Gate : `labo/papier/champion.py` (branchée dans `labo/decisions/appliquer.py`). Audit post-juge : `python -m labo.papier.champion` → `labo/sorties/champion.json`. Aucun swap automatique.
 
