@@ -5,6 +5,10 @@ modules `labo/strategies/<slug>.py` (grille d'un point = params ⊕ delta).
 Soft-skip si déjà présent / déjà jugé / famille inconnue / live-ordre.
 Live et ordre restent false. Pas d'INTERRUPTEUR.
 
+Pause anti-spam juge : env `KRATOS_PAUSE_MATERIALISER` ∈ {1,true,oui,on}
+→ etat `pause`, aucune écriture (faiseur peut encore proposer). Actions pose
+la var repo (défaut 1). Reprise : `KRATOS_PAUSE_MATERIALISER=0`.
+
 Supporte les racines : pause*, barre*, londres*, newyork*, orc*, pullback*,
 sweep*, tjr*. Pause auto = journalier seulement ; les autres gardent l'unité source.
 
@@ -18,9 +22,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Mapping
 
 from labo.agents.faiseur import (
     PropositionRefusee,
@@ -40,10 +46,48 @@ DOSSIER_STRATEGIES = Path("labo") / "strategies"
 CHEMIN_RAPPORT = Path("labo") / "sorties" / "materialisation.json"
 CHEMIN_PASSAGE = Path("labo") / "sorties" / "dernier_passage.json"
 
+# Anti-spam juge (Faiseur→materialiser→path trigger). Actions : vars défaut « 1 ».
+ENV_PAUSE_MATERIALISER = "KRATOS_PAUSE_MATERIALISER"
+_PAUSE_OUI = frozenset({"1", "true", "oui", "on", "yes"})
+_MOTIF_PAUSE = (
+    "materialiser en pause (KRATOS_PAUSE_MATERIALISER) — "
+    "aucune grille ; stop spam juge / faux positifs"
+)
+
 # Débit Actions : 5–16 / run ; 16 ≈ file prochaines (ultra-proches V4 + multi-famille).
 BATCH_DEFAUT = 16
 # Crans candidats à essayer par entrée prochaines avant de passer à la suivante.
 MAX_TENTATIVES_PAR_PROCHE = 16
+
+
+def materialiser_en_pause(environ: Mapping[str, str] | None = None) -> bool:
+    """True si matérialisation coupée (anti-spam juge). Absente = pas de pause locale."""
+    env = os.environ if environ is None else environ
+    brut = str(env.get(ENV_PAUSE_MATERIALISER, "") or "").strip().lower()
+    return brut in _PAUSE_OUI
+
+
+def _rapport_pause(*, batch: bool, limite: int | None = None) -> dict:
+    """Rapport stable quand le flag pause est actif — zéro écriture stratégie."""
+    out = {
+        "etat": "pause",
+        "motif": _MOTIF_PAUSE,
+        "ecrits": 0,
+        "prets": 0,
+        "skips": 0,
+        "items": [],
+        "skips_detail": [],
+        "chemins": [],
+        "role": "materialiser",
+        "batch": batch,
+        "ecrit": False,
+        "ordre": False,
+        "live": False,
+        "pause": True,
+    }
+    if limite is not None:
+        out["limite"] = limite
+    return out
 
 # Parent Python par racine logique : (module, classe, unités auto autorisées).
 PARENTS = {
@@ -412,11 +456,22 @@ def materialiser(
     maintenant: datetime | None = None,
     ecrire: bool = True,
     proposition: dict | None = None,
+    environ: Mapping[str, str] | None = None,
 ) -> dict:
     """Prépare puis, si `--ecrire` / ecrire=True, écrit le module stratégie."""
     racine = Path(racine_depot) if racine_depot else RACINE_DEPOT
+    horodatage = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
+    if materialiser_en_pause(environ):
+        rapport = _rapport_pause(batch=False)
+        rapport["horodatage"] = horodatage
+        if ecrire:
+            _ecrire_atomique(
+                racine / CHEMIN_RAPPORT,
+                json.dumps(rapport, ensure_ascii=False, indent=2) + "\n",
+            )
+        return rapport
     rapport = preparer(racine, proposition=proposition)
-    rapport["horodatage"] = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
+    rapport["horodatage"] = horodatage
     rapport["role"] = "materialiser"
     rapport["batch"] = False
     if rapport.get("etat") != "pret" or not ecrire:
@@ -486,6 +541,7 @@ def materialiser_batch(
     limite: int = BATCH_DEFAUT,
     maintenant: datetime | None = None,
     ecrire: bool = True,
+    environ: Mapping[str, str] | None = None,
 ) -> dict:
     """Matérialise jusqu'à `limite` points inédits (proposition + prochaines).
 
@@ -493,10 +549,20 @@ def materialiser_batch(
     `prochaines` (jetee / hasard-gardee / retenue, toutes racines). Pour une
     même prochaine, enchaîne les crans candidats jusqu'à un écrit ou épuisement.
     Anti-doublon : déjà jugé, catalogue, fichier, slug batch, points marqués.
+    Pause (`KRATOS_PAUSE_MATERIALISER`) : aucun fichier, etat `pause`.
     """
     racine = Path(racine_depot) if racine_depot else RACINE_DEPOT
     maintenant = maintenant or datetime.now(UTC)
     limite = max(0, int(limite))
+    if materialiser_en_pause(environ):
+        rapport = _rapport_pause(batch=True, limite=limite)
+        rapport["horodatage"] = maintenant.astimezone(UTC).isoformat()
+        if ecrire:
+            _ecrire_atomique(
+                racine / CHEMIN_RAPPORT,
+                json.dumps(rapport, ensure_ascii=False, indent=2) + "\n",
+            )
+        return rapport
     passage = _lire_passage(racine)
     deja = _essais_deja_juges(racine, passage)
     noms_reserves: set[str] = set()
@@ -657,6 +723,8 @@ def main(argv: list[str] | None = None) -> None:
             f"prêt dry-run : {rapport.get('prets') or 1} — "
             "relancer avec --ecrire pour écrire."
         )
+    elif rapport.get("etat") == "pause":
+        print(f"pause : {rapport.get('motif')}")
     else:
         print(f"skip : {rapport.get('motif')}")
 
