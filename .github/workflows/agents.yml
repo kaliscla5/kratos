@@ -6,8 +6,9 @@ name: Agents (Éclaireur / Lecteur / Résumeur / Faiseur)
 #   - secret `XAI_API_KEY` → fallback / défaut sans routeur
 # Absent / vide → soft-skip, allowlist seule. Ne jamais committer une clé.
 # Cadence :
-#   - cron 3×/jour UTC → rôle `boucle` (Éclaireur web allowlist → Lecteur → Résumeur → Faiseur)
+#   - cron 4×/jour UTC → rôle `boucle` (Éclaireur web allowlist → Lecteur → Résumeur → Faiseur)
 #   - après juge réussi → Faiseur seul (rejets V4 → deltas depuis prochaines, sans spam fetch)
+#   - materialiser : pause par défaut (vars.KRATOS_PAUSE_MATERIALISER || 1) — anti-spam juge
 #   - workflow_dispatch → un rôle au choix
 on:
   schedule:
@@ -117,11 +118,15 @@ jobs:
       - name: Matérialiser batch → grilles
         id: materialiser
         if: steps.choix.outputs.role == 'faiseur' || steps.choix.outputs.role == 'boucle'
+        env:
+          # Pause anti-spam juge (défaut ON). Reprise : Settings → Variables →
+          # KRATOS_PAUSE_MATERIALISER=0. Live / ordre / INTERRUPTEUR inchangés.
+          KRATOS_PAUSE_MATERIALISER: ${{ vars.KRATOS_PAUSE_MATERIALISER || '1' }}
         run: |
           set -euo pipefail
           # Boucle rejet → props : batch N points (proposition + prochaines
           # jetee/hasard/retenue) → labo/strategies/. Soft-skip doublons / déjà jugé.
-          # Live / ordre / INTERRUPTEUR inchangés. Path trigger juge.yml (N fichiers).
+          # Pause flag → etat=pause, 0 fichier, pas de path trigger juge.yml.
           # 16 : file prochaines élargie (ultra-proches V4 + multi-famille).
           python -m labo.agents.materialiser --ecrire --limite 16
           python -m labo.sorties.ecrire

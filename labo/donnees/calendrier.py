@@ -53,3 +53,12 @@ def minutes_ouvertes(debut: datetime, fin: datetime, cal: dict) -> pd.DatetimeIn
     ecart = (jour - jour_fer) % 7
     ouvert &= ~((ecart > 0) & (ecart < (jour_ouv - jour_fer) % 7))
     return minutes[ouvert]
+
+
+def minute_ouverte(moment: datetime, cal: dict | None = None) -> bool:
+    """True si la minute UTC de `moment` est une minute de cotation selon le calendrier or."""
+    regles = cal if cal is not None else charger_calendrier()
+    t = pd.Timestamp(moment)
+    t = t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")
+    debut = t.floor("min")
+    return len(minutes_ouvertes(debut, debut + pd.Timedelta(minutes=1), regles)) > 0

@@ -10,9 +10,11 @@ import pytest
 
 from labo.agents.faiseur import valider_proposition
 from labo.agents.materialiser import (
+    ENV_PAUSE_MATERIALISER,
     _nom_variante,
     materialiser,
     materialiser_batch,
+    materialiser_en_pause,
     preparer,
 )
 
@@ -250,3 +252,61 @@ def test_batch_limite_respectee(tmp_path):
     rapport = materialiser_batch(racine, limite=2, ecrire=True)
     assert rapport["ecrits"] <= 2
     assert rapport["limite"] == 2
+
+
+def test_materialiser_en_pause_flag():
+    assert materialiser_en_pause({}) is False
+    assert materialiser_en_pause({ENV_PAUSE_MATERIALISER: "0"}) is False
+    assert materialiser_en_pause({ENV_PAUSE_MATERIALISER: "1"}) is True
+    assert materialiser_en_pause({ENV_PAUSE_MATERIALISER: "oui"}) is True
+    assert materialiser_en_pause({ENV_PAUSE_MATERIALISER: "TRUE"}) is True
+
+
+def test_pause_une_n_ecrit_rien(tmp_path):
+    prop = _proche_prop(
+        params={"amplitude": 1.8, "pause": 3, "tenue": 5},
+        delta_grille={"tenue": 20},
+    )
+    racine = _depot(tmp_path, prop)
+    rapport = materialiser(
+        racine,
+        ecrire=True,
+        proposition=prop,
+        environ={ENV_PAUSE_MATERIALISER: "1"},
+        maintenant=datetime(2026, 12, 13, tzinfo=UTC),
+    )
+    assert rapport["etat"] == "pause"
+    assert rapport["ecrit"] is False
+    assert rapport["live"] is False and rapport["ordre"] is False
+    assert list((racine / "labo" / "strategies").glob("*.py")) == []
+    ecrit = json.loads((racine / "labo" / "sorties" / "materialisation.json").read_text(encoding="utf-8"))
+    assert ecrit["etat"] == "pause"
+
+
+def test_pause_batch_coupe_spam_juge(tmp_path):
+    prochaines = [
+        {
+            "strategie_id": "pausegain-1j",
+            "identite": "a",
+            "params": {"amplitude": 1.8, "pause": 3, "tenue": 5},
+            "motif": "perte max 12 % > 9 % en recherche",
+            "suggestion": (
+                "Variante de pausegain : stop plus près ou moins de trades "
+                "pour tenir la perte max en recherche."
+            ),
+        },
+    ]
+    racine = _passage_prochaines(tmp_path, prochaines)
+    rapport = materialiser_batch(
+        racine,
+        limite=8,
+        ecrire=True,
+        environ={ENV_PAUSE_MATERIALISER: "1"},
+        maintenant=datetime(2026, 12, 13, 1, 0, tzinfo=UTC),
+    )
+    assert rapport["etat"] == "pause"
+    assert rapport["ecrits"] == 0
+    assert rapport["chemins"] == []
+    assert rapport["batch"] is True
+    assert "spam juge" in rapport["motif"]
+    assert list((racine / "labo" / "strategies").glob("*.py")) == []

@@ -2,7 +2,9 @@ name: Mesure spread live
 
 # Cotation TradeLocker get_quotes (bp/ap). Pas d'historique bid/ask.
 # N'écrit pas couts.json : accumule labo/sorties/spreads.json seulement.
-# Après assez d'heures UTC couvertes, Kalis lance --appliquer (voir labo/moteur/README.md).
+# Exclut marché fermé / prix figés (voir labo/donnees/mesurer_spread.py).
+# Après ≥12 h UTC utiles et ≥14 j de span utile (2–4 sem.), Kalis lance --appliquer
+# (voir labo/moteur/README.md). Pas de réapplication automatique.
 
 on:
   schedule:
