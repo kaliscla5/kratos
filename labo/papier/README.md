@@ -9,7 +9,8 @@ Aujourd'hui : **pausegain-1j** (pause 3, amplitude 1,6, tenue 5). Live / `ordre_
 On **ne change pas** la strat papier sauf si une grille jugée **confirmée sous V4** bat clairement cette championne :
 
 - barre en vigueur (v4) : DD ≤ 9 %, hasard ≤ 0,15, trades ≥ 40, plancher USD, coffre OK → verdict `confirmee` ;
-- `score` strictement supérieur à celui de la championne sur la même barre (sans score V4 → −∞) ;
+- la championne a elle-même un **score V4 comparable** (même barre) ; sans score → aucune confirmée ne la bat ;
+- `score` candidate **strictement supérieur** à celui de la championne ;
 - **une seule** candidate proposée (meilleur score).
 
 Gate : `labo/papier/champion.py` (branchée dans `labo/decisions/appliquer.py`). Audit post-juge : `python -m labo.papier.champion` → `labo/sorties/champion.json`. Aucun swap automatique.

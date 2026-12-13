@@ -7,8 +7,9 @@ Règle minimale :
 1. Une seule championne papier à la fois (le journal ouvert, sinon le défaut ci-dessous).
 2. Swap autorisé seulement si la candidate a un verdict **confirmée** sur la barre
    en vigueur (V4 : DD ≤ 9 %, hasard, trades min, plancher USD, coffre).
-3. Son `score` juge doit être **strictement supérieur** à celui de la championne
-   sur la même version de barre (jetée sans score → la championne compte −∞).
+3. La championne doit aussi avoir un **score V4 comparable** (même barre) ; sans score
+   (jetée / absent) → aucune confirmée ne la bat. Si scores présents, le score
+   candidate doit être **strictement supérieur** à celui de la championne.
 4. Parmi les confirmées qui battent, on ne propose qu'**une** grille (meilleur score).
 5. Aucun ordre, aucun merge auto : la gate refuse ou autorise ; Kalis dit oui/non.
 """
@@ -145,22 +146,28 @@ def evaluer_candidat(
         }
     score_c = _score(candidat)
     score_ch = _score(champion_verdict)
-    if score_c <= score_ch:
-        ref = "−∞ (pas de score V4)" if score_ch == float("-inf") else f"{score_ch:.2f}"
+    if score_ch == float("-inf"):
         return {
             **base,
             "autorise": False,
-            "motif": f"score {score_c:.2f} ≤ championne ({ref})",
-            "score_championne": None if score_ch == float("-inf") else score_ch,
+            "motif": (
+                "championne sans score V4 comparable "
+                "(confirmée V4 ne bat pas une grille sans score sur la même barre)"
+            ),
+            "score_championne": None,
+        }
+    if score_c <= score_ch:
+        return {
+            **base,
+            "autorise": False,
+            "motif": f"score {score_c:.2f} ≤ championne ({score_ch:.2f})",
+            "score_championne": score_ch,
         }
     return {
         **base,
         "autorise": True,
-        "motif": (
-            f"confirmée V4 et score {score_c:.2f} > championne "
-            + ("(pas de score V4)" if score_ch == float("-inf") else f"({score_ch:.2f})")
-        ),
-        "score_championne": None if score_ch == float("-inf") else score_ch,
+        "motif": f"confirmée V4 et score {score_c:.2f} > championne ({score_ch:.2f})",
+        "score_championne": score_ch,
     }
 
 
@@ -236,7 +243,8 @@ def scanner(
         "regle": (
             "Swap papier seulement si une grille confirmée V4 "
             f"(DD ≤ {barre.get('perte_max_pct')} %, hasard ≤ {barre.get('hasard_max')}, "
-            f"trades ≥ {barre.get('trades_min')}) bat clairement la championne au score. "
+            f"trades ≥ {barre.get('trades_min')}) bat clairement la championne au score, "
+            "et seulement si la championne a elle-même un score V4 comparable. "
             "Une seule championne."
         ),
         "championne": {
