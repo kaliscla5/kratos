@@ -24416,5 +24416,11 @@
     ],
     "prochaine_hypothese": "Variante de pausegain : changer un filtre d'entrée ou l'objectif (un seul levier) pour sortir du profil trop proche du hasard, sans toucher à la barre."
   },
-  "texte": "416 essais sur la barre v4 : 2 confirmées, 3 retenues, 10 gardées, 401 jetées (proches 47, loin 148, morts 206)."
+  "texte": "416 essais sur la barre v4 : 2 confirmées, 3 retenues, 10 gardées, 401 jetées (proches 47, loin 148, morts 206 ; surapprentissage 13/80 (16 %)).",
+  "surapprentissage": {
+    "is_positifs": 80,
+    "tombes": 13,
+    "taux": 0.1625,
+    "definition": "IS+ (recherche.resultat_usd > 0) qui tombent OOS (validation.resultat_usd ≤ 0)"
+  }
 }

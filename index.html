@@ -3213,6 +3213,15 @@
             ["Interrupteur", interrupteur]
           ]));
 
+          var sur = a.surapprentissage || pasA.surapprentissage || null;
+          var surTaux = sur && sur.taux != null ? Number(sur.taux) : null;
+          var surNum = surTaux != null ? (nombre(100 * surTaux, 0) + " %") : "—";
+          var surSub = surTaux != null
+            ? ((sur.tombes != null && sur.is_positifs != null)
+              ? (nombre(sur.tombes, 0) + " / " + nombre(sur.is_positifs, 0) + " IS+ → OOS−")
+              : "IS+ qui tombent OOS")
+            : "pas encore mesuré";
+
           monterNoyau(corps, {
             entrees: [
               {
@@ -3221,6 +3230,13 @@
                 sub: domaines.length ? domaines.join(" · ") : "pas encore scanné",
                 actif: !!domaines.length,
                 poids: domaines.length || 0
+              },
+              {
+                lab: "Surapprentissage",
+                num: surNum,
+                sub: surSub,
+                actif: surTaux != null,
+                poids: surTaux != null ? Math.max(1, 10 * surTaux) : 0
               },
               {
                 lab: "Sources locales",
@@ -3440,8 +3456,10 @@
           var isOos = ratios.length
             ? nombre(ratios.reduce(function (s, x) { return s + x; }, 0) / ratios.length, 2)
             : "—";
-          // Pas de champ « surapprentissage » dans le passage : on n’invente pas de %.
-          // On affiche proches / morts (mémoire labo_utile) à la place, chiffres réels.
+          // Taux issu du juge (`surapprentissage`) — jamais inventé côté page.
+          var surLab = pas && pas.surapprentissage ? pas.surapprentissage : null;
+          var surLabTaux = surLab && surLab.taux != null ? Number(surLab.taux) : null;
+          var surLabTxt = surLabTaux != null ? (nombre(100 * surLabTaux, 0) + " %") : "—";
           var memoire = (rangs.proche != null || rangs.mort != null)
             ? ((rangs.proche || 0) + " / " + (rangs.mort || 0))
             : "—";
@@ -3451,10 +3469,12 @@
             ? Math.round(100 * (rangs.proche || 0) / essaisN) : null;
           var microMorts = essaisN && rangs.mort != null
             ? Math.round(100 * (rangs.mort || 0) / essaisN) : null;
+          var microSur = surLabTaux != null ? Math.round(100 * surLabTaux) : null;
           var wrap = tuiles([
             ["Essais", pas ? nombre(pas.essais, 0) : "—", essaisN ? 100 : null],
             ["Passent la barre OOS", passeBarre == null ? "—" : nombre(passeBarre, 0), microPasse],
             ["IS → OOS", isOos, null],
+            ["Surapprentissage", surLabTxt, microSur],
             ["Part de hasard", hasard == null ? "—" : String(hasard).replace(".", ","), null],
             ["Proches / morts", memoire, microMorts != null ? microMorts : microProches]
           ]);

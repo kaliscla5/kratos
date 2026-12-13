@@ -24,6 +24,16 @@ Le coffre s'ouvre une fois par identité **et** par fenêtre `zones_coffre` (aus
 
 `resultat_min_usd` est le plancher de stabilité OOS : un gain mince (ex. +10 USD au coffre) ne confirme plus. Le journal paper live n'a pas assez de trades clos pour servir de baseline chiffrée ; le proxy est ce plancher sur les trois zones du juge.
 
+## Taux de surapprentissage
+
+Mesuré par `labo/juge/surapprentissage.py` à chaque passage, repris dans `dernier_passage.json` et `apercu.json` (chip Aperçu à côté de Web allowlist) :
+
+- **IS+** : `recherche.resultat_usd > 0`
+- **Tombe OOS** : parmi les IS+, `validation.resultat_usd ≤ 0`
+- **Taux** : `tombes / is_positifs` (sinon `null` — on n'invente pas de %)
+
+Même définition que l'ancien moteur démo (`risque_de_surapprentissage`). Le juge continue de jeter ces essais ; le taux les rend visibles. Live OFF.
+
 ## Champion papier (post-juge)
 
 Après un passage, `python -m labo.papier.champion` écrit `labo/sorties/champion.json` :

@@ -91,6 +91,9 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     assert apercu["interrupteur"] == "éteint"
     assert apercu["verdicts"] == {"jetee": 1, "gardee": 1, "retenue": 1, "confirmee": 1}
     assert apercu["source_horodatage"] == "2026-12-02T22:30:00+00:00"
+    # Surapprentissage : 3 IS+ (10, 50, 7) dont 0 tombe OOS (jetée à -5 n'est pas IS+).
+    sur = apercu["surapprentissage"]
+    assert sur["is_positifs"] == 3 and sur["tombes"] == 0 and sur["taux"] == 0.0
     # Nombre de familles = catalogue vivant (variantes materialiser sans patch test).
     assert apercu["strategies"] == len(_familles())
 

@@ -38,6 +38,7 @@ from labo.juge.barre import charger_barre
 from labo.juge.hasard import meilleurs_par_serie
 from labo.juge.iteration import prochaines, resume_utile
 from labo.juge.proximite import proximite
+from labo.juge.surapprentissage import mesurer_surapprentissage
 from labo.juge.zones import ZONES_JUGEES, juger_essai
 from labo.moteur.couts import Couts
 from labo.strategies.catalogue import catalogue
@@ -312,6 +313,12 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
     labo = resume_utile(verdicts, proximites, prochaines_liste)
     compte = {k: sum(v["verdict"] == k for v in verdicts) for k in ("jetee", "gardee", "retenue", "confirmee")}
     rangs = labo["par_rang"]
+    surapp = mesurer_surapprentissage(verdicts)
+    if surapp["taux"] is None:
+        surapp_txt = "surapprentissage —"
+    else:
+        pct = f"{100 * surapp['taux']:.0f}".replace(".", ",")
+        surapp_txt = f"surapprentissage {surapp['tombes']}/{surapp['is_positifs']} ({pct} %)"
     sortie = {
         "horodatage": horodatage,
         "barre_version": barre["version"],
@@ -323,12 +330,13 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
         "verdicts": verdicts,
         "prochaines": prochaines_liste,
         "labo_utile": labo,
+        "surapprentissage": surapp,
         "texte": (
             f"{_pluriel(len(verdicts), 'essai')} sur la barre v{barre['version']} : "
             f"{_pluriel(compte['confirmee'], 'confirmée')}, {_pluriel(compte['retenue'], 'retenue')}, "
             f"{_pluriel(compte['gardee'], 'gardée')}, {_pluriel(compte['jetee'], 'jetée')} "
             f"(proches {rangs.get('proche', 0)}, loin {rangs.get('loin', 0)}, "
-            f"morts {rangs.get('mort', 0)})."
+            f"morts {rangs.get('mort', 0)} ; {surapp_txt})."
         ),
     }
     # Écrits seulement une fois tout le passage réussi : les verdicts d'abord, puis le résumé.
