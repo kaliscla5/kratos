@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-13T20:09:12.059005+00:00",
+  "horodatage": "2026-12-13T20:10:16.498249+00:00",
   "etape": 1,
   "jetees": [
     {
@@ -573,6 +573,16 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "barretenue4tenue3p5fenetre60-1j",
+      "params": {
+        "fenetre": 60,
+        "tenue": 3.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "barretenue4tenue3p5tenue3p25-1j",
       "params": {
         "fenetre": 40,
@@ -779,6 +789,28 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "londresema175objectifr1p5ema162p5-15min",
+      "params": {
+        "ema": 162.5,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "la stratégie a planté : ema non valable : 162.5",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "londresema175objectifr1p5heuresortie21p5-15min",
+      "params": {
+        "ema": 175,
+        "heure_sortie": 21.5,
+        "objectif_r": 1.5
+      },
+      "motif": "la stratégie a planté : heure_sortie non valable : 21.5",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "londresema175objectifr1p5objectifr1p25-15min",
       "params": {
         "ema": 175,
@@ -845,6 +877,17 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "londresheuresortie21-15min",
+      "params": {
+        "ema": 150,
+        "heure_sortie": 21,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "londresheuresortie21p5-15min",
       "params": {
         "ema": 150,
@@ -852,6 +895,17 @@
         "objectif_r": 1.5
       },
       "motif": "la stratégie a planté : heure_sortie non valable : 21.5",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "londresheuresortie23-15min",
+      "params": {
+        "ema": 150,
+        "heure_sortie": 23,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
       "score": null,
       "part_de_hasard": null
     },
@@ -1145,6 +1199,54 @@
       "strategie_id": "orc-15min",
       "params": {
         "breakeven_r": 0.5,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.5,
         "ema": 100,
         "heure_sortie": 22,
         "objectif_r": 1.5
@@ -1181,6 +1283,66 @@
       "strategie_id": "orc-15min",
       "params": {
         "breakeven_r": 0.5,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.5,
         "ema": 200,
         "heure_sortie": 22,
         "objectif_r": 1.5
@@ -1216,6 +1378,258 @@
     {
       "strategie_id": "orc-15min",
       "params": {
+        "breakeven_r": 0.5,
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 50,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
         "breakeven_r": 1.0,
         "ema": 100,
         "heure_sortie": 22,
@@ -1253,6 +1667,66 @@
       "strategie_id": "orc-15min",
       "params": {
         "breakeven_r": 1.0,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 150,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
         "ema": 200,
         "heure_sortie": 22,
         "objectif_r": 1.5
@@ -1280,6 +1754,66 @@
         "ema": 200,
         "heure_sortie": 22,
         "objectif_r": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orcbreakevenr0p75-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orcobjectifr1p75-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 1.75
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orcobjectifr2p25-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 2.25
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orcobjectifr3-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 3.0
       },
       "motif": "recherche en perte",
       "score": null,
@@ -3343,6 +3877,17 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "pausegainpause3p5-1j",
+      "params": {
+        "amplitude": 1.7,
+        "pause": 3.5,
+        "tenue": 5
+      },
+      "motif": "la stratégie a planté : cannot do positional indexing on RangeIndex with these indexers [-3.5] of type float",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "pausegainpause5-1j",
       "params": {
         "amplitude": 1.8,
@@ -3656,6 +4201,22 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "pullbackatr10p5-15min",
+      "params": {
+        "atr": 10.5,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.0,
+        "swing": 5
+      },
+      "motif": "la stratégie a planté : atr non valable : 10.5",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "pullbackbufferatr0p65-15min",
       "params": {
         "atr": 14,
@@ -3832,6 +4393,22 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "pullbackswing13-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.0,
+        "swing": 13
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "pullbackswing3-15min",
       "params": {
         "atr": 14,
@@ -3880,6 +4457,428 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "pullbackswing8objectifr1p5-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 1.5,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pullbackswing8objectifr1p75-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 1.75,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "sweep-15min",
       "params": {
         "breakeven_r": 0.5,
@@ -3961,6 +4960,396 @@
       "strategie_id": "sweep-15min",
       "params": {
         "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-15min",
+      "params": {
+        "breakeven_r": 1.0,
         "corps_ref": 20,
         "haut_ref": 20,
         "impulsion": 1.5,
@@ -4039,6 +5428,396 @@
       "strategie_id": "sweep-1h",
       "params": {
         "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 0.5,
         "corps_ref": 20,
         "haut_ref": 20,
         "impulsion": 1.5,
@@ -4107,6 +5886,396 @@
         "corps_ref": 20,
         "haut_ref": 20,
         "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 1.5,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
+        "objectif_r_max": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweep-1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 1.0,
         "objectif_r_max": 2.5
       },
       "motif": "recherche en perte",
@@ -4439,6 +6608,32 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "tjrbreakevenr0p75objectifr2-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "heure_sortie": 22,
+        "mss_barres": 5,
+        "objectif_r": 2.0,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "tjrbreakevenr0p75objectifr2p25-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "heure_sortie": 22,
+        "mss_barres": 5,
+        "objectif_r": 2.25,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "tjrbreakevenr0p875-15min",
       "params": {
         "breakeven_r": 0.875,
@@ -4471,6 +6666,32 @@
         "heure_sortie": 22,
         "mss_barres": 8,
         "objectif_r": 2.25,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "tjrbreakevenr0p875objectifr2p25breakevenr0p8125objectifr2-15min",
+      "params": {
+        "breakeven_r": 0.8125,
+        "heure_sortie": 22,
+        "mss_barres": 8,
+        "objectif_r": 2.0,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "tjrbreakevenr0p875objectifr2p25breakevenr0p8125objectifr2p125-15min",
+      "params": {
+        "breakeven_r": 0.8125,
+        "heure_sortie": 22,
+        "mss_barres": 8,
+        "objectif_r": 2.125,
         "swing": 8
       },
       "motif": "recherche en perte",
@@ -4724,17 +6945,6 @@
     {
       "strategie_id": "pausegain-1j",
       "params": {
-        "amplitude": 1.7,
-        "pause": 4,
-        "tenue": 6
-      },
-      "motif": "gain 76,3 USD < 100 USD au coffre",
-      "score": 695.123794593171,
-      "part_de_hasard": "11/100"
-    },
-    {
-      "strategie_id": "pausegain-1j",
-      "params": {
         "amplitude": 2.0,
         "pause": 3,
         "tenue": 5
@@ -4759,6 +6969,17 @@
     {
       "strategie_id": "pausegain-1j",
       "params": {
+        "amplitude": 1.7,
+        "pause": 4,
+        "tenue": 6
+      },
+      "motif": "coffre en gain",
+      "score": 695.123794593171,
+      "part_de_hasard": "11/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
         "amplitude": 2.2,
         "pause": 5,
         "tenue": 4
@@ -4777,7 +6998,18 @@
       "motif": "coffre en gain",
       "score": 1059.1841821965197,
       "part_de_hasard": "5/100"
+    },
+    {
+      "strategie_id": "pausegaintenue5p5-1j",
+      "params": {
+        "amplitude": 1.7,
+        "pause": 4,
+        "tenue": 5.5
+      },
+      "motif": "coffre en gain",
+      "score": 695.123794593171,
+      "part_de_hasard": "11/100"
     }
   ],
-  "source_horodatage": "2026-12-12T17:32:45+00:00"
+  "source_horodatage": "2026-12-13T20:09:30+00:00"
 }
