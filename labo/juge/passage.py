@@ -110,10 +110,13 @@ def _bougies_zone(chemins: _Chemins, barre: dict, zone: str) -> pd.DataFrame:
     return bougies
 
 
-def _cles_ouvertes(chemins: "_Chemins", ouvertures: list[dict]) -> dict[str, str]:
-    """Clé (stratégie, paramètres, source) -> identité, pour chaque coffre déjà ouvert.
+def _cles_ouvertes(
+    chemins: "_Chemins", ouvertures: list[dict], zones_coffre: list | None
+) -> dict[str, str]:
+    """Clé (stratégie, paramètres, source) -> identité, pour la fenêtre coffre en vigueur.
 
     Les ouvertures d'avant la barre v3 n'ont que l'identité : on la retrouve dans les registres.
+    Les ouvertures d'une autre fenêtre (coffre neuf) sont ignorées.
     """
     connues = {}
     for fichier in sorted(chemins.registre.glob("v*.json")):
@@ -121,6 +124,8 @@ def _cles_ouvertes(chemins: "_Chemins", ouvertures: list[dict]) -> dict[str, str
             connues.setdefault(e["identite"], e)
     cles = {}
     for o in ouvertures:
+        if not coffre.meme_fenetre(o, zones_coffre):
+            continue
         info = o if "strategie_id" in o else connues.get(o["identite"])
         if info is not None:
             cles.setdefault(coffre.cle(info["strategie_id"], info["params"], info["source"]), o["identite"])
@@ -252,8 +257,8 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
             racine=chemins.registre, cal=cal, processus=processus,
         )
         ouvertures = coffre.ouvertures(chemins.coffre)
-        ouverts = {o["identite"]: o["resultat"] for o in ouvertures}
-        cles_ouvertes = _cles_ouvertes(chemins, ouvertures)
+        zones_coffre = list(barre["zones"]["coffre"])
+        cles_ouvertes = _cles_ouvertes(chemins, ouvertures, zones_coffre)
         for v in sorted(gardes, key=lambda v: v["score"], reverse=True):
             a, b = sum(m >= v["score"] for m in meilleurs), len(meilleurs)
             v["part_de_hasard"] = f"{a}/{b}"
@@ -261,9 +266,9 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
                 v["motif"] = f"part de hasard {a}/{b} > {_seuil(barre['hasard_max'])}"
                 continue
             v["verdict"] = "retenue"
-            # Le coffre ne s'ouvre qu'une fois par identité, toutes versions confondues :
-            # une ouverture déjà enregistrée donne son résultat, sans rouvrir.
-            resultat = ouverts.get(v["identite"])
+            # Une fois par identité × fenêtre coffre : même dates → reprise + rejuger ;
+            # nouvelles dates (coffre neuf) → réouverture.
+            resultat = coffre.resultat_enregistre(ouvertures, v["identite"], zones_coffre)
             source = barre["source_recherche_validation"]
             deja = cles_ouvertes.get(coffre.cle(v["strategie_id"], v["params"], source))
             if resultat is None and deja is not None and deja != v["identite"]:
@@ -273,8 +278,10 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
                 famille, unite = nouveaux[v["identite"]]
                 resultat = coffre.ouvrir(
                     v["identite"], par_unite[unite]["coffre"], famille(unite), v["params"], couts, barre,
-                    chemin=chemins.coffre, source=source,
+                    chemin=chemins.coffre, source=source, zones_coffre=zones_coffre,
                 )
+                ouvertures = coffre.ouvertures(chemins.coffre)
+                cles_ouvertes = _cles_ouvertes(chemins, ouvertures, zones_coffre)
             else:
                 resultat = coffre.rejuger(resultat, barre)
             v["coffre"] = resultat

@@ -92,3 +92,28 @@ def test_coffre_refuse_gain_sous_plancher(tmp_path):
     assert resultat["mesures"]["resultat_usd"] > 0
     assert "USD au coffre" in resultat["motif"]
     assert "10000" in resultat["motif"].replace(" ", "")
+
+
+def test_coffre_neuf_si_fenetre_change(tmp_path):
+    """Même identité, nouvelles dates de coffre → réouverture (zones_coffre)."""
+    chemin = tmp_path / "coffre.json"
+    v4 = ["2025-12-29", "2026-12-09"]
+    v5 = ["2025-12-29", "2026-12-12"]
+    premier = coffre.ouvrir(
+        "abc", _bougies(), Monte("1h"), {}, COUTS, BARRE, chemin=chemin, zones_coffre=v4
+    )
+    assert premier["passe"] is True
+    assert coffre.ouvrir(
+        "abc", _bougies(), Monte("1h"), {}, COUTS, BARRE, chemin=chemin, zones_coffre=v4
+    ) is None
+
+    second = coffre.ouvrir(
+        "abc", _bougies(), Monte("1h"), {}, COUTS, BARRE, chemin=chemin, zones_coffre=v5
+    )
+    assert second is not None
+    assert second["passe"] is True
+    enregistre = json.loads(chemin.read_text(encoding="utf-8"))
+    assert [e["zones_coffre"] for e in enregistre] == [v4, v5]
+    assert coffre.resultat_enregistre(enregistre, "abc", v4) == premier
+    assert coffre.resultat_enregistre(enregistre, "abc", v5) == second
+    assert coffre.resultat_enregistre(enregistre, "abc", ["autre"]) is None

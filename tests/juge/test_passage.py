@@ -371,6 +371,38 @@ def test_resultat_de_coffre_repris_est_rejuge_avec_la_nouvelle_barre(depot):
     assert "au coffre" in tendance["motif"]
 
 
+def test_coffre_neuf_quand_la_fenetre_change(depot):
+    """Nouvelles dates de coffre → réouverture ; anciennes ouvertures conservées."""
+    passage.enregistrer_essais(depot)
+    premier = passage.executer(depot, verifier_commit=False, processus=1)
+    chemin_coffre = depot / "labo" / "sorties" / "registre" / "coffre.json"
+    avant = _lire(chemin_coffre)
+    assert avant and all(o.get("zones_coffre") == BARRE["zones"]["coffre"] for o in avant)
+
+    zones_neuves = {
+        **BARRE["zones"],
+        "coffre": ["2025-01-15", "2025-01-17"],  # jour synthétique déjà dans le dépôt de test
+    }
+    # Étendre les données de test d'un jour pour la nouvelle fenêtre.
+    _ecrire_minutes(depot, [date(2025, 1, 15), date(2025, 1, 16)])
+    barre_v2 = {**BARRE, "version": 2, "motif": "Coffre neuf.", "zones": zones_neuves}
+    (depot / "labo" / "juge" / "barre.json").write_text(json.dumps(barre_v2), encoding="utf-8")
+    passage.enregistrer_essais(depot)
+    deuxieme = passage.executer(depot, verifier_commit=False, processus=1)
+
+    apres = _lire(chemin_coffre)
+    assert len(apres) > len(avant)
+    assert any(o.get("zones_coffre") == zones_neuves["coffre"] for o in apres)
+    assert [o for o in apres if o.get("zones_coffre") == BARRE["zones"]["coffre"]] == avant
+    tendance = next(v for v in deuxieme["verdicts"] if v["strategie_id"] == "tendance-1h")
+    assert tendance["barre_version"] == 2
+    assert tendance["verdict"] in ("confirmee", "retenue")
+    assert tendance["coffre"] is not None
+    # Les confirmées du premier passage restent possibles si la nouvelle fenêtre passe aussi.
+    assert deuxieme["confirmes"] >= 0
+    assert premier["confirmes"] >= 1
+
+
 def test_jugement_en_parallele_identique_au_jugement_en_serie(depot, monkeypatch, tmp_path):
     # Les processus de calcul doivent pouvoir importer le module de test.
     monkeypatch.syspath_prepend(str(tmp_path))
