@@ -4,6 +4,7 @@ Aucun ordre. Ne touche pas à la barre. Lit `labo/decisions/*.json`.
 
 Swap de strat papier : gate `labo.papier.champion` — une seule championne ;
 changement seulement si une grille confirmée V4 bat clairement la championne.
+Bascule gelée (`GEL_BASCULE`) sauf `preuve_stats: true` sur la décision.
 """
 
 from __future__ import annotations
@@ -126,6 +127,7 @@ def appliquer(racine: Path | None = None) -> dict:
                 charger_verdicts(root),
                 charger_barre(root / "labo" / "juge" / "barre.json"),
                 existant,
+                preuve_stats=bool(decision.get("preuve_stats")),
             )
         if not gate["autorise"]:
             return {

@@ -11,7 +11,9 @@ Règle minimale :
    (jetée / absent) → aucune confirmée ne la bat. Si scores présents, le score
    candidate doit être **strictement supérieur** à celui de la championne.
 4. Parmi les confirmées qui battent, on ne propose qu'**une** grille (meilleur score).
-5. Aucun ordre, aucun merge auto : la gate refuse ou autorise ; Kalis dit oui/non.
+5. **Gel bascule** : tant que `GEL_BASCULE` est True, aucun swap (même confirmée V4
+   type 2,2/5/5) sans `preuve_stats` explicite sur la décision — audit juge.
+6. Aucun ordre, aucun merge auto : la gate refuse ou autorise ; Kalis dit oui/non.
 """
 
 from __future__ import annotations
@@ -27,6 +29,16 @@ RACINE = Path(__file__).resolve().parents[2]
 # Champion papier actuel (décision suivi-papier). Ne pas changer sans passer la gate.
 CHAMPION_DEFAUT_ID = "pausegain-1j"
 CHAMPION_DEFAUT_PARAMS = {"pause": 3, "amplitude": 1.6, "tenue": 5}
+
+# Audit gel-championne : gèle la bascule papier. Contexte registre — pausegain
+# amplitude 2,2 / pause 5 / tenue 5 est confirmée V4 (score ~1059) mais sans
+# preuve stats papier hors juge. Lever seulement après revue stats + éventuellement
+# `preuve_stats: true` sur le oui Décisions.
+GEL_BASCULE = True
+MOTIF_GEL = (
+    "bascule gelée : pas de swap vers une autre grille "
+    "(ex. pausegain 2,2/5/5) sans preuve stats papier"
+)
 
 
 def _norm(valeur):
@@ -177,6 +189,8 @@ def evaluer_swap(
     verdicts: list,
     barre: dict,
     journal: dict | None = None,
+    *,
+    preuve_stats: bool = False,
 ) -> dict:
     """Gate : autorise un changement de strat papier vers cette grille, ou non."""
     champ_id, champ_params = champion_actuel(journal)
@@ -185,6 +199,16 @@ def evaluer_swap(
             "autorise": True,
             "action": "garder",
             "motif": "déjà la championne papier",
+            "gel_bascule": GEL_BASCULE,
+            "championne": {"strategie_id": champ_id, "params": champ_params},
+            "candidate": {"strategie_id": strategie_id, "params": params},
+        }
+    if GEL_BASCULE and not preuve_stats:
+        return {
+            "autorise": False,
+            "action": "refuser",
+            "motif": MOTIF_GEL,
+            "gel_bascule": True,
             "championne": {"strategie_id": champ_id, "params": champ_params},
             "candidate": {"strategie_id": strategie_id, "params": params},
         }
@@ -196,6 +220,7 @@ def evaluer_swap(
             "autorise": False,
             "action": "refuser",
             "motif": f"aucun verdict v{version} pour cette grille",
+            "gel_bascule": GEL_BASCULE,
             "championne": {"strategie_id": champ_id, "params": champ_params},
             "candidate": {"strategie_id": strategie_id, "params": params},
         }
@@ -206,6 +231,8 @@ def evaluer_swap(
         "autorise": bool(detail["autorise"]),
         "action": "swap" if detail["autorise"] else "refuser",
         "motif": detail["motif"],
+        "gel_bascule": GEL_BASCULE,
+        "preuve_stats": bool(preuve_stats),
         "championne": {
             "strategie_id": champ_id,
             "params": champ_params,
@@ -220,6 +247,8 @@ def scanner(
     verdicts: list,
     barre: dict,
     journal: dict | None = None,
+    *,
+    preuve_stats: bool = False,
 ) -> dict:
     """Post-juge : y a-t-il une (seule) confirmée V4 qui bat la championne ?"""
     champ_id, champ_params = champion_actuel(journal)
@@ -236,17 +265,30 @@ def scanner(
             batteuses.append(detail)
     # Une seule championne proposée : le meilleur score.
     proposee = batteuses[0] if batteuses else None
+    gele = bool(GEL_BASCULE and not preuve_stats)
+    swap_ok = proposee is not None and not gele
+    if proposee is None:
+        motif = "aucune confirmée V4 ne bat la championne"
+    elif gele:
+        motif = MOTIF_GEL
+    else:
+        motif = f"candidate {proposee['strategie_id']} — {proposee['motif']}"
+    regle = (
+        "Swap papier seulement si une grille confirmée V4 "
+        f"(DD ≤ {barre.get('perte_max_pct')} %, hasard ≤ {barre.get('hasard_max')}, "
+        f"trades ≥ {barre.get('trades_min')}) bat clairement la championne au score, "
+        "et seulement si la championne a elle-même un score V4 comparable. "
+        "Une seule championne."
+    )
+    if GEL_BASCULE:
+        regle += " Bascule gelée sans preuve_stats (audit : pas de jump 2,2/5/5)."
     return {
         "live": False,
         "ordre_reel": False,
         "barre_version": version,
-        "regle": (
-            "Swap papier seulement si une grille confirmée V4 "
-            f"(DD ≤ {barre.get('perte_max_pct')} %, hasard ≤ {barre.get('hasard_max')}, "
-            f"trades ≥ {barre.get('trades_min')}) bat clairement la championne au score, "
-            "et seulement si la championne a elle-même un score V4 comparable. "
-            "Une seule championne."
-        ),
+        "regle": regle,
+        "gel_bascule": GEL_BASCULE,
+        "preuve_stats": bool(preuve_stats),
         "championne": {
             "strategie_id": champ_id,
             "params": champ_params,
@@ -257,12 +299,8 @@ def scanner(
         "confirmees_v": len(confirmees(verdicts, version)),
         "qui_battent": len(batteuses),
         "proposee": proposee,
-        "swap_autorise": proposee is not None,
-        "motif": (
-            "aucune confirmée V4 ne bat la championne"
-            if proposee is None
-            else f"candidate {proposee['strategie_id']} — {proposee['motif']}"
-        ),
+        "swap_autorise": swap_ok,
+        "motif": motif,
     }
 
 
