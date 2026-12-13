@@ -1666,14 +1666,47 @@
         var chemin = DOSSIER + nom;
         // Same-origin d’abord (Vercel / Pages) — évite 27 appels GitHub API lents + rate-limit.
         // API GitHub seulement en secours (ex. ouverture file://).
-        // Same-origin : laisse le Cache-Control CDN (stale-while-revalidate) accélérer le rechargement.
-        return fetch(chemin, { cache: "default" })
+        // no-store : après un merge, éviter un apercu.json CDN périmé (chip « pas encore mesuré »
+        // alors que main a déjà surapprentissage). Secours GitHub aussi sans cache.
+        return fetch(chemin, { cache: "no-store" })
           .then(lireJson)
           .catch(function () {
             return fetch(apiDepot(chemin), { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
               .then(lireJson);
           })
           .catch(function () { return null; });
+      }
+
+      /** Même définition que labo/juge/surapprentissage.py — jamais de % inventé. */
+      function mesurerSurapprentissage(verdicts) {
+        var out = { is_positifs: 0, tombes: 0, taux: null, definition: "IS+ (recherche.resultat_usd > 0) qui tombent OOS (validation.resultat_usd ≤ 0)" };
+        if (!verdicts || !verdicts.length) return out;
+        var isPos = 0;
+        var tombes = 0;
+        for (var i = 0; i < verdicts.length; i++) {
+          var v = verdicts[i];
+          if (!v || typeof v !== "object") continue;
+          var isUsd = v.recherche && v.recherche.resultat_usd;
+          var oosUsd = v.validation && v.validation.resultat_usd;
+          if (isUsd == null || oosUsd == null || isNaN(Number(isUsd)) || isNaN(Number(oosUsd))) continue;
+          if (Number(isUsd) <= 0) continue;
+          isPos += 1;
+          if (Number(oosUsd) <= 0) tombes += 1;
+        }
+        out.is_positifs = isPos;
+        out.tombes = tombes;
+        if (isPos) out.taux = Math.round((tombes / isPos) * 10000) / 10000;
+        return out;
+      }
+
+      function blocSurapprentissage(publie, passage) {
+        if (publie && publie.taux != null && !isNaN(Number(publie.taux))) return publie;
+        if (passage && passage.surapprentissage && passage.surapprentissage.taux != null
+          && !isNaN(Number(passage.surapprentissage.taux))) {
+          return passage.surapprentissage;
+        }
+        // Secours : recalcul depuis les verdicts du passage (mesures déjà là).
+        return mesurerSurapprentissage((passage && passage.verdicts) || []);
       }
 
       function quand(iso) {
@@ -3213,7 +3246,7 @@
             ["Interrupteur", interrupteur]
           ]));
 
-          var sur = a.surapprentissage || pasA.surapprentissage || null;
+          var sur = blocSurapprentissage(a.surapprentissage, pasA);
           var surTaux = sur && sur.taux != null ? Number(sur.taux) : null;
           var surNum = surTaux != null ? (nombre(100 * surTaux, 0) + " %") : "—";
           var surSub = surTaux != null
@@ -3456,8 +3489,8 @@
           var isOos = ratios.length
             ? nombre(ratios.reduce(function (s, x) { return s + x; }, 0) / ratios.length, 2)
             : "—";
-          // Taux issu du juge (`surapprentissage`) — jamais inventé côté page.
-          var surLab = pas && pas.surapprentissage ? pas.surapprentissage : null;
+          // Taux juge / secours verdicts — jamais inventé.
+          var surLab = blocSurapprentissage(pas && pas.surapprentissage, pas);
           var surLabTaux = surLab && surLab.taux != null ? Number(surLab.taux) : null;
           var surLabTxt = surLabTaux != null ? (nombre(100 * surLabTaux, 0) + " %") : "—";
           var memoire = (rangs.proche != null || rangs.mort != null)
