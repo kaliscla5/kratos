@@ -8,18 +8,19 @@ Barre écrite d'avance (`barre.json`), versionnée dans `barres/v<N>.json`. Un v
 2. **Retenue** — part de hasard ≤ `hasard_max` (séries de contrôle sur tout le registre de la version).
 3. **Confirmée** — coffre : mêmes exigences de trades / gain / plancher USD / perte max (`perte_max_pct_coffre`).
 
-Le coffre ne s'ouvre qu'une fois par identité (et une fois par stratégie+params+source). Une barre plus stricte rejuges un résultat déjà enregistré sans rouvrir.
+Le coffre s'ouvre une fois par identité **et** par fenêtre `zones_coffre` (aussi une fois par stratégie+params+source sur cette fenêtre). Même dates + barre plus stricte → rejugement sans rouvrir. Nouvelles dates (coffre neuf) → réouverture.
 
 ## Barre en vigueur
 
-| | v3 (avant) | v4 (après) |
+| | v4 | v5 (après) |
 |---|---|---|
-| Horizon (fin coffre) | 2026-12-02 | 2026-12-09 |
-| Répartition R/V/C | ~60/20/20 | ~50/25/25 |
-| `trades_min` | 30 | 40 |
-| `perte_max_pct` / coffre | 10 / 10 | 9 / 9 |
-| `hasard_max` | 0,25 | 0,15 |
-| `resultat_min_usd` | — | 100 |
+| Horizon (fin coffre, exclusive) | 2026-12-09 | **2026-12-12** |
+| Répartition R/V/C | ~50/25/25 | ~50/25/25 (R/V inchangées) |
+| `trades_min` | 40 | 40 |
+| `perte_max_pct` / coffre | 9 / 9 | 9 / 9 |
+| `hasard_max` | 0,15 | 0,15 |
+| `resultat_min_usd` | 100 | 100 |
+| Coffre | une fois / identité | une fois / identité × fenêtre |
 
 `resultat_min_usd` est le plancher de stabilité OOS : un gain mince (ex. +10 USD au coffre) ne confirme plus. Le journal paper live n'a pas assez de trades clos pour servir de baseline chiffrée ; le proxy est ce plancher sur les trois zones du juge.
 

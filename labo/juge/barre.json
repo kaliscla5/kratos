@@ -1,7 +1,7 @@
 {
-  "version": 4,
-  "ecrite_le": "2026-12-09",
-  "motif": "Discipline plus pro / plus long (Artémis étape juge). Horizon porté au 2026-12-09 (données clos disponibles) avec répartition ~50/25/25 : validation et coffre plus longs qu'en v3 (~9 mois → ~11 mois chacun). Seuils durcis : trades_min 40 (au lieu de 30), perte_max 9 % y compris coffre (au lieu de 10 %), hasard_max 0,15 (au lieu de 0,25), et resultat_min_usd 100 sur chaque zone jugée et au coffre (gain mince refusé — proxy stabilité OOS / paper : un vert de 10 USD au coffre ne confirme plus). Plus stricte que la v3, jamais plus souple. Les verdicts v3 restent au registre ; seule la v4 produit de nouvelles confirmations.",
+  "version": 5,
+  "ecrite_le": "2026-12-13",
+  "motif": "Coffre neuf (Artémis audit juge). Horizon porté au 2026-12-12 (données TradLocker clos au 2026-12-11) ; recherche et validation inchangées (~50/25/25). Seuils v4 conservés (trades_min 40, perte_max 9 %, hasard_max 0,15, resultat_min_usd 100) — plus long, jamais plus souple. Le coffre s'ouvre à nouveau quand la fenêtre de dates change (zones_coffre), pour rejouer les confirmées v4 (dont pausegain 2,2/5/5) sur la fenêtre étendue. Les verdicts v4 restent au registre ; seule la v5 produit de nouvelles confirmations.",
   "source_recherche_validation": "tradelocker",
   "source_coffre": "tradelocker",
   "zones": {
@@ -15,7 +15,7 @@
     ],
     "coffre": [
       "2025-12-29",
-      "2026-12-09"
+      "2026-12-12"
     ]
   },
   "compte": 10000,

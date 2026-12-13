@@ -1,14 +1,15 @@
-"""Coffre : la zone la plus récente, ouverte une seule fois par identité d'essai (spec § 5.5).
+"""Coffre : la zone la plus récente, ouverte une seule fois par identité × fenêtre (spec § 5.5).
 
 Les ouvertures sont enregistrées dans `labo/sorties/registre/coffre.json` (liste de
-`{"identite", "ouvert_le", "resultat"}`, plus `strategie_id`, `params`, `source` depuis la barre v3),
-écrites avant que le résultat ne soit rendu.
+`{"identite", "ouvert_le", "resultat"}`, plus `strategie_id`, `params`, `source` depuis la barre v3,
+et `zones_coffre` depuis la barre v5), écrites avant que le résultat ne soit rendu.
 
 Une retouche du fichier d'une stratégie change son identité. Pour qu'elle ne rouvre pas le coffre,
 le passage compare aussi la clé (stratégie, paramètres, source) : voir `cle`.
 
-Un résultat déjà enregistré est repris tel quel (mêmes mesures), puis rejugé avec la barre en vigueur
-(`rejuger`) : une barre plus stricte s'applique sans rouvrir le coffre.
+Un résultat déjà enregistré pour **la même fenêtre** `zones_coffre` est repris tel quel (mêmes
+mesures), puis rejugé avec la barre en vigueur (`rejuger`) : une barre plus stricte aux mêmes dates
+s'applique sans rouvrir. Une barre dont le coffre a de nouvelles dates (coffre neuf) rouvre.
 """
 
 import json
@@ -35,6 +36,21 @@ def ouvertures(chemin: Path = CHEMIN_COFFRE) -> list[dict]:
 def cle(strategie_id: str, params: dict, source: str) -> str:
     """Stratégie, paramètres et source, sans l'empreinte du fichier."""
     return json.dumps({"strategie_id": strategie_id, "params": params, "source": source}, sort_keys=True)
+
+
+def meme_fenetre(ouverture: dict, zones_coffre: list | None) -> bool:
+    """Vrai si l'ouverture porte la même fenêtre coffre (absente = None, ouvertures pré-v5)."""
+    return ouverture.get("zones_coffre") == zones_coffre
+
+
+def resultat_enregistre(
+    ouvertures: list[dict], identite: str, zones_coffre: list | None
+) -> dict | None:
+    """Résultat déjà ouvert pour cette identité et cette fenêtre ; None sinon."""
+    for o in ouvertures:
+        if o.get("identite") == identite and meme_fenetre(o, zones_coffre):
+            return o.get("resultat")
+    return None
 
 
 def _seuil(x: float) -> str:
@@ -86,20 +102,23 @@ def ouvrir(
     *,
     chemin: Path = CHEMIN_COFFRE,
     source: str | None = None,
+    zones_coffre: list | None = None,
 ) -> dict | None:
-    """Juge l'essai sur le coffre (bougies à l'unité de la stratégie) ; None s'il a déjà été ouvert.
+    """Juge l'essai sur le coffre (bougies à l'unité de la stratégie) ; None s'il a déjà été ouvert
+    pour la même fenêtre `zones_coffre`.
 
     Passe si trades_min, gain (et resultat_min_usd si fixé), et perte max coffre tiennent.
     """
     chemin = Path(chemin)
     deja = ouvertures(chemin)
-    if any(o["identite"] == identite for o in deja):
+    if any(o["identite"] == identite and meme_fenetre(o, zones_coffre) for o in deja):
         return None
     resultat = _juger(bougies, strategie, params, couts, barre)
     ouverture = {
         "identite": identite,
         "ouvert_le": datetime.now(UTC).isoformat(timespec="seconds"),
         "resultat": resultat,
+        "zones_coffre": zones_coffre,
     }
     if source is not None:
         ouverture.update({"strategie_id": strategie.id, "params": params, "source": source})
