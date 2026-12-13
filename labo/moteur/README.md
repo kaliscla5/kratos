@@ -10,17 +10,17 @@ L'historique de bougies (`get_price_history`) n'a **ni bid ni ask** (`bid_ask: f
 
 ## Pipeline de mesure (câblé)
 
-1. Journal : `labo/sorties/spreads.json` — échantillons `{t, heure_utc, bid, ask, spread}` + médiane **seulement** pour les heures UTC réellement vues.
-2. Module : `python -m labo.donnees.mesurer_spread` (secrets `TL_*`, comme la sonde).
+1. Journal : `labo/sorties/spreads.json` — échantillons `{t, heure_utc, bid, ask, spread}` (+ `exclu` si hors séance) ; médiane **seulement** sur échantillons **utiles**.
+2. Module : `python -m labo.donnees.mesurer_spread` (secrets `TL_*`, comme la sonde). **Exclut** marché fermé (calendrier or) et prix figés (même bid/ask que le précédent) — non ajoutés / hors médiane.
 3. Workflow : `.github/workflows/spreads.yml` — cron horaire UTC + `workflow_dispatch`. **N'écrit pas** `couts.json` (accumulation seule).
-4. Application manuelle / PR : `python -m labo.donnees.mesurer_spread --sans-echantillon --appliquer` quand `heures_couvertes` ≥ 12.
+4. Application manuelle / PR : `python -m labo.donnees.mesurer_spread --sans-echantillon --appliquer` quand `heures_couvertes` ≥ 12 **et** fenêtre utile ≥ **14 jours** (2–4 semaines de mesure propre avant de réappliquer).
 
 ### Re-mesurer / réappliquer
 
 1. Vérifier les secrets Actions `TL_EMAIL`, `TL_MOT_DE_PASSE`, `TL_SERVEUR`.
 2. GitHub → Actions → **Mesure spread live** → **Run workflow** (branche `main`), ou laisser le cron `12 * * * *`.
-3. Suivre `labo/sorties/spreads.json` (`heures_couvertes`). Week-end / pause marché : certaines heures resteront vides — **ne pas les inventer**.
-4. Pour remplacer le profil dans `couts.json` (≥ 12 h UTC distinctes, réglable) :
+3. Suivre `labo/sorties/spreads.json` (`heures_couvertes`, `echantillons_utiles` / `echantillons_exclus`). Week-end / pause / cotation morte : exclus — **ne pas inventer** d'heures.
+4. Pour remplacer le profil dans `couts.json` (≥ 12 h UTC utiles **et** ≥ 14 j de span utile, réglables via `--min-heures` / `--min-jours`) :
 
 ```bash
 python -m labo.donnees.mesurer_spread --sans-echantillon --appliquer
@@ -28,4 +28,4 @@ python -m labo.donnees.mesurer_spread --sans-echantillon --appliquer
 python -m labo.donnees.mesurer_spread --appliquer
 ```
 
-`--appliquer` refuse si la couverture est insuffisante ; écrit dans `couts.json` uniquement les heures mesurées. Swaps / frais d'ouverture restent ceux de la fiche.
+`--appliquer` refuse si la couverture **ou** la durée utile est insuffisante ; écrit dans `couts.json` uniquement les heures mesurées utiles. Swaps / frais d'ouverture restent ceux de la fiche. Après correction du filtre : **attendre 2–4 semaines** de journal propre avant de réappliquer.
