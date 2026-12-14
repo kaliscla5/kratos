@@ -6,8 +6,8 @@ Soft-skip si déjà présent / déjà jugé / famille inconnue / live-ordre.
 Live et ordre restent false. Pas d'INTERRUPTEUR.
 
 Pause anti-spam juge : env `KRATOS_PAUSE_MATERIALISER` ∈ {1,true,oui,on}
-→ etat `pause`, aucune écriture (faiseur peut encore proposer). Actions pose
-la var repo (défaut 1). Reprise : `KRATOS_PAUSE_MATERIALISER=0`.
+→ etat `pause`, aucune écriture (faiseur peut encore proposer). Actions :
+défaut `0` (écrit les grilles). Re-pause : `KRATOS_PAUSE_MATERIALISER=1`.
 
 Supporte les racines : pause*, barre*, londres*, newyork*, orc*, pullback*,
 sweep*, tjr*. Pause auto = journalier seulement ; les autres gardent l'unité source.
@@ -46,7 +46,7 @@ DOSSIER_STRATEGIES = Path("labo") / "strategies"
 CHEMIN_RAPPORT = Path("labo") / "sorties" / "materialisation.json"
 CHEMIN_PASSAGE = Path("labo") / "sorties" / "dernier_passage.json"
 
-# Anti-spam juge (Faiseur→materialiser→path trigger). Actions : vars défaut « 1 ».
+# Anti-spam juge (Faiseur→materialiser→path trigger). Actions : vars défaut « 0 ».
 ENV_PAUSE_MATERIALISER = "KRATOS_PAUSE_MATERIALISER"
 _PAUSE_OUI = frozenset({"1", "true", "oui", "on", "yes"})
 _MOTIF_PAUSE = (
