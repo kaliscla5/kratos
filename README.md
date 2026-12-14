@@ -59,7 +59,7 @@ Optionnel — scrape allowlist Éclaireur (Firecrawl / « Firecrawler ») :
 
 - `FIRECRAWL_API_KEY` — clé [Firecrawl](https://www.firecrawl.dev/). Absent ou vide : fetch HTTPS naïf seul. Présent : secours si le fetch naïf échoue ou est trop pauvre. `FIRECRAWL=0` force off. Détail : `labo/agents/README.md`, noms aussi dans `.env.example`.
 
-Jamais dans un fichier versionné, jamais dans une conversation.
+Noms locaux (sans valeurs) : voir [`.env.example`](.env.example). Jamais de secret dans un fichier versionné, jamais dans une conversation.
 
 Le bouton « Jeton GitHub » de la page sert seulement à lancer `decisions.yml`. Utiliser un jeton à grain fin, limité à ce dépôt, droit « Actions : écriture » seulement, avec une expiration courte. Il reste dans la session du navigateur.
 

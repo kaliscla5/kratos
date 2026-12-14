@@ -15,6 +15,7 @@ from labo.papier.champion import (
     ecrire,
     evaluer_candidat,
     evaluer_swap,
+    forcer_stdout_utf8,
     meme_grille,
     scanner,
 )
@@ -89,7 +90,7 @@ def test_refuse_si_mauvaise_barre():
 
 
 def test_refuse_confirmee_si_championne_sans_score_v4():
-    # Championne jetée / sans score V4 → aucune confirmée ne la bat (comparaison absente).
+    # Championne jetée / sans score → aucune confirmée ne la bat (comparaison absente).
     champ = _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, verdict="jetee", score=None)
     cand = _v("rivale-1j", {"pause": 2, "amplitude": 1.0, "tenue": 4}, score=120.0)
     out = evaluer_candidat(
@@ -97,7 +98,7 @@ def test_refuse_confirmee_si_championne_sans_score_v4():
         champion_id=CHAMPION_DEFAUT_ID, champion_params=CHAMPION_DEFAUT_PARAMS,
     )
     assert out["autorise"] is False
-    assert "sans score V4 comparable" in out["motif"]
+    assert "sans score v4 comparable" in out["motif"]
     assert out["score_championne"] is None
 
 
@@ -108,7 +109,7 @@ def test_refuse_si_championne_sans_verdict_v4():
         champion_id=CHAMPION_DEFAUT_ID, champion_params=CHAMPION_DEFAUT_PARAMS,
     )
     assert out["autorise"] is False
-    assert "sans score V4 comparable" in out["motif"]
+    assert "sans score v4 comparable" in out["motif"]
 
 
 def test_autorise_confirmee_meilleur_score_comparable():
@@ -131,7 +132,8 @@ def test_refuse_si_score_pas_meilleur():
         champion_id=CHAMPION_DEFAUT_ID, champion_params=CHAMPION_DEFAUT_PARAMS,
     )
     assert out["autorise"] is False
-    assert "≤" in out["motif"]
+    assert "<=" in out["motif"]
+    assert "≤" not in out["motif"]
 
 
 def test_scanner_une_seule_proposee(monkeypatch):
@@ -159,6 +161,33 @@ def test_scanner_rien_si_championne_sans_score_v4():
     assert scan["swap_autorise"] is False
     assert scan["qui_battent"] == 0
     assert scan["proposee"] is None
+    assert scan["chemin_comparable"]["score_championne_ok"] is False
+    assert scan["chemin_comparable"]["confirmees_meme_barre"] == 1
+    assert "≤" not in json.dumps(scan, ensure_ascii=False)
+
+
+def test_print_champion_ascii_safe_sous_cp1252(tmp_path, monkeypatch, capsys):
+    """Régression juge #43 : print JSON ne doit pas exiger des glyphes hors cp1252."""
+    _depot(
+        tmp_path,
+        verdicts=[
+            _v(CHAMPION_DEFAUT_ID, CHAMPION_DEFAUT_PARAMS, verdict="jetee", score=None),
+            _v("rivale-1j", {"pause": 2}, score=250.0),
+        ],
+    )
+    monkeypatch.setattr(champion_mod, "RACINE", tmp_path)
+    forcer_stdout_utf8()
+    resume = ecrire(tmp_path)
+    brut = json.dumps(resume, ensure_ascii=True, indent=2)
+    # Encodable en cp1252 (console Windows Actions).
+    brut.encode("cp1252")
+    assert "chemin_comparable" in resume
+    assert resume["live"] is False
+    assert "≤" not in brut and "≥" not in brut
+    # Smoke : capsys n'est pas cp1252, on vérifie juste que main-like print ne casse pas.
+    print(brut)
+    captured = capsys.readouterr()
+    assert "championne" in captured.out
 
 
 def test_scanner_gel_bloque_swap_meme_si_proposee():
@@ -303,7 +332,7 @@ def test_appliquer_refuse_swap_si_championne_sans_score_v4(tmp_path, monkeypatch
     ])
     resume = appliquer(tmp_path)
     assert resume["etat"] == "refuse"
-    assert "sans score V4 comparable" in resume["motif"]
+    assert "sans score v4 comparable" in resume["motif"]
     journal = json.loads((tmp_path / "labo" / "papier" / "journal.json").read_text())
     assert journal["strategie_id"] == CHAMPION_DEFAUT_ID
     assert len(journal["lignes"]) == 1

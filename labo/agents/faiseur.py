@@ -606,9 +606,11 @@ def lire_proposition(racine_depot: Path | None = None) -> dict | None:
 
 def main() -> None:
     prop = proposer()
-    print(json.dumps(prop, ensure_ascii=False, indent=2))
-    print(
-        "écrit : labo/sorties/proposition.json — "
+    from labo.console_utf8 import print_json, print_ligne
+
+    print_json(prop)
+    print_ligne(
+        "ecrit : labo/sorties/proposition.json - "
         "relancer `python -m labo.sorties.ecrire` pour agents.json (proposition_prete). "
         "Pas d'autopilote merge."
     )

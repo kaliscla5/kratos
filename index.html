@@ -4066,10 +4066,12 @@
                 ["Nouvelles", nombre(nouvellesEc.length, 0)],
                 ["Sautées", nombre(sauteesEc.length, 0)]
               ];
+              var llmEtat = (ec.llm && ec.llm.etat) || "—";
+              var llmProv = (ec.llm && ec.llm.provider) || "";
               fiche.stats = [
                 ["Nouvelles", nombre(nouvellesEc.length, 0)],
                 ["Sautées", nombre(sauteesEc.length, 0)],
-                ["LLM", (ec.llm && ec.llm.etat) || "—"],
+                ["LLM", llmProv ? (llmEtat + " · " + llmProv) : llmEtat],
                 ["Live", ec.live === false ? "off" : String(ec.live || "—")]
               ];
               if (nouvellesEc.length) {
@@ -4084,7 +4086,12 @@
               sauteesEc.slice(0, 4).forEach(function (s) {
                 fiche.logs.push({ t: "Déjà vue", d: String(s) });
               });
-              if (ec.llm && ec.llm.motif) fiche.logs.push({ t: "LLM", d: ec.llm.motif });
+              if (ec.llm && ec.llm.motif) {
+                var llmDetail = ec.llm.motif;
+                if (ec.llm.provider) llmDetail = "[" + ec.llm.provider + "] " + llmDetail;
+                if (ec.llm.cle_env) llmDetail += " · env " + ec.llm.cle_env;
+                fiche.logs.push({ t: "LLM", d: llmDetail });
+              }
             } else if (key === "lecteur") {
               fiche.lamp = ideesLect.length ? "on" : (lect.horodatage ? "warn" : "");
               fiche.val = nombre(ideesLect.length, 0);

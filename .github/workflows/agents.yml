@@ -56,6 +56,11 @@ jobs:
       github.event_name != 'workflow_run' ||
       github.event.workflow_run.conclusion == 'success'
     runs-on: ${{ fromJSON(vars.KRATOS_RUNS_ON || '["ubuntu-latest"]') }}
+    # Windows self-hosted (PC-KALIS) : console cp1252 sinon UnicodeEncodeError
+    # sur print JSON agents (`→` motifs routeur / LLM). Pause materialiser inchangée.
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
     defaults:
       run:
         # Git Bash requis sur le PC tour Windows (scripts publier.sh).
@@ -81,15 +86,15 @@ jobs:
           if [ "$EVENT_NAME" = "workflow_run" ]; then
             echo "role=faiseur" >> "$GITHUB_OUTPUT"
             echo "source=labo/agents/sources/note-tenue.md" >> "$GITHUB_OUTPUT"
-            echo "déclencheur=post-juge → Faiseur"
+            echo "declencheur=post-juge -> Faiseur"
           elif [ "$EVENT_NAME" = "schedule" ]; then
             echo "role=boucle" >> "$GITHUB_OUTPUT"
             echo "source=labo/agents/sources/note-tenue.md" >> "$GITHUB_OUTPUT"
-            echo "déclencheur=cron → Boucle"
+            echo "declencheur=cron -> Boucle"
           else
             echo "role=${INPUT_ROLE:-faiseur}" >> "$GITHUB_OUTPUT"
             echo "source=${INPUT_SOURCE:-labo/agents/sources/note-tenue.md}" >> "$GITHUB_OUTPUT"
-            echo "déclencheur=manuel → ${INPUT_ROLE:-faiseur}"
+            echo "declencheur=manuel -> ${INPUT_ROLE:-faiseur}"
           fi
       - name: Lancer le rôle
         env:

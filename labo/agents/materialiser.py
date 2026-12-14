@@ -710,23 +710,25 @@ def main(argv: list[str] | None = None) -> None:
     else:
         rapport = materialiser_batch(ecrire=ecrire, limite=args.limite)
         affichable = rapport
-    print(json.dumps(affichable, ensure_ascii=False, indent=2))
+    from labo.console_utf8 import print_json, print_ligne
+
+    print_json(affichable)
     if rapport.get("etat") == "ecrit":
         n = rapport.get("ecrits") or 1
         chemins = rapport.get("chemins") or ([rapport.get("chemin")] if rapport.get("chemin") else [])
-        print(
-            f"écrit : {n} fichier(s) — {', '.join(str(c) for c in chemins[:8])} — "
-            "publier labo/strategies/** déclenche juge.yml. Live off."
+        print_ligne(
+            f"ecrit : {n} fichier(s) - {', '.join(str(c) for c in chemins[:8])} - "
+            "publier labo/strategies/** declenche juge.yml. Live off."
         )
     elif rapport.get("etat") == "pret":
-        print(
-            f"prêt dry-run : {rapport.get('prets') or 1} — "
-            "relancer avec --ecrire pour écrire."
+        print_ligne(
+            f"pret dry-run : {rapport.get('prets') or 1} - "
+            "relancer avec --ecrire pour ecrire."
         )
     elif rapport.get("etat") == "pause":
-        print(f"pause : {rapport.get('motif')}")
+        print_ligne(f"pause : {rapport.get('motif')}")
     else:
-        print(f"skip : {rapport.get('motif')}")
+        print_ligne(f"skip : {rapport.get('motif')}")
 
 
 if __name__ == "__main__":

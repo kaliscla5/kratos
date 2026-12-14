@@ -21,6 +21,11 @@ jobs:
   juger:
     runs-on: ${{ fromJSON(vars.KRATOS_RUNS_ON || '["ubuntu-latest"]') }}
     timeout-minutes: 350
+    # Windows self-hosted (PC-KALIS) : console cp1252 sinon UnicodeEncodeError sur
+    # print JSON (champion ≤ / accents). UTF-8 + code ASCII-safe dans champion.main.
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
     defaults:
       run:
         # Git Bash requis sur le PC tour Windows (scripts publier.sh).

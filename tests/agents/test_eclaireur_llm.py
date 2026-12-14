@@ -77,6 +77,8 @@ def test_skip_sans_cle():
     assert out["etat"] == "skip"
     assert out["resume"] is None
     assert ENV_CLE in out["motif"]
+    assert out.get("provider") == "xai"
+    assert out.get("cle_env") == ENV_CLE
 
 
 def test_skip_cle_vide():
@@ -86,6 +88,20 @@ def test_skip_cle_vide():
     )
     assert out["etat"] == "skip"
     assert out["resume"] is None
+    assert out.get("provider") == "xai"
+    assert out.get("cle_env") == ENV_CLE
+
+
+def test_skip_cle_ok_sans_nouvelles():
+    """Clé présente + rien à résumer : motif distinct + provider visible."""
+    out = resumer_sources([], environ={ENV_CLE: "test-key-fake"})
+    assert out["etat"] == "skip"
+    assert out["resume"] is None
+    assert "cle OK" in out["motif"]
+    assert out.get("provider") == "xai"
+    assert out.get("cle_env") == ENV_CLE
+    assert valider_bloc_llm(out)["provider"] == "xai"
+    assert valider_bloc_llm(out)["cle_env"] == ENV_CLE
 
 
 def test_ok_avec_mock():
@@ -109,6 +125,8 @@ def test_apinex_flag_sans_cle_skip():
     assert out["etat"] == "skip"
     assert out["resume"] is None
     assert ENV_APINEX_CLE in out["motif"]
+    assert out.get("provider") == PROVIDER_APINEX
+    assert out.get("cle_env") == ENV_APINEX_CLE
 
 
 def test_apinex_flag_ok_mock():

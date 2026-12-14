@@ -1,4 +1,4 @@
-"""Champion papier : une seule grille active ; swap seulement si une autre la bat sous V4.
+"""Champion papier : une seule grille active ; swap seulement si une autre la bat sous la barre.
 
 Invariants Artémis : `live` false, `ordre_reel` false, interrupteur OFF.
 Aujourd'hui le journal suit **pausegain-1j** (pause 3, amplitude 1,6, tenue 5).
@@ -6,14 +6,16 @@ Aujourd'hui le journal suit **pausegain-1j** (pause 3, amplitude 1,6, tenue 5).
 Règle minimale :
 1. Une seule championne papier à la fois (le journal ouvert, sinon le défaut ci-dessous).
 2. Swap autorisé seulement si la candidate a un verdict **confirmée** sur la barre
-   en vigueur (V4 : DD ≤ 9 %, hasard, trades min, plancher USD, coffre).
-3. La championne doit aussi avoir un **score V4 comparable** (même barre) ; sans score
+   en vigueur (DD <= seuil, hasard, trades min, plancher USD, coffre).
+3. La championne doit aussi avoir un **score comparable** (même barre) ; sans score
    (jetée / absent) → aucune confirmée ne la bat. Si scores présents, le score
    candidate doit être **strictement supérieur** à celui de la championne.
 4. Parmi les confirmées qui battent, on ne propose qu'**une** grille (meilleur score).
-5. **Gel bascule** : tant que `GEL_BASCULE` est True, aucun swap (même confirmée V4
+5. **Gel bascule** : tant que `GEL_BASCULE` est True, aucun swap (même confirmée
    type 2,2/5/5) sans `preuve_stats` explicite sur la décision — audit juge.
 6. Aucun ordre, aucun merge auto : la gate refuse ou autorise ; Kalis dit oui/non.
+
+Stdout Actions Windows : motifs ASCII (`<=` / `->`) + `print_json` (run juge #43).
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from labo.console_utf8 import ascii_console, forcer_stdout_utf8, print_json
 from labo.juge.barre import charger_barre
 from labo.juge.registre import _ecrire_atomique
 
@@ -31,14 +34,19 @@ CHAMPION_DEFAUT_ID = "pausegain-1j"
 CHAMPION_DEFAUT_PARAMS = {"pause": 3, "amplitude": 1.6, "tenue": 5}
 
 # Audit gel-championne : gèle la bascule papier. Contexte registre — pausegain
-# amplitude 2,2 / pause 5 / tenue 5 est confirmée V4 (score ~1059) mais sans
+# amplitude 2,2 / pause 5 / tenue 5 est confirmée (score ~1059) mais sans
 # preuve stats papier hors juge. Lever seulement après revue stats + éventuellement
 # `preuve_stats: true` sur le oui Décisions.
 GEL_BASCULE = True
 MOTIF_GEL = (
-    "bascule gelée : pas de swap vers une autre grille "
+    "bascule gelee : pas de swap vers une autre grille "
     "(ex. pausegain 2,2/5/5) sans preuve stats papier"
 )
+
+
+def _motif_ascii(texte: str) -> str:
+    """Motifs gate / JSON champion : ASCII-safe pour console Windows."""
+    return ascii_console(texte)
 
 
 def _norm(valeur):
@@ -152,8 +160,8 @@ def evaluer_candidat(
             **base,
             "autorise": False,
             "motif": (
-                "pas confirmée sous V4 (il faut DD ≤ "
-                f"{barre.get('perte_max_pct')} %, hasard, trades ≥ {barre.get('trades_min')}, coffre)"
+                f"pas confirmée sous v{version} (il faut DD <= "
+                f"{barre.get('perte_max_pct')} %, hasard, trades >= {barre.get('trades_min')}, coffre)"
             ),
         }
     score_c = _score(candidat)
@@ -163,8 +171,8 @@ def evaluer_candidat(
             **base,
             "autorise": False,
             "motif": (
-                "championne sans score V4 comparable "
-                "(confirmée V4 ne bat pas une grille sans score sur la même barre)"
+                f"championne sans score v{version} comparable "
+                f"(confirmée v{version} ne bat pas une grille sans score sur la même barre)"
             ),
             "score_championne": None,
         }
@@ -172,13 +180,15 @@ def evaluer_candidat(
         return {
             **base,
             "autorise": False,
-            "motif": f"score {score_c:.2f} ≤ championne ({score_ch:.2f})",
+            "motif": f"score {score_c:.2f} <= championne ({score_ch:.2f})",
             "score_championne": score_ch,
         }
     return {
         **base,
         "autorise": True,
-        "motif": f"confirmée V4 et score {score_c:.2f} > championne ({score_ch:.2f})",
+        "motif": (
+            f"confirmée v{version} et score {score_c:.2f} > championne ({score_ch:.2f})"
+        ),
         "score_championne": score_ch,
     }
 
@@ -243,6 +253,58 @@ def evaluer_swap(
     }
 
 
+def _chemin_comparable(
+    *,
+    version: int,
+    champ_v: dict | None,
+    confirmees_v: list,
+    qui_battent: int,
+) -> dict:
+    """Documente comment une confirmée devient comparable sous la barre (sans lever le gel)."""
+    score_ok = champ_v is not None and champ_v.get("score") is not None
+    etapes = [
+        f"1. La championne doit avoir un score sur barre v{version} "
+        "(verdict garde/retenue/confirmee — pas jetee).",
+        "2. Les confirmées de la même barre peuvent alors être comparées au score "
+        "(candidate strictement > championne).",
+        "3. Gel bascule et swap auto restent séparés : GEL_BASCULE / preuve_stats ; "
+        "live OFF ; aucun swap auto.",
+        "4. Après un passage juge : `python -m labo.papier.champion` "
+        "(stdout UTF-8) rafraîchit labo/sorties/champion.json.",
+    ]
+    if score_ok:
+        motif = (
+            f"championne scorable v{version} "
+            f"(score={champ_v.get('score')}, verdict={champ_v.get('verdict')}) "
+            f"— {qui_battent} confirmée(s) la battent sous la règle score"
+        )
+    else:
+        motif_juge = None if champ_v is None else champ_v.get("motif")
+        motif = (
+            f"championne sans score v{version} comparable "
+            f"(verdict={None if champ_v is None else champ_v.get('verdict')}"
+            f"{'' if not motif_juge else f', {motif_juge}'}) "
+            f"— {len(confirmees_v)} confirmée(s) v{version} présentes mais non comparables "
+            "tant que la championne n'a pas de score (règle ENG-144, inchangée)"
+        )
+        etapes.insert(
+            1,
+            "1b. Chemin pour scorer la grille suivie : variante params qui passe DD/trades/"
+            "plancher sous la barre en vigueur (ex. catalogue densifié), puis rejouer le juge ; "
+            "ne pas inventer un score pour une jetee.",
+        )
+    return {
+        "score_championne_ok": score_ok,
+        "confirmees_meme_barre": len(confirmees_v),
+        "qui_battent_si_score": qui_battent,
+        "motif": _motif_ascii(motif),
+        "etapes": etapes,
+        "gel_bascule": GEL_BASCULE,
+        "live": False,
+        "swap_auto": False,
+    }
+
+
 def scanner(
     verdicts: list,
     barre: dict,
@@ -250,12 +312,13 @@ def scanner(
     *,
     preuve_stats: bool = False,
 ) -> dict:
-    """Post-juge : y a-t-il une (seule) confirmée V4 qui bat la championne ?"""
+    """Post-juge : y a-t-il une (seule) confirmée qui bat la championne sous la barre ?"""
     champ_id, champ_params = champion_actuel(journal)
     version = barre["version"]
     champ_v = meilleur_verdict(verdicts, champ_id, champ_params, version)
+    liste_conf = confirmees(verdicts, version)
     batteuses = []
-    for cand in confirmees(verdicts, version):
+    for cand in liste_conf:
         if meme_grille(cand.get("strategie_id"), cand.get("params"), champ_id, champ_params):
             continue
         detail = evaluer_candidat(
@@ -268,25 +331,26 @@ def scanner(
     gele = bool(GEL_BASCULE and not preuve_stats)
     swap_ok = proposee is not None and not gele
     if proposee is None:
-        motif = "aucune confirmée V4 ne bat la championne"
+        motif = f"aucune confirmée v{version} ne bat la championne"
     elif gele:
         motif = MOTIF_GEL
     else:
         motif = f"candidate {proposee['strategie_id']} — {proposee['motif']}"
     regle = (
-        "Swap papier seulement si une grille confirmée V4 "
-        f"(DD ≤ {barre.get('perte_max_pct')} %, hasard ≤ {barre.get('hasard_max')}, "
-        f"trades ≥ {barre.get('trades_min')}) bat clairement la championne au score, "
-        "et seulement si la championne a elle-même un score V4 comparable. "
+        f"Swap papier seulement si une grille confirmée v{version} "
+        f"(DD <= {barre.get('perte_max_pct')} %, hasard <= {barre.get('hasard_max')}, "
+        f"trades >= {barre.get('trades_min')}) bat clairement la championne au score, "
+        f"et seulement si la championne a elle-même un score v{version} comparable. "
         "Une seule championne."
     )
     if GEL_BASCULE:
-        regle += " Bascule gelée sans preuve_stats (audit : pas de jump 2,2/5/5)."
+        regle += " Bascule gelee sans preuve_stats (audit : pas de jump 2,2/5/5)."
+    champ_motif = None if champ_v is None else champ_v.get("motif")
     return {
         "live": False,
         "ordre_reel": False,
         "barre_version": version,
-        "regle": regle,
+        "regle": _motif_ascii(regle),
         "gel_bascule": GEL_BASCULE,
         "preuve_stats": bool(preuve_stats),
         "championne": {
@@ -294,13 +358,20 @@ def scanner(
             "params": champ_params,
             "verdict": None if champ_v is None else champ_v.get("verdict"),
             "score": None if champ_v is None else champ_v.get("score"),
-            "motif": None if champ_v is None else champ_v.get("motif"),
+            "motif": None if champ_motif is None else _motif_ascii(str(champ_motif)),
+            "proximite": None if champ_v is None else champ_v.get("proximite"),
         },
-        "confirmees_v": len(confirmees(verdicts, version)),
+        "confirmees_v": len(liste_conf),
         "qui_battent": len(batteuses),
         "proposee": proposee,
         "swap_autorise": swap_ok,
-        "motif": motif,
+        "motif": _motif_ascii(motif),
+        "chemin_comparable": _chemin_comparable(
+            version=version,
+            champ_v=champ_v,
+            confirmees_v=liste_conf,
+            qui_battent=len(batteuses),
+        ),
     }
 
 
@@ -350,7 +421,8 @@ def ecrire(racine: Path | None = None) -> dict:
 
 
 def main() -> None:
-    print(json.dumps(ecrire(), ensure_ascii=False, indent=2))
+    # Fichier champion.json UTF-8 ; print Actions ASCII-safe (cp1252).
+    print_json(ecrire())
 
 
 if __name__ == "__main__":

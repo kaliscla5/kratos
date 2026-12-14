@@ -138,16 +138,18 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv if argv is not None else sys.argv[1:])
     rapport = enchainer(web=not args.sans_web)
-    print(json.dumps(rapport, ensure_ascii=False, indent=2))
+    from labo.console_utf8 import print_json, print_ligne
+
+    print_json(rapport)
     if rapport.get("faiseur"):
-        print(
-            "boucle OK — proposition prête. "
-            "Materialiser --ecrire → catalogue → juge.yml (live off)."
+        print_ligne(
+            "boucle OK - proposition prete. "
+            "Materialiser --ecrire -> catalogue -> juge.yml (live off)."
         )
     else:
-        print(
-            "boucle OK — pas de nouvelle proposition inédite "
-            "(déjà jugé / file épuisée). Pas d'ordre, pas de merge."
+        print_ligne(
+            "boucle OK - pas de nouvelle proposition inedite "
+            "(deja juge / file epuisee). Pas d'ordre, pas de merge."
         )
 
 
