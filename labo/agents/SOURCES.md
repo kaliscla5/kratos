@@ -55,6 +55,7 @@ cible = Éclaireur + `eclaireur_web`. Soft-fail ; live / ordre OFF.
 - Timeout 15 s, taille max 768 KiB, `MAX_NOUVELLES=12`
 - Dédup URL + empreinte ; soft-skip déjà vu
 - Notes locales multi-familles (`note-familles-or.md`, sessions, structure) pour le Lecteur
-- LLM résumé optionnel : Actions = `LLM_ROUTER=1` + secret `APINEX_API_KEY` (fallback `XAI_API_KEY`) ; relie aux familles Artémis
+- LLM résumé + faits sourcés : Actions = `LLM_ROUTER=1` + secret `APINEX_API_KEY` (fallback `XAI_API_KEY`) ; `llm.faits` avec URL/ancre ; `extrait-eclaireur.md` pour Lecteur
+- `ECLAIREUR_FAITS=0` désactive l'extraction structurée (résumé seul)
 - Firecrawl optionnel : secret `FIRECRAWL_API_KEY` (voir `.env.example`)
-- Live / ordre OFF ; soft-skip si clé absente
+- Live / ordre OFF ; soft-skip si clé absente / contenu vide

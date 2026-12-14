@@ -17,12 +17,13 @@ Domaines hors liste refusés.
 trop court. Allowlist toujours respectée. Sans clé / `FIRECRAWL=0` : comportement actuel
 (fetch naïf seul). Bloc `web.firecrawl` dans `eclaireur.json` (etat / motif / utilises, jamais la clé).
 
-**Résumé LLM optionnel** : si l'env `XAI_API_KEY` est définie (non vide) **et** qu'il y a des
-`nouvelles` (sources inédites), un résumé qualitatif sans chiffre est ajouté dans
-`eclaireur.json` → `llm` (et `agents.json`). Sans clé : soft-skip (`llm.etat=skip`, motif
-« clé absente ») — allowlist seule, **aucun faux résumé**. Clé OK mais aucune source inédite :
-soft-skip « aucune nouvelle source à résumer » (pas d'appel xAI). Erreur API = soft-fail
-(`etat=erreur`), le scan continue. Voir [`SOURCES.md`](SOURCES.md) § LLM pour le déblocage.
+**Résumé + faits sourcés (LLM optionnel)** : si l'env `XAI_API_KEY` (ou routeur Apinex) est
+définie **et** qu'il y a des `nouvelles`, un résumé qualitatif sans chiffre **et** des
+`llm.faits[]` (prise + `source_url` / `ancre` / `page` si dispo) sont ajoutés dans
+`eclaireur.json`. Un `extrait-eclaireur.md` (puces) est écrit sous `sources/` pour
+alimenter Lecteur → Faiseur — pas d'UI. Soft-skip si clé absente ou aucune nouvelle ;
+extraction vide = soft (`extraction=vide`), pas de faux faits. `ECLAIREUR_FAITS=0` =
+résumé seul. Erreur API = soft-fail, le scan continue. Voir [`SOURCES.md`](SOURCES.md).
 
 ```bash
 python -m labo.agents.eclaireur

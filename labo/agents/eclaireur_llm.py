@@ -4,8 +4,11 @@ Défaut prod : Grok via xAI (`XAI_API_KEY`, optionnel `XAI_MODEL`).
 Flags (off en prod sans GO) :
 - `LLM_PROVIDER=apinex` + `APINEX_API_KEY` → APInex `free/gpt-6-luna`
 - `LLM_ROUTER=1` → `labo.agents.llm_routeur` (free volume si clé, sinon xAI)
+- `ECLAIREUR_FAITS=0` → résumé seul, pas d'extraction structurée sourcée
 
 Sans flag / sans clé : soft-skip, aucun faux résumé.
+Après scrape : résumé + faits structurés avec référence source (URL / ancre)
+pour alimenter Lecteur/Faiseur — pas d'UI.
 Pas d'ordre, pas de live, pas de chiffre marché inventé.
 """
 
@@ -27,6 +30,7 @@ ENV_ROUTER = "LLM_ROUTER"
 ENV_APINEX_CLE = "APINEX_API_KEY"
 ENV_APINEX_MODELE = "APINEX_MODEL"
 ENV_APINEX_BASE = "APINEX_BASE_URL"
+ENV_FAITS = "ECLAIREUR_FAITS"
 
 PROVIDER_XAI = "xai"
 PROVIDER_APINEX = "apinex"
@@ -38,12 +42,32 @@ APINEX_MODELE_DEFAUT = "free/gpt-6-luna"
 APINEX_BASE_DEFAUT = "https://api.apinex.bond/v1"
 TIMEOUT_S = 30.0
 MAX_RESUME_CHARS = 640
+MAX_FAIT_CHARS = 220
+MAX_FAITS = 6
 MAX_EXTRAIT_SOURCE = 900
 MAX_SOURCES_RESUME = 8
+MAX_TOKENS_CHAT = 480
 
 _CHIFFRE = re.compile(r"\d")
+_FLAG_OFF = frozenset({"0", "false", "no", "off", "non"})
+_ANCRE_SLUG = re.compile(r"[^a-z\-]+")
 
 _SYSTEME = (
+    "Tu es l'Éclaireur Artémis : résumé qualitatif de sources de recherche "
+    "papier sur l'or. Propose seulement. Si une source évoque une idée de "
+    "setup, relie-la clairement à une famille Artémis parmi : pause, barre, "
+    "londres, newyork, orc, pullback, sweep, tjr — sans inventer de grille. "
+    "Interdits : prix, spreads, PnL, Sharpe, scores, pourcentages, dates "
+    "chiffrées, tickers numériques, tout chiffre arabe. Français. "
+    "Ne invente aucun fait absent des sources. "
+    "Réponds en JSON compact uniquement, sans markdown : "
+    '{"resume":"deux ou trois phrases","faits":[{"fait":"prise qualitative",'
+    '"source_index":0,"ancre":"titre de section si utile"}]} '
+    "source_index = index de la source listée (depuis zéro). "
+    "ancre = titre de section sans chiffre, ou chaîne vide."
+)
+
+_SYSTEME_RESUME_SEUL = (
     "Tu es l'Éclaireur Artémis : résumé qualitatif de sources de recherche "
     "papier sur l'or. Propose seulement. Si une source évoque une idée de "
     "setup, relie-la clairement à une famille Artémis parmi : pause, barre, "
@@ -66,6 +90,15 @@ def _router_actif(environ: dict[str, str] | None = None) -> bool:
     env = environ if environ is not None else os.environ
     brut = env.get(ENV_ROUTER, "")
     return isinstance(brut, str) and brut.strip() in {"1", "true", "yes", "on"}
+
+
+def faits_actifs(environ: dict[str, str] | None = None) -> bool:
+    """True sauf si `ECLAIREUR_FAITS=0|false|off` (extraction structurée off)."""
+    env = environ if environ is not None else os.environ
+    brut = env.get(ENV_FAITS, "")
+    if isinstance(brut, str) and brut.strip().lower() in _FLAG_OFF:
+        return False
+    return True
 
 
 def _route_eclaireur(environ: dict[str, str] | None = None):
@@ -141,56 +174,113 @@ def _nettoyer_resume(texte: str) -> str:
     return brut
 
 
+def _nettoyer_fait(texte: str) -> str:
+    brut = " ".join((texte or "").strip().split())
+    if len(brut) > MAX_FAIT_CHARS:
+        brut = brut[: MAX_FAIT_CHARS - 1].rstrip() + "…"
+    if not brut:
+        raise LlmRefuse("fait vide")
+    if not _sans_chiffre(brut):
+        raise LlmRefuse(f"fait avec chiffre refusé : {brut!r}")
+    return brut
+
+
+def _slug_ancre(titre: str) -> str:
+    brut = (titre or "").strip().lower().replace(" ", "-")
+    brut = _ANCRE_SLUG.sub("", brut).strip("-")
+    return brut[:80]
+
+
+def _titres_sections(texte: str) -> list[str]:
+    titres: list[str] = []
+    for ligne in (texte or "").splitlines():
+        s = ligne.strip()
+        if s.startswith("#"):
+            cand = s.lstrip("#").strip()
+            if cand and _sans_chiffre(cand):
+                titres.append(cand)
+    return titres
+
+
+def _lire_texte_source(item: dict, racine_depot=None) -> str:
+    chemin = str(item.get("chemin") or "").strip()
+    if not chemin or racine_depot is None:
+        return ""
+    from pathlib import Path
+
+    cand = Path(chemin)
+    if not cand.is_file():
+        cand = Path(racine_depot) / chemin
+    if not cand.is_file():
+        return ""
+    texte = cand.read_text(encoding="utf-8", errors="replace")
+    if texte.startswith("#") and "\n\n" in texte:
+        texte = texte.split("\n\n", 2)[-1]
+    return texte
+
+
 def _extraits_sources(nouvelles: list[dict], racine_depot=None) -> str:
     """Construit un prompt court à partir des nouvelles (chemins locaux)."""
     blocs: list[str] = []
-    for item in nouvelles[:MAX_SOURCES_RESUME]:
+    for idx, item in enumerate(nouvelles[:MAX_SOURCES_RESUME]):
         if not isinstance(item, dict):
             continue
         titre = str(item.get("titre") or "source").strip()
-        chemin = str(item.get("chemin") or "").strip()
         url = item.get("url")
-        entete = f"- titre: {titre}"
+        entete = f"- [{idx}] titre: {titre}"
         if isinstance(url, str) and url.strip():
             # Pas d'hôte chiffré typique ; on omet l'URL complète pour éviter
             # d'inciter le modèle à recopier des chemins numériques.
             entete += " (source web allowlist)"
         extrait = ""
-        if racine_depot is not None and chemin:
-            from pathlib import Path
-
-            cand = Path(chemin)
-            if not cand.is_file():
-                cand = Path(racine_depot) / chemin
-            if cand.is_file():
-                texte = cand.read_text(encoding="utf-8", errors="replace")
-                # Sauter l'en-tête URL du dump web.
-                if texte.startswith("#") and "\n\n" in texte:
-                    texte = texte.split("\n\n", 2)[-1]
-                extrait = " ".join(texte.split())[:MAX_EXTRAIT_SOURCE]
-                # Masquer les chiffres dans l'extrait envoyé (garde-fou entrée).
-                extrait = _CHIFFRE.sub(" ", extrait)
-                extrait = " ".join(extrait.split())
+        texte = _lire_texte_source(item, racine_depot)
+        if texte:
+            extrait = " ".join(texte.split())[:MAX_EXTRAIT_SOURCE]
+            # Masquer les chiffres dans l'extrait envoyé (garde-fou entrée).
+            extrait = _CHIFFRE.sub(" ", extrait)
+            extrait = " ".join(extrait.split())
+            sections = _titres_sections(texte)[:4]
+            if sections:
+                entete += " sections: " + " | ".join(sections)
         blocs.append(entete)
         if extrait:
             blocs.append(f"  extrait: {extrait}")
     return "\n".join(blocs) if blocs else "(aucune nouvelle)"
 
 
-def _payload_chat(modele: str, nouvelles: list[dict], racine_depot=None) -> dict:
-    user = (
-        "Résume qualitativement ces sources inédites pour le Lecteur. "
-        "Dis comment l'idée pourrait marcher (mécanisme) et quelle famille "
-        "Artémis elle touche si c'est clair. Aucun chiffre. Pas de conseil "
-        "d'ordre.\n\n"
-        + _extraits_sources(nouvelles, racine_depot)
-    )
+def _payload_chat(
+    modele: str,
+    nouvelles: list[dict],
+    racine_depot=None,
+    *,
+    avec_faits: bool = True,
+) -> dict:
+    if avec_faits:
+        systeme = _SYSTEME
+        user = (
+            "Extrais un résumé et des faits structurés pour le Lecteur/Faiseur. "
+            "Chaque fait = une prise qualitative sourcée (source_index). "
+            "Ancre = titre de section si dispo, sinon vide. "
+            "Aucun chiffre. Pas de conseil d'ordre. JSON seul.\n\n"
+            + _extraits_sources(nouvelles, racine_depot)
+        )
+        max_tokens = MAX_TOKENS_CHAT
+    else:
+        systeme = _SYSTEME_RESUME_SEUL
+        user = (
+            "Résume qualitativement ces sources inédites pour le Lecteur. "
+            "Dis comment l'idée pourrait marcher (mécanisme) et quelle famille "
+            "Artémis elle touche si c'est clair. Aucun chiffre. Pas de conseil "
+            "d'ordre.\n\n"
+            + _extraits_sources(nouvelles, racine_depot)
+        )
+        max_tokens = 220
     return {
         "model": modele,
         "temperature": 0.2,
-        "max_tokens": 220,
+        "max_tokens": max_tokens,
         "messages": [
-            {"role": "system", "content": _SYSTEME},
+            {"role": "system", "content": systeme},
             {"role": "user", "content": user},
         ],
     }
@@ -271,6 +361,115 @@ def _meta_llm(
     return meta
 
 
+def _parser_reponse_llm(brut: str) -> tuple[str, list[dict]]:
+    """Parse JSON {resume, faits} ou repli texte → résumé seul."""
+    texte = (brut or "").strip()
+    if not texte:
+        raise LlmRefuse("résumé vide")
+    # Enlever fences markdown éventuelles.
+    if texte.startswith("```"):
+        lignes = texte.splitlines()
+        if lignes and lignes[0].startswith("```"):
+            lignes = lignes[1:]
+        if lignes and lignes[-1].strip() == "```":
+            lignes = lignes[:-1]
+        texte = "\n".join(lignes).strip()
+    try:
+        obj = json.loads(texte)
+    except json.JSONDecodeError:
+        return _nettoyer_resume(texte), []
+    if isinstance(obj, str):
+        return _nettoyer_resume(obj), []
+    if not isinstance(obj, dict):
+        raise LlmRefuse("réponse LLM : objet ou texte attendu")
+    resume_brut = obj.get("resume")
+    if not isinstance(resume_brut, str):
+        raise LlmRefuse("resume manquant dans JSON")
+    resume = _nettoyer_resume(resume_brut)
+    faits_brut = obj.get("faits")
+    if faits_brut is None:
+        return resume, []
+    if not isinstance(faits_brut, list):
+        raise LlmRefuse("faits : liste requise")
+    return resume, [f for f in faits_brut if isinstance(f, dict)]
+
+
+def _rattacher_sources(
+    faits_brut: list[dict],
+    nouvelles: list[dict],
+    *,
+    racine_depot=None,
+) -> list[dict]:
+    """Valide les faits et attache URL / chemin / ancre depuis les nouvelles."""
+    propres: list[dict] = []
+    for item in faits_brut[:MAX_FAITS]:
+        try:
+            fait = _nettoyer_fait(str(item.get("fait") or ""))
+        except LlmRefuse:
+            continue
+        idx = item.get("source_index", 0)
+        try:
+            index = int(idx)
+        except (TypeError, ValueError):
+            index = 0
+        if index < 0 or index >= len(nouvelles):
+            index = 0
+        source = nouvelles[index] if nouvelles else {}
+        if not isinstance(source, dict):
+            source = {}
+        propre: dict = {"fait": fait}
+        chemin = source.get("chemin")
+        if isinstance(chemin, str) and chemin.strip():
+            propre["chemin"] = chemin.strip()
+        url = source.get("url")
+        if isinstance(url, str) and url.strip().startswith("https://"):
+            propre["source_url"] = url.strip()
+        # Ancre : titre section fourni ou premier titre du fichier, slugifié.
+        ancre_brute = item.get("ancre")
+        titre_ancre = ""
+        if isinstance(ancre_brute, str) and ancre_brute.strip() and _sans_chiffre(ancre_brute):
+            titre_ancre = ancre_brute.strip()
+        else:
+            texte = _lire_texte_source(source, racine_depot)
+            titres = _titres_sections(texte)
+            if titres:
+                titre_ancre = titres[0]
+        if titre_ancre:
+            slug = _slug_ancre(titre_ancre)
+            if slug and _sans_chiffre(slug):
+                propre["ancre"] = f"#{slug}"
+                propre["ancre_titre"] = titre_ancre
+        page = item.get("page")
+        if isinstance(page, str) and page.strip() and _sans_chiffre(page):
+            propre["page"] = page.strip()[:40]
+        propres.append(propre)
+    return propres
+
+
+def valider_faits(donnees: Any) -> list[dict]:
+    """Normalise la liste `faits` ; [] si absent / vide."""
+    if donnees is None:
+        return []
+    if not isinstance(donnees, list):
+        raise LlmRefuse("llm.faits : liste requise")
+    propres: list[dict] = []
+    for item in donnees[:MAX_FAITS]:
+        if not isinstance(item, dict):
+            raise LlmRefuse("fait invalide")
+        fait = item.get("fait")
+        if not isinstance(fait, str) or not fait.strip():
+            raise LlmRefuse("fait.texte requis")
+        propre = {"fait": _nettoyer_fait(fait)}
+        for cle in ("chemin", "source_url", "ancre", "ancre_titre", "page"):
+            val = item.get(cle)
+            if isinstance(val, str) and val.strip():
+                if cle in {"ancre", "ancre_titre", "page"} and not _sans_chiffre(val):
+                    continue
+                propre[cle] = val.strip()
+        propres.append(propre)
+    return propres
+
+
 def valider_bloc_llm(donnees: Any) -> dict | None:
     """Normalise le bloc `llm` pour eclaireur.json ; None si absent."""
     if donnees is None:
@@ -287,16 +486,23 @@ def valider_bloc_llm(donnees: Any) -> dict | None:
         "etat": etat,
         "motif": motif.strip(),
         "resume": None,
+        "faits": [],
     }
     resume = donnees.get("resume")
     if etat == "ok":
         if not isinstance(resume, str) or not resume.strip():
             raise LlmRefuse("llm.resume requis si etat=ok")
         out["resume"] = _nettoyer_resume(resume)
+        out["faits"] = valider_faits(donnees.get("faits"))
     elif resume is not None and resume != "":
         # Pas de faux résumé en skip/erreur.
         if isinstance(resume, str) and resume.strip():
             raise LlmRefuse("llm.resume interdit hors etat=ok")
+    # Faits interdits hors ok (pas de faux takeaways).
+    faits_hors = donnees.get("faits")
+    if etat != "ok" and faits_hors not in (None, [], ()):
+        if isinstance(faits_hors, list) and faits_hors:
+            raise LlmRefuse("llm.faits interdit hors etat=ok")
     # provider / cle_env / modele : métadonnées de câblage, OK même en skip/erreur.
     out.update(
         _meta_llm(
@@ -305,6 +511,9 @@ def valider_bloc_llm(donnees: Any) -> dict | None:
             modele=donnees.get("modele") if isinstance(donnees.get("modele"), str) else None,
         )
     )
+    extraction = donnees.get("extraction")
+    if isinstance(extraction, str) and extraction.strip() in {"ok", "skip", "off", "vide"}:
+        out["extraction"] = extraction.strip()
     return out
 
 
@@ -317,7 +526,7 @@ def resumer_sources(
     cle: str | None = None,
     modele: str | None = None,
 ) -> dict:
-    """Résumé optionnel. Soft-skip si clé absente ; soft-erreur si API/garde-fou.
+    """Résumé + faits sourcés optionnels. Soft-skip si clé / contenu absent.
 
     Ne lève pas : le scan Éclaireur continue toujours (allowlist seule).
     Toujours exposer `provider` / `cle_env` (noms) même en skip — prouve le câblage.
@@ -335,6 +544,8 @@ def resumer_sources(
         return {
             "etat": "skip",
             "resume": None,
+            "faits": [],
+            "extraction": "skip",
             "motif": f"cle absente ({cle_attendue}) - allowlist seule",
             **meta,
         }
@@ -342,6 +553,8 @@ def resumer_sources(
         return {
             "etat": "skip",
             "resume": None,
+            "faits": [],
+            "extraction": "skip",
             "motif": "aucune nouvelle source a resumer (cle OK)",
             **meta,
         }
@@ -349,19 +562,37 @@ def resumer_sources(
     nom_modele = modele if modele is not None else lire_modele(environ)
     url_chat = lire_url_chat(environ)
     meta_ok = {**meta, **_meta_llm(provider=provider, cle_env=cle_attendue, modele=nom_modele)}
+    avec_faits = faits_actifs(environ)
     try:
-        corps = _payload_chat(nom_modele, nouvelles, racine_depot)
+        corps = _payload_chat(
+            nom_modele, nouvelles, racine_depot, avec_faits=avec_faits,
+        )
         brut = _appeler_chat(api_key, corps, url=url_chat, ouvrir=ouvrir)
-        resume = _nettoyer_resume(brut)
+        if avec_faits:
+            resume, faits_brut = _parser_reponse_llm(brut)
+            faits = _rattacher_sources(faits_brut, nouvelles, racine_depot=racine_depot)
+            extraction = "ok" if faits else "vide"
+        else:
+            resume = _nettoyer_resume(brut)
+            faits = []
+            extraction = "off"
         if route is not None:
             motif = f"résumé LLM via routeur ({route.motif})"
         elif provider == PROVIDER_APINEX:
             motif = "résumé LLM optionnel via APInex (propose-only, flag LLM_PROVIDER)"
         else:
             motif = "résumé LLM optionnel (propose-only)"
+        if avec_faits and faits:
+            motif += " + faits sourcés"
+        elif avec_faits and not faits:
+            motif += " (extraction vide — soft)"
+        elif not avec_faits:
+            motif += f" (faits off via {ENV_FAITS})"
         return {
             "etat": "ok",
             "resume": resume,
+            "faits": faits,
+            "extraction": extraction,
             "motif": motif,
             **meta_ok,
         }
@@ -369,6 +600,8 @@ def resumer_sources(
         return {
             "etat": "erreur",
             "resume": None,
+            "faits": [],
+            "extraction": "skip",
             "motif": f"LLM soft-fail : {exc}",
             **meta_ok,
         }
@@ -376,6 +609,29 @@ def resumer_sources(
         return {
             "etat": "erreur",
             "resume": None,
+            "faits": [],
+            "extraction": "skip",
             "motif": f"LLM soft-fail : {type(exc).__name__}",
             **meta_ok,
         }
+
+
+def markdown_faits(faits: list[dict]) -> str:
+    """Markdown puces qualitatives (sans URL chiffrée) pour le Lecteur."""
+    lignes = [
+        "# Extrait Éclaireur",
+        "",
+        "Faits structurés sourcés (entrée allowlist). Sans chiffre. Live off.",
+        "",
+    ]
+    for item in faits:
+        if not isinstance(item, dict):
+            continue
+        fait = item.get("fait")
+        if not isinstance(fait, str) or not fait.strip():
+            continue
+        if not _sans_chiffre(fait):
+            continue
+        lignes.append(f"- {fait.strip()}")
+    lignes.append("")
+    return "\n".join(lignes)
