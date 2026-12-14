@@ -75,20 +75,33 @@
         "statut": "refusé",
         "motif": "interrupteur éteint : aucun ordre envoyé"
       }
+    },
+    {
+      "evenement": "sortie",
+      "unite": "1j",
+      "bougie_t": "2026-12-13T23:00:00+00:00",
+      "entree_t": "2026-12-10T23:00:00+00:00",
+      "mode": "papier",
+      "live": false,
+      "horodatage": "2026-12-14T14:34:27.303198+00:00",
+      "sens": -1,
+      "prix_ref": 3731.0,
+      "prix_entree": 3683.72,
+      "stop": 3854.14,
+      "onces": 0.5957,
+      "couts_usd": -0.2,
+      "resultat_usd": -27.73,
+      "motif_sortie": "strategie",
+      "etat": "ferme",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      }
     }
   ],
   "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
-  "position": {
-    "sens": -1,
-    "prix_entree": 3683.72,
-    "stop": 3854.14,
-    "bougie_entree": "2026-12-10T23:00:00+00:00",
-    "unite": "1j",
-    "onces": 0.5957,
-    "prix_mark": 3695.76,
-    "resultat_latent_usd": -7.17,
-    "mark_horodatage": "2026-12-14T14:33:21.551152+00:00"
-  },
+  "position": null,
   "unite_papier": "1j",
   "archive_1h": {
     "motif": "Ancien suivi sur bougies 1h, abandonné le 2026-12-06 : le stop n'était pas lu (un trade stoppé s'affichait en gain), l'entrée se faisait au prix de clôture du signal, sans spread ni frais, et l'unité n'était pas celle de la stratégie jugée (1j). Gardé pour mémoire, hors résultat.",
@@ -233,7 +246,7 @@
     }
   },
   "en_attente": null,
-  "derniere_bougie_traitee": "2026-12-10T23:00:00+00:00",
+  "derniere_bougie_traitee": "2026-12-13T23:00:00+00:00",
   "derniere_bougie_fermee": "2026-12-10T23:00:00+00:00",
-  "seance_courante": null
+  "seance_courante": "2026-12-13T23:00:00+00:00"
 }
