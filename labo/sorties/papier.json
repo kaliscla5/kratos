@@ -1,8 +1,8 @@
 {
-  "horodatage": "2026-12-14T23:46:30.245416+00:00",
+  "horodatage": "2026-12-14T23:47:17.079272+00:00",
   "etape": 2,
   "etat": "ouvert",
-  "texte": "Journal ouvert pour pausegain-1j (pause 3, amplitude 1,6, tenue 5). Mode papier. Live verrouillé. Aucun ordre réel.",
+  "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
   "confirmees": [
     {
       "strategie_id": "pausegain-1j",
@@ -102,9 +102,9 @@
   "suivi": {
     "strategie_id": "pausegain-1j",
     "params": {
-      "pause": 3,
-      "amplitude": 1.6,
-      "tenue": 5
+      "pause": 4,
+      "amplitude": 1.7,
+      "tenue": 6
     },
     "decision_id": "suivi-papier",
     "reponse": "oui"
@@ -159,7 +159,7 @@
   "journal_meta": {
     "etat": "ouvert",
     "ouvert_le": "2026-12-02",
-    "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
+    "note": "Journal ouvert. ENG-158 : params suivis = pause 4 / amp 1,7 / tenue 6 (confirmée v5, score comparable). Ancienne 3/1,6/5 archivée dans params_precedents. pausegain-1j rejouée 1j (closes + séance courante). Live OFF. GEL_BASCULE inchangé. Aucun ordre réel.",
     "nombre_lignes": 4,
     "nombre_trades_fermes": 2,
     "resultat_net_usd": 159.37,
