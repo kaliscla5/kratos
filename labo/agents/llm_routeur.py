@@ -179,7 +179,7 @@ def _route_provider(
             modele=modele,
             url=url,
             cle_env=cle_env,
-            motif=f"clé absente ({cle_env}) — soft-skip",
+            motif=f"cle absente ({cle_env}) - soft-skip",
             sensibilite=sens,
             free_ok=free_ok,
         )
@@ -233,8 +233,8 @@ def choisir_route(
             url=None,
             cle_env=None,
             motif=(
-                f"{nom} : LLM interdit (déterministe / sensibilité critique) "
-                "— l'IA propose, le code juge ; live OFF"
+                f"{nom} : LLM interdit (deterministe / sensibilite critique) "
+                "- l'IA propose, le code juge ; live OFF"
             ),
             sensibilite=sens,
             free_ok=False,
@@ -252,8 +252,8 @@ def choisir_route(
                 url=None,
                 cle_env=None,
                 motif=(
-                    f"{nom} : free/aggregator refusé (sensibilité haute) "
-                    "sans LLM_ALLOW_FREE_HAUTE=1 — utiliser xai"
+                    f"{nom} : free/aggregator refuse (sensibilite haute) "
+                    "sans LLM_ALLOW_FREE_HAUTE=1 - utiliser xai"
                 ),
                 sensibilite=sens,
                 free_ok=False,
@@ -263,7 +263,7 @@ def choisir_route(
             force,
             env=env,
             free_ok=free_ok,
-            motif=f"override {ENV_PROVIDER}/{nom} → {force}",
+            motif=f"override {ENV_PROVIDER}/{nom} -> {force}",
         )
 
     # Haute (faiseur) : xAI only par défaut.
@@ -273,7 +273,7 @@ def choisir_route(
             PROVIDER_XAI,
             env=env,
             free_ok=False,
-            motif="faiseur / haute : xAI seulement (défaut Project)",
+            motif="faiseur / haute : xAI seulement (defaut Project)",
         )
 
     # Moyenne (lecteur / résuméur) : xAI ; free seulement si LLM_ALLOW_FREE_MOYENNE=1.
@@ -286,14 +286,14 @@ def choisir_route(
                     free,
                     env=env,
                     free_ok=True,
-                    motif=f"{nom} : free autorisé (LLM_ALLOW_FREE_MOYENNE) → {free}",
+                    motif=f"{nom} : free autorise (LLM_ALLOW_FREE_MOYENNE) -> {free}",
                 )
         return _route_provider(
             nom,
             PROVIDER_XAI,
             env=env,
             free_ok=False,
-            motif=f"{nom} : xAI (sensibilité moyenne)",
+            motif=f"{nom} : xAI (sensibilite moyenne)",
         )
 
     # Basse (éclaireur) : free d'abord si clé, sinon xAI.
@@ -304,14 +304,14 @@ def choisir_route(
             free,
             env=env,
             free_ok=True,
-            motif=f"éclaireur : quota free → {free}",
+            motif=f"eclaireur : quota free -> {free}",
         )
     return _route_provider(
         nom,
         PROVIDER_XAI,
         env=env,
         free_ok=True,
-        motif="éclaireur : pas de free key → xAI",
+        motif="eclaireur : pas de free key -> xAI",
     )
 
 
@@ -327,7 +327,7 @@ def resume_politique() -> list[dict[str, Any]]:
             "defaut": (
                 "none"
                 if SENSIBILITE[tache] == "critique"
-                else ("free→xai" if SENSIBILITE[tache] == "basse" else "xai")
+                else ("free->xai" if SENSIBILITE[tache] == "basse" else "xai")
             ),
         })
     return lignes

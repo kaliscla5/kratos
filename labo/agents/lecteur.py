@@ -164,9 +164,11 @@ def main(argv: list[str] | None = None) -> None:
     if len(args) != 1:
         raise SystemExit("usage : python -m labo.agents.lecteur <chemin-source>")
     lecture = lire(args[0])
-    print(json.dumps(lecture, ensure_ascii=False, indent=2))
-    print(
-        "écrit : labo/sorties/lecture.json — "
+    from labo.console_utf8 import print_json, print_ligne
+
+    print_json(lecture)
+    print_ligne(
+        "ecrit : labo/sorties/lecture.json - "
         "relancer `python -m labo.sorties.ecrire` pour agents.json. "
         "Pas d'autopilote merge."
     )

@@ -332,9 +332,11 @@ def main(argv: list[str] | None = None) -> None:
     if args:
         raise SystemExit("usage : python -m labo.agents.eclaireur [--web]")
     rapport = explorer(fetch_web=fetch_web)
-    print(json.dumps(rapport, ensure_ascii=False, indent=2))
-    print(
-        "écrit : labo/sorties/eclaireur.json — "
+    from labo.console_utf8 import print_json, print_ligne
+
+    print_json(rapport)
+    print_ligne(
+        "ecrit : labo/sorties/eclaireur.json - "
         "relancer `python -m labo.sorties.ecrire` pour agents.json. "
         "Pas d'autopilote merge."
     )

@@ -252,6 +252,25 @@ def _appeler_chat(
     return content
 
 
+def _meta_llm(
+    *,
+    provider: str | None,
+    cle_env: str | None,
+    modele: str | None = None,
+) -> dict:
+    """Métadonnées câblage (noms seulement, jamais la valeur de clé)."""
+    meta: dict = {}
+    if isinstance(provider, str) and provider.strip():
+        nom = provider.strip().lower()
+        if nom in PROVIDERS:
+            meta["provider"] = nom
+    if isinstance(cle_env, str) and cle_env.strip():
+        meta["cle_env"] = cle_env.strip()
+    if isinstance(modele, str) and modele.strip():
+        meta["modele"] = modele.strip()
+    return meta
+
+
 def valider_bloc_llm(donnees: Any) -> dict | None:
     """Normalise le bloc `llm` pour eclaireur.json ; None si absent."""
     if donnees is None:
@@ -278,14 +297,14 @@ def valider_bloc_llm(donnees: Any) -> dict | None:
         # Pas de faux résumé en skip/erreur.
         if isinstance(resume, str) and resume.strip():
             raise LlmRefuse("llm.resume interdit hors etat=ok")
-    modele = donnees.get("modele")
-    if isinstance(modele, str) and modele.strip() and etat == "ok":
-        out["modele"] = modele.strip()
-    provider = donnees.get("provider")
-    if isinstance(provider, str) and provider.strip() and etat == "ok":
-        nom = provider.strip().lower()
-        if nom in PROVIDERS:
-            out["provider"] = nom
+    # provider / cle_env / modele : métadonnées de câblage, OK même en skip/erreur.
+    out.update(
+        _meta_llm(
+            provider=donnees.get("provider") if isinstance(donnees.get("provider"), str) else None,
+            cle_env=donnees.get("cle_env") if isinstance(donnees.get("cle_env"), str) else None,
+            modele=donnees.get("modele") if isinstance(donnees.get("modele"), str) else None,
+        )
+    )
     return out
 
 
@@ -301,6 +320,7 @@ def resumer_sources(
     """Résumé optionnel. Soft-skip si clé absente ; soft-erreur si API/garde-fou.
 
     Ne lève pas : le scan Éclaireur continue toujours (allowlist seule).
+    Toujours exposer `provider` / `cle_env` (noms) même en skip — prouve le câblage.
     """
     env = environ if environ is not None else None
     route = _route_eclaireur(env)
@@ -309,22 +329,26 @@ def resumer_sources(
         cle_attendue = route.cle_env
     else:
         cle_attendue, _, _ = routeur.specs_provider(provider, env or {})
+    meta = _meta_llm(provider=provider, cle_env=cle_attendue)
     api_key = cle if cle is not None else lire_cle(environ)
     if not api_key:
         return {
             "etat": "skip",
             "resume": None,
-            "motif": f"clé absente ({cle_attendue}) — allowlist seule",
+            "motif": f"cle absente ({cle_attendue}) - allowlist seule",
+            **meta,
         }
     if not nouvelles:
         return {
             "etat": "skip",
             "resume": None,
-            "motif": "aucune nouvelle source à résumer",
+            "motif": "aucune nouvelle source a resumer (cle OK)",
+            **meta,
         }
 
     nom_modele = modele if modele is not None else lire_modele(environ)
     url_chat = lire_url_chat(environ)
+    meta_ok = {**meta, **_meta_llm(provider=provider, cle_env=cle_attendue, modele=nom_modele)}
     try:
         corps = _payload_chat(nom_modele, nouvelles, racine_depot)
         brut = _appeler_chat(api_key, corps, url=url_chat, ouvrir=ouvrir)
@@ -339,18 +363,19 @@ def resumer_sources(
             "etat": "ok",
             "resume": resume,
             "motif": motif,
-            "modele": nom_modele,
-            "provider": provider,
+            **meta_ok,
         }
     except LlmRefuse as exc:
         return {
             "etat": "erreur",
             "resume": None,
             "motif": f"LLM soft-fail : {exc}",
+            **meta_ok,
         }
     except Exception as exc:  # filet : jamais casser l'Éclaireur
         return {
             "etat": "erreur",
             "resume": None,
             "motif": f"LLM soft-fail : {type(exc).__name__}",
+            **meta_ok,
         }

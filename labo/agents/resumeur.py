@@ -201,9 +201,11 @@ def main(argv: list[str] | None = None) -> None:
     if args:
         raise SystemExit("usage : python -m labo.agents.resumeur")
     resume = resumer()
-    print(json.dumps(resume, ensure_ascii=False, indent=2))
-    print(
-        "écrit : labo/sorties/resume.json — "
+    from labo.console_utf8 import print_json, print_ligne
+
+    print_json(resume)
+    print_ligne(
+        "ecrit : labo/sorties/resume.json - "
         "relancer `python -m labo.sorties.ecrire` pour agents.json. "
         "Pas d'autopilote merge."
     )
