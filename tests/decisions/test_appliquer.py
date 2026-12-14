@@ -14,7 +14,7 @@ def _decision(tmp: Path, statut="en_attente", reponse=None):
         "statut": statut,
         "reponse": reponse,
         "strategie_id": "pausegain-1j",
-        "params": {"pause": 3, "amplitude": 1.6, "tenue": 5},
+        "params": {"pause": 4, "amplitude": 1.7, "tenue": 6},
         "date": "2026-12-02",
     }), encoding="utf-8")
 
@@ -25,7 +25,7 @@ def test_oui_ouvre_le_journal(tmp_path):
     assert resume["etat"] == "ouvert"
     journal = json.loads((tmp_path / "labo" / "papier" / "journal.json").read_text(encoding="utf-8"))
     assert journal["strategie_id"] == "pausegain-1j"
-    assert journal["params"]["amplitude"] == 1.6
+    assert journal["params"]["amplitude"] == 1.7
     assert journal["live"] is False
     assert journal["ordre_reel"] is False
     assert journal["lignes"] == []

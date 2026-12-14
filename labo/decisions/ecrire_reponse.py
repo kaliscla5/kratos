@@ -33,7 +33,7 @@ def ecrire(identifiant: str, reponse: str, racine: Path | None = None) -> dict:
     data["date"] = date.today().isoformat()
     if identifiant == "suivi-papier" and not data.get("strategie_id"):
         data["strategie_id"] = "pausegain-1j"
-        data["params"] = {"pause": 3, "amplitude": 1.6, "tenue": 5}
+        data["params"] = {"pause": 4, "amplitude": 1.7, "tenue": 6}
     _ecrire_atomique(chemin, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     resume = appliquer(root)
     return {"deja": False, "decision": data, "journal": resume}

@@ -8,31 +8,20 @@
   "championne": {
     "strategie_id": "pausegain-1j",
     "params": {
-      "pause": 3,
-      "amplitude": 1.6,
-      "tenue": 5
+      "pause": 4,
+      "amplitude": 1.7,
+      "tenue": 6
     },
-    "verdict": "jetee",
-    "score": null,
-    "motif": "perte max 10,1 % > 9 % en recherche",
+    "verdict": "confirmee",
+    "score": 695.123794593171,
+    "motif": "coffre en gain",
     "proximite": {
-      "note": 0.989,
-      "rang": "proche",
+      "note": 1.0,
+      "rang": "garde",
       "recherche": {
         "zone": "recherche",
         "trades_manquants": 0,
-        "gain_usd": 2196.997709454936,
-        "dd_exces_pct": 1.0957982029609958,
-        "plancher_manquant_usd": 0.0,
-        "ok_trades": true,
-        "ok_gain": true,
-        "ok_plancher": true,
-        "ok_dd": false
-      },
-      "validation": {
-        "zone": "validation",
-        "trades_manquants": 0,
-        "gain_usd": 592.2039135739532,
+        "gain_usd": 875.6916501756598,
         "dd_exces_pct": 0.0,
         "plancher_manquant_usd": 0.0,
         "ok_trades": true,
@@ -40,22 +29,47 @@
         "ok_plancher": true,
         "ok_dd": true
       },
-      "motif": "perte max 10,1 % > 9 % en recherche"
+      "validation": {
+        "zone": "validation",
+        "trades_manquants": 0,
+        "gain_usd": 695.123794593171,
+        "dd_exces_pct": 0.0,
+        "plancher_manquant_usd": 0.0,
+        "ok_trades": true,
+        "ok_gain": true,
+        "ok_plancher": true,
+        "ok_dd": true
+      },
+      "motif": "coffre en gain"
     }
   },
   "confirmees_v": 4,
-  "qui_battent": 0,
-  "proposee": null,
+  "qui_battent": 1,
+  "proposee": {
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 2.2,
+      "pause": 5,
+      "tenue": 5
+    },
+    "barre_version": 5,
+    "verdict": "confirmee",
+    "score": 1059.1841821965197,
+    "part_de_hasard": "5/100",
+    "motif_juge": "coffre en gain",
+    "autorise": true,
+    "motif": "confirmée v5 et score 1059.18 > championne (695.12)",
+    "score_championne": 695.123794593171
+  },
   "swap_autorise": false,
-  "motif": "aucune confirmée v5 ne bat la championne",
+  "motif": "bascule gelee : pas de swap vers une autre grille (ex. pausegain 2,2/5/5) sans preuve stats papier",
   "chemin_comparable": {
-    "score_championne_ok": false,
+    "score_championne_ok": true,
     "confirmees_meme_barre": 4,
-    "qui_battent_si_score": 0,
-    "motif": "championne sans score v5 comparable (verdict=jetee, perte max 10,1 % > 9 % en recherche) - 4 confirmée(s) v5 présentes mais non comparables tant que la championne n'a pas de score (règle ENG-144, inchangée)",
+    "qui_battent_si_score": 1,
+    "motif": "championne scorable v5 (score=695.123794593171, verdict=confirmee) - 1 confirmée(s) la battent sous la règle score",
     "etapes": [
       "1. La championne doit avoir un score sur barre v5 (verdict garde/retenue/confirmee — pas jetee).",
-      "1b. Chemin pour scorer la grille suivie : variante params qui passe DD/trades/plancher sous la barre en vigueur (ex. catalogue densifié), puis rejouer le juge ; ne pas inventer un score pour une jetee.",
       "2. Les confirmées de la même barre peuvent alors être comparées au score (candidate strictement > championne).",
       "3. Gel bascule et swap auto restent séparés : GEL_BASCULE / preuve_stats ; live OFF ; aucun swap auto.",
       "4. Après un passage juge : `python -m labo.papier.champion` (stdout UTF-8) rafraîchit labo/sorties/champion.json."

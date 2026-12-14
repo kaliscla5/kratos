@@ -36,7 +36,7 @@ CHAMPS_INTERDITS = frozenset({
 # Amplitude / pause / tenue densifiés autour du quasi-miss V4 (pausegain amp 1.8 → DD 9,3 %).
 # Serrage amp < 1.5 sur pause*-1j reste « mort » (skip resserrer) ; élargir amp reste ouvert.
 PALIERS = {
-    "amplitude": [0.5, 1.0, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.2],
+    "amplitude": [0.5, 1.0, 1.5, 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2],
     "pause": [3, 4, 5, 10, 20],
     "tenue": [3, 4, 5, 6, 7, 8, 13],
     "fenetre": [5, 10, 20, 40, 60],

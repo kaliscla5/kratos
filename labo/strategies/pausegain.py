@@ -19,11 +19,12 @@ class Pausegain(Pause):
         "peut garder le gain en limitant la plus mauvaise descente."
     )
     unites = ("1j",)
-    # Autour du quasi-miss V4 (amp 1.8 → DD 9,3 %) : densifier amp / pause / tenue
-    # pour le juge (points déjà jugés sautés). Live off — pas d'assouplir la barre.
+    # Autour du quasi-miss V4 (amp 1.8 → DD 9,3 %) + crans fins 1.85/1.95/2.1
+    # pour chasser DD <= 9 % près de la ligne 3/1.6/5. Points déjà jugés sautés.
+    # Live off — pas d'assouplir la barre.
     grille = {
         "pause": [3, 4, 5],
-        "amplitude": [1.6, 1.7, 1.8, 1.9, 2.0, 2.2],
+        "amplitude": [1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2],
         "tenue": [4, 5, 6],
     }
 

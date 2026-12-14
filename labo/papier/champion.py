@@ -1,7 +1,8 @@
 """Champion papier : une seule grille active ; swap seulement si une autre la bat sous la barre.
 
 Invariants Artémis : `live` false, `ordre_reel` false, interrupteur OFF.
-Aujourd'hui le journal suit **pausegain-1j** (pause 3, amplitude 1,6, tenue 5).
+Aujourd'hui le journal suit **pausegain-1j** (pause 4, amplitude 1,7, tenue 6)
+— variante v5 confirmée (score comparable) ; l'ancienne 3/1,6/5 reste jetée DD.
 
 Règle minimale :
 1. Une seule championne papier à la fois (le journal ouvert, sinon le défaut ci-dessous).
@@ -31,7 +32,9 @@ RACINE = Path(__file__).resolve().parents[2]
 
 # Champion papier actuel (décision suivi-papier). Ne pas changer sans passer la gate.
 CHAMPION_DEFAUT_ID = "pausegain-1j"
-CHAMPION_DEFAUT_PARAMS = {"pause": 3, "amplitude": 1.6, "tenue": 5}
+# Variante scorante v5 (confirmée, score ~695) — remplace 3/1.6/5 jetée DD 10,1 %.
+# GEL_BASCULE inchangé : pas de swap auto vers 2,2/5/5.
+CHAMPION_DEFAUT_PARAMS = {"pause": 4, "amplitude": 1.7, "tenue": 6}
 
 # Audit gel-championne : gèle la bascule papier. Contexte registre — pausegain
 # amplitude 2,2 / pause 5 / tenue 5 est confirmée (score ~1059) mais sans
