@@ -36,10 +36,10 @@
       "onces": 0.5957,
       "prix_mark": 3721.87,
       "resultat_latent_usd": -22.73,
-      "mark_horodatage": "2026-12-14T01:45:12.915784+00:00"
+      "mark_horodatage": "2026-12-14T01:46:17.306223+00:00"
     },
     "motif": "aucune entrée ni sortie nouvelle jusqu'à la bougie 2026-12-10T23:00:00+00:00"
   },
-  "horodatage": "2026-12-14T01:45:12.915784+00:00",
+  "horodatage": "2026-12-14T01:46:17.306223+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
 }
