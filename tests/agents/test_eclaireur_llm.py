@@ -16,14 +16,17 @@ from labo.agents.eclaireur_llm import (
     APINEX_MODELE_DEFAUT,
     ENV_APINEX_CLE,
     ENV_CLE,
+    ENV_FAITS,
     ENV_PROVIDER,
     ENV_ROUTER,
     LlmRefuse,
     PROVIDER_APINEX,
     _nettoyer_resume,
     lire_url_chat,
+    markdown_faits,
     resumer_sources,
     valider_bloc_llm,
+    valider_faits,
 )
 
 MAINTENANT = datetime(2026, 12, 9, 14, 0, tzinfo=UTC)
@@ -299,3 +302,150 @@ def test_explorer_llm_erreur_ne_casse_pas_scan(tmp_path):
     assert len(rapport["nouvelles"]) == 1
     assert rapport["llm"]["etat"] == "erreur"
     assert rapport["llm"]["resume"] is None
+    assert rapport["llm"]["faits"] == []
+
+
+def _json_faits_ok():
+    return json.dumps({
+        "resume": "Les sources soulignent une tenue calme avant d ouvrir une piste.",
+        "faits": [
+            {
+                "fait": "Une pause etroite precede souvent la suite sur l or",
+                "source_index": 0,
+                "ancre": "Idee calme",
+            },
+            {
+                "fait": "La famille pause reste la piste la plus claire",
+                "source_index": 0,
+                "ancre": "",
+            },
+        ],
+    }, ensure_ascii=False)
+
+
+def test_ok_faits_structures_avec_source_url(tmp_path):
+    src = tmp_path / "labo" / "agents" / "sources"
+    src.mkdir(parents=True)
+    (src / "web-kitco.md").write_text(
+        "# Source web (Éclaireur)\n\n"
+        "URL : https://www.kitco.com/opinion/gold\n\n"
+        "## Idee calme\n\n"
+        "- Une pause etroite precede souvent la suite\n",
+        encoding="utf-8",
+    )
+    nouvelles = [{
+        "chemin": "labo/agents/sources/web-kitco.md",
+        "titre": "Idee calme",
+        "empreinte": "b" * 32,
+        "url": "https://www.kitco.com/opinion/gold",
+    }]
+    out = resumer_sources(
+        nouvelles,
+        racine_depot=tmp_path,
+        environ={ENV_CLE: "test-key-fake"},
+        ouvrir=_ouvre_ok(_json_faits_ok()),
+    )
+    assert out["etat"] == "ok"
+    assert out["resume"]
+    assert out["extraction"] == "ok"
+    assert len(out["faits"]) == 2
+    assert out["faits"][0]["source_url"] == "https://www.kitco.com/opinion/gold"
+    assert out["faits"][0]["ancre"] == "#idee-calme"
+    assert out["faits"][0]["chemin"].endswith("web-kitco.md")
+    assert not any(ch.isdigit() for ch in out["faits"][0]["fait"])
+    assert valider_bloc_llm(out)["faits"][0]["source_url"].startswith("https://")
+
+
+def test_texte_brut_sans_json_reste_ok_faits_vides():
+    """Compat : réponse prose → résumé seul, extraction vide (soft)."""
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ={ENV_CLE: "test-key-fake"},
+        ouvrir=_ouvre_ok("Une pause etroite precede souvent la suite sur l or."),
+    )
+    assert out["etat"] == "ok"
+    assert out["faits"] == []
+    assert out["extraction"] == "vide"
+
+
+def test_faits_off_via_flag():
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ={ENV_CLE: "test-key-fake", ENV_FAITS: "0"},
+        ouvrir=_ouvre_ok("Une pause etroite precede souvent la suite sur l or."),
+    )
+    assert out["etat"] == "ok"
+    assert out["faits"] == []
+    assert out["extraction"] == "off"
+    assert ENV_FAITS in out["motif"] or "faits off" in out["motif"]
+
+
+def test_skip_sans_contenu_garde_faits_vides():
+    out = resumer_sources([], environ={ENV_CLE: "test-key-fake"})
+    assert out["etat"] == "skip"
+    assert out["faits"] == []
+    assert out["extraction"] == "skip"
+
+
+def test_fait_avec_chiffre_filtre():
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ={ENV_CLE: "test-key-fake"},
+        ouvrir=_ouvre_ok(json.dumps({
+            "resume": "Tenue calme evoquee par les sources.",
+            "faits": [
+                {"fait": "gain de 12 pourcent", "source_index": 0},
+                {"fait": "Une tenue calme reste utile", "source_index": 0},
+            ],
+        })),
+    )
+    assert out["etat"] == "ok"
+    assert len(out["faits"]) == 1
+    assert "tenue calme" in out["faits"][0]["fait"].lower()
+
+
+def test_valider_faits_refuse_chiffre():
+    with pytest.raises(LlmRefuse, match="chiffre"):
+        valider_faits([{"fait": "spread de 3 pips"}])
+
+
+def test_markdown_faits_puces():
+    md = markdown_faits([
+        {"fait": "Une pause etroite precede la suite"},
+        {"fait": "mauvais 12", "source_url": "https://x.test"},
+    ])
+    assert md.startswith("# Extrait")
+    assert "- Une pause etroite precede la suite" in md
+    assert "12" not in md
+
+
+def test_explorer_ecrit_extrait_pour_lecteur(tmp_path):
+    src = tmp_path / "labo" / "agents" / "sources"
+    src.mkdir(parents=True)
+    (src / "alpha.md").write_text(
+        "# Idee calme\n\n## Tenue\n\n- Une pause etroite precede souvent la suite\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "labo" / "sorties").mkdir(parents=True)
+    rapport = explorer(
+        racine_depot=tmp_path,
+        maintenant=MAINTENANT,
+        environ_llm={ENV_CLE: "test-key-fake"},
+        ouvrir_llm=_ouvre_ok(_json_faits_ok()),
+    )
+    assert rapport["llm"]["etat"] == "ok"
+    assert rapport["llm"]["faits"]
+    assert rapport["live"] is False and rapport["ordre"] is False
+    extrait = tmp_path / "labo" / "agents" / "sources" / "extrait-eclaireur.md"
+    assert extrait.is_file()
+    corps = extrait.read_text(encoding="utf-8")
+    assert corps.startswith("# Extrait")
+    assert "- " in corps
+    assert any(n.get("kind") == "extrait_faits" for n in rapport["nouvelles"])
+    assert rapport["nouvelles"][0]["titre"] == "Extrait Éclaireur"
+    # Lecteur doit pouvoir tirer des idées des puces.
+    from labo.agents.lecteur import lire
+
+    lecture = lire(extrait, racine_depot=tmp_path, ecrire=False)
+    assert lecture["idees"]
+    assert lecture["live"] is False

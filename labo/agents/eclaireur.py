@@ -3,7 +3,8 @@
 Local par défaut. Option `--web` : fetch allowlist → HTML→texte →
 `labo/agents/sources/`, puis scan. Secours Firecrawl si `FIRECRAWL_API_KEY`
 (sinon fetch naïf seul). Résumé LLM **optionnel** si `XAI_API_KEY`
-est défini (sinon soft-skip, allowlist seule). Pas d'ordre. Pas de live.
+est défini (sinon soft-skip, allowlist seule) : résumé + faits sourcés
+(URL / ancre) pour Lecteur/Faiseur. Pas d'ordre. Pas de live.
 Empreintes / URLs dans `labo/sorties/registre/sources_vues.json`.
 
 Usage :
@@ -20,12 +21,18 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from labo.agents.eclaireur_llm import LlmRefuse, resumer_sources, valider_bloc_llm
+from labo.agents.eclaireur_llm import (
+    LlmRefuse,
+    markdown_faits,
+    resumer_sources,
+    valider_bloc_llm,
+)
 from labo.agents.eclaireur_web import fetcher_allowlist
 from labo.juge.registre import _ecrire_atomique
 
 RACINE_DEPOT = Path(__file__).resolve().parents[2]
 DOSSIER_SOURCES = Path("labo") / "agents" / "sources"
+NOM_EXTRAIT_FAITS = "extrait-eclaireur.md"
 CHEMIN_ECLAIREUR = Path("labo") / "sorties" / "eclaireur.json"
 CHEMIN_VUES = Path("labo") / "sorties" / "registre" / "sources_vues.json"
 # Volume allowlist + notes familles : plus de sources inédites par scan (soft-skip déjà vu).
@@ -102,6 +109,38 @@ def lister_sources(racine: Path) -> list[Path]:
     )
 
 
+def _ecrire_extrait_faits(
+    racine: Path,
+    faits: list[dict],
+    *,
+    horodatage: str,
+    ecrire: bool = True,
+) -> dict | None:
+    """Écrit `extrait-eclaireur.md` (puces) pour alimenter Lecteur ; None si vide."""
+    corps = markdown_faits(faits)
+    # Au moins une puce qualitative.
+    if "\n- " not in corps:
+        return None
+    dossier = racine / DOSSIER_SOURCES
+    if ecrire:
+        dossier.mkdir(parents=True, exist_ok=True)
+    chemin = dossier / NOM_EXTRAIT_FAITS
+    if ecrire:
+        _ecrire_atomique(chemin, corps)
+    emp = _empreinte(corps.encode("utf-8"))
+    try:
+        relatif = str(chemin.resolve().relative_to(racine.resolve()))
+    except ValueError:
+        relatif = str(DOSSIER_SOURCES / NOM_EXTRAIT_FAITS)
+    return {
+        "chemin": relatif,
+        "titre": "Extrait Éclaireur",
+        "empreinte": emp,
+        "kind": "extrait_faits",
+        "vu_le": horodatage,
+    }
+
+
 def valider_eclaireur(donnees: dict) -> dict:
     if not isinstance(donnees, dict):
         raise EclaireurRefuse("eclaireur : objet JSON attendu")
@@ -144,6 +183,9 @@ def valider_eclaireur(donnees: dict) -> dict:
         emp_texte = item.get("empreinte_texte")
         if isinstance(emp_texte, str) and len(emp_texte) >= 16:
             propre["empreinte_texte"] = emp_texte
+        kind = item.get("kind")
+        if isinstance(kind, str) and kind.strip() in {"extrait_faits", "source", "web"}:
+            propre["kind"] = kind.strip()
         propres.append(propre)
     motif = donnees.get("motif") or "sources locales inédites ; déjà vu sauté"
     out = {
@@ -312,12 +354,34 @@ def explorer(
         payload["web"] = web_bloc
 
     if llm:
-        payload["llm"] = resumer_sources(
+        bloc_llm = resumer_sources(
             nouvelles,
             racine_depot=racine,
             environ=environ_llm,
             ouvrir=ouvrir_llm,
         )
+        # Extrait markdown pour Lecteur : puces qualitatives (pas d'UI).
+        faits = bloc_llm.get("faits") if isinstance(bloc_llm, dict) else None
+        if (
+            isinstance(bloc_llm, dict)
+            and bloc_llm.get("etat") == "ok"
+            and isinstance(faits, list)
+            and faits
+        ):
+            extrait = _ecrire_extrait_faits(
+                racine,
+                faits,
+                horodatage=horodatage,
+                ecrire=ecrire,
+            )
+            if extrait is not None:
+                # En tête : Lecteur / boucle voient d'abord les takeaways sourcés.
+                nouvelles = [extrait, *nouvelles][:MAX_NOUVELLES]
+                payload["nouvelles"] = nouvelles
+                a_memoriser.append({**extrait, "vu_le": horodatage})
+                motif_base = payload.get("motif") or motif
+                payload["motif"] = f"{motif_base} ; faits sourcés → extrait Lecteur"
+        payload["llm"] = bloc_llm
 
     rapport = valider_eclaireur(payload)
 
