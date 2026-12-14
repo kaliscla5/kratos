@@ -53,6 +53,11 @@ Uniquement dans GitHub : dépôt, Settings, Secrets and variables, Actions. Troi
 Optionnel — résumé LLM Éclaireur (`agents.yml`) :
 
 - `XAI_API_KEY` — clé API xAI ([console.x.ai](https://console.x.ai)). Absent ou vide : soft-skip, allowlist seule, aucun faux résumé. Détail : `labo/agents/README.md`.
+- `APINEX_API_KEY` — volume free via routeur (`LLM_ROUTER=1` dans Actions).
+
+Optionnel — scrape allowlist Éclaireur (Firecrawl / « Firecrawler ») :
+
+- `FIRECRAWL_API_KEY` — clé [Firecrawl](https://www.firecrawl.dev/). Absent ou vide : fetch HTTPS naïf seul. Présent : secours si le fetch naïf échoue ou est trop pauvre. `FIRECRAWL=0` force off. Détail : `labo/agents/README.md`, noms aussi dans `.env.example`.
 
 Jamais dans un fichier versionné, jamais dans une conversation.
 

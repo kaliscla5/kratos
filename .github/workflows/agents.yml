@@ -4,6 +4,9 @@ name: Agents (Éclaireur / Lecteur / Résumeur / Faiseur)
 # LLM Éclaireur optionnel :
 #   - `LLM_ROUTER=1` + secret `APINEX_API_KEY` → volume free (Apinex→Groq→OpenRouter) sinon xAI
 #   - secret `XAI_API_KEY` → fallback / défaut sans routeur
+# Firecrawl (optionnel, allowlist) :
+#   - secret `FIRECRAWL_API_KEY` → secours scrape si fetch naïf échoue / pauvre
+#   - absent / vide = comportement actuel (HTTP seul)
 # Absent / vide → soft-skip, allowlist seule. Ne jamais committer une clé.
 # Cadence :
 #   - cron 4×/jour UTC → rôle `boucle` (Éclaireur web allowlist → Lecteur → Résumeur → Faiseur)
@@ -99,6 +102,9 @@ jobs:
           APINEX_API_KEY: ${{ secrets.APINEX_API_KEY }}
           # Fallback / legacy : console.x.ai. Vide = soft-skip si pas d'Apinex non plus.
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          # Secours scrape allowlist (Firecrawl). Vide = fetch naïf seul.
+          # Settings → Secrets → New repository secret → FIRECRAWL_API_KEY
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
           set -euo pipefail
           if [ "$AGENT_ROLE" = "lecteur" ]; then
@@ -106,7 +112,7 @@ jobs:
           elif [ "$AGENT_ROLE" = "resumeur" ]; then
             python -m labo.agents.resumeur
           elif [ "$AGENT_ROLE" = "eclaireur" ]; then
-            # Fetch allowlist → scan ; résumé LLM si APINEX_API_KEY / XAI_API_KEY.
+            # Fetch allowlist (+ Firecrawl si secret) ; résumé LLM si APINEX/XAI.
             python -m labo.agents.eclaireur --web
           elif [ "$AGENT_ROLE" = "boucle" ]; then
             # Éclaireur web (+ LLM opt. via routeur) → Lecteur → Résumeur → Faiseur.
@@ -147,6 +153,7 @@ jobs:
           LLM_ROUTER: "1"
           APINEX_API_KEY: ${{ secrets.APINEX_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           MATERIALISER_ETAT: ${{ steps.materialiser.outputs.etat }}
         run: |
           set -euo pipefail
