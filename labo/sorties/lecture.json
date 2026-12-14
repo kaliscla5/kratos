@@ -1,14 +1,15 @@
 {
   "role": "lecteur",
-  "source": "labo\\agents\\sources\\note-tenue.md",
+  "source": "labo\\agents\\sources\\note-familles-or.md",
   "idees": [
-    "Une tenue trop longue laisse filer la plus mauvaise descente",
-    "Sortir quand le sens de la pause s'inverse évite de rendre le gain",
-    "Filtrer les séances sans mouvement net réduit le bruit",
-    "Une confirmation après la pause limite les fausses reprises"
+    "La famille pause entre après une fenêtre calme étroite et suit son sens, stop au bord opposé",
+    "La famille barre cherche un retour vers le milieu d'une fenêtre récente, stop juste hors bord",
+    "La famille londres joue la première cassure du range asiatique filtrée par la tendance horaire",
+    "La famille newyork casse le même range asiatique pendant l'ouverture américaine",
+    "La famille orc continue après la petite range d'ouverture de New York dans le sens de la moyenne"
   ],
   "motif": "extrait de la source fournie, sans chiffre",
-  "horodatage": "2026-12-12T23:11:24.282436+00:00",
+  "horodatage": "2026-12-14T23:08:45.693555+00:00",
   "ordre": false,
   "live": false
 }

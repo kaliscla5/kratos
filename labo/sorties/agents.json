@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-14T23:08:37.013298+00:00",
+  "horodatage": "2026-12-14T23:09:20.428964+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -593,42 +593,87 @@
       "tenue": 4.5
     },
     "motif": "Variante de pausegain : changer un filtre d'entrée ou l'objectif (un seul levier) pour sortir du profil trop proche du hasard, sans toucher à la barre. — levier tenue=4.5 (saute le déjà jugé).",
-    "horodatage": "2026-12-14T22:57:38.044096+00:00",
+    "horodatage": "2026-12-14T23:08:45.693555+00:00",
     "ordre": false,
     "live": false
   },
   "lecture": {
-    "source": "labo\\agents\\sources\\note-tenue.md",
+    "source": "labo\\agents\\sources\\note-familles-or.md",
     "idees": [
-      "Une tenue trop longue laisse filer la plus mauvaise descente",
-      "Sortir quand le sens de la pause s'inverse évite de rendre le gain",
-      "Filtrer les séances sans mouvement net réduit le bruit",
-      "Une confirmation après la pause limite les fausses reprises"
+      "La famille pause entre après une fenêtre calme étroite et suit son sens, stop au bord opposé",
+      "La famille barre cherche un retour vers le milieu d'une fenêtre récente, stop juste hors bord",
+      "La famille londres joue la première cassure du range asiatique filtrée par la tendance horaire",
+      "La famille newyork casse le même range asiatique pendant l'ouverture américaine",
+      "La famille orc continue après la petite range d'ouverture de New York dans le sens de la moyenne"
     ],
-    "horodatage": "2026-12-12T23:11:24.282436+00:00",
+    "horodatage": "2026-12-14T23:08:45.693555+00:00",
     "ordre": false,
     "live": false
   },
   "resume": {
     "sources": [
-      "labo\\agents\\sources\\note-tenue.md",
+      "labo\\agents\\sources\\note-familles-or.md",
       "labo/sorties/lecture.json",
       "labo\\strategies\\CONTRAT.md"
     ],
     "idees": [
-      "Une tenue trop longue laisse filer la plus mauvaise descente",
-      "Sortir quand le sens de la pause s'inverse évite de rendre le gain",
-      "Filtrer les séances sans mouvement net réduit le bruit",
-      "Une confirmation après la pause limite les fausses reprises",
-      "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge",
-      "Pas de look-ahead : décider seulement avec les bougies déjà closes"
+      "La famille pause entre après une fenêtre calme étroite et suit son sens, stop au bord opposé",
+      "La famille barre cherche un retour vers le milieu d'une fenêtre récente, stop juste hors bord",
+      "La famille londres joue la première cassure du range asiatique filtrée par la tendance horaire",
+      "La famille newyork casse le même range asiatique pendant l'ouverture américaine",
+      "La famille orc continue après la petite range d'ouverture de New York dans le sens de la moyenne",
+      "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge"
     ],
-    "horodatage": "2026-12-12T23:11:24.282436+00:00",
+    "horodatage": "2026-12-14T23:08:45.693555+00:00",
     "ordre": false,
     "live": false
   },
   "eclaireur": {
-    "nouvelles": [],
+    "nouvelles": [
+      {
+        "chemin": "labo\\agents\\sources\\note-familles-or.md",
+        "titre": "Familles Artémis — comment ça marche (qualitatif)",
+        "empreinte": "ebd9b17ba1c93f3b5c463c8845d1032b6c94132f89a773c5959ea35757f39f34"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\note-sessions-londres-newyork.md",
+        "titre": "Idées de session — Londres et New York",
+        "empreinte": "6c1d04c51fbbd5a58c2251f07dd8c375a3faf09bc883c06d477e0a4af0d86d78"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\note-structure-tjr-sweep.md",
+        "titre": "Structure — balayage, retournement, order block",
+        "empreinte": "55c9fcd3b0dc0f2bac3ae6d2aa466d032c2a67e8b57f97407f4f8cff8ea5944d"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-gold-org-goldhub-research.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "cdc835720f8266f8f1e7b06a0eaf267fb7f918f6ec9baf431aad60aaea962c2a",
+        "url": "https://www.gold.org/goldhub/research",
+        "empreinte_texte": "5970de6feacf0d1e8259d416da7059a470fa5362413b7e7e25b9269058ace728"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-kitco-com-charts-livesilver.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "2a854315015590ef1e05354fdbea361b6fe0dd4d1122a9c7ab6022e9c9d6806c",
+        "url": "https://www.kitco.com/charts/livesilver",
+        "empreinte_texte": "433bebb1bb90be2ea0aa8d7d56b10c07438d60a8880a26d635d8426857ec16e7"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-tradingview-com-symbols-oanda-xauusd-ideas.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "258e6022e6a1da245fcdf9650ce028507a917128b4fa2cc7cafd8596244cd64f",
+        "url": "https://www.tradingview.com/symbols/OANDA-XAUUSD/ideas",
+        "empreinte_texte": "b140e841afbd9c021c0a1d77fa35972a0641bcd44952e909a666ff7c57b16449"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd-technicals.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "5996fbd45f196e5b03b8358540e24fcd95ae6cf08d5820228ac0cd574bd5b236",
+        "url": "https://www.tradingview.com/symbols/XAUUSD/technicals",
+        "empreinte_texte": "b08c7273d5d00edc7bc066508a250149a2f4829ae4648ce96d015bff24221dfb"
+      }
+    ],
     "sautees": [
       "labo\\agents\\sources\\note-tenue.md",
       "labo\\agents\\sources\\web-andramarkets-com-dashboards-commodities.md",
@@ -645,12 +690,16 @@
       "labo\\agents\\sources\\web-www-kitco-com-opinion.md",
       "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd-ideas.md"
     ],
-    "horodatage": "2026-12-12T23:12:14.572446+00:00",
+    "horodatage": "2026-12-14T23:08:45.693555+00:00",
     "llm": {
-      "etat": "skip",
-      "motif": "aucune nouvelle source à résumer",
+      "etat": "erreur",
+      "motif": "LLM soft-fail : HTTP 402: {\"error\":{\"message\":\"Top up at least $7 in total to unlock 25M free tokens daily for life. Top up at https://apinex.bond/billing\",\"type\":\"billing_error\",\"param\":null,\"code\":null}}",
       "resume": null,
-      "faits": []
+      "faits": [],
+      "provider": "apinex",
+      "cle_env": "APINEX_API_KEY",
+      "modele": "free/gpt-6-luna",
+      "extraction": "skip"
     },
     "ordre": false,
     "live": false
