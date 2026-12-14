@@ -1,7 +1,8 @@
 """Éclaireur minimal : propose des sources inédites, saute le déjà vu.
 
 Local par défaut. Option `--web` : fetch allowlist → HTML→texte →
-`labo/agents/sources/`, puis scan. Résumé LLM **optionnel** si `XAI_API_KEY`
+`labo/agents/sources/`, puis scan. Secours Firecrawl si `FIRECRAWL_API_KEY`
+(sinon fetch naïf seul). Résumé LLM **optionnel** si `XAI_API_KEY`
 est défini (sinon soft-skip, allowlist seule). Pas d'ordre. Pas de live.
 Empreintes / URLs dans `labo/sorties/registre/sources_vues.json`.
 
@@ -162,6 +163,19 @@ def valider_eclaireur(donnees: dict) -> dict:
             "refusees": [str(s) for s in web.get("refusees", []) if isinstance(s, str)],
             "domaines": [str(d) for d in web.get("domaines", []) if isinstance(d, str)],
         }
+        fc_in = web.get("firecrawl")
+        if isinstance(fc_in, dict):
+            fc_out: dict = {
+                "etat": str(fc_in.get("etat") or "skip"),
+                "cle_env": str(fc_in.get("cle_env") or "FIRECRAWL_API_KEY"),
+                "actif": bool(fc_in.get("actif")),
+                "utilises": int(fc_in.get("utilises") or 0),
+                "erreurs": int(fc_in.get("erreurs") or 0),
+            }
+            motif_fc = fc_in.get("motif")
+            if isinstance(motif_fc, str) and motif_fc.strip():
+                fc_out["motif"] = motif_fc.strip()
+            out["web"]["firecrawl"] = fc_out
     llm = donnees.get("llm")
     if llm is not None:
         try:
@@ -200,6 +214,7 @@ def explorer(
             enregistrements_vues=deja,
             ecrire=ecrire,
             ouvrir=ouvrir_http,
+            environ=environ_llm,
         )
 
     fichiers = lister_sources(racine)
@@ -277,11 +292,24 @@ def explorer(
         "live": False,
     }
     if rapport_web is not None:
-        payload["web"] = {
+        web_bloc: dict = {
             "sautees": list(rapport_web.get("sautees") or []),
             "refusees": list(rapport_web.get("refusees") or []),
             "domaines": list(rapport_web.get("domaines") or []),
         }
+        fc_bloc = rapport_web.get("firecrawl")
+        if isinstance(fc_bloc, dict):
+            web_bloc["firecrawl"] = {
+                "etat": str(fc_bloc.get("etat") or "skip"),
+                "cle_env": str(fc_bloc.get("cle_env") or "FIRECRAWL_API_KEY"),
+                "actif": bool(fc_bloc.get("actif")),
+                "utilises": int(fc_bloc.get("utilises") or 0),
+                "erreurs": int(fc_bloc.get("erreurs") or 0),
+            }
+            motif_fc = fc_bloc.get("motif")
+            if isinstance(motif_fc, str) and motif_fc.strip():
+                web_bloc["firecrawl"]["motif"] = motif_fc.strip()
+        payload["web"] = web_bloc
 
     if llm:
         payload["llm"] = resumer_sources(

@@ -12,6 +12,11 @@ Avec `--web` : fetch HTTPS **allowlist** (`labo/agents/eclaireur_allowlist.json`
 fichier sous `sources/` → même scan. Timeout + taille max. Dédup URL **ou** empreinte.
 Domaines hors liste refusés.
 
+**Firecrawl (optionnel)** : si `FIRECRAWL_API_KEY` est définie, secours scrape
+([API `/v2/scrape`](https://docs.firecrawl.dev/)) quand le fetch naïf échoue ou renvoie un texte
+trop court. Allowlist toujours respectée. Sans clé / `FIRECRAWL=0` : comportement actuel
+(fetch naïf seul). Bloc `web.firecrawl` dans `eclaireur.json` (etat / motif / utilises, jamais la clé).
+
 **Résumé LLM optionnel** : si l'env `XAI_API_KEY` est définie (non vide) **et** qu'il y a des
 `nouvelles` (sources inédites), un résumé qualitatif sans chiffre est ajouté dans
 `eclaireur.json` → `llm` (et `agents.json`). Sans clé : soft-skip (`llm.etat=skip`, motif
@@ -23,6 +28,7 @@ soft-skip « aucune nouvelle source à résumer » (pas d'appel xAI). Erreur API
 python -m labo.agents.eclaireur
 python -m labo.agents.eclaireur --web
 # optionnel local : export XAI_API_KEY=…  (jamais committer)
+# optionnel secours scrape : export FIRECRAWL_API_KEY=…  (jamais committer)
 ```
 
 Allowlist prod (détail + limites : [`SOURCES.md`](SOURCES.md), JSON `pourquoi` / `limites`) :
@@ -140,7 +146,7 @@ python -m labo.sorties.ecrire
 Éclaireur / boucle : fetch allowlist + résumé LLM si secret présent.
 Amp `pause*-1j` = morte (Faiseur saute, passe à tenue/pause ou prochaine).
 
-### Secrets LLM (Actions)
+### Secrets LLM + Firecrawl (Actions)
 
 Workflow `agents.yml` injecte `LLM_ROUTER=1` + secrets (jamais committer une valeur).
 
@@ -148,6 +154,7 @@ Workflow `agents.yml` injecte `LLM_ROUTER=1` + secrets (jamais committer une val
 | --- | --- |
 | **`APINEX_API_KEY`** | Volume Éclaireur via routeur (Apinex `free/gpt-6-luna`) — **à coller** |
 | `XAI_API_KEY` | Fallback si pas d’Apinex / soft-skip partiel |
+| `FIRECRAWL_API_KEY` | Secours scrape allowlist (Firecrawl). Absent = fetch naïf seul |
 
 **Où coller `sk-apx…` (Kalis) :**
 
@@ -169,9 +176,13 @@ Ne jamais coller la clé dans un issue, PR, chat agent, ni fichier versionné.
 | `APINEX_MODEL` | Défaut `free/gpt-6-luna` |
 | `APINEX_BASE_URL` | Défaut `https://api.apinex.bond/v1` |
 | `KRATOS_PAUSE_MATERIALISER` | `1`/`true`/`oui`/`on` = pause Faiseur→materialiser (anti-spam juge). Actions : var repo, défaut `1`. `0` = reprendre |
+| `FIRECRAWL_API_KEY` | Clé Firecrawl (`fc-…`) — secours allowlist Éclaireur |
+| `FIRECRAWL` | `0`/`false`/`off` = désactive Firecrawl même avec clé ; absent + clé = ON |
+| `FIRECRAWL_BASE_URL` | Optionnel (défaut `https://api.firecrawl.dev/v2/scrape`) |
 
 Sans `LLM_ROUTER` / `LLM_PROVIDER`, défaut code = **xAI** (même si clé Apinex présente). Soft-skip si clé absente.
 Juge / lab / materialiser : **jamais** de LLM. Faiseur / Lecteur / Résumeur : déterministes.
+Noms env (placeholders vides) : [`.env.example`](../../.env.example).
 
 ## Hors scope (plus tard)
 
