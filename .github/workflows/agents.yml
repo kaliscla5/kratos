@@ -11,7 +11,8 @@ name: Agents (Éclaireur / Lecteur / Résumeur / Faiseur)
 # Cadence :
 #   - cron 4×/jour UTC → rôle `boucle` (Éclaireur web allowlist → Lecteur → Résumeur → Faiseur)
 #   - après juge réussi → Faiseur seul (rejets V4 → deltas depuis prochaines, sans spam fetch)
-#   - materialiser : pause par défaut (vars.KRATOS_PAUSE_MATERIALISER || 1) — anti-spam juge
+#   - materialiser : actif par défaut (vars.KRATOS_PAUSE_MATERIALISER || 0).
+#     Re-pause anti-spam juge : var repo = 1 (ou true/oui/on)
 #   - workflow_dispatch → un rôle au choix
 on:
   schedule:
@@ -57,7 +58,7 @@ jobs:
       github.event.workflow_run.conclusion == 'success'
     runs-on: ${{ fromJSON(vars.KRATOS_RUNS_ON || '["ubuntu-latest"]') }}
     # Windows self-hosted (PC-KALIS) : console cp1252 sinon UnicodeEncodeError
-    # sur print JSON agents (`→` motifs routeur / LLM). Pause materialiser inchangée.
+    # sur print JSON agents (`→` motifs routeur / LLM). Live OFF.
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: utf-8
@@ -130,9 +131,9 @@ jobs:
         id: materialiser
         if: steps.choix.outputs.role == 'faiseur' || steps.choix.outputs.role == 'boucle'
         env:
-          # Pause anti-spam juge (défaut ON). Reprise : Settings → Variables →
-          # KRATOS_PAUSE_MATERIALISER=0. Live / ordre / INTERRUPTEUR inchangés.
-          KRATOS_PAUSE_MATERIALISER: ${{ vars.KRATOS_PAUSE_MATERIALISER || '1' }}
+          # Materialiser actif (défaut OFF pause). Re-pause : Settings → Variables
+          # → Actions → KRATOS_PAUSE_MATERIALISER=1. Live / ordre / INTERRUPTEUR inchangés.
+          KRATOS_PAUSE_MATERIALISER: ${{ vars.KRATOS_PAUSE_MATERIALISER || '0' }}
         run: |
           set -euo pipefail
           # Boucle rejet → props : batch N points (proposition + prochaines
