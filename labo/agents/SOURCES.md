@@ -42,6 +42,13 @@ Seeds gold / commodities news présentes. Historique : 403 systématique avec UA
 - `/finance`, `/economy`, `/search?q=gold`
 - Prix = probabilités implicites ; l’Éclaireur / Lecteur restent **sans chiffre inventé** côté proposition Faiseur
 
+## Firecrawl (secours scrape)
+
+Secret Actions / env : `FIRECRAWL_API_KEY` (jamais versionné). Absent → fetch naïf seul.
+Présent → si le GET allowlist échoue ou le texte extrait est trop court, POST Firecrawl
+`/v2/scrape` (markdown). `FIRECRAWL=0` force off. Pas d’agent « Ozia » dans ce dépôt :
+cible = Éclaireur + `eclaireur_web`. Soft-fail ; live / ordre OFF.
+
 ## Garde-fous
 
 - HTTPS only, allowlist hôte exact / suffixe
@@ -49,4 +56,5 @@ Seeds gold / commodities news présentes. Historique : 403 systématique avec UA
 - Dédup URL + empreinte ; soft-skip déjà vu
 - Notes locales multi-familles (`note-familles-or.md`, sessions, structure) pour le Lecteur
 - LLM résumé optionnel : Actions = `LLM_ROUTER=1` + secret `APINEX_API_KEY` (fallback `XAI_API_KEY`) ; relie aux familles Artémis
+- Firecrawl optionnel : secret `FIRECRAWL_API_KEY` (voir `.env.example`)
 - Live / ordre OFF ; soft-skip si clé absente

@@ -1,6 +1,8 @@
 """Fetch allowlist pour l'Éclaireur : HTTP → HTML→texte → fichier local.
 
 Fetch seul (pas d'appel LLM ici). Pas d'ordre. Pas de live. Pas de secret.
+Secours optionnel Firecrawl (`FIRECRAWL_API_KEY`) si le fetch naïf échoue
+ou renvoie un texte trop pauvre — allowlist toujours respectée.
 Le résumé LLM optionnel vit dans `eclaireur_llm.py` / `eclaireur.py`.
 Lecteur reste sur des chemins fichier sous `labo/agents/sources/`.
 """
@@ -16,12 +18,15 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, urlunparse
 
+from labo.agents import firecrawl as fc
 from labo.juge.registre import _ecrire_atomique
 
 CHEMIN_ALLOWLIST = Path("labo") / "agents" / "eclaireur_allowlist.json"
 DOSSIER_SOURCES = Path("labo") / "agents" / "sources"
 TIMEOUT_DEFAUT = 15.0
 TAILLE_MAX_DEFAUT = 512 * 1024
+# Sous ce seuil, tenter Firecrawl si clé présente (JS / page coquille).
+MIN_TEXTE_UTILE = 120
 USER_AGENT = "kratos-eclaireur/1.0 (+https://github.com/kaliscla5/kratos; allowlist)"
 
 _BALISES_SAUT = frozenset({
@@ -234,6 +239,79 @@ def telecharger(
     return canon, texte
 
 
+def _texte_pauvre(texte: str) -> bool:
+    return len((texte or "").strip()) < MIN_TEXTE_UTILE
+
+
+def telecharger_avec_secours(
+    url: str,
+    *,
+    domaines: list[str],
+    timeout_s: float = TIMEOUT_DEFAUT,
+    taille_max_octets: int = TAILLE_MAX_DEFAUT,
+    ouvrir=None,
+    environ: dict[str, str] | None = None,
+    ouvrir_firecrawl=None,
+) -> tuple[str, str, dict]:
+    """Fetch naïf puis secours Firecrawl si clé active.
+
+    Retourne `(canon, texte, meta)` avec `meta["source"]` ∈ {http, firecrawl}.
+    """
+    canon = url_canonique(url)
+    if not hote_autorise(canon, domaines):
+        raise FetchRefuse(f"domaine hors allowlist : {urlparse(canon).hostname}")
+
+    meta: dict = {"source": "http", "firecrawl": "skip"}
+    skip = fc.motif_skip(environ)
+    if skip:
+        meta["firecrawl"] = "skip"
+        meta["firecrawl_motif"] = skip
+
+    texte_http: str | None = None
+    erreur_http: FetchRefuse | None = None
+    try:
+        canon, texte_http = telecharger(
+            canon,
+            domaines=domaines,
+            timeout_s=timeout_s,
+            taille_max_octets=taille_max_octets,
+            ouvrir=ouvrir,
+        )
+    except FetchRefuse as exc:
+        erreur_http = exc
+
+    besoin_secours = erreur_http is not None or (
+        texte_http is not None and _texte_pauvre(texte_http)
+    )
+    if besoin_secours and fc.actif(environ):
+        try:
+            texte_fc = fc.scraper(
+                canon,
+                environ=environ,
+                timeout_s=max(float(timeout_s), fc.TIMEOUT_DEFAUT),
+                taille_max_octets=taille_max_octets,
+                ouvrir=ouvrir_firecrawl,
+            )
+            if texte_fc and (erreur_http is not None or len(texte_fc) > len(texte_http or "")):
+                meta["source"] = "firecrawl"
+                meta["firecrawl"] = "ok"
+                if erreur_http is not None:
+                    meta["firecrawl_motif"] = "secours après fetch naïf"
+                else:
+                    meta["firecrawl_motif"] = "secours texte pauvre"
+                return canon, texte_fc, meta
+            meta["firecrawl"] = "ignore"
+            meta["firecrawl_motif"] = "texte Firecrawl pas meilleur"
+        except fc.FirecrawlRefuse as exc:
+            meta["firecrawl"] = "erreur"
+            meta["firecrawl_motif"] = str(exc)
+
+    if texte_http is not None:
+        return canon, texte_http, meta
+    assert erreur_http is not None
+    raise erreur_http
+
+
 def _slug_fichier(url: str) -> str:
     parse = urlparse(url)
     base = _SLUG_OK.sub("-", f"{parse.hostname}-{parse.path}".lower()).strip("-")
@@ -259,10 +337,13 @@ def fetcher_allowlist(
     config: dict | None = None,
     ecrire: bool = True,
     ouvrir=None,
+    environ: dict[str, str] | None = None,
+    ouvrir_firecrawl=None,
 ) -> dict:
     """Télécharge les URLs allowlistées inédites → `.md` sous sources/.
 
     Dédup : URL canonique **ou** empreinte contenu déjà dans `sources_vues`.
+    Secours Firecrawl si `FIRECRAWL_API_KEY` (sauf `FIRECRAWL=0`).
     """
     racine = Path(racine_depot)
     cfg = config if config is not None else charger_allowlist(racine)
@@ -278,6 +359,9 @@ def fetcher_allowlist(
     ecrits: list[dict] = []
     sautees: list[str] = []
     refusees: list[str] = []
+    fc_ok = 0
+    fc_err = 0
+    fc_skip_motif = fc.motif_skip(environ)
 
     dossier = racine / DOSSIER_SOURCES
     if ecrire:
@@ -296,16 +380,23 @@ def fetcher_allowlist(
             sautees.append(canon)
             continue
         try:
-            canon, texte = telecharger(
+            canon, texte, meta_fetch = telecharger_avec_secours(
                 canon,
                 domaines=cfg["domaines"],
                 timeout_s=cfg["timeout_s"],
                 taille_max_octets=cfg["taille_max_octets"],
                 ouvrir=ouvrir,
+                environ=environ,
+                ouvrir_firecrawl=ouvrir_firecrawl,
             )
         except FetchRefuse as exc:
             refusees.append(f"{canon} ({exc})")
             continue
+
+        if meta_fetch.get("source") == "firecrawl":
+            fc_ok += 1
+        elif meta_fetch.get("firecrawl") == "erreur":
+            fc_err += 1
 
         emp_texte = hashlib.sha256(texte.encode("utf-8")).hexdigest()
         if emp_texte in empreintes_texte:
@@ -339,15 +430,33 @@ def fetcher_allowlist(
             "empreinte": emp,
             "empreinte_texte": emp_texte,
             "titre": "source web",
+            "source_fetch": meta_fetch.get("source") or "http",
         }
         ecrits.append(item)
         urls_deja.add(canon)
         empreintes_fichier.add(emp)
         empreintes_texte.add(emp_texte)
 
+    firecrawl_bloc: dict = {
+        "actif": fc.actif(environ),
+        "cle_env": fc.ENV_CLE,
+        "utilises": fc_ok,
+        "erreurs": fc_err,
+    }
+    if fc_skip_motif and not fc.actif(environ):
+        firecrawl_bloc["etat"] = "skip"
+        firecrawl_bloc["motif"] = fc_skip_motif
+    elif fc_ok:
+        firecrawl_bloc["etat"] = "ok"
+    elif fc_err:
+        firecrawl_bloc["etat"] = "erreur"
+    else:
+        firecrawl_bloc["etat"] = "inactif" if not fc.actif(environ) else "inutilise"
+
     return {
         "ecrits": ecrits,
         "sautees": sautees,
         "refusees": refusees,
         "domaines": list(cfg["domaines"]),
+        "firecrawl": firecrawl_bloc,
     }

@@ -245,6 +245,87 @@ def test_ouvrir_reseau_erreur_propre(tmp_path):
     def _boom(requete, timeout=15):  # noqa: ARG001
         raise URLError("refus test")
 
-    rapport = fetcher_allowlist(racine_depot=tmp_path, ouvrir=_boom)
+    rapport = fetcher_allowlist(racine_depot=tmp_path, ouvrir=_boom, environ={})
     assert rapport["ecrits"] == []
     assert rapport["refusees"]
+    assert rapport["firecrawl"]["etat"] == "skip"
+    assert "FIRECRAWL_API_KEY" in rapport["firecrawl"]["motif"]
+
+
+def _ouvrir_firecrawl_ok(markdown: str = "# Idee calme\n\nSecours Firecrawl utile."):
+    def _ouvre(requete, timeout=45):  # noqa: ARG001
+        corps = json.dumps(
+            {"success": True, "data": {"markdown": markdown}}
+        ).encode("utf-8")
+        return _FausseReponse(corps, {"Content-Type": "application/json"})
+
+    return _ouvre
+
+
+def test_firecrawl_secours_apres_fetch_naif(tmp_path):
+    _allowlist(tmp_path)
+
+    def _boom(requete, timeout=15):  # noqa: ARG001
+        raise URLError("refus test")
+
+    env = {"FIRECRAWL_API_KEY": "fc-test"}
+    rapport = fetcher_allowlist(
+        racine_depot=tmp_path,
+        ouvrir=_boom,
+        environ=env,
+        ouvrir_firecrawl=_ouvrir_firecrawl_ok(),
+    )
+    assert len(rapport["ecrits"]) == 1
+    assert rapport["ecrits"][0]["source_fetch"] == "firecrawl"
+    assert rapport["firecrawl"]["etat"] == "ok"
+    assert rapport["firecrawl"]["utilises"] == 1
+    corps = (tmp_path / rapport["ecrits"][0]["chemin"]).read_text(encoding="utf-8")
+    assert "Secours Firecrawl" in corps
+
+
+def test_firecrawl_secours_texte_pauvre(tmp_path):
+    _allowlist(tmp_path)
+    html_pauvre = b"<!doctype html><html><body><p>x</p></body></html>"
+    env = {"FIRECRAWL_API_KEY": "fc-test"}
+    rapport = fetcher_allowlist(
+        racine_depot=tmp_path,
+        ouvrir=_ouvrir_ok(html_pauvre),
+        environ=env,
+        ouvrir_firecrawl=_ouvrir_firecrawl_ok(
+            "# Idee calme\n\n" + ("contenu utile " * 20)
+        ),
+    )
+    assert len(rapport["ecrits"]) == 1
+    assert rapport["ecrits"][0]["source_fetch"] == "firecrawl"
+    assert rapport["firecrawl"]["utilises"] == 1
+
+
+def test_firecrawl_flag_off_ignore_cle(tmp_path):
+    _allowlist(tmp_path)
+
+    def _boom(requete, timeout=15):  # noqa: ARG001
+        raise URLError("refus test")
+
+    env = {"FIRECRAWL_API_KEY": "fc-test", "FIRECRAWL": "0"}
+    rapport = fetcher_allowlist(
+        racine_depot=tmp_path,
+        ouvrir=_boom,
+        environ=env,
+        ouvrir_firecrawl=_ouvrir_firecrawl_ok(),
+    )
+    assert rapport["ecrits"] == []
+    assert rapport["refusees"]
+    assert rapport["firecrawl"]["etat"] == "skip"
+    assert rapport["firecrawl"]["actif"] is False
+
+
+def test_sans_firecrawl_comportement_actuel(tmp_path):
+    _allowlist(tmp_path)
+    rapport = fetcher_allowlist(
+        racine_depot=tmp_path,
+        ouvrir=_ouvrir_ok(),
+        environ={},
+    )
+    assert len(rapport["ecrits"]) == 1
+    assert rapport["ecrits"][0]["source_fetch"] == "http"
+    assert rapport["firecrawl"]["etat"] == "skip"
