@@ -4,7 +4,9 @@ Ouvert seulement après un **oui** de Kalis dans `labo/decisions/` (écran Déci
 
 ## Champion (une seule)
 
-Aujourd'hui : **pausegain-1j** (pause 3, amplitude 1,6, tenue 5). Live / `ordre_reel` / interrupteur restent OFF.
+Aujourd'hui : **pausegain-1j** (pause 4, amplitude 1,7, tenue 6) — variante v5
+confirmée scorante (ENG-158) ; l'ancienne ligne 3/1,6/5 reste jetée DD. Live /
+`ordre_reel` / interrupteur restent OFF. `GEL_BASCULE` inchangé.
 
 On **ne change pas** la strat papier sauf si une grille jugée **confirmée sous la barre en vigueur** bat clairement cette championne :
 
@@ -18,7 +20,11 @@ Gate : `labo/papier/champion.py` (branchée dans `labo/decisions/appliquer.py`).
 
 ### Chemin « confirmée comparable » sous v5 (sans lever le gel)
 
-État observé (juge #43) : championne `3/1,6/5` **jetee** v5 (DD recherche 10,1 % > 9 %) → `score` null → `qui_battent=0` même s’il existe des confirmées v5 (ex. `2,2/5/5`). `champion.json` expose `chemin_comparable` (étapes).
+ENG-158 : grille suivie basculée sur variante **`4/1,7/6`** (confirmée v5, score
+~695) — score comparable OK. L’ancienne `3/1,6/5` reste jetée (DD 10,1 %). Catalogue
+`pausegain` densifié (amp 1,85 / 1,95 / 2,1) pour le prochain passage juge. Gel
+inchangé → même si `2,2/5/5` (score ~1059) bat au score, `swap_autorise=false`
+sans `preuve_stats`.
 
 Pour qu’une confirmée soit **comparable** (règle score, ENG-144 inchangée) :
 
@@ -30,10 +36,10 @@ Hors scope volontaire : lever `GEL_BASCULE`, swap papier auto, live, inventer un
 
 ### Leviers pour confirmées v5 (sans forcer le swap)
 
-Confirmées v5 déjà au registre (ex. pausegain `2,2/5/5`, `1,7/4/6`). Championne papier reste `3/1,6/5` tant que gel + score manquant.
+Confirmées v5 au registre : `1,7/4/6` (suivie), `2,2/5/5`, `2,2/5/4`, `1,7/4/5,5`.
 
-1. **Catalogue** `pausegain` densifié → juge au push `labo/strategies/**`.
-2. **Faiseur** : élargir amplitude sur DD pause*-1j ; materialiser reste en pause Actions par défaut.
+1. **Catalogue** `pausegain` densifié (crans amp fins) → juge au push `labo/strategies/**`.
+2. **Faiseur** : élargir amplitude sur DD pause*-1j ; materialiser actif par défaut (`KRATOS_PAUSE_MATERIALISER||0`).
 3. Ops : juge self-hosted PC tour ; ne pas swap hors critère gate.
 
 - `journal.json` : stratégie suivie (`pausegain-1j`), paramètres, date d'ouverture, lignes de trades, position ouverte.

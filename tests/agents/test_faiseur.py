@@ -198,7 +198,10 @@ def test_passe_a_la_prochaine_si_tous_crans_epuises(tmp_path):
     params = {"amplitude": 1.5, "pause": 3, "tenue": 3}
     juges = [
         {"strategie_id": "pause-1j", "params": {**params, "amplitude": amp}, "verdict": "jetee"}
-        for amp in (1.4, 1.3, 1.2, 1.1, 1.25, 1.0, 0.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.2)
+        for amp in (
+            1.4, 1.3, 1.2, 1.1, 1.25, 1.0, 0.5,
+            1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2,
+        )
     ]
     # Candidats restants typiques : pause / tenue densifiées — tous épuisés ici.
     juges += [

@@ -1,10 +1,15 @@
 {
   "id": "suivi-papier",
-  "question": "Suivre pausegain-1j (pause 3, amplitude 1,6, tenue 5) en papier à l'étape 3 ?",
+  "question": "Suivre pausegain-1j (pause 4, amplitude 1,7, tenue 6) en papier — variante v5 scorante (ENG-158) ?",
   "statut": "prise",
   "reponse": "oui",
   "strategie_id": "pausegain-1j",
   "params": {
+    "pause": 4,
+    "amplitude": 1.7,
+    "tenue": 6
+  },
+  "params_precedents": {
     "pause": 3,
     "amplitude": 1.6,
     "tenue": 5

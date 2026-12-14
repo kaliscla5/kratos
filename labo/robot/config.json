@@ -4,9 +4,9 @@
   "symbole": "XAUUSD",
   "strategie_id": "pausegain-1j",
   "params": {
-    "pause": 3,
-    "amplitude": 1.6,
-    "tenue": 5
+    "pause": 4,
+    "amplitude": 1.7,
+    "tenue": 6
   },
   "compte_usd": 10000,
   "risque_par_trade": 0.01,

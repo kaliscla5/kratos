@@ -3,9 +3,15 @@
   "decision_id": "suivi-papier",
   "strategie_id": "pausegain-1j",
   "params": {
+    "pause": 4,
+    "amplitude": 1.7,
+    "tenue": 6
+  },
+  "params_precedents": {
     "pause": 3,
     "amplitude": 1.6,
-    "tenue": 5
+    "tenue": 5,
+    "motif": "ENG-158 variante scorante v5 (3/1.6/5 jetee DD 10,1 %) → 4/1.7/6 confirmee score ~695 ; GEL_BASCULE inchangé, live OFF"
   },
   "ouvert_le": "2026-12-02",
   "mode": "papier",
@@ -100,7 +106,7 @@
       }
     }
   ],
-  "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
+  "note": "Journal ouvert. ENG-158 : params suivis = pause 4 / amp 1,7 / tenue 6 (confirmée v5, score comparable). Ancienne 3/1,6/5 archivée dans params_precedents. pausegain-1j rejouée 1j (closes + séance courante). Live OFF. GEL_BASCULE inchangé. Aucun ordre réel.",
   "position": null,
   "unite_papier": "1j",
   "archive_1h": {

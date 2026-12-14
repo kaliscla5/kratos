@@ -35,7 +35,9 @@ def test_id_et_grille():
     assert s.id == "pausegain-1j"
     assert s.grille["pause"] == [3, 4, 5]
     assert s.grille["tenue"] == [4, 5, 6]
-    assert set(s.grille["amplitude"]) == {1.6, 1.7, 1.8, 1.9, 2.0, 2.2}
+    assert set(s.grille["amplitude"]) == {
+        1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2,
+    }
     with pytest.raises(ValueError, match="journalier"):
         Pausegain("1h")
 
