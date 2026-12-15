@@ -24,6 +24,15 @@ function lireAgentsJson() {
   }
 }
 
+function lirePapierJson() {
+  const chemin = path.join(RACINE, "labo", "sorties", "papier.json");
+  try {
+    return JSON.parse(fs.readFileSync(chemin, "utf8"));
+  } catch (_) {
+    return null;
+  }
+}
+
 function portLibre() {
   return new Promise((ok, ko) => {
     const s = net.createServer();
@@ -184,6 +193,7 @@ async function principal() {
     page.on("console", (m) => { if (m.type() === "error" && m.text().startsWith("section ")) echecs.push("erreur de rendu : " + m.text()); });
     await page.goto(base + "index.html#lab", { waitUntil: "networkidle" });
     const agentsJson = lireAgentsJson();
+    const papierJson = lirePapierJson();
 
     for (const id of SECTIONS) {
       await page.click('[data-nav="' + id + '"]');
@@ -192,6 +202,28 @@ async function principal() {
       if (!(await vue.isVisible())) echecs.push(id + " : section non affichée");
       const texte = await vue.innerText();
       if (/Lecture en cours/.test(texte)) echecs.push(id + " : lecture restée en cours");
+      if (id === "papier" && papierJson && papierJson.multi_paper && papierJson.multi_paper.multi) {
+        if (!/Stratégies en cours/.test(texte)) {
+          echecs.push("papier : bloc multi-paper « Stratégies en cours » absent");
+        }
+        if (!/Officielle/.test(texte)) {
+          echecs.push("papier : rôle Officielle absent");
+        }
+        const carnets = papierJson.multi_paper.carnets || [];
+        const shadows = carnets.filter((c) => c.role === "shadow");
+        if (shadows.length && !/Shadow/.test(texte)) {
+          echecs.push("papier : rôle Shadow absent");
+        }
+        for (const c of carnets) {
+          if (c.id && !texte.includes(c.id)) {
+            echecs.push("papier : carnet " + c.id + " absent de la vue");
+          }
+        }
+        const cmpShadows = ((papierJson.multi_paper.comparaison || {}).shadows) || [];
+        if (cmpShadows.some((s) => s.delta_vs_official_usd != null) && !/Delta vs official/.test(texte)) {
+          echecs.push("papier : delta vs official absent pour les shadows");
+        }
+      }
       if (id === "agents" && agentsJson && agentsJson.eclaireur) {
         if (!/Dernier run/.test(texte)) echecs.push("agents : bloc Éclaireur (dernier run) absent");
         const nouvelles = agentsJson.eclaireur.nouvelles || [];

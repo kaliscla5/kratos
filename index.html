@@ -196,6 +196,13 @@
       background: #090b0e; color: var(--muted); font-size: 12px;
     }
     .live-lock strong { color: var(--faint); font-weight: 620; letter-spacing: 0.08em; text-transform: uppercase; }
+    .tag.official { color: var(--green); }
+    .tag.shadow { color: var(--steel); }
+    .multi-head {
+      margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.45;
+    }
+    .row.row-official b { color: #fff; }
+    .row.row-shadow b { color: #d5dbe2; }
     .couts-hint { display: none; margin: 0 16px 4px; color: var(--gold); font-size: 12px; }
     body.sans-couts .couts-hint { display: block; }
     body.sans-couts .curve { filter: grayscale(1) brightness(1.35); }
@@ -1539,7 +1546,7 @@
           <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p class="lede">Open space — plancher, bureaux distincts, menu JSON au clic. Live off.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-papier" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Papier et live</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Papier et live</h1><p class="lede">Official gelée + shadows isolées — PnL mesuré, live off.</p><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-decisions" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Décisions</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -1732,6 +1739,21 @@
       }
       function params(p) {
         return Object.keys(p || {}).map(function (k) { return k + " " + String(p[k]).replace(".", ","); }).join(", ");
+      }
+      function montantUsd(n) {
+        if (n === null || n === undefined || isNaN(Number(n))) return "—";
+        var v = Number(n);
+        var s = v > 0 ? "+" : (v < 0 ? "−" : "");
+        return s + nombre(Math.abs(v)) + " USD";
+      }
+      function grilleCourte(p) {
+        p = p || {};
+        var ordre = ["pause", "amplitude", "tenue"];
+        var bits = [];
+        ordre.forEach(function (k) {
+          if (p[k] != null) bits.push(String(p[k]).replace(".", ","));
+        });
+        return bits.length === 3 ? bits.join(" / ") : params(p);
       }
       var VERDICTS = { jetee: "jetée", gardee: "gardée", retenue: "retenue", confirmee: "confirmée" };
       function verdict(v) { return VERDICTS[v] || v; }
@@ -3337,7 +3359,13 @@
             ["04", "Moteur", a.strategies != null ? nombre(a.strategies, 0) : "—", "Grilles écrites"],
             ["05", "Juge", total ? nombre(total, 0) : "—", pasA.barre_version != null ? ("barre v" + pasA.barre_version) : "barre"],
             ["06", "Banque", nombre(banqueOk, 0), pluriel(verdicts.jetee || 0, "jetée")],
-            ["07", "Papier", pap.etat || "—", /éteint|verrouill/i.test(String(interrupteur)) ? "live off" : String(interrupteur)]
+            ["07", "Papier",
+              (pap.multi_paper && pap.multi_paper.multi && pap.multi_paper.nombre_carnets)
+                ? (nombre(pap.multi_paper.nombre_carnets, 0) + " carnets")
+                : (pap.etat || "—"),
+              (pap.multi_paper && pap.multi_paper.multi)
+                ? "official + shadows · live off"
+                : (/éteint|verrouill/i.test(String(interrupteur)) ? "live off" : String(interrupteur))]
           ];
           stations.forEach(function (s, i) {
             var st = el("article", "station" + (i === 4 && total ? " actif" : ""));
@@ -4933,6 +4961,52 @@
               suivi.reponse === "oui" ? "ok" : ""
             ));
           }
+          var multi = p.multi_paper || {};
+          var carnets = multi.carnets || [];
+          if (multi.multi && carnets.length) {
+            corps.appendChild(bloc("Stratégies en cours"));
+            var nOff = carnets.filter(function (c) { return c.role === "official"; }).length;
+            var nSh = carnets.length - nOff;
+            corps.appendChild(el("p", "multi-head",
+              pluriel(nOff, "officielle") + " gelée · " + pluriel(nSh, "shadow") +
+              (nSh > 1 ? " isolées" : " isolée") + " · live off · pas de swap auto"
+            ));
+            var deltas = {};
+            ((multi.comparaison || {}).shadows || []).forEach(function (s) {
+              if (s && s.id != null) deltas[s.id] = s.delta_vs_official_usd;
+            });
+            carnets.forEach(function (c) {
+              var estOff = c.role === "official";
+              var roleTag = estOff ? "Officielle" : "Shadow";
+              var tagCls = estOff ? "official" : "shadow";
+              var detail = [
+                (c.strategie_id || "—") + " · grille " + grilleCourte(c.params) + ".",
+                pluriel(c.nombre_trades_fermes || 0, "trade fermé") +
+                  (c.position_ouverte ? " · position ouverte" : "") +
+                  " · " + (c.gel_bascule ? "gel bascule ON" : "hors gel (shadow)") + "."
+              ];
+              if (!estOff && deltas[c.id] != null) {
+                detail.push("Delta vs official : " + montantUsd(deltas[c.id]) + ".");
+              }
+              if (c.score_juge != null) detail.push("Score juge " + nombre(c.score_juge) + ".");
+              if (c.note) detail.push(c.note);
+              var r = ligne(roleTag + " · " + (c.id || "carnet"), detail, montantUsd(c.resultat_net_usd), tagCls);
+              r.className += estOff ? " row-official" : " row-shadow";
+              var pnl = Number(c.resultat_net_usd);
+              if (!isNaN(pnl) && pnl !== 0) {
+                var tagEl = r.querySelector(".tag");
+                if (tagEl) tagEl.className = "tag " + (pnl > 0 ? "ok" : "no");
+              }
+              corps.appendChild(r);
+            });
+            var cmp = multi.comparaison || {};
+            if (cmp.motif) {
+              corps.appendChild(el("p", "vide",
+                cmp.motif +
+                (cmp.preuve_stats_auto === false ? " Preuve stats : manuelle." : "")
+              ));
+            }
+          }
           corps.appendChild(bloc("Confirmées"));
           var conf = p.confirmees || [];
           if (!conf.length) corps.appendChild(el("p", "vide", "Aucune confirmée."));
@@ -5139,6 +5213,19 @@
               ].filter(Boolean),
               rob.etat || "—",
               rob.ordre_reel ? "no" : "ok"
+            ));
+          }
+          var papRob = (rob.papier || rob.multi_paper || {});
+          var nCarnets = papRob.nombre_carnets || ((papRob.carnets || []).length);
+          if (nCarnets) {
+            corps.appendChild(ligne(
+              "Multi-paper",
+              [
+                pluriel(nCarnets, "carnet") + " (official + shadows).",
+                "PnL et deltas dans Papier. Live off."
+              ],
+              nombre(nCarnets, 0) + " carnets",
+              "ok"
             ));
           }
           corps.appendChild(ligne("Ordre réel", "éteint (interrupteur)", "éteint", "no"));

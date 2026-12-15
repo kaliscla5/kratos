@@ -417,3 +417,83 @@ def test_agents_eclaireur_pret(tmp_path):
     assert agents["eclaireur"]["llm"]["resume"] is None
     assert agents["proposition"] is None
 
+
+def test_papier_expose_multi_paper_carnets(tmp_path):
+    """papier.json expose multi_paper (official + shadows) pour le dashboard."""
+    _depot_complet(tmp_path)
+    papier_dir = tmp_path / "labo" / "papier"
+    papier_dir.mkdir(parents=True, exist_ok=True)
+    _ecrire(papier_dir / "papers.json", {
+        "live": False,
+        "ordre_reel": False,
+        "official_id": "official",
+        "carnets": [
+            {
+                "id": "official",
+                "role": "official",
+                "strategie_id": "pausegain-1j",
+                "params": {"pause": 4, "amplitude": 1.7, "tenue": 6},
+                "journal": "journal.json",
+                "gel_bascule": True,
+            },
+            {
+                "id": "shadow-2255",
+                "role": "shadow",
+                "strategie_id": "pausegain-1j",
+                "params": {"amplitude": 2.2, "pause": 5, "tenue": 5},
+                "journal": "carnets/shadow-2255.json",
+                "score_juge": 1059.0,
+            },
+        ],
+    })
+    _ecrire(papier_dir / "journal.json", {
+        "etat": "ouvert",
+        "strategie_id": "pausegain-1j",
+        "params": {"pause": 4, "amplitude": 1.7, "tenue": 6},
+        "ouvert_le": "2026-12-02",
+        "live": False,
+        "ordre_reel": False,
+        "lignes": [
+            {
+                "evenement": "sortie",
+                "sens": -1,
+                "unite": "1j",
+                "prix_ref": 100.0,
+                "prix_entree": 100.0,
+                "prix_sortie": 98.0,
+                "stop": 102.0,
+                "onces": 40.0,
+                "couts_usd": 9.6,
+                "resultat_usd": 70.4,
+                "motif_sortie": "strategie",
+                "bougie_t": "2026-12-05T23:00:00+00:00",
+                "entree_t": "2026-12-03T23:00:00+00:00",
+                "etat": "ferme",
+                "mode": "papier",
+                "live": False,
+            }
+        ],
+        "position": None,
+        "note": "official",
+    })
+    _ecrire(tmp_path / "labo" / "decisions" / "suivi-papier.json", {
+        "id": "suivi-papier", "question": "Suivre ?", "statut": "prise", "reponse": "oui",
+        "strategie_id": "pausegain-1j", "params": {"pause": 4, "amplitude": 1.7, "tenue": 6},
+        "date": "2026-12-02",
+    })
+    ecrire_tout(tmp_path, MAINTENANT)
+    papier = _lire(tmp_path, "papier")
+    multi = papier["multi_paper"]
+    assert multi["multi"] is True
+    assert multi["nombre_carnets"] == 2
+    ids = [c["id"] for c in multi["carnets"]]
+    assert ids == ["official", "shadow-2255"]
+    assert multi["carnets"][0]["role"] == "official"
+    assert multi["carnets"][0]["gel_bascule"] is True
+    assert multi["carnets"][0]["resultat_net_usd"] == 70.4
+    assert multi["carnets"][1]["role"] == "shadow"
+    assert multi["comparaison"] is not None
+    shadows = multi["comparaison"]["shadows"]
+    assert len(shadows) == 1
+    assert "delta_vs_official_usd" in shadows[0]
+

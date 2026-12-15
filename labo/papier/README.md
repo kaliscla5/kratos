@@ -14,6 +14,7 @@ Config : `labo/papier/papers.json`. Module : `labo/papier/carnets.py`.
 
 - **Activer / avancer** : le robot démo appelle `suivre_tous` ; ou `python -m labo.papier.carnets`.
 - **Lire les PnL** : `labo/sorties/papier.json` → `journal_meta.resultat_net_usd` (official) et `multi_paper.carnets[]` / `multi_paper.comparaison` (deltas shadow vs official). Aussi dans `robot.json` → `papier.carnets`.
+- **Dashboard** : vue **Papier et live** (`index.html#papier`) — bloc « Stratégies en cours » (rôle Officielle / Shadow, grille, PnL, delta vs official, gel). Aperçu station 07 indique le nombre de carnets.
 - **Gel** : `GEL_BASCULE` ne s'applique qu'à l'official (`appliquer` / gate). Les shadows ne swapent rien.
 - Live / `ordre_reel` / interrupteur restent OFF.
 
