@@ -10,10 +10,10 @@
     "amplitude": 1.7,
     "tenue": 6
   },
-  "dernier_prix_labo": 3711.419922,
+  "dernier_prix_labo": 3711.290039,
   "source_prix": "spot_public",
-  "stop": 3674.30572278,
-  "onces": 2.6944,
+  "stop": 3674.17713861,
+  "onces": 2.6945,
   "ordre": {
     "statut": "refusé",
     "motif": "interrupteur éteint : aucun ordre envoyé"
@@ -48,9 +48,9 @@
           "bougie_entree": "2026-12-14T23:00:00+00:00",
           "unite": "1j",
           "onces": 0.5362,
-          "prix_mark": 3711.42,
-          "resultat_latent_usd": -24.44,
-          "mark_horodatage": "2026-12-15T13:21:12.596431+00:00"
+          "prix_mark": 3711.29,
+          "resultat_latent_usd": -24.37,
+          "mark_horodatage": "2026-12-15T13:22:18.179884+00:00"
         }
       },
       {
@@ -66,9 +66,9 @@
           "bougie_entree": "2026-12-14T23:00:00+00:00",
           "unite": "1j",
           "onces": 0.5362,
-          "prix_mark": 3711.42,
-          "resultat_latent_usd": -24.44,
-          "mark_horodatage": "2026-12-15T13:21:12.596431+00:00"
+          "prix_mark": 3711.29,
+          "resultat_latent_usd": -24.37,
+          "mark_horodatage": "2026-12-15T13:22:18.179884+00:00"
         }
       }
     ],
@@ -124,9 +124,9 @@
             "bougie_entree": "2026-12-14T23:00:00+00:00",
             "unite": "1j",
             "onces": 0.5362,
-            "prix_mark": 3711.42,
-            "resultat_latent_usd": -24.44,
-            "mark_horodatage": "2026-12-15T13:21:12.596431+00:00"
+            "prix_mark": 3711.29,
+            "resultat_latent_usd": -24.37,
+            "mark_horodatage": "2026-12-15T13:22:18.179884+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -157,9 +157,9 @@
             "bougie_entree": "2026-12-14T23:00:00+00:00",
             "unite": "1j",
             "onces": 0.5362,
-            "prix_mark": 3711.42,
-            "resultat_latent_usd": -24.44,
-            "mark_horodatage": "2026-12-15T13:21:12.596431+00:00"
+            "prix_mark": 3711.29,
+            "resultat_latent_usd": -24.37,
+            "mark_horodatage": "2026-12-15T13:22:18.179884+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -169,6 +169,6 @@
       ]
     }
   },
-  "horodatage": "2026-12-15T13:21:12.596431+00:00",
+  "horodatage": "2026-12-15T13:22:18.179884+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
 }
