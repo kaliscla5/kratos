@@ -14,8 +14,100 @@
   "ordre_reel": false,
   "compte_usd": 10000.0,
   "risque_par_trade": 0.01,
-  "lignes": [],
+  "lignes": [
+    {
+      "evenement": "entree",
+      "unite": "1j",
+      "bougie_t": "2026-12-02T23:00:00+00:00",
+      "entree_t": "2026-12-02T23:00:00+00:00",
+      "mode": "papier",
+      "live": false,
+      "horodatage": "2026-12-15T10:08:39.652360+00:00",
+      "sens": 1,
+      "prix_ref": 3663.25,
+      "prix_entree": 3663.25,
+      "stop": 3551.37,
+      "onces": 0.9179,
+      "compte_avant": 10000.0,
+      "garde_fou": "refusé : risque 102.70 USD > 1 % du compte",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "pas de demande : garde-fou"
+      },
+      "note": "Trade compté comme au juge (taille calculée à la clôture de décision) ; le garde-fou du robot aurait refusé cette demande."
+    },
+    {
+      "evenement": "sortie",
+      "unite": "1j",
+      "bougie_t": "2026-12-09T23:00:00+00:00",
+      "entree_t": "2026-12-02T23:00:00+00:00",
+      "mode": "papier",
+      "live": false,
+      "horodatage": "2026-12-15T10:08:39.652360+00:00",
+      "sens": 1,
+      "prix_ref": 3835.33,
+      "prix_entree": 3663.25,
+      "stop": 3551.37,
+      "onces": 0.9179,
+      "couts_usd": 4.5,
+      "resultat_usd": 153.83,
+      "motif_sortie": "strategie",
+      "etat": "ferme",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      }
+    },
+    {
+      "evenement": "entree",
+      "unite": "1j",
+      "bougie_t": "2026-12-10T23:00:00+00:00",
+      "entree_t": "2026-12-10T23:00:00+00:00",
+      "mode": "papier",
+      "live": false,
+      "horodatage": "2026-12-15T10:08:39.652360+00:00",
+      "sens": -1,
+      "prix_ref": 3683.72,
+      "prix_entree": 3683.72,
+      "stop": 3854.14,
+      "onces": 0.5938,
+      "compte_avant": 10153.83,
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      }
+    },
+    {
+      "evenement": "sortie",
+      "unite": "1j",
+      "bougie_t": "2026-12-13T23:00:00+00:00",
+      "entree_t": "2026-12-10T23:00:00+00:00",
+      "mode": "papier",
+      "live": false,
+      "horodatage": "2026-12-15T10:08:39.652360+00:00",
+      "sens": -1,
+      "prix_ref": 3731.0,
+      "prix_entree": 3683.72,
+      "stop": 3854.14,
+      "onces": 0.5938,
+      "couts_usd": -0.19,
+      "resultat_usd": -27.64,
+      "motif_sortie": "strategie",
+      "etat": "ferme",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      }
+    }
+  ],
   "position": null,
   "unite_papier": "1j",
-  "note": "Carnet shadow « shadow-2255 » — multi-paper Artémis. Confirmée v5 qui bat l'officiel au score — shadow paper pour preuve_stats future. Ne remplace pas l'officiel. Live OFF. Aucun ordre réel."
+  "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
+  "en_attente": null,
+  "derniere_bougie_traitee": "2026-12-13T23:00:00+00:00",
+  "derniere_bougie_fermee": "2026-12-10T23:00:00+00:00",
+  "seance_courante": "2026-12-13T23:00:00+00:00"
 }
