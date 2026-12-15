@@ -106,7 +106,7 @@
       }
     }
   ],
-  "note": "Journal ouvert. ENG-158 : params suivis = pause 4 / amp 1,7 / tenue 6 (confirmée v5, score comparable). Ancienne 3/1,6/5 archivée dans params_precedents. pausegain-1j rejouée 1j (closes + séance courante). Live OFF. GEL_BASCULE inchangé. Aucun ordre réel.",
+  "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
   "position": null,
   "unite_papier": "1j",
   "archive_1h": {
@@ -252,7 +252,7 @@
     }
   },
   "en_attente": null,
-  "derniere_bougie_traitee": "2026-12-13T23:00:00+00:00",
-  "derniere_bougie_fermee": "2026-12-10T23:00:00+00:00",
-  "seance_courante": "2026-12-13T23:00:00+00:00"
+  "derniere_bougie_traitee": "2026-12-14T23:00:00+00:00",
+  "derniere_bougie_fermee": "2026-12-13T23:00:00+00:00",
+  "seance_courante": "2026-12-14T23:00:00+00:00"
 }

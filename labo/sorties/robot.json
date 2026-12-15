@@ -38,18 +38,38 @@
       {
         "id": "shadow-2255",
         "role": "shadow",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
         "resultat_net_usd": 126.19,
-        "position": null
+        "position": {
+          "sens": -1,
+          "prix_entree": 3665.84,
+          "stop": 3854.14,
+          "bougie_entree": "2026-12-14T23:00:00+00:00",
+          "unite": "1j",
+          "onces": 0.5362,
+          "prix_mark": 3697.33,
+          "resultat_latent_usd": -16.88,
+          "mark_horodatage": "2026-12-15T12:06:47.624647+00:00"
+        }
       },
       {
         "id": "shadow-2155",
         "role": "shadow",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
         "resultat_net_usd": 126.19,
-        "position": null
+        "position": {
+          "sens": -1,
+          "prix_entree": 3665.84,
+          "stop": 3854.14,
+          "bougie_entree": "2026-12-14T23:00:00+00:00",
+          "unite": "1j",
+          "onces": 0.5362,
+          "prix_mark": 3697.33,
+          "resultat_latent_usd": -16.88,
+          "mark_horodatage": "2026-12-15T12:06:47.624647+00:00"
+        }
       }
     ],
     "comparaison": {
@@ -96,8 +116,18 @@
           "gel_bascule": false,
           "nombre_trades_fermes": 2,
           "resultat_net_usd": 126.19,
-          "position_ouverte": false,
-          "position": null,
+          "position_ouverte": true,
+          "position": {
+            "sens": -1,
+            "prix_entree": 3665.84,
+            "stop": 3854.14,
+            "bougie_entree": "2026-12-14T23:00:00+00:00",
+            "unite": "1j",
+            "onces": 0.5362,
+            "prix_mark": 3697.33,
+            "resultat_latent_usd": -16.88,
+            "mark_horodatage": "2026-12-15T12:06:47.624647+00:00"
+          },
           "live": false,
           "ordre_reel": false,
           "note": "Confirmée v5 qui bat l'officiel au score — shadow paper pour preuve_stats future. Ne remplace pas l'officiel.",
@@ -119,8 +149,18 @@
           "gel_bascule": false,
           "nombre_trades_fermes": 2,
           "resultat_net_usd": 126.19,
-          "position_ouverte": false,
-          "position": null,
+          "position_ouverte": true,
+          "position": {
+            "sens": -1,
+            "prix_entree": 3665.84,
+            "stop": 3854.14,
+            "bougie_entree": "2026-12-14T23:00:00+00:00",
+            "unite": "1j",
+            "onces": 0.5362,
+            "prix_mark": 3697.33,
+            "resultat_latent_usd": -16.88,
+            "mark_horodatage": "2026-12-15T12:06:47.624647+00:00"
+          },
           "live": false,
           "ordre_reel": false,
           "note": "2e confirmée v5 qui bat l'officiel (score ~892). Shadow parallèle.",
@@ -129,6 +169,6 @@
       ]
     }
   },
-  "horodatage": "2026-12-15T12:05:41.848088+00:00",
+  "horodatage": "2026-12-15T12:06:47.624647+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
 }
