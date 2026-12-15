@@ -77,5 +77,35 @@
     "gel_bascule": true,
     "live": false,
     "swap_auto": false
+  },
+  "multi_paper": {
+    "multi": true,
+    "preuve_stats_auto": false,
+    "motif": "Comparaison shadow vs official pour audit. Ne lève pas GEL_BASCULE ; preuve_stats reste manuelle / décision Kalis.",
+    "shadows": [
+      {
+        "id": "shadow-2255",
+        "params": {
+          "amplitude": 2.2,
+          "pause": 5,
+          "tenue": 5
+        },
+        "resultat_net_usd": 126.19,
+        "delta_vs_official_usd": -33.18,
+        "score_juge": 1059.18
+      },
+      {
+        "id": "shadow-2155",
+        "params": {
+          "amplitude": 2.1,
+          "pause": 5,
+          "tenue": 5
+        },
+        "resultat_net_usd": 126.19,
+        "delta_vs_official_usd": -33.18,
+        "score_juge": 892.48
+      }
+    ],
+    "official_resultat_net_usd": 159.37
   }
 }
