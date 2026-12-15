@@ -9,7 +9,7 @@ Doc + checklist : [`runner-pc.md`](runner-pc.md). Variable repo `KRATOS_RUNS_ON`
 
 ## Champion papier (swap)
 
-Une seule strat papier. Aujourd'hui `pausegain-1j` (3 / 1,6 / 5). Changement seulement si une grille **confirmée V4** bat cette championne au score (`labo/papier/champion.py`). Post-juge : `labo/sorties/champion.json`. Aucun ordre, aucun swap auto.
+Championne papier **official** : `pausegain-1j` (4 / 1,7 / 6) + shadows dans `labo/papier/papers.json` (carnets isolés). Swap official seulement si confirmée bat au score **et** gel/`preuve_stats` OK (`labo/papier/champion.py`). Post-juge : `labo/sorties/champion.json`. Aucun ordre, aucun swap auto. Live OFF.
 
 ## Garde-fou vs juge
 

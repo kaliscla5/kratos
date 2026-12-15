@@ -1,0 +1,51 @@
+{
+  "live": false,
+  "ordre_reel": false,
+  "produit": "Artémis",
+  "note": "Multi-paper : 1 carnet official (gelé) + shadows isolées. Swap auto toujours bloqué par GEL_BASCULE sur l'officiel. Live OFF. Aucun secret.",
+  "official_id": "official",
+  "carnets": [
+    {
+      "id": "official",
+      "role": "official",
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "pause": 4,
+        "amplitude": 1.7,
+        "tenue": 6
+      },
+      "journal": "journal.json",
+      "gel_bascule": true,
+      "score_juge": 695.12,
+      "note": "Championne officielle (ENG-158). Gel inchangé."
+    },
+    {
+      "id": "shadow-2255",
+      "role": "shadow",
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.2,
+        "pause": 5,
+        "tenue": 5
+      },
+      "journal": "carnets/shadow-2255.json",
+      "gel_bascule": false,
+      "score_juge": 1059.18,
+      "note": "Confirmée v5 qui bat l'officiel au score — shadow paper pour preuve_stats future. Ne remplace pas l'officiel."
+    },
+    {
+      "id": "shadow-2155",
+      "role": "shadow",
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 5,
+        "tenue": 5
+      },
+      "journal": "carnets/shadow-2155.json",
+      "gel_bascule": false,
+      "score_juge": 892.48,
+      "note": "2e confirmée v5 qui bat l'officiel (score ~892). Shadow parallèle."
+    }
+  ]
+}
