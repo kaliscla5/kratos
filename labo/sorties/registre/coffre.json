@@ -316,5 +316,83 @@
       "tenue": 4
     },
     "source": "tradelocker"
+  },
+  {
+    "identite": "8563652d79edcc9748126ac08a6f1f55f025c3820c01382225f9581c4b1f681b",
+    "ouvert_le": "2026-12-15T00:06:25+00:00",
+    "resultat": {
+      "passe": true,
+      "mesures": {
+        "trades": 45,
+        "resultat_usd": 202.6283169223051,
+        "resultat_pct": 2.026283169223051,
+        "perte_max_pct": 7.324641648385293,
+        "gagnants_pct": 22.22222222222222
+      },
+      "motif": "coffre en gain"
+    },
+    "zones_coffre": [
+      "2025-12-29",
+      "2026-12-12"
+    ],
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 2.1,
+      "pause": 5,
+      "tenue": 5
+    },
+    "source": "tradelocker"
+  },
+  {
+    "identite": "cbab1e1763a319845c2d38c6a69805d109e14d83543e0cd041aed5a79c597cca",
+    "ouvert_le": "2026-12-15T00:06:25+00:00",
+    "resultat": {
+      "passe": false,
+      "mesures": {
+        "trades": 68,
+        "resultat_usd": -973.4803051178136,
+        "resultat_pct": -9.734803051178135,
+        "perte_max_pct": 13.017399520215713,
+        "gagnants_pct": 20.588235294117645
+      },
+      "motif": "coffre en perte"
+    },
+    "zones_coffre": [
+      "2025-12-29",
+      "2026-12-12"
+    ],
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 2.1,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker"
+  },
+  {
+    "identite": "fa2ff9ab14150f76425e96a7250ba044384d241393e1f41cd8999a4a1f11896d",
+    "ouvert_le": "2026-12-15T00:06:26+00:00",
+    "resultat": {
+      "passe": false,
+      "mesures": {
+        "trades": 64,
+        "resultat_usd": -1345.1026472106855,
+        "resultat_pct": -13.451026472106856,
+        "perte_max_pct": 15.927321265348818,
+        "gagnants_pct": 18.75
+      },
+      "motif": "coffre en perte"
+    },
+    "zones_coffre": [
+      "2025-12-29",
+      "2026-12-12"
+    ],
+    "strategie_id": "pausegain-1j",
+    "params": {
+      "amplitude": 1.95,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker"
   }
 ]
