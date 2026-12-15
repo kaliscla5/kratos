@@ -50,7 +50,7 @@
           "onces": 0.5362,
           "prix_mark": 3709.53,
           "resultat_latent_usd": -23.43,
-          "mark_horodatage": "2026-12-15T20:45:17.178334+00:00"
+          "mark_horodatage": "2026-12-15T20:46:23.008683+00:00"
         }
       },
       {
@@ -68,7 +68,7 @@
           "onces": 0.5362,
           "prix_mark": 3709.53,
           "resultat_latent_usd": -23.43,
-          "mark_horodatage": "2026-12-15T20:45:17.178334+00:00"
+          "mark_horodatage": "2026-12-15T20:46:23.008683+00:00"
         }
       }
     ],
@@ -126,7 +126,7 @@
             "onces": 0.5362,
             "prix_mark": 3709.53,
             "resultat_latent_usd": -23.43,
-            "mark_horodatage": "2026-12-15T20:45:17.178334+00:00"
+            "mark_horodatage": "2026-12-15T20:46:23.008683+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -159,7 +159,7 @@
             "onces": 0.5362,
             "prix_mark": 3709.53,
             "resultat_latent_usd": -23.43,
-            "mark_horodatage": "2026-12-15T20:45:17.178334+00:00"
+            "mark_horodatage": "2026-12-15T20:46:23.008683+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -169,6 +169,6 @@
       ]
     }
   },
-  "horodatage": "2026-12-15T20:45:17.178334+00:00",
+  "horodatage": "2026-12-15T20:46:23.008683+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
 }
