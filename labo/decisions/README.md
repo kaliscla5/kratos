@@ -33,5 +33,5 @@ python -m labo.sorties.ecrire
 
 - Un **oui** sur `suivi-papier` ouvre `labo/papier/journal.json`.
 - Un **non** le laisse fermé.
-- **Swap de grille** : si le oui cible une autre strat que la championne papier (`pausegain-1j` aujourd'hui), `appliquer` refuse sauf gate V4 (`labo/papier/champion.py`) — confirmée + score V4 comparable sur la championne + score candidate strictement meilleur **et** (tant que `GEL_BASCULE`) `preuve_stats: true` sur la décision. Une seule championne. Pas de swap auto ; pas de jump 2,2/5/5 sans preuve stats.
+- **Swap de grille** : si le oui cible une autre strat que la championne papier official (`pausegain-1j` 4/1,7/6), `appliquer` refuse sauf gate (`labo/papier/champion.py`) — confirmée + score comparable + candidate meilleure **et** (tant que `GEL_BASCULE`) `preuve_stats: true`. Shadows multi-paper (`papers.json`) ne passent pas par ce swap. Pas de jump 2,2/5/5 sans preuve stats.
 - Live verrouillé. Barre inchangée. Pas de clé dans le dépôt.

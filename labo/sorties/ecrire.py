@@ -294,6 +294,28 @@ def _journal(racine: Path) -> dict | None:
     return _lire(racine / "labo" / "papier" / "journal.json")
 
 
+def _carnets_papier(racine: Path) -> dict:
+    """Résumés multi-paper (official + shadows) pour la page — sans toucher l'officiel."""
+    try:
+        from labo.papier.carnets import (
+            carnets_liste,
+            charger_papers,
+            comparer_shadows,
+            resume_carnet,
+        )
+    except ImportError:
+        return {"multi": False, "carnets": [], "comparaison": None}
+    papers = charger_papers(racine)
+    resumes = [resume_carnet(racine, c) for c in carnets_liste(papers)]
+    return {
+        "multi": len(resumes) > 1,
+        "nombre_carnets": len(resumes),
+        "carnets": resumes,
+        "comparaison": comparer_shadows(racine) if resumes else None,
+        "note": papers.get("note"),
+    }
+
+
 def _proposition_valide(racine: Path) -> dict | None:
     """Proposition Faiseur si présente et valide (sinon None — pas d'autopilote)."""
     try:
@@ -691,6 +713,7 @@ def _papier(passage, racine: Path) -> dict:
         etat = "pas encore branché"
         texte = "Pas de stratégie confirmée. Le live reste verrouillé."
     cible_mois = _cible_mensuelle_papier(journal, trades)
+    multi = _carnets_papier(racine)
     return {
         "etat": etat,
         "texte": texte,
@@ -701,6 +724,7 @@ def _papier(passage, racine: Path) -> dict:
             "params": journal.get("params") or decision.get("params"),
             "decision_id": decision.get("id") or journal.get("decision_id"),
             "reponse": decision.get("reponse"),
+            "role": "official",
         },
         "journal": trades,
         "position_ouverte": position_ouverte,
@@ -720,6 +744,7 @@ def _papier(passage, racine: Path) -> dict:
             ),
             **cible_mois,
         },
+        "multi_paper": multi,
         "live": {
             "etat": "verrouillé",
             "texte": "pas branché — aucun courtier, aucune clé, aucun ordre",

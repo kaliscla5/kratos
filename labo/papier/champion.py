@@ -1,11 +1,15 @@
-"""Champion papier : une seule grille active ; swap seulement si une autre la bat sous la barre.
+"""Champion papier : une seule grille **official** ; swap seulement si une autre la bat.
 
 Invariants Artémis : `live` false, `ordre_reel` false, interrupteur OFF.
-Aujourd'hui le journal suit **pausegain-1j** (pause 4, amplitude 1,7, tenue 6)
+Aujourd'hui le journal official suit **pausegain-1j** (pause 4, amplitude 1,7, tenue 6)
 — variante v5 confirmée (score comparable) ; l'ancienne 3/1,6/5 reste jetée DD.
 
+Multi-paper (shadows) : `labo/papier/papers.json` + `labo/papier/carnets.py`.
+Les shadows ont des ledgers isolés ; elles ne remplacent pas l'official et ne
+lèvent pas `GEL_BASCULE`. Comparaison PnL → base future `preuve_stats` (manuelle).
+
 Règle minimale :
-1. Une seule championne papier à la fois (le journal ouvert, sinon le défaut ci-dessous).
+1. Une seule championne papier official à la fois (le journal ouvert, sinon défaut).
 2. Swap autorisé seulement si la candidate a un verdict **confirmée** sur la barre
    en vigueur (DD <= seuil, hasard, trades min, plancher USD, coffre).
 3. La championne doit aussi avoir un **score comparable** (même barre) ; sans score
@@ -402,6 +406,31 @@ def charger_verdicts(racine: Path) -> list:
     return list(vus.values())
 
 
+def _shadows_audit(racine: Path) -> dict:
+    """Résumé shadows pour champion.json — n'autorise aucun swap."""
+    try:
+        from labo.papier.carnets import comparer_shadows
+    except ImportError:
+        return {"multi": False, "preuve_stats_auto": False}
+    cmp = comparer_shadows(racine)
+    return {
+        "multi": bool(cmp.get("shadows")),
+        "preuve_stats_auto": False,
+        "motif": cmp.get("motif"),
+        "shadows": [
+            {
+                "id": s.get("id"),
+                "params": s.get("params"),
+                "resultat_net_usd": s.get("resultat_net_usd"),
+                "delta_vs_official_usd": s.get("delta_vs_official_usd"),
+                "score_juge": s.get("score_juge"),
+            }
+            for s in (cmp.get("shadows") or [])
+        ],
+        "official_resultat_net_usd": (cmp.get("official") or {}).get("resultat_net_usd"),
+    }
+
+
 def evaluer(racine: Path | None = None) -> dict:
     """Lit journal + barre + verdicts ; renvoie le scan champion (sans écrire)."""
     root = Path(racine) if racine else RACINE
@@ -409,7 +438,9 @@ def evaluer(racine: Path | None = None) -> dict:
     if not isinstance(journal, dict):
         journal = None
     barre = charger_barre(root / "labo" / "juge" / "barre.json")
-    return scanner(charger_verdicts(root), barre, journal)
+    resume = scanner(charger_verdicts(root), barre, journal)
+    resume["multi_paper"] = _shadows_audit(root)
+    return resume
 
 
 def ecrire(racine: Path | None = None) -> dict:

@@ -1,0 +1,21 @@
+{
+  "etat": "ouvert",
+  "carnet_id": "shadow-2155",
+  "role": "shadow",
+  "strategie_id": "pausegain-1j",
+  "params": {
+    "amplitude": 2.1,
+    "pause": 5,
+    "tenue": 5
+  },
+  "ouvert_le": "2026-12-02",
+  "mode": "papier",
+  "live": false,
+  "ordre_reel": false,
+  "compte_usd": 10000.0,
+  "risque_par_trade": 0.01,
+  "lignes": [],
+  "position": null,
+  "unite_papier": "1j",
+  "note": "Carnet shadow « shadow-2155 » — multi-paper Artémis. 2e confirmée v5 qui bat l'officiel (score ~892). Shadow parallèle. Live OFF. Aucun ordre réel."
+}

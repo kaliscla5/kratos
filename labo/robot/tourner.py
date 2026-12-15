@@ -2,8 +2,8 @@
 
 `python -m labo.robot.tourner` — lit la config, vérifie l'interrupteur éteint, prépare
 une demande avec stop, passe le garde-fou, refuse l'ordre réel, écrit un battement
-dans labo/sorties/robot.json, et avance le journal papier si une bougie 1j fermée
-le demande. N'invente pas de trade. Aucune clé.
+dans labo/sorties/robot.json, et avance tous les carnets papier (official + shadows)
+via `suivre_tous`. N'invente pas de trade. Aucune clé.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from labo.juge.registre import _ecrire_atomique
-from labo.papier.suivre import suivre as suivre_papier
+from labo.papier.carnets import suivre_tous as suivre_papier
 from labo.robot.demo import charger_config, preparer_demande
 from labo.robot.garde_fou import GardeFouRefuse, Limites, verifier
 from labo.robot.ordre_reel import INTERRUPTEUR, OrdreReelEteint, tenter_ordre
@@ -118,8 +118,20 @@ def tourner(maintenant: datetime | None = None) -> dict:
         motif_ordre = str(exc)
         statut_ordre = "refusé"
 
-    # Mark spot/labo → journal papier (latent visible sans attendre une close 1j).
+    # Mark spot/labo → tous les carnets papier (official + shadows).
     papier = suivre_papier(racine=RACINE, maintenant=now, prix_mark=prix)
+    official = papier.get("official") or {}
+    carnets_resume = [
+        {
+            "id": c.get("id"),
+            "role": c.get("role"),
+            "etat": c.get("etat"),
+            "lignes_ajoutees": c.get("lignes_ajoutees", 0),
+            "resultat_net_usd": (c.get("resume") or {}).get("resultat_net_usd"),
+            "position": c.get("position"),
+        }
+        for c in (papier.get("carnets") or [])
+    ]
 
     # La config ne change que si l'état change : le battement va dans robot.json, pas ici.
     avant = dict(config)
@@ -128,7 +140,7 @@ def tourner(maintenant: datetime | None = None) -> dict:
     config["demarre_le"] = config.get("demarre_le") or datetime.now(UTC).date().isoformat()
     config["note"] = (
         "Robot démo en marche en continu. Interrupteur réel éteint. Live verrouillé. "
-        "Stop avec l'ordre. Aucune clé. Aucun envoi."
+        "Stop avec l'ordre. Multi-paper (official + shadows). Aucune clé. Aucun envoi."
     )
     if config != avant:
         _ecrire_atomique(CONFIG, json.dumps(config, ensure_ascii=False, indent=2) + "\n")
@@ -148,15 +160,14 @@ def tourner(maintenant: datetime | None = None) -> dict:
         "ordre": {"statut": statut_ordre, "motif": motif_ordre},
         "garde_fou": "ok",
         "papier": {
-            "etat": papier.get("etat"),
-            "unite": papier.get("unite"),
-            "lignes_ajoutees": papier.get("lignes_ajoutees", 0),
-            "derniere_bougie_traitee": papier.get("derniere_bougie_traitee"),
-            "derniere_bougie_dispo": papier.get("derniere_bougie_dispo"),
-            "derniere_bougie_fermee": papier.get("derniere_bougie_fermee"),
-            "seance_courante": papier.get("seance_courante"),
-            "position": papier.get("position"),
-            "motif": papier.get("motif"),
+            "etat": papier.get("etat") or official.get("etat"),
+            "multi": True,
+            "nombre_carnets": papier.get("nombre_carnets"),
+            "lignes_ajoutees": official.get("lignes_ajoutees", 0),
+            "position": official.get("position"),
+            "resultat_net_usd": official.get("resultat_net_usd"),
+            "carnets": carnets_resume,
+            "comparaison": papier.get("comparaison"),
         },
         "horodatage": now.astimezone(UTC).isoformat(),
         "texte": (

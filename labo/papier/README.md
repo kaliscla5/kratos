@@ -2,7 +2,22 @@
 
 Ouvert seulement après un **oui** de Kalis dans `labo/decisions/` (écran Décisions). La décision est « Suivre pausegain-1j en papier ». Produit **Artémis**, dépôt lab **Kratos**.
 
-## Champion (une seule)
+## Multi-paper (official + shadows)
+
+Config : `labo/papier/papers.json`. Module : `labo/papier/carnets.py`.
+
+| Carnet | Rôle | Params | Journal |
+|--------|------|--------|---------|
+| `official` | championne gelée | pause 4 / amp 1,7 / tenue 6 | `journal.json` |
+| `shadow-2255` | shadow | 2,2 / 5 / 5 | `carnets/shadow-2255.json` |
+| `shadow-2155` | shadow | 2,1 / 5 / 5 | `carnets/shadow-2155.json` |
+
+- **Activer / avancer** : le robot démo appelle `suivre_tous` ; ou `python -m labo.papier.carnets`.
+- **Lire les PnL** : `labo/sorties/papier.json` → `journal_meta.resultat_net_usd` (official) et `multi_paper.carnets[]` / `multi_paper.comparaison` (deltas shadow vs official). Aussi dans `robot.json` → `papier.carnets`.
+- **Gel** : `GEL_BASCULE` ne s'applique qu'à l'official (`appliquer` / gate). Les shadows ne swapent rien.
+- Live / `ordre_reel` / interrupteur restent OFF.
+
+## Champion (une seule official)
 
 Aujourd'hui : **pausegain-1j** (pause 4, amplitude 1,7, tenue 6) — variante v5
 confirmée scorante (ENG-158) ; l'ancienne ligne 3/1,6/5 reste jetée DD. Live /
@@ -32,7 +47,7 @@ Pour qu’une confirmée soit **comparable** (règle score, ENG-144 inchangée) 
 2. Relancer / laisser tourner le juge, puis `python -m labo.papier.champion` (UTF-8 stdout ; fix cp1252 run #43).
 3. Gel + `preuve_stats` restent un second verrou : comparable ≠ swap autorisé.
 
-Hors scope volontaire : lever `GEL_BASCULE`, swap papier auto, live, inventer un score shadow pour jetee.
+Hors scope volontaire : lever `GEL_BASCULE`, swap papier auto, live, inventer un score shadow pour jetee, auto-`preuve_stats` depuis un delta shadow (reste manuel).
 
 ### Leviers pour confirmées v5 (sans forcer le swap)
 
