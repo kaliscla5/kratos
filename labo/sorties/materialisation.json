@@ -4,110 +4,14 @@
   "limite": 16,
   "ecrits": 9,
   "prets": 0,
-  "skips": 17,
+  "skips": 26,
   "items": [
     {
       "etat": "ecrit",
-      "nom": "pullbackswing8objectifr1p75objectifr2p5objectifr3",
-      "classe": "Pullbackswing8objectifr1p75objectifr2p5objectifr3",
-      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3-15min",
+      "nom": "pullbackswing8objectifr1p75objectifr2p5bufferatr0p9",
+      "classe": "Pullbackswing8objectifr1p75objectifr2p5bufferatr0p9",
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5bufferatr0p9-15min",
       "famille_source": "pullbackswing8objectifr1p75objectifr2p5-15min",
-      "racine": "pullback",
-      "parent": "Pullback",
-      "unite": "15min",
-      "params": {
-        "atr": 14,
-        "buffer_atr": 1.0,
-        "cap_atr": 2.0,
-        "ema_lente": 200,
-        "ema_pullback": 21,
-        "ema_rapide": 50,
-        "objectif_r": 3.0,
-        "swing": 8
-      },
-      "delta_grille": {
-        "objectif_r": 3.0
-      },
-      "grille": {
-        "atr": [
-          14
-        ],
-        "buffer_atr": [
-          1.0
-        ],
-        "cap_atr": [
-          2.0
-        ],
-        "ema_lente": [
-          200
-        ],
-        "ema_pullback": [
-          21
-        ],
-        "ema_rapide": [
-          50
-        ],
-        "objectif_r": [
-          3.0
-        ],
-        "swing": [
-          8
-        ]
-      },
-      "chemin": "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5objectifr3.py",
-      "motif": "Variante de pullbackswing8objectifr1p75objectifr2p5 : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier objectif_r=3.0 (saute le déjà jugé).",
-      "ecrit": true,
-      "ordre": false,
-      "live": false
-    },
-    {
-      "etat": "ecrit",
-      "nom": "tjrbreakevenr0p75breakevenr0p5objectifr2p25",
-      "classe": "Tjrbreakevenr0p75breakevenr0p5objectifr2p25",
-      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr2p25-15min",
-      "famille_source": "tjrbreakevenr0p75breakevenr0p5-15min",
-      "racine": "tjr",
-      "parent": "Tjr",
-      "unite": "15min",
-      "params": {
-        "breakeven_r": 0.5,
-        "heure_sortie": 22,
-        "mss_barres": 5,
-        "objectif_r": 2.25,
-        "swing": 8
-      },
-      "delta_grille": {
-        "objectif_r": 2.25
-      },
-      "grille": {
-        "breakeven_r": [
-          0.5
-        ],
-        "heure_sortie": [
-          22
-        ],
-        "mss_barres": [
-          5
-        ],
-        "objectif_r": [
-          2.25
-        ],
-        "swing": [
-          8
-        ]
-      },
-      "chemin": "labo\\strategies\\tjrbreakevenr0p75breakevenr0p5objectifr2p25.py",
-      "motif": "Variante de tjrbreakevenr0p75breakevenr0p5 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier objectif_r=2.25 (saute le déjà jugé).",
-      "ecrit": true,
-      "ordre": false,
-      "live": false
-    },
-    {
-      "etat": "ecrit",
-      "nom": "pullbackswing8objectifr1p75objectifr1p625bufferatr0p9",
-      "classe": "Pullbackswing8objectifr1p75objectifr1p625bufferatr0p9",
-      "strategie_id": "pullbackswing8objectifr1p75objectifr1p625bufferatr0p9-15min",
-      "famille_source": "pullbackswing8objectifr1p75objectifr1p625-15min",
       "racine": "pullback",
       "parent": "Pullback",
       "unite": "15min",
@@ -118,7 +22,7 @@
         "ema_lente": 200,
         "ema_pullback": 21,
         "ema_rapide": 50,
-        "objectif_r": 1.625,
+        "objectif_r": 2.5,
         "swing": 8
       },
       "delta_grille": {
@@ -144,23 +48,119 @@
           50
         ],
         "objectif_r": [
-          1.625
+          2.5
         ],
         "swing": [
           8
         ]
       },
-      "chemin": "labo\\strategies\\pullbackswing8objectifr1p75objectifr1p625bufferatr0p9.py",
-      "motif": "Variante de pullbackswing8objectifr1p75objectifr1p625 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier buffer_atr=0.9 (saute le déjà jugé).",
+      "chemin": "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5bufferatr0p9.py",
+      "motif": "Variante de pullbackswing8objectifr1p75objectifr2p5 : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier buffer_atr=0.9 (saute le déjà jugé).",
       "ecrit": true,
       "ordre": false,
       "live": false
     },
     {
       "etat": "ecrit",
-      "nom": "tjrbreakevenr0p75swing6p5",
-      "classe": "Tjrbreakevenr0p75swing6p5",
-      "strategie_id": "tjrbreakevenr0p75swing6p5-15min",
+      "nom": "tjrbreakevenr0p75breakevenr0p5objectifr2",
+      "classe": "Tjrbreakevenr0p75breakevenr0p5objectifr2",
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr2-15min",
+      "famille_source": "tjrbreakevenr0p75breakevenr0p5-15min",
+      "racine": "tjr",
+      "parent": "Tjr",
+      "unite": "15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "heure_sortie": 22,
+        "mss_barres": 5,
+        "objectif_r": 2.0,
+        "swing": 8
+      },
+      "delta_grille": {
+        "objectif_r": 2.0
+      },
+      "grille": {
+        "breakeven_r": [
+          0.5
+        ],
+        "heure_sortie": [
+          22
+        ],
+        "mss_barres": [
+          5
+        ],
+        "objectif_r": [
+          2.0
+        ],
+        "swing": [
+          8
+        ]
+      },
+      "chemin": "labo\\strategies\\tjrbreakevenr0p75breakevenr0p5objectifr2.py",
+      "motif": "Variante de tjrbreakevenr0p75breakevenr0p5 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier objectif_r=2.0 (saute le déjà jugé).",
+      "ecrit": true,
+      "ordre": false,
+      "live": false
+    },
+    {
+      "etat": "ecrit",
+      "nom": "pullbackswing8objectifr1p75objectifr1p625bufferatr0p8",
+      "classe": "Pullbackswing8objectifr1p75objectifr1p625bufferatr0p8",
+      "strategie_id": "pullbackswing8objectifr1p75objectifr1p625bufferatr0p8-15min",
+      "famille_source": "pullbackswing8objectifr1p75objectifr1p625-15min",
+      "racine": "pullback",
+      "parent": "Pullback",
+      "unite": "15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 0.8,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 1.625,
+        "swing": 8
+      },
+      "delta_grille": {
+        "buffer_atr": 0.8
+      },
+      "grille": {
+        "atr": [
+          14
+        ],
+        "buffer_atr": [
+          0.8
+        ],
+        "cap_atr": [
+          2.0
+        ],
+        "ema_lente": [
+          200
+        ],
+        "ema_pullback": [
+          21
+        ],
+        "ema_rapide": [
+          50
+        ],
+        "objectif_r": [
+          1.625
+        ],
+        "swing": [
+          8
+        ]
+      },
+      "chemin": "labo\\strategies\\pullbackswing8objectifr1p75objectifr1p625bufferatr0p8.py",
+      "motif": "Variante de pullbackswing8objectifr1p75objectifr1p625 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier buffer_atr=0.8 (saute le déjà jugé).",
+      "ecrit": true,
+      "ordre": false,
+      "live": false
+    },
+    {
+      "etat": "ecrit",
+      "nom": "tjrbreakevenr0p75swing5",
+      "classe": "Tjrbreakevenr0p75swing5",
+      "strategie_id": "tjrbreakevenr0p75swing5-15min",
       "famille_source": "tjrbreakevenr0p75-15min",
       "racine": "tjr",
       "parent": "Tjr",
@@ -170,10 +170,10 @@
         "heure_sortie": 22,
         "mss_barres": 5,
         "objectif_r": 2.5,
-        "swing": 6.5
+        "swing": 5
       },
       "delta_grille": {
-        "swing": 6.5
+        "swing": 5
       },
       "grille": {
         "breakeven_r": [
@@ -189,20 +189,20 @@
           2.5
         ],
         "swing": [
-          6.5
+          5
         ]
       },
-      "chemin": "labo\\strategies\\tjrbreakevenr0p75swing6p5.py",
-      "motif": "Variante de tjrbreakevenr0p75 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier swing=6.5 (saute le déjà jugé).",
+      "chemin": "labo\\strategies\\tjrbreakevenr0p75swing5.py",
+      "motif": "Variante de tjrbreakevenr0p75 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier swing=5 (saute le déjà jugé).",
       "ecrit": true,
       "ordre": false,
       "live": false
     },
     {
       "etat": "ecrit",
-      "nom": "londresheuresortie23objectifr2p5",
-      "classe": "Londresheuresortie23objectifr2p5",
-      "strategie_id": "londresheuresortie23objectifr2p5-15min",
+      "nom": "londresheuresortie23objectifr3",
+      "classe": "Londresheuresortie23objectifr3",
+      "strategie_id": "londresheuresortie23objectifr3-15min",
       "famille_source": "londresheuresortie23-15min",
       "racine": "londres",
       "parent": "Londres",
@@ -210,10 +210,10 @@
       "params": {
         "ema": 150,
         "heure_sortie": 23,
-        "objectif_r": 2.5
+        "objectif_r": 3.0
       },
       "delta_grille": {
-        "objectif_r": 2.5
+        "objectif_r": 3.0
       },
       "grille": {
         "ema": [
@@ -223,36 +223,36 @@
           23
         ],
         "objectif_r": [
-          2.5
+          3.0
         ]
       },
-      "chemin": "labo\\strategies\\londresheuresortie23objectifr2p5.py",
-      "motif": "Variante de londresheuresortie23 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier objectif_r=2.5 (saute le déjà jugé).",
+      "chemin": "labo\\strategies\\londresheuresortie23objectifr3.py",
+      "motif": "Variante de londresheuresortie23 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier objectif_r=3.0 (saute le déjà jugé).",
       "ecrit": true,
       "ordre": false,
       "live": false
     },
     {
       "etat": "ecrit",
-      "nom": "orcobjectifr2p75breakevenr0p75",
-      "classe": "Orcobjectifr2p75breakevenr0p75",
-      "strategie_id": "orcobjectifr2p75breakevenr0p75-15min",
+      "nom": "orcobjectifr2p75breakevenr1",
+      "classe": "Orcobjectifr2p75breakevenr1",
+      "strategie_id": "orcobjectifr2p75breakevenr1-15min",
       "famille_source": "orcobjectifr2p75-15min",
       "racine": "orc",
       "parent": "Orc",
       "unite": "15min",
       "params": {
-        "breakeven_r": 0.75,
+        "breakeven_r": 1.0,
         "ema": 100,
         "heure_sortie": 22,
         "objectif_r": 2.75
       },
       "delta_grille": {
-        "breakeven_r": 0.75
+        "breakeven_r": 1.0
       },
       "grille": {
         "breakeven_r": [
-          0.75
+          1.0
         ],
         "ema": [
           100
@@ -264,17 +264,17 @@
           2.75
         ]
       },
-      "chemin": "labo\\strategies\\orcobjectifr2p75breakevenr0p75.py",
-      "motif": "Variante de orcobjectifr2p75 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier breakeven_r=0.75 (saute le déjà jugé).",
+      "chemin": "labo\\strategies\\orcobjectifr2p75breakevenr1.py",
+      "motif": "Variante de orcobjectifr2p75 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier breakeven_r=1.0 (saute le déjà jugé).",
       "ecrit": true,
       "ordre": false,
       "live": false
     },
     {
       "etat": "ecrit",
-      "nom": "orcheuresortie21",
-      "classe": "Orcheuresortie21",
-      "strategie_id": "orcheuresortie21-15min",
+      "nom": "orcheuresortie23",
+      "classe": "Orcheuresortie23",
+      "strategie_id": "orcheuresortie23-15min",
       "famille_source": "orc-15min",
       "racine": "orc",
       "parent": "Orc",
@@ -282,11 +282,11 @@
       "params": {
         "breakeven_r": 0.5,
         "ema": 100,
-        "heure_sortie": 21,
+        "heure_sortie": 23,
         "objectif_r": 3.0
       },
       "delta_grille": {
-        "heure_sortie": 21
+        "heure_sortie": 23
       },
       "grille": {
         "breakeven_r": [
@@ -296,24 +296,66 @@
           100
         ],
         "heure_sortie": [
-          21
+          23
         ],
         "objectif_r": [
           3.0
         ]
       },
-      "chemin": "labo\\strategies\\orcheuresortie21.py",
-      "motif": "Variante de orc : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier heure_sortie=21 (saute le déjà jugé).",
+      "chemin": "labo\\strategies\\orcheuresortie23.py",
+      "motif": "Variante de orc : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre. — levier heure_sortie=23 (saute le déjà jugé).",
       "ecrit": true,
       "ordre": false,
       "live": false
     },
     {
       "etat": "ecrit",
-      "nom": "sweepobjectifrmax3breakevenr0p75",
-      "classe": "Sweepobjectifrmax3breakevenr0p75",
-      "strategie_id": "sweepobjectifrmax3breakevenr0p75-1h",
+      "nom": "sweepobjectifrmax3breakevenr1",
+      "classe": "Sweepobjectifrmax3breakevenr1",
+      "strategie_id": "sweepobjectifrmax3breakevenr1-1h",
       "famille_source": "sweepobjectifrmax3-1h",
+      "racine": "sweep",
+      "parent": "Sweep",
+      "unite": "1h",
+      "params": {
+        "breakeven_r": 1.0,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 3.0
+      },
+      "delta_grille": {
+        "breakeven_r": 1.0
+      },
+      "grille": {
+        "breakeven_r": [
+          1.0
+        ],
+        "corps_ref": [
+          20
+        ],
+        "haut_ref": [
+          10
+        ],
+        "impulsion": [
+          2.0
+        ],
+        "objectif_r_max": [
+          3.0
+        ]
+      },
+      "chemin": "labo\\strategies\\sweepobjectifrmax3breakevenr1.py",
+      "motif": "Abandonner ou reconcevoir sweepobjectifrmax3 : trop loin de la barre. — levier breakeven_r=1.0 (saute le déjà jugé).",
+      "ecrit": true,
+      "ordre": false,
+      "live": false
+    },
+    {
+      "etat": "ecrit",
+      "nom": "sweepobjectifrmax3objectifrmax2p75breakevenr0p75",
+      "classe": "Sweepobjectifrmax3objectifrmax2p75breakevenr0p75",
+      "strategie_id": "sweepobjectifrmax3objectifrmax2p75breakevenr0p75-1h",
+      "famille_source": "sweepobjectifrmax3objectifrmax2p75-1h",
       "racine": "sweep",
       "parent": "Sweep",
       "unite": "1h",
@@ -322,7 +364,7 @@
         "corps_ref": 20,
         "haut_ref": 10,
         "impulsion": 2.0,
-        "objectif_r_max": 3.0
+        "objectif_r_max": 2.75
       },
       "delta_grille": {
         "breakeven_r": 0.75
@@ -341,53 +383,11 @@
           2.0
         ],
         "objectif_r_max": [
-          3.0
+          2.75
         ]
       },
-      "chemin": "labo\\strategies\\sweepobjectifrmax3breakevenr0p75.py",
-      "motif": "Abandonner ou reconcevoir sweepobjectifrmax3 : trop loin de la barre. — levier breakeven_r=0.75 (saute le déjà jugé).",
-      "ecrit": true,
-      "ordre": false,
-      "live": false
-    },
-    {
-      "etat": "ecrit",
-      "nom": "sweepobjectifrmax3objectifrmax2p75objectifrmax2p625",
-      "classe": "Sweepobjectifrmax3objectifrmax2p75objectifrmax2p625",
-      "strategie_id": "sweepobjectifrmax3objectifrmax2p75objectifrmax2p625-1h",
-      "famille_source": "sweepobjectifrmax3objectifrmax2p75-1h",
-      "racine": "sweep",
-      "parent": "Sweep",
-      "unite": "1h",
-      "params": {
-        "breakeven_r": 0.5,
-        "corps_ref": 20,
-        "haut_ref": 10,
-        "impulsion": 2.0,
-        "objectif_r_max": 2.625
-      },
-      "delta_grille": {
-        "objectif_r_max": 2.625
-      },
-      "grille": {
-        "breakeven_r": [
-          0.5
-        ],
-        "corps_ref": [
-          20
-        ],
-        "haut_ref": [
-          10
-        ],
-        "impulsion": [
-          2.0
-        ],
-        "objectif_r_max": [
-          2.625
-        ]
-      },
-      "chemin": "labo\\strategies\\sweepobjectifrmax3objectifrmax2p75objectifrmax2p625.py",
-      "motif": "Abandonner ou reconcevoir sweepobjectifrmax3objectifrmax2p75 : trop loin de la barre. — levier objectif_r_max=2.625 (saute le déjà jugé).",
+      "chemin": "labo\\strategies\\sweepobjectifrmax3objectifrmax2p75breakevenr0p75.py",
+      "motif": "Abandonner ou reconcevoir sweepobjectifrmax3objectifrmax2p75 : trop loin de la barre. — levier breakeven_r=0.75 (saute le déjà jugé).",
       "ecrit": true,
       "ordre": false,
       "live": false
@@ -496,6 +496,60 @@
     },
     {
       "etat": "skip",
+      "motif": "params déjà dans le catalogue : {'atr': 14, 'buffer_atr': 1.0, 'cap_atr': 2.0, 'ema_lente': 200, 'ema_pullback': 21, 'ema_rapide': 50, 'objectif_r': 3.0, 'swing': 8}",
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 3.0,
+        "swing": 8
+      }
+    },
+    {
+      "etat": "skip",
+      "motif": "params déjà dans le catalogue : {'breakeven_r': 0.5, 'heure_sortie': 22, 'mss_barres': 5, 'objectif_r': 2.25, 'swing': 8}",
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "heure_sortie": 22,
+        "mss_barres": 5,
+        "objectif_r": 2.25,
+        "swing": 8
+      }
+    },
+    {
+      "etat": "skip",
+      "motif": "params déjà dans le catalogue : {'atr': 14, 'buffer_atr': 0.9, 'cap_atr': 2.0, 'ema_lente': 200, 'ema_pullback': 21, 'ema_rapide': 50, 'objectif_r': 1.625, 'swing': 8}",
+      "strategie_id": "pullbackswing8objectifr1p75objectifr1p625-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 0.9,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 1.625,
+        "swing": 8
+      }
+    },
+    {
+      "etat": "skip",
+      "motif": "params déjà dans le catalogue : {'breakeven_r': 0.75, 'heure_sortie': 22, 'mss_barres': 5, 'objectif_r': 2.5, 'swing': 6.5}",
+      "strategie_id": "tjrbreakevenr0p75-15min",
+      "params": {
+        "breakeven_r": 0.75,
+        "heure_sortie": 22,
+        "mss_barres": 5,
+        "objectif_r": 2.5,
+        "swing": 6.5
+      }
+    },
+    {
+      "etat": "skip",
       "motif": "aucun levier inédit pour barretenue4-1j {'fenetre': 40, 'tenue': 4} — tous les crans candidats déjà jugés",
       "strategie_id": "barretenue4-1j"
     },
@@ -511,6 +565,16 @@
     },
     {
       "etat": "skip",
+      "motif": "params déjà dans le catalogue : {'ema': 150, 'heure_sortie': 23, 'objectif_r': 2.5}",
+      "strategie_id": "londresheuresortie23-15min",
+      "params": {
+        "ema": 150,
+        "heure_sortie": 23,
+        "objectif_r": 2.5
+      }
+    },
+    {
+      "etat": "skip",
       "motif": "fichier déjà présent : labo\\strategies\\newyorkema75.py",
       "strategie_id": "newyorkema75-15min",
       "params": {
@@ -518,30 +582,20 @@
         "heure_sortie": 22,
         "objectif_r": 2.5
       }
-    },
-    {
-      "etat": "skip",
-      "motif": "aucun levier inédit pour newyork-15min {'ema': 100, 'heure_sortie': 22, 'objectif_r': 2.5} — tous les crans candidats déjà jugés",
-      "strategie_id": "newyork-15min"
-    },
-    {
-      "etat": "skip",
-      "motif": "aucun levier inédit pour newyorkobjectifr2p5-15min {'ema': 100, 'heure_sortie': 22, 'objectif_r': 2.5} — tous les crans candidats déjà jugés",
-      "strategie_id": "newyorkobjectifr2p5-15min"
     }
   ],
   "chemins": [
-    "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5objectifr3.py",
-    "labo\\strategies\\tjrbreakevenr0p75breakevenr0p5objectifr2p25.py",
-    "labo\\strategies\\pullbackswing8objectifr1p75objectifr1p625bufferatr0p9.py",
-    "labo\\strategies\\tjrbreakevenr0p75swing6p5.py",
-    "labo\\strategies\\londresheuresortie23objectifr2p5.py",
-    "labo\\strategies\\orcobjectifr2p75breakevenr0p75.py",
-    "labo\\strategies\\orcheuresortie21.py",
-    "labo\\strategies\\sweepobjectifrmax3breakevenr0p75.py",
-    "labo\\strategies\\sweepobjectifrmax3objectifrmax2p75objectifrmax2p625.py"
+    "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5bufferatr0p9.py",
+    "labo\\strategies\\tjrbreakevenr0p75breakevenr0p5objectifr2.py",
+    "labo\\strategies\\pullbackswing8objectifr1p75objectifr1p625bufferatr0p8.py",
+    "labo\\strategies\\tjrbreakevenr0p75swing5.py",
+    "labo\\strategies\\londresheuresortie23objectifr3.py",
+    "labo\\strategies\\orcobjectifr2p75breakevenr1.py",
+    "labo\\strategies\\orcheuresortie23.py",
+    "labo\\strategies\\sweepobjectifrmax3breakevenr1.py",
+    "labo\\strategies\\sweepobjectifrmax3objectifrmax2p75breakevenr0p75.py"
   ],
-  "horodatage": "2026-12-15T00:07:14.903344+00:00",
+  "horodatage": "2026-12-15T03:46:04.724710+00:00",
   "role": "materialiser",
   "batch": true,
   "ecrit": true,
