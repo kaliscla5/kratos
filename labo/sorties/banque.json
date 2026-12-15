@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-15T00:06:27.173753+00:00",
+  "horodatage": "2026-12-15T00:06:34.618311+00:00",
   "etape": 1,
   "jetees": [
     {
@@ -954,6 +954,17 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "londresheuresortie23objectifr2-15min",
+      "params": {
+        "ema": 150,
+        "heure_sortie": 23,
+        "objectif_r": 2.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "londresobjectifr1p25-15min",
       "params": {
         "ema": 150,
@@ -1840,6 +1851,18 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "orcheuresortie21p5-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 100,
+        "heure_sortie": 21.5,
+        "objectif_r": 3.0
+      },
+      "motif": "la stratégie a planté : heure_sortie non valable : 21.5",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "orcobjectifr1p75-15min",
       "params": {
         "breakeven_r": 0.5,
@@ -1870,6 +1893,18 @@
         "ema": 100,
         "heure_sortie": 22,
         "objectif_r": 2.75
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orcobjectifr2p75objectifr2p625-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 100,
+        "heure_sortie": 22,
+        "objectif_r": 2.625
       },
       "motif": "recherche en perte",
       "score": null,
@@ -3762,6 +3797,94 @@
     {
       "strategie_id": "pausegain-1j",
       "params": {
+        "amplitude": 1.85,
+        "pause": 3,
+        "tenue": 4
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.85,
+        "pause": 3,
+        "tenue": 5
+      },
+      "motif": "perte max 9,4 % > 9 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.85,
+        "pause": 3,
+        "tenue": 6
+      },
+      "motif": "perte max 10,9 % > 9 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.85,
+        "pause": 4,
+        "tenue": 4
+      },
+      "motif": "validation en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.85,
+        "pause": 4,
+        "tenue": 6
+      },
+      "motif": "perte max 9,4 % > 9 % en validation",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.85,
+        "pause": 5,
+        "tenue": 4
+      },
+      "motif": "validation en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.85,
+        "pause": 5,
+        "tenue": 5
+      },
+      "motif": "perte max 9,8 % > 9 % en validation",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.85,
+        "pause": 5,
+        "tenue": 6
+      },
+      "motif": "validation en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
         "amplitude": 1.9,
         "pause": 3,
         "tenue": 4
@@ -3828,6 +3951,83 @@
     {
       "strategie_id": "pausegain-1j",
       "params": {
+        "amplitude": 1.95,
+        "pause": 3,
+        "tenue": 4
+      },
+      "motif": "perte max 12,5 % > 9 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.95,
+        "pause": 3,
+        "tenue": 6
+      },
+      "motif": "perte max 9,5 % > 9 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.95,
+        "pause": 4,
+        "tenue": 5
+      },
+      "motif": "gain 73,5 USD < 100 USD en validation",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.95,
+        "pause": 4,
+        "tenue": 6
+      },
+      "motif": "validation en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.95,
+        "pause": 5,
+        "tenue": 4
+      },
+      "motif": "perte max 9,2 % > 9 % en validation",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.95,
+        "pause": 5,
+        "tenue": 5
+      },
+      "motif": "perte max 9,2 % > 9 % en validation",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.95,
+        "pause": 5,
+        "tenue": 6
+      },
+      "motif": "perte max 11,0 % > 9 % en validation",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
         "amplitude": 2.0,
         "pause": 3,
         "tenue": 4
@@ -3888,6 +4088,50 @@
         "tenue": 6
       },
       "motif": "perte max 10,4 % > 9 % en validation",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 3,
+        "tenue": 4
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 3,
+        "tenue": 6
+      },
+      "motif": "perte max 10,0 % > 9 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 4,
+        "tenue": 5
+      },
+      "motif": "gain 44,2 USD < 100 USD en validation",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 4,
+        "tenue": 6
+      },
+      "motif": "validation en perte",
       "score": null,
       "part_de_hasard": null
     },
@@ -4629,6 +4873,22 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "pullbackswing8objectifr1p75objectifr1p625objectifr1p5625-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 1.5625,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "pullbackswing8objectifr1p75objectifr2p5-15min",
       "params": {
         "atr": 14,
@@ -4641,6 +4901,22 @@
         "swing": 8
       },
       "motif": "perte max 15,5 % > 9 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr2p25-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.25,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
       "score": null,
       "part_de_hasard": null
     },
@@ -6530,6 +6806,19 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "sweepbreakevenr0p75objectifrmax2p25-1h",
+      "params": {
+        "breakeven_r": 0.75,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.25
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "sweepbreakevenr0p875-1h",
       "params": {
         "breakeven_r": 0.875,
@@ -6563,6 +6852,19 @@
         "haut_ref": 10,
         "impulsion": 2.0,
         "objectif_r_max": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweepobjectifrmax3objectifrmax2p75-1h",
+      "params": {
+        "breakeven_r": 0.5,
+        "corps_ref": 20,
+        "haut_ref": 10,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.75
       },
       "motif": "recherche en perte",
       "score": null,
@@ -6816,12 +7118,38 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "heure_sortie": 22,
+        "mss_barres": 5,
+        "objectif_r": 2.5,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "tjrbreakevenr0p75breakevenr0p625-15min",
       "params": {
         "breakeven_r": 0.625,
         "heure_sortie": 22,
         "mss_barres": 5,
         "objectif_r": 2.5,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p625objectifr2p25-15min",
+      "params": {
+        "breakeven_r": 0.625,
+        "heure_sortie": 22,
+        "mss_barres": 5,
+        "objectif_r": 2.25,
         "swing": 8
       },
       "motif": "recherche en perte",
@@ -7097,9 +7425,9 @@
         "pause": 4,
         "tenue": 5
       },
-      "motif": "part de hasard 17/100 > 0,15",
+      "motif": "part de hasard 18/100 > 0,15",
       "score": 577.0180060357129,
-      "part_de_hasard": "17/100"
+      "part_de_hasard": "18/100"
     },
     {
       "strategie_id": "pausegain-1j",
@@ -7108,9 +7436,9 @@
         "pause": 4,
         "tenue": 5
       },
-      "motif": "part de hasard 40/100 > 0,15",
+      "motif": "part de hasard 43/100 > 0,15",
       "score": 213.24309640094387,
-      "part_de_hasard": "40/100"
+      "part_de_hasard": "43/100"
     },
     {
       "strategie_id": "pausegain-1j",
@@ -7119,9 +7447,20 @@
         "pause": 4,
         "tenue": 6
       },
-      "motif": "part de hasard 37/100 > 0,15",
+      "motif": "part de hasard 40/100 > 0,15",
       "score": 227.80779851410827,
-      "part_de_hasard": "37/100"
+      "part_de_hasard": "40/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.85,
+        "pause": 4,
+        "tenue": 5
+      },
+      "motif": "part de hasard 57/100 > 0,15",
+      "score": 113.80889420673242,
+      "part_de_hasard": "57/100"
     },
     {
       "strategie_id": "pausegain-1j",
@@ -7130,9 +7469,9 @@
         "pause": 4,
         "tenue": 4
       },
-      "motif": "part de hasard 48/100 > 0,15",
+      "motif": "part de hasard 51/100 > 0,15",
       "score": 154.45943903894263,
-      "part_de_hasard": "48/100"
+      "part_de_hasard": "51/100"
     },
     {
       "strategie_id": "pausegain-1j",
@@ -7141,9 +7480,9 @@
         "pause": 4,
         "tenue": 5
       },
-      "motif": "part de hasard 49/100 > 0,15",
+      "motif": "part de hasard 52/100 > 0,15",
       "score": 141.51850541963114,
-      "part_de_hasard": "49/100"
+      "part_de_hasard": "52/100"
     },
     {
       "strategie_id": "pausegain-1j",
@@ -7152,80 +7491,100 @@
         "pause": 5,
         "tenue": 4
       },
-      "motif": "part de hasard 21/100 > 0,15",
+      "motif": "part de hasard 24/100 > 0,15",
       "score": 466.65986859481325,
-      "part_de_hasard": "21/100"
+      "part_de_hasard": "24/100"
     },
     {
       "strategie_id": "pausegain-1j",
       "params": {
-        "amplitude": 2.0,
+        "amplitude": 1.95,
         "pause": 4,
         "tenue": 4
       },
-      "motif": "part de hasard 32/100 > 0,15",
-      "score": 318.2403010974366,
-      "part_de_hasard": "32/100"
-    },
-    {
-      "strategie_id": "pausegain-1j",
-      "params": {
-        "amplitude": 2.0,
-        "pause": 4,
-        "tenue": 5
-      },
       "motif": "part de hasard 52/100 > 0,15",
-      "score": 115.15438606494925,
+      "score": 145.95376110148047,
       "part_de_hasard": "52/100"
     },
     {
       "strategie_id": "pausegain-1j",
       "params": {
-        "amplitude": 2.2,
+        "amplitude": 2.0,
         "pause": 4,
         "tenue": 4
       },
-      "motif": "part de hasard 17/100 > 0,15",
-      "score": 573.7423746594304,
-      "part_de_hasard": "17/100"
+      "motif": "part de hasard 33/100 > 0,15",
+      "score": 318.2403010974366,
+      "part_de_hasard": "33/100"
     },
-    {
-      "strategie_id": "pausegain-1j",
-      "params": {
-        "amplitude": 2.2,
-        "pause": 4,
-        "tenue": 5
-      },
-      "motif": "part de hasard 31/100 > 0,15",
-      "score": 336.29093719908974,
-      "part_de_hasard": "31/100"
-    }
-  ],
-  "retenues": [
     {
       "strategie_id": "pausegain-1j",
       "params": {
         "amplitude": 2.0,
-        "pause": 3,
+        "pause": 4,
         "tenue": 5
       },
-      "motif": "coffre en perte",
-      "score": 641.0815422492967,
-      "part_de_hasard": "13/100"
+      "motif": "part de hasard 57/100 > 0,15",
+      "score": 115.15438606494925,
+      "part_de_hasard": "57/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 4,
+        "tenue": 4
+      },
+      "motif": "part de hasard 43/100 > 0,15",
+      "score": 197.35950997777704,
+      "part_de_hasard": "43/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 5,
+        "tenue": 4
+      },
+      "motif": "part de hasard 18/100 > 0,15",
+      "score": 572.1284598828217,
+      "part_de_hasard": "18/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 5,
+        "tenue": 6
+      },
+      "motif": "part de hasard 33/100 > 0,15",
+      "score": 330.29133143242643,
+      "part_de_hasard": "33/100"
     },
     {
       "strategie_id": "pausegain-1j",
       "params": {
         "amplitude": 2.2,
-        "pause": 3,
+        "pause": 4,
+        "tenue": 4
+      },
+      "motif": "part de hasard 18/100 > 0,15",
+      "score": 573.7423746594304,
+      "part_de_hasard": "18/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.2,
+        "pause": 4,
         "tenue": 5
       },
-      "motif": "coffre en perte",
-      "score": 739.3703938338375,
-      "part_de_hasard": "9/100"
+      "motif": "part de hasard 33/100 > 0,15",
+      "score": 336.29093719908974,
+      "part_de_hasard": "33/100"
     }
   ],
-  "confirmees": [
+  "retenues": [
     {
       "strategie_id": "pausegain-1j",
       "params": {
@@ -7233,9 +7592,53 @@
         "pause": 4,
         "tenue": 6
       },
-      "motif": "coffre en gain",
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)",
       "score": 695.123794593171,
-      "part_de_hasard": "11/100"
+      "part_de_hasard": "12/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.95,
+        "pause": 3,
+        "tenue": 5
+      },
+      "motif": "coffre en perte",
+      "score": 641.0815422492967,
+      "part_de_hasard": "14/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.0,
+        "pause": 3,
+        "tenue": 5
+      },
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)",
+      "score": 641.0815422492967,
+      "part_de_hasard": "14/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 3,
+        "tenue": 5
+      },
+      "motif": "coffre en perte",
+      "score": 709.8084403872356,
+      "part_de_hasard": "12/100"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.2,
+        "pause": 3,
+        "tenue": 5
+      },
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)",
+      "score": 739.3703938338375,
+      "part_de_hasard": "9/100"
     },
     {
       "strategie_id": "pausegain-1j",
@@ -7244,9 +7647,9 @@
         "pause": 5,
         "tenue": 4
       },
-      "motif": "coffre en gain",
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)",
       "score": 619.4959239862717,
-      "part_de_hasard": "13/100"
+      "part_de_hasard": "14/100"
     },
     {
       "strategie_id": "pausegain-1j",
@@ -7255,8 +7658,21 @@
         "pause": 5,
         "tenue": 5
       },
-      "motif": "coffre en gain",
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)",
       "score": 1059.1841821965197,
+      "part_de_hasard": "5/100"
+    }
+  ],
+  "confirmees": [
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 5,
+        "tenue": 5
+      },
+      "motif": "coffre en gain",
+      "score": 892.481945205217,
       "part_de_hasard": "5/100"
     },
     {
@@ -7271,5 +7687,5 @@
       "part_de_hasard": "11/100"
     }
   ],
-  "source_horodatage": "2026-12-14T23:13:00+00:00"
+  "source_horodatage": "2026-12-15T00:06:26+00:00"
 }

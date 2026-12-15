@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-15T00:06:27.173753+00:00",
+  "horodatage": "2026-12-15T00:06:34.618311+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -7,55 +7,19 @@
     {
       "strategie_id": "pausegain-1j",
       "params": {
-        "amplitude": 1.7,
-        "pause": 4,
-        "tenue": 6
-      },
-      "score": 695.123794593171,
-      "part_de_hasard": "11/100",
-      "motif": "coffre en gain",
-      "coffre": {
-        "trades": 43,
-        "resultat_usd": 180.1468434478399,
-        "resultat_pct": 1.8014684344783989,
-        "perte_max_pct": 6.380228497216864,
-        "gagnants_pct": 20.930232558139537
-      }
-    },
-    {
-      "strategie_id": "pausegain-1j",
-      "params": {
-        "amplitude": 2.2,
-        "pause": 5,
-        "tenue": 4
-      },
-      "score": 619.4959239862717,
-      "part_de_hasard": "13/100",
-      "motif": "coffre en gain",
-      "coffre": {
-        "trades": 49,
-        "resultat_usd": 179.6086505659241,
-        "resultat_pct": 1.796086505659241,
-        "perte_max_pct": 5.546243678326036,
-        "gagnants_pct": 24.489795918367346
-      }
-    },
-    {
-      "strategie_id": "pausegain-1j",
-      "params": {
-        "amplitude": 2.2,
+        "amplitude": 2.1,
         "pause": 5,
         "tenue": 5
       },
-      "score": 1059.1841821965197,
+      "score": 892.481945205217,
       "part_de_hasard": "5/100",
       "motif": "coffre en gain",
       "coffre": {
         "trades": 45,
-        "resultat_usd": 379.22356076182166,
-        "resultat_pct": 3.792235607618217,
-        "perte_max_pct": 5.720542489066436,
-        "gagnants_pct": 24.444444444444443
+        "resultat_usd": 202.6283169223051,
+        "resultat_pct": 2.026283169223051,
+        "perte_max_pct": 7.324641648385293,
+        "gagnants_pct": 22.22222222222222
       }
     },
     {
@@ -81,11 +45,41 @@
     {
       "strategie_id": "pausegain-1j",
       "params": {
+        "amplitude": 1.7,
+        "pause": 4,
+        "tenue": 6
+      },
+      "score": 695.123794593171,
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 1.95,
+        "pause": 3,
+        "tenue": 5
+      },
+      "score": 641.0815422492967,
+      "motif": "coffre en perte"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
         "amplitude": 2.0,
         "pause": 3,
         "tenue": 5
       },
       "score": 641.0815422492967,
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.1,
+        "pause": 3,
+        "tenue": 5
+      },
+      "score": 709.8084403872356,
       "motif": "coffre en perte"
     },
     {
@@ -96,7 +90,27 @@
         "tenue": 5
       },
       "score": 739.3703938338375,
-      "motif": "coffre en perte"
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.2,
+        "pause": 5,
+        "tenue": 4
+      },
+      "score": 619.4959239862717,
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)"
+    },
+    {
+      "strategie_id": "pausegain-1j",
+      "params": {
+        "amplitude": 2.2,
+        "pause": 5,
+        "tenue": 5
+      },
+      "score": 1059.1841821965197,
+      "motif": "coffre déjà ouvert pour cette stratégie et ces paramètres (autre version du fichier)"
     }
   ],
   "suivi": {
@@ -180,5 +194,5 @@
     "etat": "verrouillé",
     "texte": "pas branché — aucun courtier, aucune clé, aucun ordre"
   },
-  "source_horodatage": "2026-12-14T23:13:00+00:00"
+  "source_horodatage": "2026-12-15T00:06:26+00:00"
 }

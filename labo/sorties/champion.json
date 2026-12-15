@@ -43,8 +43,8 @@
       "motif": "coffre en gain"
     }
   },
-  "confirmees_v": 4,
-  "qui_battent": 1,
+  "confirmees_v": 5,
+  "qui_battent": 2,
   "proposee": {
     "strategie_id": "pausegain-1j",
     "params": {
@@ -65,9 +65,9 @@
   "motif": "bascule gelee : pas de swap vers une autre grille (ex. pausegain 2,2/5/5) sans preuve stats papier",
   "chemin_comparable": {
     "score_championne_ok": true,
-    "confirmees_meme_barre": 4,
-    "qui_battent_si_score": 1,
-    "motif": "championne scorable v5 (score=695.123794593171, verdict=confirmee) - 1 confirmée(s) la battent sous la règle score",
+    "confirmees_meme_barre": 5,
+    "qui_battent_si_score": 2,
+    "motif": "championne scorable v5 (score=695.123794593171, verdict=confirmee) - 2 confirmée(s) la battent sous la règle score",
     "etapes": [
       "1. La championne doit avoir un score sur barre v5 (verdict garde/retenue/confirmee — pas jetee).",
       "2. Les confirmées de la même barre peuvent alors être comparées au score (candidate strictement > championne).",
