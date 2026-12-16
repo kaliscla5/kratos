@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-16T21:37:25.009452+00:00",
+  "horodatage": "2026-12-16T21:37:58.879624+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -71,11 +71,11 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 692,
+    "essais": 701,
     "par_rang": {
-      "proche": 87,
-      "loin": 214,
-      "mort": 367,
+      "proche": 89,
+      "loin": 217,
+      "mort": 371,
       "garde": 24
     },
     "proches": [
@@ -435,6 +435,11 @@
         "motif": "perte max 14,8 % > 9 % en recherche"
       },
       {
+        "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625-15min",
+        "note": 0.9237,
+        "motif": "perte max 14,1 % > 9 % en recherche"
+      },
+      {
         "strategie_id": "tjrbreakevenr0p75-15min",
         "note": 0.7467,
         "motif": "recherche en perte"
@@ -452,6 +457,11 @@
       {
         "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3-15min",
         "note": 0.7723,
+        "motif": "recherche en perte"
+      },
+      {
+        "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3objectifr2p75-15min",
+        "note": 0.7762,
         "motif": "recherche en perte"
       },
       {
@@ -547,6 +557,25 @@
       "suggestion": "Documenter pourquoi pausegain est jetée avant une nouvelle grille."
     },
     {
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625-15min",
+      "identite": "e28ac0680ff5a3abb40d1b1bbeb835c8ec1ebc5a5044b41e02172b817002c642",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.625,
+        "swing": 8
+      },
+      "motif": "perte max 14,1 % > 9 % en recherche",
+      "verdict": "jetee",
+      "rang": "proche",
+      "note": 0.9237,
+      "suggestion": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625 : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
       "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75-15min",
       "identite": "65c524efa556af0c8ce3e44d23e0e18fca64c86d4caae880ca5f847b547a96fc",
       "params": {
@@ -566,23 +595,20 @@
       "suggestion": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75 : stop plus près ou moins de trades pour tenir la perte max en recherche."
     },
     {
-      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3-15min",
-      "identite": "d45dd0f1cf956bd222200fab40459de086cacc99df2c4aa46160968ca5870769",
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3objectifr2p75-15min",
+      "identite": "856a9d3ce31d3161cedd87e2c7b513e8efdd77f642ec84225027269b0b6ff22d",
       "params": {
-        "atr": 14,
-        "buffer_atr": 1.0,
-        "cap_atr": 2.0,
-        "ema_lente": 200,
-        "ema_pullback": 21,
-        "ema_rapide": 50,
-        "objectif_r": 3.0,
+        "breakeven_r": 0.5,
+        "heure_sortie": 22,
+        "mss_barres": 5,
+        "objectif_r": 2.75,
         "swing": 8
       },
-      "motif": "perte max 15,5 % > 9 % en recherche",
+      "motif": "recherche en perte",
       "verdict": "jetee",
       "rang": "proche",
-      "note": 0.9166,
-      "suggestion": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3 : stop plus près ou moins de trades pour tenir la perte max en recherche."
+      "note": 0.7762,
+      "suggestion": "Variante de tjrbreakevenr0p75breakevenr0p5objectifr3objectifr2p75 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
     },
     {
       "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3-15min",
@@ -599,22 +625,6 @@
       "rang": "proche",
       "note": 0.7723,
       "suggestion": "Variante de tjrbreakevenr0p75breakevenr0p5objectifr3 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
-    },
-    {
-      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr2p25-15min",
-      "identite": "f288452ca5874d68f9b7941be36c505ce1cb40a341a37e826adc69497430e922",
-      "params": {
-        "breakeven_r": 0.5,
-        "heure_sortie": 22,
-        "mss_barres": 5,
-        "objectif_r": 2.25,
-        "swing": 8
-      },
-      "motif": "recherche en perte",
-      "verdict": "jetee",
-      "rang": "proche",
-      "note": 0.7705,
-      "suggestion": "Variante de tjrbreakevenr0p75breakevenr0p5objectifr2p25 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
     },
     {
       "strategie_id": "barretenue4-1j",
@@ -745,20 +755,20 @@
       "suggestion": "Documenter pourquoi sweepobjectifrmax3breakevenr0p75breakevenr1p5 est jetée avant une nouvelle grille."
     },
     {
-      "strategie_id": "sweepobjectifrmax3breakevenr1-1h",
-      "identite": "df0f0b00c6f54eea0f2e123b38441687b8687e84783aed75a793264b3cf2481f",
+      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5objectifrmax2p75-1h",
+      "identite": "b29176a64acc831b6bb3ac5c2f4d6e84ef47fdb14b898e7620edc17343d44525",
       "params": {
-        "breakeven_r": 1.0,
+        "breakeven_r": 1.5,
         "corps_ref": 20,
         "haut_ref": 10,
         "impulsion": 2.0,
-        "objectif_r_max": 3.0
+        "objectif_r_max": 2.75
       },
       "motif": "recherche en perte",
       "verdict": "jetee",
       "rang": "mort",
-      "note": 0.2984,
-      "suggestion": "Abandonner ou reconcevoir sweepobjectifrmax3breakevenr1 : trop loin de la barre."
+      "note": 0.3004,
+      "suggestion": "Abandonner ou reconcevoir sweepobjectifrmax3breakevenr0p75breakevenr1p5objectifrmax2p75 : trop loin de la barre."
     }
   ],
   "proposition": {
@@ -840,5 +850,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-16T21:34:51+00:00"
+  "source_horodatage": "2026-12-16T21:37:52+00:00"
 }
