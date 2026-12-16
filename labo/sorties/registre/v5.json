@@ -10665,5 +10665,443 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-15T15:21:56+00:00"
+  },
+  {
+    "identite": "6f552da0ec8afb22990eda2a2d8a08d7b58efcfbfff00e29718dcd8cda80ea5d",
+    "strategie_id": "londresheuresortie23ema100-15min",
+    "famille": "Londresheuresortie23ema100",
+    "module_source": "sources/e7ec25a7023247ccec04d5a73fe0b623144f795b823a6f04e895531cdee42fc1.py",
+    "unite": "15min",
+    "params": {
+      "ema": 100,
+      "heure_sortie": 23,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "74155fea41f0f88f0ed6c277197fea3d9ff5fd7206b3ff604d1ae50cfa9eb3bf",
+    "strategie_id": "londresheuresortie23ema125-15min",
+    "famille": "Londresheuresortie23ema125",
+    "module_source": "sources/bad43d7e6751e50e8e44feb5e8362f6bc45d19506a1d7469600e475789ba8f2c.py",
+    "unite": "15min",
+    "params": {
+      "ema": 125,
+      "heure_sortie": 23,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "1baceeea85c723e838985e10c87c72ebba892cac88814fd53b0c6c4df7fa52ae",
+    "strategie_id": "londresheuresortie23ema200-15min",
+    "famille": "Londresheuresortie23ema200",
+    "module_source": "sources/6b507cff24cc891cc1ac77ee30f21f25ea2479faa9c44aaea7382aa7a23f785f.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 23,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "161e0c35a46b5ea945b57bfecbd915af1008226505fbc5252aecce50fd015a8c",
+    "strategie_id": "orcheuresortie21breakevenr0p75-15min",
+    "famille": "Orcheuresortie21breakevenr0p75",
+    "module_source": "sources/b47b70536a91a5d798d8040878870c7b2a67e092d7ddfe6b89e04bc1a6487613.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.75,
+      "ema": 100,
+      "heure_sortie": 21,
+      "objectif_r": 3.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "caddf4c66679b407193da6eb54bb18c64b5876312e8bf26c4965630b97288110",
+    "strategie_id": "orcheuresortie21objectifr2p5-15min",
+    "famille": "Orcheuresortie21objectifr2p5",
+    "module_source": "sources/651bb3edbcb9ccae46e68aedbdf9c50900a7fd0d1508078aa5389ca018bd0d2e.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 100,
+      "heure_sortie": 21,
+      "objectif_r": 2.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "df3d28c928a5781fc6c7aa6aa4cc93486293669ea554855c9a5e21b2b9e51b9e",
+    "strategie_id": "orcheuresortie21objectifr2p75-15min",
+    "famille": "Orcheuresortie21objectifr2p75",
+    "module_source": "sources/b8bd02093099fb5914c8adb07bcc8433de215ea8d3fa279a24e6cd5d0edae507.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 100,
+      "heure_sortie": 21,
+      "objectif_r": 2.75
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "05110300c0723af4fd600c3667e4088a1ae49fc737a4cfa5a2d1f574bc8c4a59",
+    "strategie_id": "orcobjectifr2p75breakevenr1p5-15min",
+    "famille": "Orcobjectifr2p75breakevenr1p5",
+    "module_source": "sources/faa178319075a9609fef2b2b81051cd401c81cdf21ab9ede1243f4cc9dbc82f5.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.5,
+      "ema": 100,
+      "heure_sortie": 22,
+      "objectif_r": 2.75
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "4e87f9bd0db660cf0b44a7005cd31228cb4c2a2dacdcce4e7863cfa4b993fc94",
+    "strategie_id": "orcobjectifr2p75ema50-15min",
+    "famille": "Orcobjectifr2p75ema50",
+    "module_source": "sources/a386403c93fe41e70729b9b24c22729ac64d1b81cb4791568f04225d0fb58312.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 50,
+      "heure_sortie": 22,
+      "objectif_r": 2.75
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "a48d9f4a50cde75bc4a67eb09ae7e5cc7b46f1a6e2f13f764933e9969c164712",
+    "strategie_id": "orcobjectifr2p75ema75-15min",
+    "famille": "Orcobjectifr2p75ema75",
+    "module_source": "sources/51b5a89a64676e492e72f96e5fd82e60fcff7ac6cee1ab339bd9f8e9bc5be476.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "ema": 75,
+      "heure_sortie": 22,
+      "objectif_r": 2.75
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "c6fabb340b0b32811ab16b8ea6e6271ebec8c936320f75f8409cfca5b2814875",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5bufferatr0p8-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5bufferatr0p8",
+    "module_source": "sources/6deb2565a519999bdf4d01404a1df309e4ab5da1abaa85056311fa7a961d44d4.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.8,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "52dcf4ca1c49fc05a75f5f0bbefa83901ace43d6441c9f88d7e0bbef5516932e",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3bufferatr0p8-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5objectifr3bufferatr0p8",
+    "module_source": "sources/f7697afdfcc595d3134c2089833094c1436e291ed0c5478a8587f0578f7d6850.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.8,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 3.0,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "2d04295c901e80b16f4b685f1017d3cdefee30be3e55c0e256e0a6aa3abc0c11",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3bufferatr0p9-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5objectifr3bufferatr0p9",
+    "module_source": "sources/b3442631be52dd152d29dde6439149b2bb76443f4819b943227f44896b82c917.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.9,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 3.0,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "65c524efa556af0c8ce3e44d23e0e18fca64c86d4caae880ca5f847b547a96fc",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75",
+    "module_source": "sources/580586f264577aba57f0ed82197e3b5b4198d25ed1923ae5a72038766bcb3e0e.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.75,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "5ebbf2835591fe5d224e7be9550645168c025dc5bae9a0b8fd65a88197495163",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5swing13-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5swing13",
+    "module_source": "sources/6a636e4a2dd12210e51a737400e3fc5a1abf8cfe83e288c179c602d407ba9ec2.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5,
+      "swing": 13
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "c900cae49332dd7fe03af65aa7a5898137732d9264fe62990719e9eb81f546cc",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5swing6p5-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5swing6p5",
+    "module_source": "sources/573bccbb2c0a42b959ae64d04dbc5d08670d4b0f445b511f3b059fbb666ea51e.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5,
+      "swing": 6.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "aed4c00051718aedcd08155723e1a2504c7441838ea29f5bda0f1c09c8151543",
+    "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr0p625-1h",
+    "famille": "Sweepobjectifrmax3breakevenr0p75breakevenr0p625",
+    "module_source": "sources/c581191ab506d6e473816950fc1074b214d0ed20b826160f5f190fd6ab7cd1fd.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 0.625,
+      "corps_ref": 20,
+      "haut_ref": 10,
+      "impulsion": 2.0,
+      "objectif_r_max": 3.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "00ecc929a05210527115f5d6580171d96d4cf5417708ea7594c05bab93fce07b",
+    "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5-1h",
+    "famille": "Sweepobjectifrmax3breakevenr0p75breakevenr1p5",
+    "module_source": "sources/f8588d4872963b32dc49297907b233e5710c585ba01b62c05971bb26f3f7fb82.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.5,
+      "corps_ref": 20,
+      "haut_ref": 10,
+      "impulsion": 2.0,
+      "objectif_r_max": 3.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "be0c57645fff02df49617ab94c50860ef6fc55b30b097fc95a0c1001179cf1a4",
+    "strategie_id": "sweepobjectifrmax3breakevenr0p75corpsref15-1h",
+    "famille": "Sweepobjectifrmax3breakevenr0p75corpsref15",
+    "module_source": "sources/abef2c9961a62aed586a2fd08cbb6afab640c10fea0ee5c3785f14f6d4670ae2.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 0.75,
+      "corps_ref": 15,
+      "haut_ref": 10,
+      "impulsion": 2.0,
+      "objectif_r_max": 3.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "5cf4e6b9030021d6202408df20f797d95ce8be1be9980781aa847af2bc36361c",
+    "strategie_id": "sweepobjectifrmax3breakevenr1breakevenr0p875-1h",
+    "famille": "Sweepobjectifrmax3breakevenr1breakevenr0p875",
+    "module_source": "sources/bb8f8f596a1cdae4a399bf5eefce3364b4a95b13334e7172c7417752e53e641d.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 0.875,
+      "corps_ref": 20,
+      "haut_ref": 10,
+      "impulsion": 2.0,
+      "objectif_r_max": 3.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "6ece0d75f3917574c3218505fca1cb06b52ea9aa269878d2d6dc849190c626bd",
+    "strategie_id": "sweepobjectifrmax3breakevenr1corpsref15-1h",
+    "famille": "Sweepobjectifrmax3breakevenr1corpsref15",
+    "module_source": "sources/cbf96063e20a20818ccfbeac036057632c8fb6381100f819d8968e369de64331.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 15,
+      "haut_ref": 10,
+      "impulsion": 2.0,
+      "objectif_r_max": 3.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "7a34c6c80600d0812bd08715f767a74a4d12deb2009dc527c422fc4cd909a7a8",
+    "strategie_id": "sweepobjectifrmax3breakevenr1objectifrmax2p75-1h",
+    "famille": "Sweepobjectifrmax3breakevenr1objectifrmax2p75",
+    "module_source": "sources/968fc1eca7a277fd4bc5947cbccfcbeda8cd7329bbef1ddec8e260637c76b343.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 10,
+      "impulsion": 2.0,
+      "objectif_r_max": 2.75
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "65224b5a54254bc839e998f39eb1dfee31e727b236ba5b23a33b44cc02f8efe0",
+    "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr2p25breakevenr1-15min",
+    "famille": "Tjrbreakevenr0p75breakevenr0p5objectifr2p25breakevenr1",
+    "module_source": "sources/21beb0f11cf23937a156c505c291c837e3c5fd309b6f63ddcfec07bfbd74959a.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.25,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "14db582bb38a486f2a58709394d6ea07f030b750845c4b4d92bd90fe6279b8f8",
+    "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr2p25breakevenr1p5-15min",
+    "famille": "Tjrbreakevenr0p75breakevenr0p5objectifr2p25breakevenr1p5",
+    "module_source": "sources/2b50389d6feaaff47de70b1d718d38b82da553641f3b434623d961e543320317.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.5,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.25,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "a2ac6cbd185d707c927976515de5a00bb298400a457213a78088bc5f293d06b2",
+    "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr2p25objectifr2p125-15min",
+    "famille": "Tjrbreakevenr0p75breakevenr0p5objectifr2p25objectifr2p125",
+    "module_source": "sources/19b7f7a9c77f6a1ed52007ac9d369ca288704d0d3be343368a36dec2f4bd2856.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.125,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "bb577dc2a9f46d91bcccef7655170dd20bd5cc7872d87bf60fdcbac55636e11b",
+    "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3-15min",
+    "famille": "Tjrbreakevenr0p75breakevenr0p5objectifr3",
+    "module_source": "sources/7733b87a7f456b67ff2099a4141242aa1a4437a5e14e1f2e258742851c581ad1.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 3.0,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "98ddec5c04ba9d2f8d96fc3f578a311b321d5cd0adba32e7d66db0e83339af5b",
+    "strategie_id": "tjrbreakevenr0p75breakevenr0p5swing5-15min",
+    "famille": "Tjrbreakevenr0p75breakevenr0p5swing5",
+    "module_source": "sources/5349b9efba0d613fef6df783e701124c902dccf9e99b439fb486fc130aeecab2.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.5,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
+  },
+  {
+    "identite": "5694038cc252456cc3e6cd015522a12485179c6daec7898bdcfedb901fdf0062",
+    "strategie_id": "tjrbreakevenr0p75breakevenr0p5swing6p5-15min",
+    "famille": "Tjrbreakevenr0p75breakevenr0p5swing6p5",
+    "module_source": "sources/75e03397fa9058ede8cbfe483b48691da39cd48cc27ce51e839f08b0ba02ab65.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 0.5,
+      "heure_sortie": 22,
+      "mss_barres": 5,
+      "objectif_r": 2.5,
+      "swing": 6.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-16T21:31:45+00:00"
   }
 ]
