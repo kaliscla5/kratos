@@ -1,0 +1,65 @@
+name: Déclencher le juge
+
+# Pourquoi ce workflow : agents.yml pousse labo/strategies/** avec GITHUB_TOKEN
+# (github-actions[bot]). GitHub ne déclenche aucun workflow sur un push fait avec
+# GITHUB_TOKEN (garde anti-récursion) : le path trigger de juge.yml ne part donc jamais
+# après materialiser. Seuls workflow_dispatch / repository_dispatch sont exemptés.
+#
+# Ici : à la fin d'un run agents réussi, si des grilles de labo/strategies (ou la barre)
+# sont plus récentes que le dernier passage du juge réussi, et qu'aucun juge n'est en cours,
+# on lance juge.yml par workflow_dispatch. Pas de PAT. Live OFF, aucun ordre.
+# Workflow séparé (pas un job d'agents.yml) : le groupe de concurrence `kratos` de juge.yml
+# est en cancel-in-progress et annulerait le run agents encore actif.
+# Filet : juge.yml a aussi un cron.
+on:
+  workflow_run:
+    workflows: ["Agents (Éclaireur / Lecteur / Résumeur / Faiseur)"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  declencher:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lancer le juge si des grilles sont en attente
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCHE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          enCours=$(gh run list -R "$REPO" --workflow juge.yml --json status \
+            --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$enCours" != "0" ]; then
+            echo "juge déjà en file / en cours ($enCours) : rien à faire"
+            exit 0
+          fi
+          dernierJuge=$(gh run list -R "$REPO" --workflow juge.yml --status success --limit 1 \
+            --json createdAt --jq '.[0].createdAt // "1970-01-01T00:00:00Z"')
+          derniereGrille=$(gh api "repos/$REPO/commits?sha=$BRANCHE&per_page=1&path=labo/strategies" \
+            --jq '.[0].commit.committer.date // empty')
+          derniereBarre=$(gh api "repos/$REPO/commits?sha=$BRANCHE&per_page=1&path=labo/juge/barre.json" \
+            --jq '.[0].commit.committer.date // empty')
+          echo "dernier juge réussi : $dernierJuge"
+          echo "dernières grilles   : ${derniereGrille:-aucune}"
+          echo "dernière barre      : ${derniereBarre:-aucune}"
+          attente=0
+          for t in "$derniereGrille" "$derniereBarre"; do
+            if [ -n "$t" ] && [ "$(date -d "$t" +%s)" -gt "$(date -d "$dernierJuge" +%s)" ]; then
+              attente=1
+            fi
+          done
+          if [ "$attente" = "1" ]; then
+            gh workflow run juge.yml -R "$REPO" --ref "$BRANCHE"
+            echo "juge.yml lancé (workflow_dispatch)"
+          else
+            echo "rien d'inédit depuis le dernier juge : pas de lancement"
+          fi

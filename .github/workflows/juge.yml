@@ -6,6 +6,11 @@ on:
     paths:
       - "labo/strategies/**"
       - "labo/juge/barre.json"
+  # Filet : agents.yml pousse avec GITHUB_TOKEN, ce qui ne déclenche pas le path trigger
+  # ci-dessus. declencher-juge.yml lance le juge en temps normal ; ce cron rattrape un raté.
+  # 08:47 / 20:47 UTC, après les boucles agents (07:17 / 11:17 / 15:17 / 23:17 UTC).
+  schedule:
+    - cron: "47 8,20 * * *"
   workflow_dispatch:
 
 permissions:

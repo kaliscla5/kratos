@@ -110,7 +110,7 @@ Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire --limite 
 - écrit jusqu’à **N** familles **un point** sous `labo/strategies/<slug>.py` (défaut N=12, fourchette utile 5–15)
 - soft-skip si déjà catalogue / déjà jugé / fichier présent / famille inconnue / live-ordre (anti-doublon in-batch)
 - **pause anti-spam juge** : env / var repo `KRATOS_PAUSE_MATERIALISER` ∈ `{1,true,oui,on}` → `etat=pause`, **0** fichier (pas de path trigger). Actions : défaut `0` (écrit les grilles) si var absente. Re-pause : var = `1`. Faiseur peut encore écrire `proposition.json`.
-- `agents.yml` publie `labo/strategies/**` → **path trigger** `juge.yml` (un run = jusqu’à N essais) — seulement si `etat=ecrit`
+- `agents.yml` publie `labo/strategies/**` avec `GITHUB_TOKEN` (github-actions[bot]) : GitHub ne déclenche **aucun** workflow sur un tel push, donc le path trigger de `juge.yml` ne part pas. Relais : `declencher-juge.yml` (`workflow_run` après agents réussi) lance `juge.yml` par `workflow_dispatch` si des grilles/la barre sont plus récentes que le dernier juge réussi ; filet : cron `juge.yml` 08:47 / 20:47 UTC. Pas de PAT.
 - live / ordre / `INTERRUPTEUR` **inchangés** (éteints)
 - LLM agents = Éclaireur seulement ; Lecteur / Résumeur / Faiseur restent déterministes
 - Actions (`agents.yml`) : `LLM_ROUTER=1` + secret `APINEX_API_KEY` → volume free Apinex ; fallback secret `XAI_API_KEY`. Live OFF.
