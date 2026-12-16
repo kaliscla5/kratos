@@ -10,10 +10,10 @@
     "amplitude": 1.7,
     "tenue": 6
   },
-  "dernier_prix_labo": 3684.820068,
+  "dernier_prix_labo": 3684.98999,
   "source_prix": "spot_public",
-  "stop": 3647.97186732,
-  "onces": 2.7138,
+  "stop": 3648.1400901,
+  "onces": 2.7137,
   "ordre": {
     "statut": "refusé",
     "motif": "interrupteur éteint : aucun ordre envoyé"
@@ -38,38 +38,18 @@
       {
         "id": "shadow-2255",
         "role": "shadow",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
-        "resultat_net_usd": 126.19,
-        "position": {
-          "sens": -1,
-          "prix_entree": 3665.84,
-          "stop": 3854.14,
-          "bougie_entree": "2026-12-14T23:00:00+00:00",
-          "unite": "1j",
-          "onces": 0.5362,
-          "prix_mark": 3684.82,
-          "resultat_latent_usd": -10.18,
-          "mark_horodatage": "2026-12-16T06:00:09.787698+00:00"
-        }
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
+        "resultat_net_usd": 105.12,
+        "position": null
       },
       {
         "id": "shadow-2155",
         "role": "shadow",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
-        "resultat_net_usd": 126.19,
-        "position": {
-          "sens": -1,
-          "prix_entree": 3665.84,
-          "stop": 3854.14,
-          "bougie_entree": "2026-12-14T23:00:00+00:00",
-          "unite": "1j",
-          "onces": 0.5362,
-          "prix_mark": 3684.82,
-          "resultat_latent_usd": -10.18,
-          "mark_horodatage": "2026-12-16T06:00:09.787698+00:00"
-        }
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
+        "resultat_net_usd": 105.12,
+        "position": null
       }
     ],
     "comparaison": {
@@ -114,24 +94,14 @@
           "ouvert_le": "2026-12-02",
           "score_juge": 1059.18,
           "gel_bascule": false,
-          "nombre_trades_fermes": 2,
-          "resultat_net_usd": 126.19,
-          "position_ouverte": true,
-          "position": {
-            "sens": -1,
-            "prix_entree": 3665.84,
-            "stop": 3854.14,
-            "bougie_entree": "2026-12-14T23:00:00+00:00",
-            "unite": "1j",
-            "onces": 0.5362,
-            "prix_mark": 3684.82,
-            "resultat_latent_usd": -10.18,
-            "mark_horodatage": "2026-12-16T06:00:09.787698+00:00"
-          },
+          "nombre_trades_fermes": 3,
+          "resultat_net_usd": 105.12,
+          "position_ouverte": false,
+          "position": null,
           "live": false,
           "ordre_reel": false,
           "note": "Confirmée v5 qui bat l'officiel au score — shadow paper pour preuve_stats future. Ne remplace pas l'officiel.",
-          "delta_vs_official_usd": -33.18
+          "delta_vs_official_usd": -54.25
         },
         {
           "id": "shadow-2155",
@@ -147,28 +117,18 @@
           "ouvert_le": "2026-12-02",
           "score_juge": 892.48,
           "gel_bascule": false,
-          "nombre_trades_fermes": 2,
-          "resultat_net_usd": 126.19,
-          "position_ouverte": true,
-          "position": {
-            "sens": -1,
-            "prix_entree": 3665.84,
-            "stop": 3854.14,
-            "bougie_entree": "2026-12-14T23:00:00+00:00",
-            "unite": "1j",
-            "onces": 0.5362,
-            "prix_mark": 3684.82,
-            "resultat_latent_usd": -10.18,
-            "mark_horodatage": "2026-12-16T06:00:09.787698+00:00"
-          },
+          "nombre_trades_fermes": 3,
+          "resultat_net_usd": 105.12,
+          "position_ouverte": false,
+          "position": null,
           "live": false,
           "ordre_reel": false,
           "note": "2e confirmée v5 qui bat l'officiel (score ~892). Shadow parallèle.",
-          "delta_vs_official_usd": -33.18
+          "delta_vs_official_usd": -54.25
         }
       ]
     }
   },
-  "horodatage": "2026-12-16T06:00:09.787698+00:00",
+  "horodatage": "2026-12-16T06:01:15.539543+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
 }
