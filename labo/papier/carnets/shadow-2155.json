@@ -164,23 +164,36 @@
         "statut": "refusé",
         "motif": "interrupteur éteint : aucun ordre envoyé"
       }
+    },
+    {
+      "evenement": "sortie",
+      "unite": "1j",
+      "bougie_t": "2026-12-17T23:00:00+00:00",
+      "entree_t": "2026-12-16T23:00:00+00:00",
+      "mode": "papier",
+      "live": false,
+      "horodatage": "2026-12-17T23:42:49.543556+00:00",
+      "sens": -1,
+      "prix_ref": 3696.82,
+      "prix_entree": 3658.94,
+      "stop": 3842.91,
+      "onces": 0.5419,
+      "couts_usd": 0.1,
+      "resultat_usd": -20.41,
+      "motif_sortie": "strategie",
+      "etat": "ferme",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      }
     }
   ],
-  "position": {
-    "sens": -1,
-    "prix_entree": 3658.94,
-    "stop": 3842.91,
-    "bougie_entree": "2026-12-16T23:00:00+00:00",
-    "unite": "1j",
-    "onces": 0.5419,
-    "prix_mark": 3691.5,
-    "resultat_latent_usd": -17.64,
-    "mark_horodatage": "2026-12-17T23:41:43.711065+00:00"
-  },
+  "position": null,
   "unite_papier": "1j",
   "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
   "en_attente": null,
-  "derniere_bougie_traitee": "2026-12-16T23:00:00+00:00",
-  "derniere_bougie_fermee": "2026-12-15T23:00:00+00:00",
-  "seance_courante": "2026-12-16T23:00:00+00:00"
+  "derniere_bougie_traitee": "2026-12-17T23:00:00+00:00",
+  "derniere_bougie_fermee": "2026-12-16T23:00:00+00:00",
+  "seance_courante": "2026-12-17T23:00:00+00:00"
 }
