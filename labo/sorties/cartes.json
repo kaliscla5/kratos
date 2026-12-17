@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-17T23:57:21.374340+00:00",
+  "horodatage": "2026-12-17T23:57:46.649039+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -591,6 +591,13 @@
       "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
+      "id": "orcobjectifr2p75heuresortie23objectifr2p625",
+      "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "orc",
+      "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
       "id": "orcobjectifr2p75objectifr2p625",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
       "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
@@ -1025,7 +1032,21 @@
       "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
+      "id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625swing5",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
       "id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625swing6p5",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
+      "id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75swing13",
       "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
       "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "racine": "pullback",
@@ -1144,6 +1165,13 @@
       "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
+      "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5breakevenr1p25corpsref15",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "sweep",
+      "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
       "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5breakevenr1p25objectifrmax2p5",
       "idee": "Un plafond d'objectif un peu différent peut borner les sorties sans modifier le setup d'entrée.",
       "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
@@ -1159,6 +1187,13 @@
     },
     {
       "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5corpsref15",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "sweep",
+      "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
+      "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5corpsref30",
       "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
       "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "racine": "sweep",
@@ -1370,6 +1405,20 @@
     {
       "id": "tjrbreakevenr0p75breakevenr0p5objectifr3objectifr2p75objectifr2p625",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
+      "id": "tjrbreakevenr0p75breakevenr0p5objectifr3objectifr2p75swing6p5",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
+      "id": "tjrbreakevenr0p75breakevenr0p5objectifr3swing13",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
       "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "racine": "tjr",
       "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
