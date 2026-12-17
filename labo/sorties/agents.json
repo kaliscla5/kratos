@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-17T03:19:03.928537+00:00",
+  "horodatage": "2026-12-17T03:19:57.714061+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -778,7 +778,7 @@
       "tenue": 4.5
     },
     "motif": "Variante de pausegain : changer un filtre d'entrée ou l'objectif (un seul levier) pour sortir du profil trop proche du hasard, sans toucher à la barre. — levier tenue=4.5 (saute le déjà jugé).",
-    "horodatage": "2026-12-16T21:35:34.173164+00:00",
+    "horodatage": "2026-12-17T03:19:25.765373+00:00",
     "ordre": false,
     "live": false
   },
@@ -790,7 +790,7 @@
       "Filtrer les séances sans mouvement net réduit le bruit",
       "Une confirmation après la pause limite les fausses reprises"
     ],
-    "horodatage": "2026-12-16T18:04:47.522424+00:00",
+    "horodatage": "2026-12-17T03:19:25.765373+00:00",
     "ordre": false,
     "live": false
   },
@@ -808,7 +808,7 @@
       "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge",
       "Pas de look-ahead : décider seulement avec les bougies déjà closes"
     ],
-    "horodatage": "2026-12-16T18:04:47.522424+00:00",
+    "horodatage": "2026-12-17T03:19:25.765373+00:00",
     "ordre": false,
     "live": false
   },
@@ -837,7 +837,7 @@
       "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd-ideas.md",
       "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd-technicals.md"
     ],
-    "horodatage": "2026-12-16T18:04:47.522424+00:00",
+    "horodatage": "2026-12-17T03:19:25.765373+00:00",
     "llm": {
       "etat": "skip",
       "motif": "aucune nouvelle source a resumer (cle OK)",
