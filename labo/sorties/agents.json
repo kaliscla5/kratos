@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-17T14:32:29.427500+00:00",
+  "horodatage": "2026-12-17T14:32:44.349974+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -71,11 +71,11 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 710,
+    "essais": 718,
     "par_rang": {
-      "proche": 91,
-      "loin": 220,
-      "mort": 375,
+      "proche": 92,
+      "loin": 224,
+      "mort": 378,
       "garde": 24
     },
     "proches": [
@@ -470,6 +470,11 @@
         "motif": "recherche en perte"
       },
       {
+        "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3objectifr2p75breakevenr0p75-15min",
+        "note": 0.7597,
+        "motif": "recherche en perte"
+      },
+      {
         "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3objectifr2p75objectifr2p625-15min",
         "note": 0.7708,
         "motif": "recherche en perte"
@@ -765,20 +770,20 @@
       "suggestion": "Documenter pourquoi sweepobjectifrmax3breakevenr0p75breakevenr1p5 est jetée avant une nouvelle grille."
     },
     {
-      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5objectifrmax2p75-1h",
-      "identite": "b29176a64acc831b6bb3ac5c2f4d6e84ef47fdb14b898e7620edc17343d44525",
+      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5breakevenr1p25-1h",
+      "identite": "a6159ed31967501e9650ea7d19fbaf6378e3160136c303d0746f944ef9570bc0",
       "params": {
-        "breakeven_r": 1.5,
+        "breakeven_r": 1.25,
         "corps_ref": 20,
         "haut_ref": 10,
         "impulsion": 2.0,
-        "objectif_r_max": 2.75
+        "objectif_r_max": 3.0
       },
       "motif": "recherche en perte",
       "verdict": "jetee",
       "rang": "mort",
-      "note": 0.3004,
-      "suggestion": "Abandonner ou reconcevoir sweepobjectifrmax3breakevenr0p75breakevenr1p5objectifrmax2p75 : trop loin de la barre."
+      "note": 0.3402,
+      "suggestion": "Abandonner ou reconcevoir sweepobjectifrmax3breakevenr0p75breakevenr1p5breakevenr1p25 : trop loin de la barre."
     }
   ],
   "proposition": {
@@ -860,5 +865,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-17T03:22:25+00:00"
+  "source_horodatage": "2026-12-17T14:32:37+00:00"
 }
