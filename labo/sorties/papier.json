@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-17T03:24:33.727228+00:00",
+  "horodatage": "2026-12-17T03:25:37.882967+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -237,7 +237,7 @@
           "onces": 1.0983,
           "prix_mark": 3680.39,
           "resultat_latent_usd": -23.56,
-          "mark_horodatage": "2026-12-17T03:24:31.432242+00:00"
+          "mark_horodatage": "2026-12-17T03:25:35.670333+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -269,7 +269,7 @@
           "onces": 0.5419,
           "prix_mark": 3680.39,
           "resultat_latent_usd": -11.62,
-          "mark_horodatage": "2026-12-17T03:24:31.432242+00:00"
+          "mark_horodatage": "2026-12-17T03:25:35.670333+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -301,7 +301,7 @@
           "onces": 0.5419,
           "prix_mark": 3680.39,
           "resultat_latent_usd": -11.62,
-          "mark_horodatage": "2026-12-17T03:24:31.432242+00:00"
+          "mark_horodatage": "2026-12-17T03:25:35.670333+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -339,7 +339,7 @@
           "onces": 1.0983,
           "prix_mark": 3680.39,
           "resultat_latent_usd": -23.56,
-          "mark_horodatage": "2026-12-17T03:24:31.432242+00:00"
+          "mark_horodatage": "2026-12-17T03:25:35.670333+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -372,7 +372,7 @@
             "onces": 0.5419,
             "prix_mark": 3680.39,
             "resultat_latent_usd": -11.62,
-            "mark_horodatage": "2026-12-17T03:24:31.432242+00:00"
+            "mark_horodatage": "2026-12-17T03:25:35.670333+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -405,7 +405,7 @@
             "onces": 0.5419,
             "prix_mark": 3680.39,
             "resultat_latent_usd": -11.62,
-            "mark_horodatage": "2026-12-17T03:24:31.432242+00:00"
+            "mark_horodatage": "2026-12-17T03:25:35.670333+00:00"
           },
           "live": false,
           "ordre_reel": false,
