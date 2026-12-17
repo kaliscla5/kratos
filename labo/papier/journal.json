@@ -134,9 +134,9 @@
     "bougie_entree": "2026-12-16T23:00:00+00:00",
     "unite": "1j",
     "onces": 1.0983,
-    "prix_mark": 3695.93,
-    "resultat_latent_usd": -40.63,
-    "mark_horodatage": "2026-12-17T21:37:51.494699+00:00"
+    "prix_mark": 3695.0,
+    "resultat_latent_usd": -39.6,
+    "mark_horodatage": "2026-12-17T21:38:55.985187+00:00"
   },
   "unite_papier": "1j",
   "archive_1h": {
