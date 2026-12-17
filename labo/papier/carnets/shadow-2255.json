@@ -173,9 +173,9 @@
     "bougie_entree": "2026-12-16T23:00:00+00:00",
     "unite": "1j",
     "onces": 0.5419,
-    "prix_mark": 3673.4,
-    "resultat_latent_usd": -7.84,
-    "mark_horodatage": "2026-12-17T02:59:43.316801+00:00"
+    "prix_mark": 3675.39,
+    "resultat_latent_usd": -8.91,
+    "mark_horodatage": "2026-12-17T03:00:47.619445+00:00"
   },
   "unite_papier": "1j",
   "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
