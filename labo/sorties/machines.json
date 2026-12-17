@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-17T13:24:54.686880+00:00",
+  "horodatage": "2026-12-17T13:26:00.169494+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
@@ -12,7 +12,7 @@
       "dernier_succes": "2026-12-11T07:50:35.334211+00:00"
     },
     "robot_demo": {
-      "dernier_succes": "2026-12-17T13:24:52.193312+00:00"
+      "dernier_succes": "2026-12-17T13:25:57.562853+00:00"
     }
   },
   "courtier": "TradeLocker démo, lecture seule",
