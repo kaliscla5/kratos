@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-17T03:22:25.071987+00:00",
+  "horodatage": "2026-12-17T03:22:31.918493+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -420,5 +420,5 @@
     "etat": "verrouillé",
     "texte": "pas branché — aucun courtier, aucune clé, aucun ordre"
   },
-  "source_horodatage": "2026-12-16T21:37:52+00:00"
+  "source_horodatage": "2026-12-17T03:22:25+00:00"
 }
