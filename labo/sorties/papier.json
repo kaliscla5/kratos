@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-16T23:59:03.323022+00:00",
+  "horodatage": "2026-12-17T00:00:09.365372+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -186,8 +186,8 @@
       "motif": "Ancien suivi sur bougies 1h, abandonné le 2026-12-06 : le stop n'était pas lu (un trade stoppé s'affichait en gain), l'entrée se faisait au prix de clôture du signal, sans spread ni frais, et l'unité n'était pas celle de la stratégie jugée (1j). Gardé pour mémoire, hors résultat."
     },
     "cible_mensuelle_pct": 1.0,
-    "mensuel_estime_pct": 3.42,
-    "jours_ouverts": 14,
+    "mensuel_estime_pct": 3.19,
+    "jours_ouverts": 15,
     "compte_ref_usd": 10000.0,
     "motif_mensuel": "estimé depuis résultat net paper / compte_ref × 30 j (cible informative ; la barre V4 reste DD / hasard / trades)"
   },
