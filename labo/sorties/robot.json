@@ -10,10 +10,10 @@
     "amplitude": 1.7,
     "tenue": 6
   },
-  "dernier_prix_labo": 3694.47998,
+  "dernier_prix_labo": 3695.199951,
   "source_prix": "spot_public",
-  "stop": 3657.5351802,
-  "onces": 2.7067,
+  "stop": 3658.24795149,
+  "onces": 2.7062,
   "ordre": {
     "statut": "refusé",
     "motif": "interrupteur éteint : aucun ordre envoyé"
@@ -23,31 +23,31 @@
     "etat": "multi",
     "multi": true,
     "nombre_carnets": 3,
-    "lignes_ajoutees": 1,
+    "lignes_ajoutees": 0,
     "position": null,
     "resultat_net_usd": 118.01,
     "carnets": [
       {
         "id": "official",
         "role": "official",
-        "etat": "mis_a_jour",
-        "lignes_ajoutees": 1,
+        "etat": "a_jour",
+        "lignes_ajoutees": 0,
         "resultat_net_usd": 118.01,
         "position": null
       },
       {
         "id": "shadow-2255",
         "role": "shadow",
-        "etat": "mis_a_jour",
-        "lignes_ajoutees": 1,
+        "etat": "a_jour",
+        "lignes_ajoutees": 0,
         "resultat_net_usd": 84.71,
         "position": null
       },
       {
         "id": "shadow-2155",
         "role": "shadow",
-        "etat": "mis_a_jour",
-        "lignes_ajoutees": 1,
+        "etat": "a_jour",
+        "lignes_ajoutees": 0,
         "resultat_net_usd": 84.71,
         "position": null
       }
@@ -129,6 +129,6 @@
       ]
     }
   },
-  "horodatage": "2026-12-17T23:42:49.543556+00:00",
+  "horodatage": "2026-12-17T23:43:55.078184+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
 }
