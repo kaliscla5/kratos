@@ -1,0 +1,25 @@
+"""Variante contrôlée auto : un levier (heure_sortie=21).
+
+Source : labo/sorties/proposition.json — Variante de tjrbreakevenr0p75breakevenr0p5objectifr3 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sa
+# déclenche le juge (concurrency cancel-in-progress)
+"""
+
+from labo.strategies.tjr import Tjr
+
+
+class Tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21(Tjr):
+    description = (
+        "Variante Tjr générée depuis une proposition Faiseur : "
+        "grille d'un point, un seul levier, live éteint."
+    )
+    idee = (
+        "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille."
+    )
+    unites = ("15min",)
+    grille = {"breakeven_r": [0.5], "heure_sortie": [21], "mss_barres": [5], "objectif_r": [3.0], "swing": [8]}
+
+    def __init__(self, unite: str):
+        super().__init__(unite)
+        if unite != "15min":
+            raise ValueError(f"tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21 ne lit que '15min', reçu : {unite}")
+        self.id = "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21-15min"
