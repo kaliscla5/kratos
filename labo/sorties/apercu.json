@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-18T23:56:20.828123+00:00",
+  "horodatage": "2026-12-18T23:57:03.058398+00:00",
   "etape": 1,
   "donnees": {
     "derniere_mise_a_jour": "2026-12-18T22:12:57.797596+00:00",
@@ -28,6 +28,6 @@
     "taux": 0.1538,
     "definition": "IS+ (recherche.resultat_usd > 0) qui tombent OOS (validation.resultat_usd ≤ 0)"
   },
-  "passage_horodatage": "2026-12-18T19:53:26+00:00",
+  "passage_horodatage": "2026-12-18T23:56:56+00:00",
   "interrupteur": "éteint"
 }
