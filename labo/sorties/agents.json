@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-18T23:57:25.582686+00:00",
+  "horodatage": "2026-12-18T23:57:47.851733+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -833,7 +833,7 @@
       "tenue": 4.5
     },
     "motif": "Variante de pausegain : changer un filtre d'entrée ou l'objectif (un seul levier) pour sortir du profil trop proche du hasard, sans toucher à la barre. — levier tenue=4.5 (saute le déjà jugé).",
-    "horodatage": "2026-12-18T19:50:30.024120+00:00",
+    "horodatage": "2026-12-18T23:57:40.923143+00:00",
     "ordre": false,
     "live": false
   },
