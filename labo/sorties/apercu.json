@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-18T14:01:09.081302+00:00",
+  "horodatage": "2026-12-18T14:02:02.873040+00:00",
   "etape": 1,
   "donnees": {
     "derniere_mise_a_jour": "2026-12-18T13:03:10.896816+00:00",
@@ -17,7 +17,7 @@
   "source_horodatage": "2026-12-18T13:03:10.896816+00:00",
   "strategies": 245,
   "verdicts": {
-    "jetee": 724,
+    "jetee": 731,
     "gardee": 15,
     "retenue": 7,
     "confirmee": 2
@@ -28,6 +28,6 @@
     "taux": 0.1579,
     "definition": "IS+ (recherche.resultat_usd > 0) qui tombent OOS (validation.resultat_usd ≤ 0)"
   },
-  "passage_horodatage": "2026-12-18T02:31:05+00:00",
+  "passage_horodatage": "2026-12-18T14:01:56+00:00",
   "interrupteur": "éteint"
 }
