@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-18T19:52:32.845019+00:00",
+  "horodatage": "2026-12-18T19:53:32.452005+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -3839,7 +3839,31 @@
       "racine": "orc",
       "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "15min": null
+        "15min": {
+          "params": {
+            "breakeven_r": 1.5,
+            "ema": 100,
+            "heure_sortie": 23,
+            "objectif_r": 2.75
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 337,
+            "resultat_usd": -2956.8326119768208,
+            "resultat_pct": -29.56832611976821,
+            "perte_max_pct": 39.4620310166778,
+            "gagnants_pct": 32.047477744807125
+          },
+          "validation": {
+            "trades": 175,
+            "resultat_usd": -111.31095057655132,
+            "resultat_pct": -1.1131095057655132,
+            "perte_max_pct": 29.90642579694528,
+            "gagnants_pct": 34.85714285714286
+          },
+          "motif": "recherche en perte"
+        }
       },
       "grille": {
         "breakeven_r": [
@@ -7264,7 +7288,35 @@
       "racine": "pullback",
       "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "15min": null
+        "15min": {
+          "params": {
+            "atr": 21,
+            "buffer_atr": 1.0,
+            "cap_atr": 2.0,
+            "ema_lente": 200,
+            "ema_pullback": 21,
+            "ema_rapide": 50,
+            "objectif_r": 2.625,
+            "swing": 8
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 132,
+            "resultat_usd": 1271.966481635377,
+            "resultat_pct": 12.71966481635377,
+            "perte_max_pct": 11.112964246786431,
+            "gagnants_pct": 33.33333333333333
+          },
+          "validation": {
+            "trades": 70,
+            "resultat_usd": 2938.592107849586,
+            "resultat_pct": 29.38592107849586,
+            "perte_max_pct": 10.59439732014628,
+            "gagnants_pct": 40.0
+          },
+          "motif": "perte max 11,1 % > 9 % en recherche"
+        }
       },
       "grille": {
         "atr": [
@@ -7800,7 +7852,35 @@
       "racine": "pullback",
       "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "15min": null
+        "15min": {
+          "params": {
+            "atr": 14,
+            "buffer_atr": 1.0,
+            "cap_atr": 1.75,
+            "ema_lente": 200,
+            "ema_pullback": 21,
+            "ema_rapide": 50,
+            "objectif_r": 2.625,
+            "swing": 8
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 87,
+            "resultat_usd": 716.5558512679276,
+            "resultat_pct": 7.165558512679275,
+            "perte_max_pct": 7.7693262670190055,
+            "gagnants_pct": 33.33333333333333
+          },
+          "validation": {
+            "trades": 39,
+            "resultat_usd": 1665.6382231204718,
+            "resultat_pct": 16.65638223120472,
+            "perte_max_pct": 12.276098226799489,
+            "gagnants_pct": 41.02564102564102
+          },
+          "motif": "moins de 40 trades en validation"
+        }
       },
       "grille": {
         "atr": [
@@ -9397,7 +9477,32 @@
       "racine": "sweep",
       "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "1h": null
+        "1h": {
+          "params": {
+            "breakeven_r": 1.25,
+            "corps_ref": 20,
+            "haut_ref": 20,
+            "impulsion": 2.0,
+            "objectif_r_max": 3.0
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 248,
+            "resultat_usd": -1085.109553583814,
+            "resultat_pct": -10.851095535838141,
+            "perte_max_pct": 20.76451877450204,
+            "gagnants_pct": 30.64516129032258
+          },
+          "validation": {
+            "trades": 105,
+            "resultat_usd": -4742.50810837045,
+            "resultat_pct": -47.4250810837045,
+            "perte_max_pct": 48.27973016901898,
+            "gagnants_pct": 9.523809523809524
+          },
+          "motif": "recherche en perte"
+        }
       },
       "grille": {
         "breakeven_r": [
@@ -9580,7 +9685,32 @@
       "racine": "sweep",
       "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "1h": null
+        "1h": {
+          "params": {
+            "breakeven_r": 1.5,
+            "corps_ref": 20,
+            "haut_ref": 30,
+            "impulsion": 2.0,
+            "objectif_r_max": 2.5
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 242,
+            "resultat_usd": -2524.7497257824552,
+            "resultat_pct": -25.247497257824552,
+            "perte_max_pct": 30.69032564575396,
+            "gagnants_pct": 32.231404958677686
+          },
+          "validation": {
+            "trades": 103,
+            "resultat_usd": -4437.9819255767125,
+            "resultat_pct": -44.379819255767124,
+            "perte_max_pct": 44.66918634146316,
+            "gagnants_pct": 14.563106796116504
+          },
+          "motif": "recherche en perte"
+        }
       },
       "grille": {
         "breakeven_r": [
@@ -11004,7 +11134,32 @@
       "racine": "tjr",
       "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "15min": null
+        "15min": {
+          "params": {
+            "breakeven_r": 0.5,
+            "heure_sortie": 21,
+            "mss_barres": 5,
+            "objectif_r": 2.5,
+            "swing": 8
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 118,
+            "resultat_usd": -1347.0918966622612,
+            "resultat_pct": -13.47091896662261,
+            "perte_max_pct": 15.493376619468089,
+            "gagnants_pct": 18.64406779661017
+          },
+          "validation": {
+            "trades": 42,
+            "resultat_usd": 243.74649579891855,
+            "resultat_pct": 2.4374649579891856,
+            "perte_max_pct": 5.945893899718048,
+            "gagnants_pct": 28.57142857142857
+          },
+          "motif": "recherche en perte"
+        }
       },
       "grille": {
         "breakeven_r": [
@@ -11083,7 +11238,32 @@
       "racine": "tjr",
       "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "15min": null
+        "15min": {
+          "params": {
+            "breakeven_r": 0.5,
+            "heure_sortie": 21,
+            "mss_barres": 5,
+            "objectif_r": 2.625,
+            "swing": 8
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 118,
+            "resultat_usd": -1270.5570929607143,
+            "resultat_pct": -12.705570929607143,
+            "perte_max_pct": 14.938929241777263,
+            "gagnants_pct": 18.64406779661017
+          },
+          "validation": {
+            "trades": 42,
+            "resultat_usd": 326.8217157499713,
+            "resultat_pct": 3.2682171574997128,
+            "perte_max_pct": 5.945893899718048,
+            "gagnants_pct": 28.57142857142857
+          },
+          "motif": "recherche en perte"
+        }
       },
       "grille": {
         "breakeven_r": [
@@ -13048,5 +13228,5 @@
       }
     }
   ],
-  "source_horodatage": "2026-12-18T15:28:31+00:00"
+  "source_horodatage": "2026-12-18T19:53:26+00:00"
 }

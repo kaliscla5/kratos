@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-18T19:52:32.845019+00:00",
+  "horodatage": "2026-12-18T19:53:32.452005+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -71,11 +71,11 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 762,
+    "essais": 769,
     "par_rang": {
-      "proche": 97,
-      "loin": 240,
-      "mort": 401,
+      "proche": 100,
+      "loin": 243,
+      "mort": 402,
       "garde": 24
     },
     "proches": [
@@ -440,6 +440,11 @@
         "motif": "perte max 10,0 % > 9 % en recherche"
       },
       {
+        "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625-15min",
+        "note": 0.9629,
+        "motif": "perte max 11,1 % > 9 % en recherche"
+      },
+      {
         "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625-15min",
         "note": 0.9237,
         "motif": "perte max 14,1 % > 9 % en recherche"
@@ -480,8 +485,18 @@
         "motif": "recherche en perte"
       },
       {
+        "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p5-15min",
+        "note": 0.7764,
+        "motif": "recherche en perte"
+      },
+      {
         "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75-15min",
         "note": 0.7879,
+        "motif": "recherche en perte"
+      },
+      {
+        "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75objectifr2p625-15min",
+        "note": 0.7838,
         "motif": "recherche en perte"
       },
       {
@@ -597,6 +612,25 @@
       "suggestion": "Documenter pourquoi pausegain est jetée avant une nouvelle grille."
     },
     {
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625-15min",
+      "identite": "4798ad072164bee5ca4720579fce0663fad2bd540baf5b78a6d00b76142e4b08",
+      "params": {
+        "atr": 21,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.625,
+        "swing": 8
+      },
+      "motif": "perte max 11,1 % > 9 % en recherche",
+      "verdict": "jetee",
+      "rang": "proche",
+      "note": 0.9629,
+      "suggestion": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625 : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
       "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21-15min",
       "identite": "7a56ba0aecf8c8a54d69a37694769967848f9842cf5b4bde482f63ca6ad54b34",
       "params": {
@@ -614,25 +648,6 @@
       "rang": "proche",
       "note": 0.9507,
       "suggestion": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21 : stop plus près ou moins de trades pour tenir la perte max en recherche."
-    },
-    {
-      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625-15min",
-      "identite": "e28ac0680ff5a3abb40d1b1bbeb835c8ec1ebc5a5044b41e02172b817002c642",
-      "params": {
-        "atr": 14,
-        "buffer_atr": 1.0,
-        "cap_atr": 2.0,
-        "ema_lente": 200,
-        "ema_pullback": 21,
-        "ema_rapide": 50,
-        "objectif_r": 2.625,
-        "swing": 8
-      },
-      "motif": "perte max 14,1 % > 9 % en recherche",
-      "verdict": "jetee",
-      "rang": "proche",
-      "note": 0.9237,
-      "suggestion": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625 : stop plus près ou moins de trades pour tenir la perte max en recherche."
     },
     {
       "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75-15min",
@@ -890,5 +905,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-18T15:28:31+00:00"
+  "source_horodatage": "2026-12-18T19:53:26+00:00"
 }

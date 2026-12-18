@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-18T19:52:32.845019+00:00",
+  "horodatage": "2026-12-18T19:53:32.452005+00:00",
   "etape": 1,
   "jetees": [
     {
@@ -2231,6 +2231,18 @@
       "strategie_id": "orcobjectifr2p75heuresortie23breakevenr1-15min",
       "params": {
         "breakeven_r": 1.0,
+        "ema": 100,
+        "heure_sortie": 23,
+        "objectif_r": 2.75
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orcobjectifr2p75heuresortie23breakevenr1p5-15min",
+      "params": {
+        "breakeven_r": 1.5,
         "ema": 100,
         "heure_sortie": 23,
         "objectif_r": 2.75
@@ -5446,6 +5458,22 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625-15min",
+      "params": {
+        "atr": 21,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.625,
+        "swing": 8
+      },
+      "motif": "perte max 11,1 % > 9 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr7-15min",
       "params": {
         "atr": 7,
@@ -5570,6 +5598,22 @@
         "swing": 8
       },
       "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625capatr1p75-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 1.0,
+        "cap_atr": 1.75,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.625,
+        "swing": 8
+      },
+      "motif": "moins de 40 trades en validation",
       "score": null,
       "part_de_hasard": null
     },
@@ -7827,6 +7871,19 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20breakevenr1p25-1h",
+      "params": {
+        "breakeven_r": 1.25,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20objectifrmax2p5-1h",
       "params": {
         "breakeven_r": 1.5,
@@ -7860,6 +7917,19 @@
         "haut_ref": 30,
         "impulsion": 2.0,
         "objectif_r_max": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref30objectifrmax2p5-1h",
+      "params": {
+        "breakeven_r": 1.5,
+        "corps_ref": 20,
+        "haut_ref": 30,
+        "impulsion": 2.0,
+        "objectif_r_max": 2.5
       },
       "motif": "recherche en perte",
       "score": null,
@@ -8438,12 +8508,38 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p5-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "heure_sortie": 21,
+        "mss_barres": 5,
+        "objectif_r": 2.5,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75-15min",
       "params": {
         "breakeven_r": 0.5,
         "heure_sortie": 21,
         "mss_barres": 5,
         "objectif_r": 2.75,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75objectifr2p625-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "heure_sortie": 21,
+        "mss_barres": 5,
+        "objectif_r": 2.625,
         "swing": 8
       },
       "motif": "recherche en perte",
@@ -9228,5 +9324,5 @@
       "part_de_hasard": "11/100"
     }
   ],
-  "source_horodatage": "2026-12-18T15:28:31+00:00"
+  "source_horodatage": "2026-12-18T19:53:26+00:00"
 }
