@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-18T15:24:35.912194+00:00",
+  "horodatage": "2026-12-18T15:25:10.828031+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -875,5 +875,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-18T14:01:56+00:00"
+  "source_horodatage": "2026-12-18T15:25:04+00:00"
 }
