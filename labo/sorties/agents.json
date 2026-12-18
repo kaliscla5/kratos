@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-18T02:43:47.971184+00:00",
+  "horodatage": "2026-12-18T02:44:53.671647+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -71,11 +71,11 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 741,
+    "essais": 748,
     "par_rang": {
       "proche": 93,
-      "loin": 233,
-      "mort": 391,
+      "loin": 237,
+      "mort": 394,
       "garde": 24
     },
     "proches": [
@@ -759,6 +759,22 @@
       "suggestion": "Variante de orcobjectifr2p75 : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
     },
     {
+      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20-1h",
+      "identite": "812f44187e3022b050d884e0803a8915fd7ef6e7ae0d6b6e54278ebc47767712",
+      "params": {
+        "breakeven_r": 1.5,
+        "corps_ref": 20,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 3.0
+      },
+      "motif": "recherche en perte",
+      "verdict": "jetee",
+      "rang": "loin",
+      "note": 0.3829,
+      "suggestion": "Documenter pourquoi sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20 est jetée avant une nouvelle grille."
+    },
+    {
       "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5-1h",
       "identite": "00ecc929a05210527115f5d6580171d96d4cf5417708ea7594c05bab93fce07b",
       "params": {
@@ -773,22 +789,6 @@
       "rang": "loin",
       "note": 0.351,
       "suggestion": "Documenter pourquoi sweepobjectifrmax3breakevenr0p75breakevenr1p5 est jetée avant une nouvelle grille."
-    },
-    {
-      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5breakevenr1p25-1h",
-      "identite": "a6159ed31967501e9650ea7d19fbaf6378e3160136c303d0746f944ef9570bc0",
-      "params": {
-        "breakeven_r": 1.25,
-        "corps_ref": 20,
-        "haut_ref": 10,
-        "impulsion": 2.0,
-        "objectif_r_max": 3.0
-      },
-      "motif": "recherche en perte",
-      "verdict": "jetee",
-      "rang": "mort",
-      "note": 0.3402,
-      "suggestion": "Abandonner ou reconcevoir sweepobjectifrmax3breakevenr0p75breakevenr1p5breakevenr1p25 : trop loin de la barre."
     }
   ],
   "proposition": {
@@ -870,5 +870,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-18T00:00:05+00:00"
+  "source_horodatage": "2026-12-18T02:31:05+00:00"
 }
