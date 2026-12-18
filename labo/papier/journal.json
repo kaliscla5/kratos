@@ -294,8 +294,12 @@
       "onces": 2.63
     }
   },
-  "en_attente": null,
+  "en_attente": {
+    "sens": -1,
+    "stop": 3726.61,
+    "texte": "entrée décidée à la dernière clôture, exécutée à l'ouverture suivante"
+  },
   "derniere_bougie_traitee": "2026-12-17T23:00:00+00:00",
-  "derniere_bougie_fermee": "2026-12-16T23:00:00+00:00",
-  "seance_courante": "2026-12-17T23:00:00+00:00"
+  "derniere_bougie_fermee": "2026-12-17T23:00:00+00:00",
+  "seance_courante": null
 }

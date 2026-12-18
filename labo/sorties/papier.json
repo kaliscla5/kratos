@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-18T22:13:06.910894+00:00",
+  "horodatage": "2026-12-18T22:16:02.456089+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -201,7 +201,11 @@
     "nombre_trades_fermes": 3,
     "resultat_net_usd": 118.01,
     "position_ouverte": false,
-    "en_attente": null,
+    "en_attente": {
+      "sens": -1,
+      "stop": 3726.61,
+      "texte": "entrée décidée à la dernière clôture, exécutée à l'ouverture suivante"
+    },
     "unite": "1j",
     "archive_1h": {
       "lignes": 7,
