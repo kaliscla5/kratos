@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-19T02:17:04.231364+00:00",
+  "horodatage": "2026-12-19T02:17:43.267966+00:00",
   "etape": 1,
   "donnees": {
     "derniere_mise_a_jour": "2026-12-19T01:26:06.768626+00:00",
@@ -15,7 +15,7 @@
     "bougies": 1347562
   },
   "source_horodatage": "2026-12-19T01:26:06.768626+00:00",
-  "strategies": 266,
+  "strategies": 273,
   "verdicts": {
     "jetee": 752,
     "gardee": 15,
