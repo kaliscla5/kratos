@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-19T13:25:17.365827+00:00",
+  "horodatage": "2026-12-19T13:25:29.165721+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -71,11 +71,11 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 783,
+    "essais": 790,
     "par_rang": {
       "proche": 105,
-      "loin": 250,
-      "mort": 404,
+      "loin": 256,
+      "mort": 405,
       "garde": 24
     },
     "proches": [
@@ -930,5 +930,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-19T02:20:05+00:00"
+  "source_horodatage": "2026-12-19T13:25:22+00:00"
 }
