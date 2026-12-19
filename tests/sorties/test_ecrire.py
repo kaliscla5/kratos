@@ -133,6 +133,10 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     assert machines["courtier"] == "TradeLocker démo, lecture seule"
     assert machines["robot"] == "pas encore branché, étape 2"
     assert machines["interrupteur_ordre_reel"] is False
+    assert machines["sante"]["live"] is False
+    assert machines["sante"]["ordre_reel"] is False
+    assert machines["sante"]["runner"] == "ubuntu-latest"
+    assert isinstance(machines["alertes"], list)
 
 
 def test_papier_ouvert_apres_oui_et_robot(tmp_path):

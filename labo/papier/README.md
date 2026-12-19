@@ -64,7 +64,7 @@ Confirmées v5 au registre : `1,7/4/6` (suivie), `2,2/5/5`, `2,2/5/4`, `1,7/4/5,
   - **exécution** (fill à l'ouverture, stop sur H/L) aussi sur la **séance courante** dès que des minutes TradeLocker existent — pas de clôture inventée ;
   - achat au ask, vente au bid ; coûts du juge : spread, glissement, frais de nuit, frais d'ouverture ;
   - taille au risque du compte (1 %), comme au juge (~1,12 oz sur l'entrée ouverte — pas les ~2,63 oz du battement robot).
-- Fraîcheur : `donnees.yml` collecte les jours UTC clos à `35 0 * * *` **et** rafraîchit la séance ouverte chaque heure lun–ven (`20 * * * 1-5`). `robot-demo.yml` rejoue le papier en boucle (~1 min), **publie** journal / `papier.json` / latent dès qu'ils bougent (filet 5 min). Mark latent = spot public (ou last labo) écrit sur `journal.position`. Live OFF.
+- Fraîcheur : `donnees.yml` collecte les jours UTC clos à `35 0 * * *` **et** rafraîchit la séance ouverte chaque heure lun–ven (`20 * * * 1-5`). `robot-demo.yml` rejoue le papier en boucle (~1 min), **publie** journal / `papier.json` / latent dès qu'ils bougent (filet 5 min). Mark latent = spot public (ou last labo) écrit sur `journal.position`. Alerte dashboard + `veille-robot.yml` si battement > 20 min ou bougies > 3 h en séance. Live OFF.
 - Aucune entrée n'est décidée par une bougie close avant `ouvert_le`.
 - Les lignes déjà écrites ne sont **jamais réécrites** : chaque passage n'ajoute que les entrées et sorties nouvelles.
 - `garde_fou` sur une entrée dit ce que le garde-fou du robot aurait répondu. **Règle actuelle :** le trade est compté comme au juge même si le garde-fou l'aurait refusé ; la ligne le note. Règle écrite et implication réel futur : `labo/ops/README.md`.

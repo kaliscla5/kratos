@@ -293,6 +293,15 @@
     .chart-head p, .sheet-head p, .lede { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; max-width: 52ch; }
     .lede { margin: 10px 0 0; }
     .ancienne { color: var(--gold); }
+    .alerte-robot {
+      border: 1px solid var(--gold);
+      background: #16140c;
+      color: var(--gold);
+      padding: 10px 12px;
+      margin: 0 0 14px;
+    }
+    .alerte-robot strong { display: block; margin: 0 0 6px; font-weight: 600; }
+    .alerte-robot p { margin: 4px 0 0; color: var(--text); font-size: 13.5px; line-height: 1.45; }
     .toggles { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
     .toggle {
       border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
@@ -1736,6 +1745,42 @@
       function ancienne(iso) {
         var d = new Date(iso);
         return !!iso && !isNaN(d) && Date.now() - d.getTime() > ANCIEN_MS;
+      }
+      var BATTEMENT_MS = 20 * 60 * 1000;
+      function battementAncien(iso) {
+        var d = new Date(iso);
+        return !!iso && !isNaN(d) && Date.now() - d.getTime() > BATTEMENT_MS;
+      }
+      function alertesRobot(d) {
+        var alertes = [];
+        var vus = {};
+        function add(code, texte) {
+          if (!texte || vus[code]) return;
+          vus[code] = true;
+          alertes.push(texte);
+        }
+        var rob = d["robot.json"] || {};
+        var mach = d["machines.json"] || {};
+        var sante = mach.sante || rob.sante || {};
+        var enMarche = rob.etat === "en_marche" || ((mach.robot_detail || {}).etat === "en_marche");
+        if (rob.horodatage && battementAncien(rob.horodatage)) {
+          add("battement_stale", "Battement robot ancien (" + quand(rob.horodatage) + "). Le papier n'avance plus tout seul.");
+        } else if (enMarche && !rob.horodatage) {
+          add("battement_stale", "Battement robot absent.");
+        }
+        (sante.alertes || mach.alertes || []).forEach(function (a) {
+          add((a && a.code) || (a && a.texte), a && a.texte);
+        });
+        return alertes;
+      }
+      function bandeauAlertes(corps, d) {
+        var alertes = alertesRobot(d);
+        if (!alertes.length) return;
+        var box = el("div", "alerte-robot");
+        box.setAttribute("role", "alert");
+        box.appendChild(el("strong", null, "Alerte robot"));
+        alertes.forEach(function (t) { box.appendChild(el("p", null, t)); });
+        corps.appendChild(box);
       }
       function params(p) {
         return Object.keys(p || {}).map(function (k) { return k + " " + String(p[k]).replace(".", ","); }).join(", ");
@@ -3260,6 +3305,7 @@
           var webSautees = web.sautees || [];
           if (!ec.horodatage && ecFichier.horodatage) ec = Object.assign({}, ecFichier, ec);
 
+          bandeauAlertes(corps, d);
           corps.appendChild(tuiles([
             ["Bougies M1", don.bougies != null ? nombre(don.bougies, 0) : "—"],
             ["Idées / cartes", cartes.length ? nombre(cartes.length, 0) : "—"],
@@ -4950,6 +4996,7 @@
           var lock = el("p", "live-lock");
           lock.innerHTML = "<strong>Live</strong> — pas branché · aucun courtier · aucune clé · aucun ordre";
           corps.appendChild(lock);
+          bandeauAlertes(corps, d);
           var tagEtat = p.etat === "ouvert" ? "ok" : (p.etat === "en attente de décision" ? "" : "no");
           corps.appendChild(ligne("État", p.texte || p.etat || "—", p.etat || "", tagEtat));
           var suivi = p.suivi || {};
@@ -5195,24 +5242,40 @@
         machines: function (corps, d) {
           var m = d["machines.json"];
           if (etatVide(m)) return direEtat(corps, m, "Machines");
+          bandeauAlertes(corps, d);
           var noms = { donnees: "Données", juge: "Juge", sonde: "Sonde", robot_demo: "Robot démo" };
           Object.keys(m.workflows || {}).forEach(function (k) {
             var h = (m.workflows[k] || {}).dernier_succes;
-            var vieux = ancienne(h);
+            var vieux = k === "robot_demo" ? battementAncien(h) : ancienne(h);
             corps.appendChild(ligne(noms[k] || k, h ? "Dernier passage réussi : " + quand(h) + (vieux ? ", donnée ancienne." : ".") : "Pas encore passé.", h ? (vieux ? "ancien" : "ok") : "jamais", h && !vieux ? "ok" : "no"));
           });
           corps.appendChild(ligne("Courtier", m.courtier || "—", "lecture", "ok"));
           var rob = d["robot.json"] || {};
           if (rob.etat || rob.texte) {
+            var battVieux = battementAncien(rob.horodatage);
             corps.appendChild(ligne(
               "Robot démo",
               [
                 rob.texte || ("État : " + (rob.etat || "—") + "."),
                 rob.strategie_id ? ("Stratégie " + rob.strategie_id + (rob.params ? " · " + params(rob.params) : "") + ".") : "",
-                rob.horodatage ? ("Fichier du " + quand(rob.horodatage) + ".") : ""
+                rob.horodatage ? ("Fichier du " + quand(rob.horodatage) + (battVieux ? ", battement ancien." : ".")) : ""
               ].filter(Boolean),
               rob.etat || "—",
-              rob.ordre_reel ? "no" : "ok"
+              rob.ordre_reel || battVieux ? "no" : "ok"
+            ));
+          }
+          var sante = m.sante || rob.sante || {};
+          if (sante.seance_ouverte != null || sante.donnees_horodatage) {
+            var donVieux = !!sante.donnees_stale;
+            corps.appendChild(ligne(
+              "Fraîcheur séance",
+              [
+                sante.seance_ouverte ? "Séance or ouverte." : "Séance or fermée (week-end ou pause).",
+                sante.donnees_horodatage ? ("Dernière bougie " + quand(sante.donnees_horodatage) + (donVieux ? ", données anciennes." : ".")) : "Pas de dernier cours.",
+                sante.note || "Robot cloud, live OFF."
+              ],
+              donVieux ? "ancien" : "ok",
+              donVieux ? "no" : "ok"
             ));
           }
           var papRob = (rob.papier || rob.multi_paper || {});
@@ -5306,11 +5369,11 @@
         });
       }
       var FICHIERS = {
-        apercu: ["apercu.json", "cartes.json", "agents.json", "eclaireur.json", "banque.json", "papier.json", "decisions.json", "dernier_passage.json"],
+        apercu: ["apercu.json", "cartes.json", "agents.json", "eclaireur.json", "banque.json", "papier.json", "decisions.json", "dernier_passage.json", "robot.json", "machines.json", "donnees.json"],
         lab: ["donnees.json", "dernier_passage.json", "champion.json", "papier.json"],
         recherche: ["recherche.json", "cartes.json", "agents.json", "eclaireur.json", "lecture.json", "resume.json"],
         cartes: ["cartes.json"], strategies: ["strategies.json"], banque: ["banque.json"], agents: ["agents.json"],
-        papier: ["papier.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json", "robot.json"]
+        papier: ["papier.json", "robot.json", "machines.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json", "robot.json"]
       };
       var NOMS_MACHINES = { "machines.json": "Machines", "robot.json": "Robot" };
       var NOMS_LAB = {

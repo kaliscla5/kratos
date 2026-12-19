@@ -65,7 +65,7 @@ Doc officielle : [Adding self-hosted runners](https://docs.github.com/en/actions
 
 Pour **revenir au cloud** : supprimer la variable, ou remettre `["ubuntu-latest"]`.
 
-Workflows concernés : `juge.yml`, `agents.yml` (même variable). Les autres (sonde, collecte, spreads, robot-demo, décisions) restent sur `ubuntu-latest` tant qu’on ne les bascule pas.
+Workflows concernés : `juge.yml`, `agents.yml` (même variable). Les autres (sonde, collecte, spreads, robot-demo, veille-robot, décisions) restent sur `ubuntu-latest` tant qu’on ne les bascule pas. Le robot démo **doit** rester cloud : si la tour dort, le papier s’arrêterait.
 
 ## Sécurité (court)
 

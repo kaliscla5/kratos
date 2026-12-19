@@ -17,6 +17,7 @@ from pathlib import Path
 from labo.juge.registre import _ecrire_atomique
 from labo.juge.surapprentissage import mesurer_surapprentissage
 from labo.moteur.couts import Couts
+from labo.robot.sante import evaluer_sante
 from labo.strategies.catalogue import catalogue
 
 RACINE_DEPOT = Path(__file__).resolve().parents[2]
@@ -231,11 +232,19 @@ def _robot_etat(racine: Path) -> str:
     )
 
 
-def _machines(sonde, donnees, passage, racine: Path) -> dict:
+def _machines(sonde, donnees, passage, racine: Path, maintenant: datetime | None = None) -> dict:
     def succes(h):
         return {"dernier_succes": h}
 
     robot_json = _lire(racine / "labo" / "sorties" / "robot.json") or {}
+    config = _lire(racine / "labo" / "robot" / "config.json") or {}
+    attendre = config.get("etat") == "en_marche" or robot_json.get("etat") == "en_marche"
+    sante = evaluer_sante(
+        robot_json,
+        donnees or {},
+        maintenant,
+        attendre_battement=attendre,
+    )
     return {
         "workflows": {
             "donnees": succes((donnees or {}).get("horodatage")),
@@ -247,11 +256,13 @@ def _machines(sonde, donnees, passage, racine: Path) -> dict:
         "robot": _robot_etat(racine),
         "interrupteur_ordre_reel": False,
         "robot_detail": {
-            "etat": robot_json.get("etat") or (_lire(racine / "labo" / "robot" / "config.json") or {}).get("etat"),
+            "etat": robot_json.get("etat") or config.get("etat"),
             "strategie_id": robot_json.get("strategie_id"),
             "ordre": robot_json.get("ordre"),
             "texte": robot_json.get("texte"),
         },
+        "sante": sante,
+        "alertes": sante.get("alertes") or [],
     }
 
 
@@ -817,7 +828,8 @@ def _params_texte(params: dict | None) -> str:
 
 def ecrire_tout(racine_depot: Path = RACINE_DEPOT, maintenant: datetime | None = None) -> list[Path]:
     racine = Path(racine_depot)
-    horodatage = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
+    maintenant_dt = (maintenant or datetime.now(UTC)).astimezone(UTC)
+    horodatage = maintenant_dt.isoformat()
     sorties = racine / "labo" / "sorties"
     sonde = _lire(sorties / "sonde.json")
     donnees = _lire(sorties / "donnees.json")
@@ -831,7 +843,7 @@ def ecrire_tout(racine_depot: Path = RACINE_DEPOT, maintenant: datetime | None =
         "strategies": (1, _strategies(familles, passage)),
         "banque": (1, _banque(passage)),
         "couts": (1, _couts(racine, sonde)),
-        "machines": (1, _machines(sonde, donnees, passage, racine)),
+        "machines": (1, _machines(sonde, donnees, passage, racine, maintenant_dt)),
         "papier": (2, _papier(passage, racine)),
         "agents": (4, _agents(passage, racine)),
         "decisions": (1, _decisions(racine)),
