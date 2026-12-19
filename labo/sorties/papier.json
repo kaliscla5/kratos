@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-19T23:10:28.984920+00:00",
+  "horodatage": "2026-12-19T23:10:48.411924+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -363,6 +363,343 @@
           "delta_vs_official_usd": -33.3
         }
       ]
+    },
+    "preuve_stats": {
+      "preuve_atteinte": false,
+      "preuve_stats": false,
+      "preuve_stats_auto": false,
+      "gel_bascule": true,
+      "swap_autorise": false,
+      "go_requis": true,
+      "live": false,
+      "ordre_reel": false,
+      "motif": "preuve non atteinte — séances · shadow-2255: séances, trades, PnL · shadow-2155: séances, trades, PnL",
+      "seuils": {
+        "seances_min": 20,
+        "trades_min_par_carnet": 8,
+        "delta_pnl_min_usd": 50.0,
+        "dd_max_pct": 9.0,
+        "dd_ecart_max_pt": 1.5
+      },
+      "globaux": [
+        {
+          "id": "live_off",
+          "libelle": "Live / ordre réel OFF sur les 3 carnets",
+          "ok": true,
+          "mesure": {
+            "papers_live": false,
+            "ordre_reel": false
+          },
+          "seuil": false,
+          "motif": "live OFF"
+        },
+        {
+          "id": "trois_carnets",
+          "libelle": "Official + 2 shadows ouverts, journaux présents",
+          "ok": true,
+          "mesure": {
+            "ids": [
+              "official",
+              "shadow-2255",
+              "shadow-2155"
+            ],
+            "n": 3
+          },
+          "seuil": 3,
+          "motif": "3 carnet(s) : official, shadow-2255, shadow-2155"
+        },
+        {
+          "id": "alignement",
+          "libelle": "Même ouvert_le et même dernière bougie 1j fermée",
+          "ok": true,
+          "mesure": {
+            "ouvert_le": [
+              "2026-12-02"
+            ],
+            "dernieres": [
+              "2026-12-17T23:00:00+00:00"
+            ]
+          },
+          "seuil": "même fenêtre",
+          "motif": "fenêtres alignées"
+        },
+        {
+          "id": "seances",
+          "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
+          "ok": false,
+          "mesure": 12,
+          "seuil": 20,
+          "motif": "12 séance(s) close(s) (min 20)"
+        },
+        {
+          "id": "pas_de_swap_auto",
+          "libelle": "Aucun swap auto ; gel inchangé ; GO Kalis obligatoire",
+          "ok": true,
+          "mesure": {
+            "gel_bascule": true,
+            "preuve_stats_auto": false,
+            "swap_autorise": false
+          },
+          "seuil": true,
+          "motif": "GEL_BASCULE reste True ; aucun swap auto ; GO Kalis requis pour lever le gel"
+        }
+      ],
+      "evaluations": [
+        {
+          "id": "shadow-2255",
+          "delta_vs_official_usd": -33.3,
+          "perte_max_pct": 0.6807,
+          "nombre_trades_fermes": 4,
+          "preuve_atteinte": false,
+          "manquants": [
+            "seances",
+            "trades",
+            "pnl"
+          ],
+          "motif": "preuve non atteinte : séances, trades, PnL",
+          "criteres": [
+            {
+              "id": "live_off",
+              "libelle": "Live / ordre réel OFF sur les 3 carnets",
+              "ok": true,
+              "mesure": {
+                "papers_live": false,
+                "ordre_reel": false
+              },
+              "seuil": false,
+              "motif": "live OFF"
+            },
+            {
+              "id": "trois_carnets",
+              "libelle": "Official + 2 shadows ouverts, journaux présents",
+              "ok": true,
+              "mesure": {
+                "ids": [
+                  "official",
+                  "shadow-2255",
+                  "shadow-2155"
+                ],
+                "n": 3
+              },
+              "seuil": 3,
+              "motif": "3 carnet(s) : official, shadow-2255, shadow-2155"
+            },
+            {
+              "id": "alignement",
+              "libelle": "Même ouvert_le et même dernière bougie 1j fermée",
+              "ok": true,
+              "mesure": {
+                "ouvert_le": [
+                  "2026-12-02"
+                ],
+                "dernieres": [
+                  "2026-12-17T23:00:00+00:00"
+                ]
+              },
+              "seuil": "même fenêtre",
+              "motif": "fenêtres alignées"
+            },
+            {
+              "id": "seances",
+              "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
+              "ok": false,
+              "mesure": 12,
+              "seuil": 20,
+              "motif": "12 séance(s) close(s) (min 20)"
+            },
+            {
+              "id": "trades",
+              "libelle": "≥ 8 trades fermés par carnet",
+              "ok": false,
+              "mesure": {
+                "official": 3,
+                "shadow": 4
+              },
+              "seuil": 8,
+              "motif": "official 3 / shadow 4 (min 8)"
+            },
+            {
+              "id": "pnl",
+              "libelle": "Shadow bat official d'au moins 50 USD (PnL fermé)",
+              "ok": false,
+              "mesure": -33.3,
+              "seuil": 50.0,
+              "motif": "delta -33.30 USD (seuil ≥ 50)"
+            },
+            {
+              "id": "dd_plafond",
+              "libelle": "DD shadow ≤ 9 % (même plafond que la barre v5)",
+              "ok": true,
+              "mesure": 0.6807,
+              "seuil": 9.0,
+              "motif": "DD shadow 0.68 % (plafond 9 %)"
+            },
+            {
+              "id": "dd_vs_official",
+              "libelle": "DD shadow ≤ DD official + 1.5 pt",
+              "ok": true,
+              "mesure": {
+                "shadow": 0.6807,
+                "official": 0.6782,
+                "ecart_pt": 0.0025
+              },
+              "seuil": 1.5,
+              "motif": "DD shadow 0.68 % vs official 0.68 % (écart max 1.5 pt)"
+            },
+            {
+              "id": "pas_de_swap_auto",
+              "libelle": "Aucun swap auto ; gel inchangé ; GO Kalis obligatoire",
+              "ok": true,
+              "mesure": {
+                "gel_bascule": true,
+                "preuve_stats_auto": false,
+                "swap_autorise": false
+              },
+              "seuil": true,
+              "motif": "GEL_BASCULE reste True ; aucun swap auto ; GO Kalis requis pour lever le gel"
+            }
+          ]
+        },
+        {
+          "id": "shadow-2155",
+          "delta_vs_official_usd": -33.3,
+          "perte_max_pct": 0.6807,
+          "nombre_trades_fermes": 4,
+          "preuve_atteinte": false,
+          "manquants": [
+            "seances",
+            "trades",
+            "pnl"
+          ],
+          "motif": "preuve non atteinte : séances, trades, PnL",
+          "criteres": [
+            {
+              "id": "live_off",
+              "libelle": "Live / ordre réel OFF sur les 3 carnets",
+              "ok": true,
+              "mesure": {
+                "papers_live": false,
+                "ordre_reel": false
+              },
+              "seuil": false,
+              "motif": "live OFF"
+            },
+            {
+              "id": "trois_carnets",
+              "libelle": "Official + 2 shadows ouverts, journaux présents",
+              "ok": true,
+              "mesure": {
+                "ids": [
+                  "official",
+                  "shadow-2255",
+                  "shadow-2155"
+                ],
+                "n": 3
+              },
+              "seuil": 3,
+              "motif": "3 carnet(s) : official, shadow-2255, shadow-2155"
+            },
+            {
+              "id": "alignement",
+              "libelle": "Même ouvert_le et même dernière bougie 1j fermée",
+              "ok": true,
+              "mesure": {
+                "ouvert_le": [
+                  "2026-12-02"
+                ],
+                "dernieres": [
+                  "2026-12-17T23:00:00+00:00"
+                ]
+              },
+              "seuil": "même fenêtre",
+              "motif": "fenêtres alignées"
+            },
+            {
+              "id": "seances",
+              "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
+              "ok": false,
+              "mesure": 12,
+              "seuil": 20,
+              "motif": "12 séance(s) close(s) (min 20)"
+            },
+            {
+              "id": "trades",
+              "libelle": "≥ 8 trades fermés par carnet",
+              "ok": false,
+              "mesure": {
+                "official": 3,
+                "shadow": 4
+              },
+              "seuil": 8,
+              "motif": "official 3 / shadow 4 (min 8)"
+            },
+            {
+              "id": "pnl",
+              "libelle": "Shadow bat official d'au moins 50 USD (PnL fermé)",
+              "ok": false,
+              "mesure": -33.3,
+              "seuil": 50.0,
+              "motif": "delta -33.30 USD (seuil ≥ 50)"
+            },
+            {
+              "id": "dd_plafond",
+              "libelle": "DD shadow ≤ 9 % (même plafond que la barre v5)",
+              "ok": true,
+              "mesure": 0.6807,
+              "seuil": 9.0,
+              "motif": "DD shadow 0.68 % (plafond 9 %)"
+            },
+            {
+              "id": "dd_vs_official",
+              "libelle": "DD shadow ≤ DD official + 1.5 pt",
+              "ok": true,
+              "mesure": {
+                "shadow": 0.6807,
+                "official": 0.6782,
+                "ecart_pt": 0.0025
+              },
+              "seuil": 1.5,
+              "motif": "DD shadow 0.68 % vs official 0.68 % (écart max 1.5 pt)"
+            },
+            {
+              "id": "pas_de_swap_auto",
+              "libelle": "Aucun swap auto ; gel inchangé ; GO Kalis obligatoire",
+              "ok": true,
+              "mesure": {
+                "gel_bascule": true,
+                "preuve_stats_auto": false,
+                "swap_autorise": false
+              },
+              "seuil": true,
+              "motif": "GEL_BASCULE reste True ; aucun swap auto ; GO Kalis requis pour lever le gel"
+            }
+          ]
+        }
+      ],
+      "official": {
+        "id": "official",
+        "resultat_net_usd": 118.01,
+        "perte_max_pct": 0.6782,
+        "nombre_trades_fermes": 3,
+        "seances_closes": 12
+      },
+      "shadows": [
+        {
+          "id": "shadow-2255",
+          "resultat_net_usd": 84.71,
+          "perte_max_pct": 0.6807,
+          "nombre_trades_fermes": 4,
+          "seances_closes": 12
+        },
+        {
+          "id": "shadow-2155",
+          "resultat_net_usd": 84.71,
+          "perte_max_pct": 0.6807,
+          "nombre_trades_fermes": 4,
+          "seances_closes": 12
+        }
+      ],
+      "note": "Mesure papier hors juge. Score juge ≠ preuve. Même si preuve_atteinte, GEL_BASCULE reste True jusqu'au GO Kalis. Live OFF. Aucun swap auto."
     },
     "note": "Multi-paper : 1 carnet official (gelé) + shadows isolées. Swap auto toujours bloqué par GEL_BASCULE sur l'officiel. Live OFF. Aucun secret."
   },

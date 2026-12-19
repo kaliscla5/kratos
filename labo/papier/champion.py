@@ -413,10 +413,26 @@ def _shadows_audit(racine: Path) -> dict:
     except ImportError:
         return {"multi": False, "preuve_stats_auto": False}
     cmp = comparer_shadows(racine)
+    preuve = None
+    try:
+        from labo.papier.preuve import mesurer as mesurer_preuve
+
+        m = mesurer_preuve(racine)
+        preuve = {
+            "preuve_atteinte": bool(m.get("preuve_atteinte")),
+            "preuve_stats": False,
+            "go_requis": True,
+            "gel_bascule": True,
+            "swap_autorise": False,
+            "motif": m.get("motif"),
+        }
+    except Exception:
+        preuve = None
     return {
         "multi": bool(cmp.get("shadows")),
         "preuve_stats_auto": False,
         "motif": cmp.get("motif"),
+        "preuve": preuve,
         "shadows": [
             {
                 "id": s.get("id"),

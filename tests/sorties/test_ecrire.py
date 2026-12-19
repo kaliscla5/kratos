@@ -6,7 +6,7 @@ from labo.sorties.ecrire import _familles, _strategies, ecrire_tout
 MAINTENANT = datetime(2026, 12, 3, 8, 0, tzinfo=UTC)
 FICHIERS = [
     "apercu", "recherche", "cartes", "strategies", "banque", "couts", "machines",
-    "papier", "agents", "decisions",
+    "papier", "agents", "decisions", "preuve",
 ]
 
 
@@ -500,4 +500,13 @@ def test_papier_expose_multi_paper_carnets(tmp_path):
     shadows = multi["comparaison"]["shadows"]
     assert len(shadows) == 1
     assert "delta_vs_official_usd" in shadows[0]
+    preuve = multi.get("preuve_stats") or {}
+    assert preuve.get("preuve_stats") is False
+    assert preuve.get("gel_bascule") is True
+    assert preuve.get("swap_autorise") is False
+    assert preuve.get("go_requis") is True
+    fichier = _lire(tmp_path, "preuve")
+    assert fichier["live"] is False
+    assert fichier["gel_bascule"] is True
+    assert fichier["preuve_stats"] is False
 

@@ -5,6 +5,7 @@ la barre, les coûts, le catalogue et les décisions, puis écrit : apercu, rech
 strategies, banque, couts, machines, papier, agents, decisions.
 
 Un fichier source manquant donne une section « pas encore produit », jamais une erreur.
+`preuve.json` : mesure de la preuve stats papier (official + shadows), sans lever le gel.
 Chaque sortie porte « horodatage » (cette écriture), « etape » et, quand elle découle d'un
 fichier, « source_horodatage » (l'horodatage de ce fichier) pour que la page montre l'âge des données.
 """
@@ -305,6 +306,18 @@ def _journal(racine: Path) -> dict | None:
     return _lire(racine / "labo" / "papier" / "journal.json")
 
 
+def _preuve_stats_papier(racine: Path) -> dict | None:
+    """Mesure preuve stats (seuils écrits). Ne lève pas le gel, n'autorise aucun swap."""
+    try:
+        from labo.papier.preuve import mesurer, resume_pour_page
+    except ImportError:
+        return None
+    try:
+        return resume_pour_page(mesurer(racine))
+    except Exception:
+        return None
+
+
 def _carnets_papier(racine: Path) -> dict:
     """Résumés multi-paper (official + shadows) pour la page — sans toucher l'officiel."""
     try:
@@ -315,7 +328,7 @@ def _carnets_papier(racine: Path) -> dict:
             resume_carnet,
         )
     except ImportError:
-        return {"multi": False, "carnets": [], "comparaison": None}
+        return {"multi": False, "carnets": [], "comparaison": None, "preuve_stats": None}
     papers = charger_papers(racine)
     resumes = [resume_carnet(racine, c) for c in carnets_liste(papers)]
     return {
@@ -323,6 +336,7 @@ def _carnets_papier(racine: Path) -> dict:
         "nombre_carnets": len(resumes),
         "carnets": resumes,
         "comparaison": comparer_shadows(racine) if resumes else None,
+        "preuve_stats": _preuve_stats_papier(racine),
         "note": papers.get("note"),
     }
 
@@ -854,6 +868,20 @@ def ecrire_tout(racine_depot: Path = RACINE_DEPOT, maintenant: datetime | None =
         chemin = sorties / f"{nom}.json"
         _ecrire_atomique(chemin, json.dumps(contenu, ensure_ascii=False, indent=2) + "\n")
         chemins.append(chemin)
+    try:
+        from labo.papier.preuve import mesurer as mesurer_preuve
+    except ImportError:
+        mesurer_preuve = None
+    if mesurer_preuve is not None:
+        try:
+            instant = datetime.fromisoformat(horodatage)
+        except ValueError:
+            instant = maintenant
+        preuve = mesurer_preuve(racine, maintenant=instant)
+        preuve = {"horodatage": horodatage, "etape": 2, **{k: v for k, v in preuve.items() if k not in {"horodatage", "etape"}}}
+        chemin_preuve = sorties / "preuve.json"
+        _ecrire_atomique(chemin_preuve, json.dumps(preuve, ensure_ascii=False, indent=2) + "\n")
+        chemins.append(chemin_preuve)
     return chemins
 
 
