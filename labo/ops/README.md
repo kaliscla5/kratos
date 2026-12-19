@@ -9,7 +9,7 @@ Doc + checklist : [`runner-pc.md`](runner-pc.md). Variable repo `KRATOS_RUNS_ON`
 
 ## Champion papier (swap)
 
-Championne papier **official** : `pausegain-1j` (4 / 1,7 / 6) + shadows dans `labo/papier/papers.json` (carnets isolés). Swap official seulement si confirmée bat au score **et** gel/`preuve_stats` OK (`labo/papier/champion.py`). Post-juge : `labo/sorties/champion.json`. Aucun ordre, aucun swap auto. Live OFF.
+Championne papier **official** : `pausegain-1j` (4 / 1,7 / 6) + shadows dans `labo/papier/papers.json` (carnets isolés). Swap official seulement si confirmée bat au score **et** gel/`preuve_stats` OK (`labo/papier/champion.py`). Post-juge : `labo/sorties/champion.json`. Preuve stats papier : `labo/sorties/preuve.json` (séances, trades, PnL/DD vs official) — seuils dans `labo/papier/README.md`. Aucun ordre, aucun swap auto. Live OFF. Gel inchangé tant que GO Kalis absent.
 
 ## Garde-fou vs juge
 

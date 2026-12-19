@@ -82,6 +82,14 @@
     "multi": true,
     "preuve_stats_auto": false,
     "motif": "Comparaison shadow vs official pour audit. Ne lève pas GEL_BASCULE ; preuve_stats reste manuelle / décision Kalis.",
+    "preuve": {
+      "preuve_atteinte": false,
+      "preuve_stats": false,
+      "go_requis": true,
+      "gel_bascule": true,
+      "swap_autorise": false,
+      "motif": "preuve non atteinte — séances · shadow-2255: séances, trades, PnL · shadow-2155: séances, trades, PnL"
+    },
     "shadows": [
       {
         "id": "shadow-2255",

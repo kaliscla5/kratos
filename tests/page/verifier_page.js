@@ -223,6 +223,12 @@ async function principal() {
         if (cmpShadows.some((s) => s.delta_vs_official_usd != null) && !/Delta vs official/.test(texte)) {
           echecs.push("papier : delta vs official absent pour les shadows");
         }
+        if (papierJson.multi_paper.preuve_stats && !/Preuve stats/.test(texte)) {
+          echecs.push("papier : bloc « Preuve stats » absent");
+        }
+        if (papierJson.multi_paper.preuve_stats && !/GO Kalis/.test(texte)) {
+          echecs.push("papier : mention GO Kalis absente sur la preuve");
+        }
       }
       if (id === "agents" && agentsJson && agentsJson.eclaireur) {
         if (!/Dernier run/.test(texte)) echecs.push("agents : bloc Éclaireur (dernier run) absent");

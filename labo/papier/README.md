@@ -14,7 +14,8 @@ Config : `labo/papier/papers.json`. Module : `labo/papier/carnets.py`.
 
 - **Activer / avancer** : le robot démo appelle `suivre_tous` ; ou `python -m labo.papier.carnets`.
 - **Lire les PnL** : `labo/sorties/papier.json` → `journal_meta.resultat_net_usd` (official) et `multi_paper.carnets[]` / `multi_paper.comparaison` (deltas shadow vs official). Aussi dans `robot.json` → `papier.carnets`.
-- **Dashboard** : vue **Papier et live** (`index.html#papier`) — bloc « Stratégies en cours » (rôle Officielle / Shadow, grille, PnL, delta vs official, gel). Aperçu station 07 indique le nombre de carnets.
+- **Preuve stats** : `python -m labo.papier.preuve` → `labo/sorties/preuve.json` (aussi embarqué dans `papier.json` → `multi_paper.preuve_stats`). Dashboard : bloc **Preuve stats** sous les carnets. Seuils écrits ci-dessous. Mesurer ≠ lever le gel.
+- **Dashboard** : vue **Papier et live** (`index.html#papier`) — bloc « Stratégies en cours » (rôle Officielle / Shadow, grille, PnL, delta vs official, gel) puis **Preuve stats**. Aperçu station 07 indique le nombre de carnets.
 - **Gel** : `GEL_BASCULE` ne s'applique qu'à l'official (`appliquer` / gate). Les shadows ne swapent rien.
 - Live / `ordre_reel` / interrupteur restent OFF.
 
@@ -49,6 +50,28 @@ Pour qu’une confirmée soit **comparable** (règle score, ENG-144 inchangée) 
 3. Gel + `preuve_stats` restent un second verrou : comparable ≠ swap autorisé.
 
 Hors scope volontaire : lever `GEL_BASCULE`, swap papier auto, live, inventer un score shadow pour jetee, auto-`preuve_stats` depuis un delta shadow (reste manuel).
+
+## Preuve stats papier (avant tout GO de gel)
+
+Le score juge **ne suffit pas**. La preuve se lit sur les **3 carnets** (official + 2 shadows), même fenêtre, live OFF.
+
+| Critère | Seuil |
+| --- | --- |
+| Live / ordre réel | OFF sur papers + journaux |
+| Carnets | official + 2 shadows ouverts |
+| Alignement | même `ouvert_le` et même dernière bougie 1j fermée |
+| Séances | ≥ **20** séances 1j closes depuis `ouvert_le` |
+| Trades | ≥ **8** trades fermés **par** carnet |
+| PnL | shadow bat official d’au moins **+50 USD** (trades fermés) |
+| DD plafond | DD shadow ≤ **9 %** (même plafond que la barre v5) |
+| DD vs official | DD shadow ≤ DD official **+ 1,5 pt** |
+| Gel / swap | `GEL_BASCULE` reste True ; aucun swap auto ; `preuve_stats` manuel |
+
+`preuve_atteinte: true` veut dire **seuils atteints**. Ça n’écrit pas `preuve_stats: true` et ça ne swap pas. Lever le gel = PR dédiée **après GO Kalis**.
+
+40 trades = barre du **juge** (backtest). Le papier 1j n’a pas ce volume en quelques semaines ; 8 trades / 20 séances est le plancher forward, pas un substitut au juge.
+
+CLI : `python -m labo.papier.preuve`.
 
 ### Leviers pour confirmées v5 (sans forcer le swap)
 

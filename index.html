@@ -5053,6 +5053,54 @@
                 (cmp.preuve_stats_auto === false ? " Preuve stats : manuelle." : "")
               ));
             }
+            var preuve = multi.preuve_stats || p.preuve_stats || d["preuve.json"] || {};
+            if (preuve && (preuve.globaux || preuve.evaluations || preuve.motif)) {
+              corps.appendChild(bloc("Preuve stats"));
+              var atteinte = preuve.preuve_atteinte === true;
+              corps.appendChild(ligne(
+                "État preuve",
+                [
+                  preuve.motif || (atteinte ? "Seuils atteints." : "Preuve non atteinte."),
+                  "Gel bascule ON · pas de swap auto · GO Kalis requis pour lever le gel.",
+                  "Live off. Le score juge n'est pas une preuve papier."
+                ],
+                atteinte ? "seuils atteints" : "non atteinte",
+                atteinte ? "ok" : "no"
+              ));
+              (preuve.globaux || []).forEach(function (c) {
+                if (!c) return;
+                corps.appendChild(ligne(
+                  c.libelle || c.id || "Critère",
+                  [c.motif || ""],
+                  c.ok ? "ok" : "manque",
+                  c.ok ? "ok" : "no"
+                ));
+              });
+              (preuve.evaluations || []).forEach(function (ev) {
+                var bits = [
+                  "Delta vs official : " + montantUsd(ev.delta_vs_official_usd) + ".",
+                  "Trades fermés : " + nombre(ev.nombre_trades_fermes || 0, 0) + ".",
+                  "DD : " + nombre(ev.perte_max_pct) + " %."
+                ];
+                if ((ev.manquants || []).length) {
+                  var nomsManque = {
+                    live_off: "live", trois_carnets: "carnets", alignement: "alignement",
+                    seances: "séances", trades: "trades", pnl: "PnL",
+                    dd_plafond: "DD plafond", dd_vs_official: "DD vs official",
+                    pas_de_swap_auto: "gel"
+                  };
+                  bits.push("Manque : " + ev.manquants.map(function (id) {
+                    return nomsManque[id] || id;
+                  }).join(", ") + ".");
+                }
+                corps.appendChild(ligne(
+                  "Shadow · " + (ev.id || "carnet"),
+                  bits,
+                  ev.preuve_atteinte ? "seuils atteints" : "non atteinte",
+                  ev.preuve_atteinte ? "ok" : "no"
+                ));
+              });
+            }
           }
           corps.appendChild(bloc("Confirmées"));
           var conf = p.confirmees || [];
@@ -5373,7 +5421,7 @@
         lab: ["donnees.json", "dernier_passage.json", "champion.json", "papier.json"],
         recherche: ["recherche.json", "cartes.json", "agents.json", "eclaireur.json", "lecture.json", "resume.json"],
         cartes: ["cartes.json"], strategies: ["strategies.json"], banque: ["banque.json"], agents: ["agents.json"],
-        papier: ["papier.json", "robot.json", "machines.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json", "robot.json"]
+        papier: ["papier.json", "preuve.json", "robot.json", "machines.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json", "robot.json"]
       };
       var NOMS_MACHINES = { "machines.json": "Machines", "robot.json": "Robot" };
       var NOMS_LAB = {
