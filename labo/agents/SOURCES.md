@@ -15,6 +15,7 @@ Allowlist : `labo/agents/eclaireur_allowlist.json`. Fetch HTTPS seul, soft-fail,
 | `investing.com` | Gold / commodities news | Souvent **403** | Soft-fail ; **pas** de spoof UA |
 | `polymarket.com` | Prédiction + docs (`llms.txt`, quickstart, changelog) | OK (robots Allow) | Pages app lourdes ; `taille_max` 768 KiB |
 | `x.com` / `twitter.com` | Sentiment or / XAU | **Aucun seed HTML** | `robots` `User-agent:* Disallow:/` |
+| `lbma.org.uk` | Prix / données LBMA | OK | robots Allow hors `/cache/` |
 
 ## LLM `llm.etat=ok` (Grok / xAI)
 
@@ -22,7 +23,7 @@ Le résumé Grok ne part **que** s’il y a des `nouvelles` (source inédite). S
 
 **Déblocage exact (live / ordre / INTERRUPTEUR inchangés) :**
 
-1. Merger une allowlist avec seeds HTTPS inédites (ex. gold-focus, kitco opinion, docs Polymarket).
+1. Merger une allowlist avec seeds HTTPS inédites (ex. gold prices, kitco gold, LBMA, dashboards Andra).
 2. Actions → workflow **Agents** → **Run workflow** → branche `main` → rôle `eclaireur` (ou attendre le cron `boucle`).
 3. Vérifier `labo/sorties/eclaireur.json` : `llm.etat=ok`, `resume` non vide, `live`/`ordre` false.
 
@@ -54,7 +55,8 @@ cible = Éclaireur + `eclaireur_web`. Soft-fail ; live / ordre OFF.
 - HTTPS only, allowlist hôte exact / suffixe
 - Timeout 15 s, taille max 768 KiB, `MAX_NOUVELLES=12`
 - Dédup URL + empreinte ; soft-skip déjà vu
-- Notes locales multi-familles (`note-familles-or.md`, sessions, structure) pour le Lecteur
+- Notes locales multi-familles (`note-familles-or.md`, barre, pullback risque, LBMA) pour le Lecteur
+- Boucle : notes familles avant `note-tenue.md` (évite de recycler seulement pause)
 - LLM résumé + faits sourcés : Actions = `LLM_ROUTER=1` + secret `APINEX_API_KEY` (fallback `XAI_API_KEY`) ; `llm.faits` avec URL/ancre ; `extrait-eclaireur.md` pour Lecteur
 - `ECLAIREUR_FAITS=0` désactive l'extraction structurée (résumé seul)
 - Firecrawl optionnel : secret `FIRECRAWL_API_KEY` (voir `.env.example`)

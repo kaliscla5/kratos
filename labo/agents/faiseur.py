@@ -7,6 +7,9 @@ sans rejouer les cousins déjà jugés — consommé par le materialiser batch (
 
 Règles dures : une hypothèse par prop, `ordre`/`live` à false, aucun champ PnL inventé.
 Pas de LLM. Pas d'autopilote merge. Le juge reste la seule porte.
+Pas de mi-palier non entier (swing / atr / ema / heure). Pas de densifier
+sweep / tjr / orc / londres / newyork tant que la recherche est en perte.
+Pullback : leviers de risque seulement. Pause : cran vraiment inédit.
 
 Usage : `python -m labo.agents`  ou  `python -m labo.agents.faiseur`
 """
@@ -62,6 +65,25 @@ PALIERS = {
 RACINES_LOGIQUES = (
     "pause", "barre", "londres", "newyork", "orc", "pullback", "sweep", "tjr",
 )
+
+# Depuis le 16/12 : densifier ces racines = grilles jetées (recherche en perte).
+# Pause saturée : seulement un cran vraiment inédit. Pullback : leviers de risque.
+RACINES_STOP_DENSIFIER = frozenset({"sweep", "tjr", "orc", "londres", "newyork"})
+LEVIERS_PULLBACK_RISQUE = frozenset({"buffer_atr", "cap_atr", "atr"})
+
+# Clés que la famille lit avec `type(val) is int` (mi-palier 6.5 / 21.5 = plantage juge).
+PARAMS_ENTIERS_PAR_RACINE = {
+    "pause": frozenset(),  # pause / tenue peuvent être .5 (ex. 3.5 / 5.5)
+    "barre": frozenset({"fenetre"}),  # tenue 3.5 déjà vue ; fenêtre = slice
+    "londres": frozenset({"ema", "heure_sortie"}),
+    "newyork": frozenset({"ema", "heure_sortie"}),
+    "orc": frozenset({"ema", "heure_sortie"}),
+    "pullback": frozenset({
+        "ema_lente", "ema_rapide", "ema_pullback", "atr", "swing",
+    }),
+    "sweep": frozenset({"corps_ref", "haut_ref"}),
+    "tjr": frozenset({"swing", "mss_barres", "heure_sortie"}),
+}
 
 # Après serrage amplitude 1j (crans morts / skip jugée) : prioriser tenue puis pause.
 LEVIERS_AVANT_AMPLITUDE = ("tenue", "pause")
@@ -144,6 +166,66 @@ def racine_logique(strategie_id: str) -> str:
     return fam
 
 
+def _est_entier(valeur) -> bool:
+    if isinstance(valeur, bool) or not isinstance(valeur, (int, float)):
+        return False
+    return float(valeur).is_integer()
+
+
+def params_entiers_ok(strategie_id: str, params: dict | None) -> bool:
+    """False si un paramètre entier de la famille n'est pas un int (ex. swing=6.5)."""
+    racine = racine_logique(strategie_id or "")
+    cles = PARAMS_ENTIERS_PAR_RACINE.get(racine, frozenset())
+    for cle in cles:
+        if cle not in (params or {}):
+            continue
+        if not _est_entier((params or {}).get(cle)):
+            return False
+    return True
+
+
+def _coerce_entier(strategie_id: str, cle: str, valeur):
+    """Garde un int pour les clés entières ; None si mi-palier non entier."""
+    racine = racine_logique(strategie_id or "")
+    if cle not in PARAMS_ENTIERS_PAR_RACINE.get(racine, frozenset()):
+        return valeur
+    if not _est_entier(valeur):
+        return None
+    return int(valeur)
+
+
+def _point_deja_ecrit(racine: Path | None, strategie_id: str, params: dict, delta: dict) -> bool:
+    """True si le slug variante ou le catalogue a déjà ce point (évite proposition morte)."""
+    if racine is None:
+        return False
+    from labo.agents.materialiser import (
+        DOSSIER_STRATEGIES,
+        _nom_variante,
+        _params_deja_materialises,
+    )
+
+    if _params_deja_materialises(strategie_id, params):
+        return True
+    nom = _nom_variante(strategie_id, delta or {})
+    return (Path(racine) / DOSSIER_STRATEGIES / f"{nom}.py").is_file()
+
+
+def densifier_autorise(strategie_id: str, delta: dict | None = None) -> bool:
+    """Auto Faiseur / batch : pas de clones des familles en perte recherche.
+
+    Pause : cran inédit seulement (appelant saute le déjà jugé / catalogue).
+    Pullback : uniquement leviers de risque (DD), pas de micro-pas d'objectif_r.
+    """
+    racine = racine_logique(strategie_id or "")
+    if racine in RACINES_STOP_DENSIFIER:
+        return False
+    if racine == "pullback":
+        if not isinstance(delta, dict) or not delta:
+            return False
+        return next(iter(delta)) in LEVIERS_PULLBACK_RISQUE
+    return True
+
+
 def _meme_logique(a: str, b: str) -> bool:
     return racine_logique(a) == racine_logique(b)
 
@@ -183,9 +265,23 @@ def _crans_superieurs(cle: str, valeur) -> list:
     return [p for p in paliers if p > valeur]
 
 
-def _ajouter_delta(candidats: list[dict], delta: dict) -> None:
-    if delta and delta not in candidats:
-        candidats.append(delta)
+def _ajouter_delta(
+    candidats: list[dict],
+    delta: dict,
+    *,
+    strategie_id: str | None = None,
+) -> None:
+    if not delta:
+        return
+    propre = dict(delta)
+    if strategie_id:
+        cle, val = next(iter(propre.items()))
+        coerce = _coerce_entier(strategie_id, cle, val)
+        if coerce is None:
+            return
+        propre = {cle: coerce}
+    if propre not in candidats:
+        candidats.append(propre)
 
 
 # Leviers à faire varier en premier après un rejet « part de hasard » (diversifier le profil).
@@ -250,23 +346,25 @@ def _candidats_delta(
                 if cle == "amplitude":
                     v = round(float(courant) - 0.1, 2)
                     while v > float(inf) + 1e-9:
-                        _ajouter_delta(candidats, {cle: v})
+                        _ajouter_delta(candidats, {cle: v}, strategie_id=strategie_id)
                         v = round(v - 0.1, 2)
                 milieu = round((float(courant) + float(inf)) / 2, 4)
                 if milieu not in (float(courant), float(inf)):
-                    _ajouter_delta(candidats, {cle: milieu})
-                _ajouter_delta(candidats, {cle: inf})
+                    _ajouter_delta(candidats, {cle: milieu}, strategie_id=strategie_id)
+                _ajouter_delta(candidats, {cle: inf}, strategie_id=strategie_id)
         elif isinstance(courant, int) and courant > 1:
-            _ajouter_delta(candidats, {cle: courant - 1})
+            _ajouter_delta(candidats, {cle: courant - 1}, strategie_id=strategie_id)
         elif isinstance(courant, float) and courant > 0:
-            _ajouter_delta(candidats, {cle: round(courant / 2, 4)})
+            _ajouter_delta(
+                candidats, {cle: round(courant / 2, 4)}, strategie_id=strategie_id,
+            )
 
     def crans_elargir(cle: str) -> None:
         """Crans catalogue au-dessus — y compris amplitude sur pause*-1j (levier V4)."""
         if cle not in params or cle not in PALIERS:
             return
         for suivant in _crans_superieurs(cle, params[cle]):
-            _ajouter_delta(candidats, {cle: suivant})
+            _ajouter_delta(candidats, {cle: suivant}, strategie_id=strategie_id)
 
     leviers_resserrer = list(LEVIERS_AVANT_AMPLITUDE)
     if not skip_amp:
@@ -321,7 +419,7 @@ def _candidats_delta(
         crans_resserrer(cle)
         if cle in PALIERS:
             for suivant in _crans_superieurs(cle, val):
-                _ajouter_delta(candidats, {cle: suivant})
+                _ajouter_delta(candidats, {cle: suivant}, strategie_id=strategie_id)
 
     # Priorité levier selon le type de rejet.
     ordonnes: list[dict] = []
@@ -381,6 +479,16 @@ def _candidats_delta(
     _prend(lambda c: c not in vus_nom and c != "amplitude")
     # Élargir amp reste candidat même si le serrage pause*-1j est mort.
     _prend(lambda c: c == "amplitude")
+    if strategie_id:
+        ordonnes = [
+            d for d in ordonnes
+            if params_entiers_ok(strategie_id, _appliquer_delta(params, d))
+        ]
+        if racine_logique(strategie_id) == "pullback":
+            # Diagnostic : baisser le DD (buffer / cap / atr), pas densifier objectif_r.
+            risques = [d for d in ordonnes if next(iter(d)) in LEVIERS_PULLBACK_RISQUE]
+            if risques:
+                ordonnes = risques
     return ordonnes
 
 
@@ -454,6 +562,8 @@ def construire_depuis_proche(
         params, suggestion, strategie_id=sid, motif_source=motif_source,
     ):
         proposes = _appliquer_delta(params, delta)
+        if not params_entiers_ok(sid, proposes):
+            continue
         if _deja_juge(sid, proposes, deja):
             continue
         motif = suggestion
@@ -488,6 +598,7 @@ def generer_propositions(
     deja_juges: set[tuple] | None = None,
     limite: int = 12,
     max_par_proche: int = 16,
+    racine_depot: Path | None = None,
 ) -> list[dict]:
     """Boucle rejet → props : jusqu'à `limite` deltas ciblés, sans cousins déjà jugés.
 
@@ -503,13 +614,20 @@ def generer_propositions(
             break
         if not isinstance(proche, dict):
             continue
-        # Ultra-proches V4 (note ≥ 0,9, ex. pausegain DD 9,3 %) : jusqu'à 3 crans
-        # avant de passer à une autre famille — augmente la chance d'une confirmée.
+        sid_proche = proche.get("strategie_id") or ""
+        racine_proche = racine_logique(sid_proche)
+        if racine_proche in RACINES_STOP_DENSIFIER:
+            continue
+        # Ultra-proches pause (note ≥ 0,9) : encore quelques crans inédits.
+        # Pullback / autres : un cran, pour ne pas densifier une famille en perte.
         try:
             note = float(proche.get("note") or 0)
         except (TypeError, ValueError):
             note = 0.0
-        quota = 3 if note >= 0.9 else 1
+        if racine_proche == "pause" and note >= 0.9:
+            quota = 3
+        else:
+            quota = 1
         pris = 0
         for _ in range(max(1, int(max_par_proche))):
             if len(out) >= limite or pris >= quota:
@@ -528,6 +646,20 @@ def generer_propositions(
                 dict(prop.get("delta_grille") or {}),
             )
             deja.add(_cle_essai(prop.get("strategie_id") or "", params_finaux))
+            if not densifier_autorise(
+                prop.get("strategie_id") or "",
+                prop.get("delta_grille") or {},
+            ):
+                continue
+            if not params_entiers_ok(prop.get("strategie_id") or "", params_finaux):
+                continue
+            if _point_deja_ecrit(
+                racine_depot,
+                prop.get("strategie_id") or "",
+                params_finaux,
+                prop.get("delta_grille") or {},
+            ):
+                continue
             out.append(prop)
             pris += 1
     return out
@@ -567,6 +699,7 @@ def proposer(
         maintenant=maintenant,
         deja_juges=deja,
         limite=1,
+        racine_depot=racine,
     )
     if not lot:
         # Détail utile : pourquoi chaque proche a échoué.

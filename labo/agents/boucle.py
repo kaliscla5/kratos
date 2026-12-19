@@ -24,6 +24,12 @@ from labo.agents.resumeur import ResumeRefuse, resumer
 RACINE_DEPOT = Path(__file__).resolve().parents[2]
 DOSSIER_SOURCES = Path("labo") / "agents" / "sources"
 SOURCES_FIABLES = (
+    Path("labo") / "agents" / "sources" / "note-familles-or.md",
+    Path("labo") / "agents" / "sources" / "note-barre-retour.md",
+    Path("labo") / "agents" / "sources" / "note-pullback-risque.md",
+    Path("labo") / "agents" / "sources" / "note-sessions-londres-newyork.md",
+    Path("labo") / "agents" / "sources" / "note-structure-tjr-sweep.md",
+    Path("labo") / "agents" / "sources" / "note-lbma-or.md",
     Path("labo") / "agents" / "sources" / "note-tenue.md",
 )
 
@@ -33,7 +39,7 @@ class BoucleRefusee(ValueError):
 
 
 def _sources_candidats(racine: Path, eclaireur: dict | None) -> list[Path]:
-    """Ordre : nouvelles Éclaireur, puis notes qualitatives sans chiffre."""
+    """Ordre : nouvelles Éclaireur, puis notes familles (pause/tenue en dernier)."""
     vus: list[Path] = []
     for item in (eclaireur or {}).get("nouvelles") or []:
         if not isinstance(item, dict):
@@ -50,6 +56,27 @@ def _sources_candidats(racine: Path, eclaireur: dict | None) -> list[Path]:
         cand = racine / relatif
         if cand.is_file() and cand not in vus:
             vus.append(cand)
+    # Évite de relire toujours note-tenue si une autre note famille existe.
+    derniere = None
+    lecture_path = racine / "labo" / "sorties" / "lecture.json"
+    if lecture_path.is_file():
+        try:
+            brut = json.loads(lecture_path.read_text(encoding="utf-8"))
+            if isinstance(brut, dict):
+                derniere = brut.get("source")
+        except json.JSONDecodeError:
+            derniere = None
+    if isinstance(derniere, str) and derniere.strip() and len(vus) > 1:
+        cibles = []
+        for cand in vus:
+            try:
+                relatif = str(cand.resolve().relative_to(racine.resolve()))
+            except ValueError:
+                relatif = str(cand)
+            if relatif.replace("\\", "/") != derniere.replace("\\", "/"):
+                cibles.append(cand)
+        if cibles:
+            return cibles
     return vus
 
 

@@ -74,7 +74,7 @@ def test_boucle_soft_si_rien_inédit(tmp_path):
         for p in (4, 5, 10, 20)
     ] + [
         {"strategie_id": "pause-1j", "params": {**params, "amplitude": a}, "verdict": "jetee"}
-        for a in (1.6, 1.7, 1.8, 1.9, 2.0, 2.2)
+        for a in (1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2)
     ]
     passage = json.loads(
         (racine / "labo" / "sorties" / "dernier_passage.json").read_text(encoding="utf-8")

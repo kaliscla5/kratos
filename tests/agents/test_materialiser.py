@@ -177,24 +177,30 @@ def test_batch_multi_famille_ecrit_plusieurs(tmp_path):
             ),
         },
         {
-            "strategie_id": "londres-15min",
+            "strategie_id": "barre-1j",
             "identite": "b",
-            "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+            "params": {"fenetre": 20, "tenue": 5},
             "motif": "recherche en perte",
-            "suggestion": "Variante de londres : resserrer les entrées ou le risque",
+            "suggestion": "Variante de barre : resserrer les entrées ou le risque",
         },
         {
-            "strategie_id": "tjr-15min",
+            "strategie_id": "pullback-15min",
             "identite": "c",
             "params": {
-                "breakeven_r": 1.0,
-                "heure_sortie": 22,
-                "mss_barres": 8,
+                "ema_lente": 200,
+                "ema_rapide": 50,
+                "ema_pullback": 21,
+                "atr": 14,
+                "swing": 5,
+                "buffer_atr": 0.5,
+                "cap_atr": 2.0,
                 "objectif_r": 2.0,
-                "swing": 8,
             },
-            "motif": "recherche en perte",
-            "suggestion": "Variante de tjr : resserrer les entrées ou le risque",
+            "motif": "perte max 11 % > 9 % en recherche",
+            "suggestion": (
+                "Variante de pullback : stop plus près ou moins de trades "
+                "pour tenir la perte max en recherche."
+            ),
         },
     ]
     racine = _passage_prochaines(tmp_path, prochaines)
@@ -211,8 +217,10 @@ def test_batch_multi_famille_ecrit_plusieurs(tmp_path):
     assert len(rapport["chemins"]) == 3
     racines = {item["racine"] for item in rapport["items"]}
     assert "pause" in racines
-    assert "londres" in racines
-    assert "tjr" in racines
+    assert "barre" in racines
+    assert "pullback" in racines
+    assert "londres" not in racines
+    assert "tjr" not in racines
     for chemin in rapport["chemins"]:
         assert (racine / chemin).is_file()
 
@@ -220,11 +228,11 @@ def test_batch_multi_famille_ecrit_plusieurs(tmp_path):
 def test_batch_anti_doublon_ne_reecrit_pas(tmp_path):
     prochaines = [
         {
-            "strategie_id": "londres-15min",
+            "strategie_id": "barre-1j",
             "identite": "b",
-            "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+            "params": {"fenetre": 20, "tenue": 5},
             "motif": "recherche en perte",
-            "suggestion": "Variante de londres : resserrer les entrées ou le risque",
+            "suggestion": "Variante de barre : resserrer les entrées ou le risque",
         },
     ]
     racine = _passage_prochaines(tmp_path, prochaines)
@@ -240,11 +248,11 @@ def test_batch_anti_doublon_ne_reecrit_pas(tmp_path):
 def test_batch_limite_respectee(tmp_path):
     prochaines = [
         {
-            "strategie_id": "londres-15min",
+            "strategie_id": "barre-1j",
             "identite": f"id{i}",
-            "params": {"ema": 200, "objectif_r": 1.0 + 0.5 * (i % 3), "heure_sortie": 22},
+            "params": {"fenetre": 20, "tenue": 3 + i},
             "motif": "recherche en perte",
-            "suggestion": "Variante de londres : resserrer les entrées ou le risque",
+            "suggestion": "Variante de barre : resserrer les entrées ou le risque",
         }
         for i in range(6)
     ]
@@ -310,3 +318,63 @@ def test_pause_batch_coupe_spam_juge(tmp_path):
     assert rapport["batch"] is True
     assert "spam juge" in rapport["motif"]
     assert list((racine / "labo" / "strategies").glob("*.py")) == []
+
+
+def test_preparer_refuse_param_non_entier():
+    brut = {
+        "strategie_id": "tjr-15min",
+        "famille": "tjr",
+        "params": {
+            "swing": 8,
+            "mss_barres": 8,
+            "objectif_r": 2.0,
+            "breakeven_r": 1.0,
+            "heure_sortie": 22,
+        },
+        "delta_grille": {"swing": 6.5},
+        "motif": "test mi-palier",
+        "ordre": False,
+        "live": False,
+    }
+    rapport = preparer(proposition=valider_proposition(brut))
+    assert rapport["etat"] == "skip"
+    assert "non entier" in rapport["motif"]
+    assert rapport["live"] is False
+
+
+def test_batch_saute_londres_et_sweep(tmp_path):
+    prochaines = [
+        {
+            "strategie_id": "londres-15min",
+            "identite": "l",
+            "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+            "motif": "recherche en perte",
+            "suggestion": "Variante de londres : resserrer les entrées",
+        },
+        {
+            "strategie_id": "sweep-1h",
+            "identite": "s",
+            "params": {
+                "impulsion": 2.0,
+                "corps_ref": 20,
+                "haut_ref": 20,
+                "objectif_r_max": 3.0,
+                "breakeven_r": 1.0,
+            },
+            "motif": "recherche en perte",
+            "suggestion": "Variante de sweep : resserrer les entrées",
+        },
+        {
+            "strategie_id": "barre-1j",
+            "identite": "b",
+            "params": {"fenetre": 20, "tenue": 5},
+            "motif": "recherche en perte",
+            "suggestion": "Variante de barre : resserrer les entrées ou le risque",
+        },
+    ]
+    racine = _passage_prochaines(tmp_path, prochaines)
+    rapport = materialiser_batch(racine, limite=4, ecrire=True)
+    racines = {item.get("racine") for item in rapport.get("items") or []}
+    assert "londres" not in racines
+    assert "sweep" not in racines
+    assert rapport["live"] is False
