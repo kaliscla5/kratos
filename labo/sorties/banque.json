@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-19T02:19:13.449411+00:00",
+  "horodatage": "2026-12-19T02:20:12.369325+00:00",
   "etape": 1,
   "jetees": [
     {
@@ -2244,6 +2244,18 @@
       "params": {
         "breakeven_r": 1.5,
         "ema": 100,
+        "heure_sortie": 23,
+        "objectif_r": 2.75
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orcobjectifr2p75heuresortie23ema50-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 50,
         "heure_sortie": 23,
         "objectif_r": 2.75
       },
@@ -5518,6 +5530,38 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625objectifr2p5312-15min",
+      "params": {
+        "atr": 21,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.5312,
+        "swing": 8
+      },
+      "motif": "perte max 11,9 % > 9 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr3-15min",
+      "params": {
+        "atr": 21,
+        "buffer_atr": 1.0,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 3.0,
+        "swing": 8
+      },
+      "motif": "perte max 12,0 % > 9 % en recherche",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr7-15min",
       "params": {
         "atr": 7,
@@ -7941,6 +7985,19 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20corpsref15-1h",
+      "params": {
+        "breakeven_r": 1.5,
+        "corps_ref": 15,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20objectifrmax2p5-1h",
       "params": {
         "breakeven_r": 1.5,
@@ -7970,6 +8027,19 @@
       "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref30-1h",
       "params": {
         "breakeven_r": 1.5,
+        "corps_ref": 20,
+        "haut_ref": 30,
+        "impulsion": 2.0,
+        "objectif_r_max": 3.0
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref30breakevenr1-1h",
+      "params": {
+        "breakeven_r": 1.0,
         "corps_ref": 20,
         "haut_ref": 30,
         "impulsion": 2.0,
@@ -8591,6 +8661,19 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21breakevenr1-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "heure_sortie": 21,
+        "mss_barres": 5,
+        "objectif_r": 3.0,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p5-15min",
       "params": {
         "breakeven_r": 0.5,
@@ -8620,6 +8703,19 @@
       "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75breakevenr0p75-15min",
       "params": {
         "breakeven_r": 0.75,
+        "heure_sortie": 21,
+        "mss_barres": 5,
+        "objectif_r": 2.75,
+        "swing": 8
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75breakevenr1-15min",
+      "params": {
+        "breakeven_r": 1.0,
         "heure_sortie": 21,
         "mss_barres": 5,
         "objectif_r": 2.75,
@@ -9420,5 +9516,5 @@
       "part_de_hasard": "11/100"
     }
   ],
-  "source_horodatage": "2026-12-19T00:00:06+00:00"
+  "source_horodatage": "2026-12-19T02:20:05+00:00"
 }

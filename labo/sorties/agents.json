@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-19T02:19:13.449411+00:00",
+  "horodatage": "2026-12-19T02:20:12.369325+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -71,11 +71,11 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 776,
+    "essais": 783,
     "par_rang": {
-      "proche": 103,
-      "loin": 246,
-      "mort": 403,
+      "proche": 105,
+      "loin": 250,
+      "mort": 404,
       "garde": 24
     },
     "proches": [
@@ -453,6 +453,16 @@
         "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625-15min",
         "note": 0.9566,
         "motif": "perte max 11,6 % > 9 % en recherche"
+      },
+      {
+        "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625objectifr2p5312-15min",
+        "note": 0.9533,
+        "motif": "perte max 11,9 % > 9 % en recherche"
+      },
+      {
+        "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr3-15min",
+        "note": 0.9389,
+        "motif": "perte max 12,0 % > 9 % en recherche"
       },
       {
         "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75objectifr2p625-15min",
@@ -920,5 +930,5 @@
     "ordre": false,
     "live": false
   },
-  "source_horodatage": "2026-12-19T00:00:06+00:00"
+  "source_horodatage": "2026-12-19T02:20:05+00:00"
 }
