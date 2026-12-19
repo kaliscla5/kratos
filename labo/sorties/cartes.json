@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-19T13:22:03.310308+00:00",
+  "horodatage": "2026-12-19T13:22:38.361359+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -612,6 +612,13 @@
       "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
+      "id": "orcobjectifr2p75heuresortie23ema150",
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "orc",
+      "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
       "id": "orcobjectifr2p75heuresortie23ema50",
       "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
       "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
@@ -1060,8 +1067,22 @@
       "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
+      "id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625bufferatr0p9",
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
       "id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
+      "id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625bufferatr0p9",
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
       "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "racine": "pullback",
       "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
@@ -1354,6 +1375,13 @@
       "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
+      "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20corpsref10",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "sweep",
+      "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
       "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20corpsref15",
       "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
       "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
@@ -1391,6 +1419,13 @@
     {
       "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref30breakevenr1p25",
       "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade.",
+      "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "sweep",
+      "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
+      "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref30corpsref15",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
       "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "racine": "sweep",
       "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
@@ -1606,6 +1641,13 @@
       "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
     },
     {
+      "id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21breakevenr1p5",
+      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
       "id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p5",
       "idee": "Un objectif un peu plus près ou plus loin peut clarifier si le gain tient sans changer le filtre d'entrée.",
       "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
@@ -1628,6 +1670,13 @@
     },
     {
       "id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75breakevenr1",
+      "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade.",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint."
+    },
+    {
+      "id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75breakevenr1p5",
       "idee": "Un seuil de breakeven un peu différent peut protéger plus tôt ou laisser plus de place au trade.",
       "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "racine": "tjr",
