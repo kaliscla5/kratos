@@ -45,8 +45,9 @@ Allowlist prod (détail + limites : [`SOURCES.md`](SOURCES.md), JSON `pourquoi` 
 | `investing.com` | Gold / commodities — seed présent ; **403** fréquent → soft-fail (pas de spoof UA). |
 | `polymarket.com` | Prédiction finance/économie / search gold ; robots Allow ; `llms.txt`. |
 | `x.com` / `twitter.com` | Domaine listé ; **aucun seed HTML** (`robots` `Disallow:/` pour `*`). |
+| `lbma.org.uk` | LBMA prix / données or publiques. |
 
-Jusqu’à **8** nouvelles sources par scan (`MAX_NOUVELLES`). Taille max **768 KiB**.
+Jusqu’à **12** nouvelles sources par scan (`MAX_NOUVELLES`). Taille max **768 KiB**.
 
 Matching : hôte **exact** ou **suffixe de domaine** (`www.gold.org` si `gold.org` listé) — pas de substring naïve.  
 Pas de placeholder `example.com` en prod : les tests mockent `kitco.com`. Respect robots/ToS ; pas de secrets.
@@ -84,6 +85,10 @@ Règles dures (en code) :
 - priorise tenue / pause / objectifs avant amplitude (serrage amp 1j déjà skip / morts)
 - sur `pause*-1j` : **amplitude morte** — ne pas rejouer amp ; passer à la prochaine si tenue/pause épuisés
 - paliers multi-familles : `tenue`, `fenetre`, `objectif_r`, `ema`, `breakeven_r`, `swing`, …
+- **pas de mi-palier non entier** (`swing` / `atr` / `ema` / `heure_sortie` / `mss_barres` / `fenetre`)
+- **stop densifier** londres / newyork / orc / sweep / tjr (recherche en perte depuis le 16/12)
+- pullback : seulement leviers de risque (`buffer_atr`, `cap_atr`, `atr`)
+- pause : seulement un cran vraiment inédit (famille saturée)
 
 
 ```bash
@@ -106,7 +111,7 @@ python -m labo.agents.boucle --sans-web
 
 Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire --limite 12`
 
-- lit `proposition.json` **et** `prochaines` (toutes racines : pause*, barre, londres, newyork, orc, pullback, sweep, tjr)
+- lit `proposition.json` **et** `prochaines` (auto : pause inédite, barre, pullback risque — plus de densifier londres / newyork / orc / sweep / tjr)
 - écrit jusqu’à **N** familles **un point** sous `labo/strategies/<slug>.py` (défaut N=12, fourchette utile 5–15)
 - soft-skip si déjà catalogue / déjà jugé / fichier présent / famille inconnue / live-ordre (anti-doublon in-batch)
 - **pause anti-spam juge** : env / var repo `KRATOS_PAUSE_MATERIALISER` ∈ `{1,true,oui,on}` → `etat=pause`, **0** fichier (pas de path trigger). Actions : défaut `0` (écrit les grilles) si var absente. Re-pause : var = `1`. Faiseur peut encore écrire `proposition.json`.

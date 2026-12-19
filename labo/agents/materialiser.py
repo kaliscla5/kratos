@@ -30,11 +30,14 @@ from typing import Mapping
 
 from labo.agents.faiseur import (
     PropositionRefusee,
+    RACINES_STOP_DENSIFIER,
     _cle_essai,
     _deja_juge,
     _essais_deja_juges,
     construire_depuis_proche,
+    densifier_autorise,
     lire_proposition,
+    params_entiers_ok,
     racine_logique,
     valider_proposition,
 )
@@ -351,6 +354,16 @@ def preparer(
 
     delta = dict(prop.get("delta_grille") or {})
     params = _params_finaux(prop)
+    if not params_entiers_ok(sid, params):
+        return {
+            "etat": "skip",
+            "motif": f"paramètre non entier refusé : {params}",
+            "strategie_id": sid,
+            "params": params,
+            "ecrit": False,
+            "ordre": False,
+            "live": False,
+        }
     if _params_deja_materialises(sid, params):
         return {
             "etat": "skip",
@@ -587,26 +600,43 @@ def materialiser_batch(
         })
         return False
 
-    # 1) Proposition Faiseur courante (si présente).
+    # 1) Proposition Faiseur courante (si présente et encore autorisée).
     prop_courante = lire_proposition(racine)
     if prop_courante and len(ecrits) + len(prets) < limite:
-        if not _deja_juge(
-            prop_courante.get("strategie_id") or "",
-            _params_finaux(prop_courante),
-            deja,
-        ):
-            _prendre(_essayer_proposition(
-                racine, prop_courante, ecrire=ecrire, deja=deja,
-                noms_reserves=noms_reserves,
-            ))
+        sid_prop = prop_courante.get("strategie_id") or ""
+        if densifier_autorise(sid_prop, prop_courante.get("delta_grille") or {}):
+            if not _deja_juge(
+                sid_prop,
+                _params_finaux(prop_courante),
+                deja,
+            ):
+                _prendre(_essayer_proposition(
+                    racine, prop_courante, ecrire=ecrire, deja=deja,
+                    noms_reserves=noms_reserves,
+                ))
+        else:
+            skips.append({
+                "etat": "skip",
+                "motif": f"densifier stoppé (famille en perte / levier hors risque) : {sid_prop}",
+                "strategie_id": sid_prop,
+                "params": prop_courante.get("params"),
+            })
 
-    # 2) File prochaines (rejets V4 : jetee / hasard / retenue) — toutes familles.
-    #    Deltas ciblés via construire_depuis_proche ; saute catalogue / déjà jugé.
+    # 2) File prochaines — pause inédite, pullback risque, barre.
+    #    Stop densifier sweep / tjr / orc / londres / newyork (recherche en perte).
     prochaines = (passage or {}).get("prochaines") or []
     for proche in prochaines:
         if len(ecrits) + len(prets) >= limite:
             break
         if not isinstance(proche, dict):
+            continue
+        sid_proche = proche.get("strategie_id") or ""
+        if racine_logique(sid_proche) in RACINES_STOP_DENSIFIER:
+            skips.append({
+                "etat": "skip",
+                "motif": f"densifier stoppé (recherche en perte) : {sid_proche}",
+                "strategie_id": sid_proche,
+            })
             continue
         for _ in range(MAX_TENTATIVES_PAR_PROCHE):
             if len(ecrits) + len(prets) >= limite:
@@ -625,6 +655,21 @@ def materialiser_batch(
                     "strategie_id": proche.get("strategie_id"),
                 })
                 break
+            if not densifier_autorise(
+                prop.get("strategie_id") or "",
+                prop.get("delta_grille") or {},
+            ):
+                _marquer_deja(deja, prop)
+                skips.append({
+                    "etat": "skip",
+                    "motif": (
+                        "levier hors risque pullback / densifier stoppé : "
+                        f"{prop.get('strategie_id')}"
+                    ),
+                    "strategie_id": prop.get("strategie_id"),
+                    "params": prop.get("params"),
+                })
+                continue
             slot = _prendre(_essayer_proposition(
                 racine, prop, ecrire=ecrire, deja=deja,
                 noms_reserves=noms_reserves,

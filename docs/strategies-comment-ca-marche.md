@@ -15,6 +15,8 @@ Live **OFF**. L’IA propose, le code juge. Chaque famille a une `description` (
 
 L’Éclaireur **ne crée pas** de stratégies : il alimente des idées. Les grilles naissent du Faiseur (rejets juge) + catalogue.
 
+Faiseur / materialiser auto : pas de mi-palier non entier ; plus de densifier londres / newyork / orc / sweep / tjr tant que la recherche est en perte ; pullback seulement leviers de risque ; pause seulement cran inédit. Barre inchangée. Live OFF.
+
 ## Familles (mécanisme)
 
 | Racine | Comment ça marche |

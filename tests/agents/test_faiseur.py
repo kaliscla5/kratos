@@ -9,9 +9,12 @@ import pytest
 from labo.agents.faiseur import (
     PropositionRefusee,
     construire_depuis_proche,
+    densifier_autorise,
     generer_propositions,
+    params_entiers_ok,
     proposer,
     valider_proposition,
+    _candidats_delta,
 )
 
 MAINTENANT = datetime(2026, 12, 6, 16, 0, tzinfo=UTC)
@@ -369,24 +372,21 @@ def test_generer_propositions_evite_cousins_et_limite():
             ),
         },
         {
-            "strategie_id": "londres-15min",
+            "strategie_id": "barre-1j",
             "identite": "b",
-            "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
-            "motif": "part de hasard 22/100 > 0,15",
+            "params": {"fenetre": 20, "tenue": 5},
+            "motif": "recherche en perte",
             "suggestion": (
-                "Variante de londres : changer un filtre d'entrée ou l'objectif "
-                "pour sortir du profil trop proche du hasard."
+                "Variante de barre : resserrer les entrées ou le risque "
+                "pour limiter la perte en recherche."
             ),
         },
         {
-            "strategie_id": "tjr-15min",
+            "strategie_id": "londres-15min",
             "identite": "c",
-            "params": {"swing": 8, "objectif_r": 2.0, "breakeven_r": 1.0},
-            "motif": "moins de 40 trades en recherche",
-            "suggestion": (
-                "Variante de tjr : assouplir légèrement le filtre "
-                "d'entrée pour atteindre le minimum de trades de la barre."
-            ),
+            "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+            "motif": "recherche en perte",
+            "suggestion": "Variante de londres : resserrer les entrées ou le risque",
         },
     ]
     # Cousin pause* déjà jugé pour le premier cran tenue typique.
@@ -405,6 +405,7 @@ def test_generer_propositions_evite_cousins_et_limite():
     assert all(p["live"] is False and p["ordre"] is False for p in lot)
     sids = {p["strategie_id"] for p in lot}
     assert len(sids) == 2  # diversité : deux rejets distincts
+    assert "londres-15min" not in sids  # densifier stoppé (recherche en perte)
     # Aucun point du lot ne rejoue le cousin tenue=3 déjà vu.
     for p in lot:
         finals = {**p["params"], **p["delta_grille"]}
@@ -414,3 +415,73 @@ def test_generer_propositions_evite_cousins_et_limite():
                 and finals.get("pause") == 3
                 and finals.get("tenue") == 3
             )
+
+
+def test_mi_palier_swing_non_entier_interdit():
+    """Pullback / tjr : swing exige un int — pas de milieu 6.5."""
+    deltas = _candidats_delta(
+        {"swing": 8, "objectif_r": 2.0, "breakeven_r": 1.0, "mss_barres": 8, "heure_sortie": 22},
+        "stop plus près ou moins de trades pour tenir la perte max",
+        strategie_id="tjr-15min",
+        motif_source="perte max 11 % > 9 % en recherche",
+    )
+    for d in deltas:
+        if "swing" in d:
+            assert isinstance(d["swing"], int)
+            assert d["swing"] != 6.5
+        if "heure_sortie" in d:
+            assert isinstance(d["heure_sortie"], int)
+        if "mss_barres" in d:
+            assert isinstance(d["mss_barres"], int)
+    assert params_entiers_ok("tjr-15min", {"swing": 8, "mss_barres": 5, "heure_sortie": 22})
+    assert not params_entiers_ok("tjr-15min", {"swing": 6.5, "mss_barres": 5, "heure_sortie": 22})
+
+
+def test_pullback_seulement_levier_risque():
+    proche = {
+        "strategie_id": "pullback-15min",
+        "params": {
+            "ema_lente": 200,
+            "ema_rapide": 50,
+            "ema_pullback": 21,
+            "atr": 14,
+            "swing": 5,
+            "buffer_atr": 0.5,
+            "cap_atr": 2.0,
+            "objectif_r": 2.0,
+        },
+        "motif": "perte max 11 % > 9 % en recherche",
+        "suggestion": (
+            "Variante de pullback : stop plus près ou moins de trades "
+            "pour tenir la perte max en recherche."
+        ),
+    }
+    prop = construire_depuis_proche(
+        proche, horodatage_passage="t", maintenant=MAINTENANT
+    )
+    cle = next(iter(prop["delta_grille"]))
+    assert cle in {"buffer_atr", "cap_atr", "atr"}
+    assert densifier_autorise("pullback-15min", prop["delta_grille"])
+    assert not densifier_autorise("pullback-15min", {"objectif_r": 2.5})
+    assert not densifier_autorise("sweep-1h", {"haut_ref": 20})
+    assert densifier_autorise("pausegain-1j", {"tenue": 4})
+    assert densifier_autorise("barre-1j", {"fenetre": 40})
+
+
+def test_proposer_saute_londres_en_perte(tmp_path):
+    racine = _depot(
+        tmp_path,
+        prochaines=[
+            {
+                "strategie_id": "londres-15min",
+                "identite": "l",
+                "params": {"ema": 200, "objectif_r": 1.5, "heure_sortie": 22},
+                "motif": "recherche en perte",
+                "suggestion": "Variante de londres : resserrer les entrées",
+            },
+            _proche(),
+        ],
+    )
+    prop = proposer(racine, maintenant=MAINTENANT)
+    assert prop["strategie_id"] == "pause-1j"
+    assert prop["live"] is False

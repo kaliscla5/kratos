@@ -205,6 +205,7 @@ def test_charger_allowlist_depot():
         "andramarkets.com", "gold.org", "kitco.com",
         "cmegroup.com", "reuters.com", "tradingview.com",
         "investing.com", "polymarket.com", "x.com", "twitter.com",
+        "lbma.org.uk",
     }
     assert set(cfg["domaines"]) == attendus
     assert all(urlparse(u).scheme == "https" for u in cfg["urls"])
@@ -220,6 +221,7 @@ def test_charger_allowlist_depot():
         "www.investing.com",
         "polymarket.com",
         "docs.polymarket.com",
+        "www.lbma.org.uk",
     }
     assert len(cfg["urls"]) >= 4
     # Seeds inédites pour débloquer llm.etat=ok (clé déjà OK ≠ nouvelles vides).
@@ -227,6 +229,9 @@ def test_charger_allowlist_depot():
     assert "https://www.gold.org/goldhub/gold-focus" in seeds
     assert "https://www.kitco.com/opinion" in seeds
     assert "https://docs.polymarket.com/quickstart.md" in seeds
+    assert "https://www.gold.org/goldhub/data/gold-prices" in seeds
+    assert "https://www.kitco.com/news/gold" in seeds
+    assert "https://www.lbma.org.uk/prices-and-data/precious-metal-prices" in seeds
     for url in cfg["urls"]:
         assert hote_autorise(url, cfg["domaines"])
     assert "example.com" not in cfg["domaines"]
