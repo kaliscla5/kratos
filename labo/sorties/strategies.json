@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-19T14:44:17.518723+00:00",
+  "horodatage": "2026-12-19T14:44:59.889825+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -3929,6 +3929,30 @@
       }
     },
     {
+      "id": "orcobjectifr2p75heuresortie23ema200",
+      "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
+      "racine": "orc",
+      "mecanisme": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "breakeven_r": [
+          0.5
+        ],
+        "ema": [
+          200
+        ],
+        "heure_sortie": [
+          23
+        ],
+        "objectif_r": [
+          2.75
+        ]
+      }
+    },
+    {
       "id": "orcobjectifr2p75heuresortie23ema50",
       "description": "Variante Orc générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "idee": "Une moyenne un peu plus rapide ou plus lente peut filtrer autrement le sens sans changer le range.",
@@ -7554,6 +7578,42 @@
       }
     },
     {
+      "id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625bufferatr0p8",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "atr": [
+          21
+        ],
+        "buffer_atr": [
+          0.8
+        ],
+        "cap_atr": [
+          2.0
+        ],
+        "ema_lente": [
+          200
+        ],
+        "ema_pullback": [
+          21
+        ],
+        "ema_rapide": [
+          50
+        ],
+        "objectif_r": [
+          2.625
+        ],
+        "swing": [
+          8
+        ]
+      }
+    },
+    {
       "id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625bufferatr0p9",
       "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
@@ -7660,6 +7720,42 @@
         ],
         "buffer_atr": [
           1.0
+        ],
+        "cap_atr": [
+          2.0
+        ],
+        "ema_lente": [
+          200
+        ],
+        "ema_pullback": [
+          21
+        ],
+        "ema_rapide": [
+          50
+        ],
+        "objectif_r": [
+          2.5625
+        ],
+        "swing": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625bufferatr0p8",
+      "description": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "idee": "Un buffer ATR un peu différent peut serrer ou élargir le stop autour du pullback.",
+      "racine": "pullback",
+      "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "atr": [
+          21
+        ],
+        "buffer_atr": [
+          0.8
         ],
         "cap_atr": [
           2.0
@@ -10207,6 +10303,33 @@
       }
     },
     {
+      "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20corpsref30",
+      "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "racine": "sweep",
+      "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "1h": null
+      },
+      "grille": {
+        "breakeven_r": [
+          1.5
+        ],
+        "corps_ref": [
+          30
+        ],
+        "haut_ref": [
+          20
+        ],
+        "impulsion": [
+          2.0
+        ],
+        "objectif_r_max": [
+          3.0
+        ]
+      }
+    },
+    {
       "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20objectifrmax2p5",
       "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "idee": "Un plafond d'objectif un peu différent peut borner les sorties sans modifier le setup d'entrée.",
@@ -10454,6 +10577,33 @@
         ],
         "corps_ref": [
           20
+        ],
+        "haut_ref": [
+          30
+        ],
+        "impulsion": [
+          2.0
+        ],
+        "objectif_r_max": [
+          3.0
+        ]
+      }
+    },
+    {
+      "id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref30corpsref10",
+      "description": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
+      "racine": "sweep",
+      "mecanisme": "Variante Sweep générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "1h": null
+      },
+      "grille": {
+        "breakeven_r": [
+          1.5
+        ],
+        "corps_ref": [
+          10
         ],
         "haut_ref": [
           30
@@ -12436,6 +12586,33 @@
       }
     },
     {
+      "id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75swing6p5",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "breakeven_r": [
+          0.5
+        ],
+        "heure_sortie": [
+          21
+        ],
+        "mss_barres": [
+          5
+        ],
+        "objectif_r": [
+          2.75
+        ],
+        "swing": [
+          6.5
+        ]
+      }
+    },
+    {
       "id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21p5",
       "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "idee": "Une variante contrôlée d'un seul levier peut clarifier si la perte max tient sans changer le reste de la grille.",
@@ -12472,6 +12649,33 @@
         ],
         "swing": [
           8
+        ]
+      }
+    },
+    {
+      "id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21swing6p5",
+      "description": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "idee": "Un swing un peu plus court ou plus long peut changer la sensibilité du balayage sans toucher à l'objectif.",
+      "racine": "tjr",
+      "mecanisme": "Variante Tjr générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
+      "unites": {
+        "15min": null
+      },
+      "grille": {
+        "breakeven_r": [
+          0.5
+        ],
+        "heure_sortie": [
+          21
+        ],
+        "mss_barres": [
+          5
+        ],
+        "objectif_r": [
+          3.0
+        ],
+        "swing": [
+          6.5
         ]
       }
     },
