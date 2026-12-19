@@ -52,6 +52,10 @@ def test_tourner_ecrit_battement_sans_ordre(tmp_path, monkeypatch):
     config = json.loads((tmp_path / "labo" / "robot" / "config.json").read_text(encoding="utf-8"))
     assert config["etat"] == "en_marche"
     assert Path(tmp_path / "labo" / "sorties" / "robot.json").exists()
+    assert rapport["sante"]["live"] is False
+    assert rapport["sante"]["ordre_reel"] is False
+    assert rapport["sante"]["battement_stale"] is False
+    assert "alertes" in rapport["sante"]
 
 
 def test_tourner_retombe_sur_labo_si_spot_indisponible(tmp_path, monkeypatch):

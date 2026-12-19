@@ -19,12 +19,21 @@ from labo.papier.carnets import suivre_tous as suivre_papier
 from labo.robot.demo import charger_config, preparer_demande
 from labo.robot.garde_fou import GardeFouRefuse, Limites, verifier
 from labo.robot.ordre_reel import INTERRUPTEUR, OrdreReelEteint, tenter_ordre
+from labo.robot.sante import evaluer_sante
 
 RACINE = Path(__file__).resolve().parents[2]
 CONFIG = Path(__file__).resolve().parent / "config.json"
 SORTIE = RACINE / "labo" / "sorties" / "robot.json"
 DONNEES = RACINE / "labo" / "sorties" / "donnees.json"
 SPOT_URL = "https://api.gold-api.com/price/XAU"
+
+
+def _sante_tour(rapport: dict, maintenant: datetime) -> dict:
+    donnees = json.loads(DONNEES.read_text(encoding="utf-8")) if DONNEES.exists() else {}
+    # Battement = cet instant : la veille et la page jugent l'âge plus tard.
+    vu = dict(rapport)
+    vu["horodatage"] = maintenant.astimezone(UTC).isoformat()
+    return evaluer_sante(vu, donnees, maintenant, attendre_battement=True)
 
 
 def _prix_labo() -> tuple[float, str] | None:
@@ -101,6 +110,7 @@ def tourner(maintenant: datetime | None = None) -> dict:
             "source_prix": source_prix,
             "horodatage": now.astimezone(UTC).isoformat(),
         }
+        rapport["sante"] = _sante_tour(rapport, now)
         _ecrire_atomique(SORTIE, json.dumps(rapport, ensure_ascii=False, indent=2) + "\n")
         return rapport
 
@@ -175,6 +185,12 @@ def tourner(maintenant: datetime | None = None) -> dict:
             "ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
         ),
     }
+    rapport["sante"] = _sante_tour(rapport, now)
+    if rapport["sante"]["alertes"]:
+        rapport["texte"] = (
+            rapport["texte"] + " Alerte : "
+            + " ".join(a["texte"] for a in rapport["sante"]["alertes"])
+        )
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     _ecrire_atomique(SORTIE, json.dumps(rapport, ensure_ascii=False, indent=2) + "\n")
     return rapport

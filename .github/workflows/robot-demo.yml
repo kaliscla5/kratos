@@ -19,12 +19,17 @@ permissions:
   contents: write
   actions: write
 
+# Un seul robot à la fois. Ne pas annuler le run en cours : le cron horaire
+# et la relance de fin de chaîne se mettaient en travers (cancel-in-progress)
+# et tuaient la boucle ~50 min, d'où des centaines de runs cancelled.
 concurrency:
   group: kratos-robot-demo
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   demo:
+    # Cloud : la veille / sleep de PC-KALIS ne doit pas figer le papier.
+    # Juge et agents restent sur le PC tour (KRATOS_RUNS_ON). Live OFF.
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -68,16 +73,8 @@ jobs:
             fi
           done
       - name: Relancer la chaîne (sans clic)
-        if: always()
+        # Pas sur cancelled : un run tué relançait un dispatch qui annulait le suivant.
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          # GITHUB_TOKEN peut déclencher workflow_dispatch (exception anti-boucle GH).
-          curl -sS -X POST \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/robot-demo.yml/dispatches" \
-            -d '{"ref":"main"}'
-          echo "relance demandée"
+        run: python .github/scripts/relancer-robot.py

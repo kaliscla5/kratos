@@ -1,0 +1,25 @@
+name: Veille robot démo
+
+# Filet d'alerte : échoue si le battement robot ou les bougies sont trop vieux.
+# Indépendant de PC-KALIS (cloud). Live OFF. Aucun commit.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer
+        run: pip install -r requirements.txt
+      - name: Vérifier battement et données
+        run: python -m labo.robot.sante
