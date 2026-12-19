@@ -1,11 +1,11 @@
 {
-  "horodatage": "2026-12-19T02:20:05+00:00",
+  "horodatage": "2026-12-19T13:25:22+00:00",
   "barre_version": 5,
-  "essais": 783,
+  "essais": 790,
   "gardes": 15,
   "retenus": 7,
   "confirmes": 2,
-  "jetes": 759,
+  "jetes": 766,
   "verdicts": [
     {
       "identite": "515bc2f8fb4a83c3d72970d83257507c0b7892b2cc44df602c2d99120b64b8e7",
@@ -11502,6 +11502,64 @@
           "gain_usd": -111.31095057655132,
           "dd_exces_pct": 20.90642579694528,
           "plancher_manquant_usd": 211.3109505765513,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
+    },
+    {
+      "identite": "f339e49d93a213e5fa72073cecd4bf558d9cb46da770d201151399a5172ec322",
+      "strategie_id": "orcobjectifr2p75heuresortie23ema150-15min",
+      "params": {
+        "breakeven_r": 0.5,
+        "ema": 150,
+        "heure_sortie": 23,
+        "objectif_r": 2.75
+      },
+      "barre_version": 5,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 370,
+        "resultat_usd": -3661.3629631987906,
+        "resultat_pct": -36.613629631987905,
+        "perte_max_pct": 38.96880984594658,
+        "gagnants_pct": 20.0
+      },
+      "validation": {
+        "trades": 174,
+        "resultat_usd": -705.594545523537,
+        "resultat_pct": -7.05594545523537,
+        "perte_max_pct": 21.502383389316513,
+        "gagnants_pct": 20.689655172413794
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-19T13:25:22+00:00",
+      "proximite": {
+        "note": 0.3658,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -3661.3629631987906,
+          "dd_exces_pct": 29.96880984594658,
+          "plancher_manquant_usd": 3761.3629631987906,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -705.594545523537,
+          "dd_exces_pct": 12.502383389316513,
+          "plancher_manquant_usd": 805.594545523537,
           "ok_trades": true,
           "ok_gain": false,
           "ok_plancher": false,
@@ -28749,6 +28807,68 @@
       }
     },
     {
+      "identite": "edfaf9b3ee0ab932bd51be59e44444f84f846105c636ca14434b54fcb4e61009",
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625bufferatr0p9-15min",
+      "params": {
+        "atr": 21,
+        "buffer_atr": 0.9,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.625,
+        "swing": 8
+      },
+      "barre_version": 5,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 156,
+        "resultat_usd": -1454.8463515184962,
+        "resultat_pct": -14.548463515184961,
+        "perte_max_pct": 27.596940852628123,
+        "gagnants_pct": 27.564102564102566
+      },
+      "validation": {
+        "trades": 78,
+        "resultat_usd": 2334.009361574888,
+        "resultat_pct": 23.340093615748877,
+        "perte_max_pct": 13.846970666296437,
+        "gagnants_pct": 37.17948717948718
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-19T13:25:22+00:00",
+      "proximite": {
+        "note": 0.6402,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1454.8463515184962,
+          "dd_exces_pct": 18.596940852628123,
+          "plancher_manquant_usd": 1554.8463515184962,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 2334.009361574888,
+          "dd_exces_pct": 4.846970666296437,
+          "plancher_manquant_usd": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_plancher": true,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
+    },
+    {
       "identite": "d7260afebd2893d06c54e0d4c8f4f8fc06bc270dde4770a67f71f99ff1b6cd54",
       "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625-15min",
       "params": {
@@ -28808,6 +28928,68 @@
           "ok_dd": false
         },
         "motif": "perte max 11,6 % > 9 % en recherche"
+      }
+    },
+    {
+      "identite": "2c83f8b323498e4ee7ebdf5e1e15aa8a071a2829baeb3a028bfc525a88dd1f67",
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625bufferatr0p9-15min",
+      "params": {
+        "atr": 21,
+        "buffer_atr": 0.9,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.5625,
+        "swing": 8
+      },
+      "barre_version": 5,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 156,
+        "resultat_usd": -1656.8998992265058,
+        "resultat_pct": -16.56899899226506,
+        "perte_max_pct": 28.455543186556433,
+        "gagnants_pct": 27.564102564102566
+      },
+      "validation": {
+        "trades": 78,
+        "resultat_usd": 2136.8501063745457,
+        "resultat_pct": 21.368501063745455,
+        "perte_max_pct": 14.100973222270232,
+        "gagnants_pct": 37.17948717948718
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-19T13:25:22+00:00",
+      "proximite": {
+        "note": 0.6326,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1656.8998992265058,
+          "dd_exces_pct": 19.455543186556433,
+          "plancher_manquant_usd": 1756.8998992265058,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 2136.8501063745457,
+          "dd_exces_pct": 5.100973222270232,
+          "plancher_manquant_usd": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_plancher": true,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
       }
     },
     {
@@ -39670,6 +39852,65 @@
       }
     },
     {
+      "identite": "dd0ea0ae172d15527774614d145c7cfa0a549fb17abdd259ff2bc2af78bfd2bc",
+      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20corpsref10-1h",
+      "params": {
+        "breakeven_r": 1.5,
+        "corps_ref": 10,
+        "haut_ref": 20,
+        "impulsion": 2.0,
+        "objectif_r_max": 3.0
+      },
+      "barre_version": 5,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 278,
+        "resultat_usd": -1052.3652696452132,
+        "resultat_pct": -10.523652696452132,
+        "perte_max_pct": 25.808163634814292,
+        "gagnants_pct": 32.37410071942446
+      },
+      "validation": {
+        "trades": 116,
+        "resultat_usd": -4883.198329489257,
+        "resultat_pct": -48.831983294892574,
+        "perte_max_pct": 49.610821301043735,
+        "gagnants_pct": 12.931034482758621
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-19T13:25:22+00:00",
+      "proximite": {
+        "note": 0.3237,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1052.3652696452132,
+          "dd_exces_pct": 16.808163634814292,
+          "plancher_manquant_usd": 1152.3652696452132,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -4883.198329489257,
+          "dd_exces_pct": 40.610821301043735,
+          "plancher_manquant_usd": 4983.198329489257,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
+    },
+    {
       "identite": "c4490f6d8c43b85fb8031f2f39aa70839f755f40760c2226547d3cf72fb1db3d",
       "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref20corpsref15-1h",
       "params": {
@@ -40015,6 +40256,65 @@
           "gain_usd": -4742.50810837045,
           "dd_exces_pct": 39.27973016901898,
           "plancher_manquant_usd": 4842.50810837045,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
+    },
+    {
+      "identite": "ba30ebe08c6ae9dcd91a5acac558dae27064b95c4b7c7471229a7df040172ae7",
+      "strategie_id": "sweepobjectifrmax3breakevenr0p75breakevenr1p5hautref30corpsref15-1h",
+      "params": {
+        "breakeven_r": 1.5,
+        "corps_ref": 15,
+        "haut_ref": 30,
+        "impulsion": 2.0,
+        "objectif_r_max": 3.0
+      },
+      "barre_version": 5,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 256,
+        "resultat_usd": -1052.7105459498412,
+        "resultat_pct": -10.527105459498411,
+        "perte_max_pct": 20.557602332736643,
+        "gagnants_pct": 32.03125
+      },
+      "validation": {
+        "trades": 100,
+        "resultat_usd": -3891.7307731236338,
+        "resultat_pct": -38.91730773123634,
+        "perte_max_pct": 39.461972203924475,
+        "gagnants_pct": 15.0
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-19T13:25:22+00:00",
+      "proximite": {
+        "note": 0.3608,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1052.7105459498412,
+          "dd_exces_pct": 11.557602332736643,
+          "plancher_manquant_usd": 1152.7105459498412,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3891.7307731236338,
+          "dd_exces_pct": 30.461972203924475,
+          "plancher_manquant_usd": 3991.7307731236338,
           "ok_trades": true,
           "ok_gain": false,
           "ok_plancher": false,
@@ -42785,6 +43085,65 @@
       }
     },
     {
+      "identite": "12ff7b01933a6907d2bf9f065be0ed674aeba92cc1f41f31edccdf30e9106c0d",
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21breakevenr1p5-15min",
+      "params": {
+        "breakeven_r": 1.5,
+        "heure_sortie": 21,
+        "mss_barres": 5,
+        "objectif_r": 3.0,
+        "swing": 8
+      },
+      "barre_version": 5,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 118,
+        "resultat_usd": -1932.052432533899,
+        "resultat_pct": -19.32052432533899,
+        "perte_max_pct": 22.94878756362759,
+        "gagnants_pct": 31.35593220338983
+      },
+      "validation": {
+        "trades": 42,
+        "resultat_usd": -162.73257427639513,
+        "resultat_pct": -1.6273257427639514,
+        "perte_max_pct": 7.387058954940167,
+        "gagnants_pct": 33.33333333333333
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-19T13:25:22+00:00",
+      "proximite": {
+        "note": 0.5582,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1932.052432533899,
+          "dd_exces_pct": 13.94878756362759,
+          "plancher_manquant_usd": 2032.052432533899,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -162.73257427639513,
+          "dd_exces_pct": 0.0,
+          "plancher_manquant_usd": 262.7325742763951,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
+    },
+    {
       "identite": "9a7039e3cb40497080b12aa652822161f59df8a8c004444fdf1045722e86338a",
       "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p5-15min",
       "params": {
@@ -43012,6 +43371,65 @@
           "gain_usd": -23.060142668699115,
           "dd_exces_pct": 0.0,
           "plancher_manquant_usd": 123.06014266869911,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
+    },
+    {
+      "identite": "b5c65e08c8edd063c547ca32cd8068d2d3460abf5096e43dc33310cbf710f9a1",
+      "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75breakevenr1p5-15min",
+      "params": {
+        "breakeven_r": 1.5,
+        "heure_sortie": 21,
+        "mss_barres": 5,
+        "objectif_r": 2.75,
+        "swing": 8
+      },
+      "barre_version": 5,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 118,
+        "resultat_usd": -1821.0861593354964,
+        "resultat_pct": -18.210861593354963,
+        "perte_max_pct": 23.386745938063896,
+        "gagnants_pct": 32.20338983050847
+      },
+      "validation": {
+        "trades": 42,
+        "resultat_usd": -68.18236975523926,
+        "resultat_pct": -0.6818236975523927,
+        "perte_max_pct": 6.804361093674684,
+        "gagnants_pct": 35.714285714285715
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-19T13:25:22+00:00",
+      "proximite": {
+        "note": 0.5589,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1821.0861593354964,
+          "dd_exces_pct": 14.386745938063896,
+          "plancher_manquant_usd": 1921.0861593354964,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_plancher": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -68.18236975523926,
+          "dd_exces_pct": 0.0,
+          "plancher_manquant_usd": 168.18236975523928,
           "ok_trades": true,
           "ok_gain": false,
           "ok_plancher": false,
@@ -45543,11 +45961,11 @@
   ],
   "labo_utile": {
     "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
-    "essais": 783,
+    "essais": 790,
     "par_rang": {
       "proche": 105,
-      "loin": 250,
-      "mort": 404,
+      "loin": 256,
+      "mort": 405,
       "garde": 24
     },
     "proches": [
@@ -46085,5 +46503,5 @@
     "taux": 0.1488,
     "definition": "IS+ (recherche.resultat_usd > 0) qui tombent OOS (validation.resultat_usd ≤ 0)"
   },
-  "texte": "783 essais sur la barre v5 : 2 confirmées, 7 retenues, 15 gardées, 759 jetées (proches 105, loin 250, morts 404 ; surapprentissage 18/121 (15 %))."
+  "texte": "790 essais sur la barre v5 : 2 confirmées, 7 retenues, 15 gardées, 766 jetées (proches 105, loin 256, morts 405 ; surapprentissage 18/121 (15 %))."
 }
