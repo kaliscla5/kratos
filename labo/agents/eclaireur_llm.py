@@ -4,6 +4,7 @@ Défaut prod : Grok via xAI (`XAI_API_KEY`, optionnel `XAI_MODEL`).
 Flags (off en prod sans GO) :
 - `LLM_PROVIDER=apinex` + `APINEX_API_KEY` → APInex `free/gpt-6-luna`
 - `LLM_ROUTER=1` → `labo.agents.llm_routeur` (free volume si clé, sinon xAI)
+- Si l'appel du provider choisi échoue et que `XAI_API_KEY` est là : un repli xAI
 - `ECLAIREUR_FAITS=0` → résumé seul, pas d'extraction structurée sourcée
 
 Sans flag / sans clé : soft-skip, aucun faux résumé.
@@ -568,11 +569,12 @@ def resumer_sources(
     url_chat = lire_url_chat(environ)
     meta_ok = {**meta, **_meta_llm(provider=provider, cle_env=cle_attendue, modele=nom_modele)}
     avec_faits = faits_actifs(environ)
-    try:
+
+    def _essai(cle_appel: str, modele_appel: str, url_appel: str) -> tuple[str, list, str]:
         corps = _payload_chat(
-            nom_modele, nouvelles, racine_depot, avec_faits=avec_faits,
+            modele_appel, nouvelles, racine_depot, avec_faits=avec_faits,
         )
-        brut = _appeler_chat(api_key, corps, url=url_chat, ouvrir=ouvrir)
+        brut = _appeler_chat(cle_appel, corps, url=url_appel, ouvrir=ouvrir)
         if avec_faits:
             resume, faits_brut = _parser_reponse_llm(brut)
             faits = _rattacher_sources(faits_brut, nouvelles, racine_depot=racine_depot)
@@ -581,9 +583,14 @@ def resumer_sources(
             resume = _nettoyer_resume(brut)
             faits = []
             extraction = "off"
-        if route is not None:
+        return resume, faits, extraction
+
+    def _motif_ok(provider_ok: str, faits: list, *, repli_depuis: str | None = None) -> str:
+        if repli_depuis:
+            motif = f"repli xAI après échec {repli_depuis}"
+        elif route is not None:
             motif = f"résumé LLM via routeur ({route.motif})"
-        elif provider == PROVIDER_APINEX:
+        elif provider_ok == PROVIDER_APINEX:
             motif = "résumé LLM optionnel via APInex (propose-only, flag LLM_PROVIDER)"
         else:
             motif = "résumé LLM optionnel (propose-only)"
@@ -593,32 +600,55 @@ def resumer_sources(
             motif += " (extraction vide — soft)"
         elif not avec_faits:
             motif += f" (faits off via {ENV_FAITS})"
+        return motif
+
+    def _erreur(exc: BaseException, meta_err: dict) -> dict:
+        if isinstance(exc, LlmRefuse):
+            motif = f"LLM soft-fail : {exc}"
+        else:
+            motif = f"LLM soft-fail : {type(exc).__name__}"
+        return {
+            "etat": "erreur",
+            "resume": None,
+            "faits": [],
+            "extraction": "skip",
+            "motif": motif,
+            **meta_err,
+        }
+
+    try:
+        resume, faits, extraction = _essai(api_key, nom_modele, url_chat)
         return {
             "etat": "ok",
             "resume": resume,
             "faits": faits,
             "extraction": extraction,
-            "motif": motif,
+            "motif": _motif_ok(provider, faits),
             **meta_ok,
         }
-    except LlmRefuse as exc:
-        return {
-            "etat": "erreur",
-            "resume": None,
-            "faits": [],
-            "extraction": "skip",
-            "motif": f"LLM soft-fail : {exc}",
-            **meta_ok,
+    except (LlmRefuse, Exception) as exc:  # filet : jamais casser l'Éclaireur
+        env_cles = environ if environ is not None else os.environ
+        cle_xai = env_cles.get(ENV_CLE, "")
+        cle_xai = cle_xai.strip() if isinstance(cle_xai, str) else ""
+        if provider == PROVIDER_XAI or not cle_xai:
+            return _erreur(exc, meta_ok)
+        _, modele_xai, url_xai = routeur.specs_provider(PROVIDER_XAI, env_cles)
+        meta_xai = {
+            **meta,
+            **_meta_llm(provider=PROVIDER_XAI, cle_env=ENV_CLE, modele=modele_xai),
         }
-    except Exception as exc:  # filet : jamais casser l'Éclaireur
-        return {
-            "etat": "erreur",
-            "resume": None,
-            "faits": [],
-            "extraction": "skip",
-            "motif": f"LLM soft-fail : {type(exc).__name__}",
-            **meta_ok,
-        }
+        try:
+            resume, faits, extraction = _essai(cle_xai, modele_xai, url_xai)
+            return {
+                "etat": "ok",
+                "resume": resume,
+                "faits": faits,
+                "extraction": extraction,
+                "motif": _motif_ok(PROVIDER_XAI, faits, repli_depuis=provider),
+                **meta_xai,
+            }
+        except (LlmRefuse, Exception) as exc_xai:
+            return _erreur(exc_xai, meta_xai)
 
 
 def markdown_faits(faits: list[dict]) -> str:

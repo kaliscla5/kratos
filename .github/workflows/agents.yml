@@ -106,7 +106,7 @@ jobs:
           # Settings → Secrets and variables → Actions → New repository secret
           # Nom exact : APINEX_API_KEY (valeur sk-apx…). Ne jamais coller la clé ici.
           APINEX_API_KEY: ${{ secrets.APINEX_API_KEY }}
-          # Fallback / legacy : console.x.ai. Vide = soft-skip si pas d'Apinex non plus.
+          # Fallback / legacy : console.x.ai. Aussi repli si l'appel Apinex échoue. Vide = soft-skip.
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           # Secours scrape allowlist (Firecrawl). Vide = fetch naïf seul.
           # Settings → Secrets → New repository secret → FIRECRAWL_API_KEY
