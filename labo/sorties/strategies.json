@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-20T00:58:30.048948+00:00",
+  "horodatage": "2026-12-20T00:58:51.478687+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -7912,7 +7912,35 @@
       "racine": "pullback",
       "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "15min": null
+        "15min": {
+          "params": {
+            "atr": 21,
+            "buffer_atr": 1.0,
+            "cap_atr": 2.5,
+            "ema_lente": 200,
+            "ema_pullback": 21,
+            "ema_rapide": 50,
+            "objectif_r": 2.625,
+            "swing": 8
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 245,
+            "resultat_usd": -1080.4184261179828,
+            "resultat_pct": -10.804184261179827,
+            "perte_max_pct": 26.4737385081202,
+            "gagnants_pct": 28.97959183673469
+          },
+          "validation": {
+            "trades": 118,
+            "resultat_usd": 2004.6320108778134,
+            "resultat_pct": 20.046320108778133,
+            "perte_max_pct": 17.065894279909656,
+            "gagnants_pct": 33.89830508474576
+          },
+          "motif": "recherche en perte"
+        }
       },
       "grille": {
         "atr": [
@@ -7948,7 +7976,35 @@
       "racine": "pullback",
       "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "15min": null
+        "15min": {
+          "params": {
+            "atr": 21,
+            "buffer_atr": 1.0,
+            "cap_atr": 3.0,
+            "ema_lente": 200,
+            "ema_pullback": 21,
+            "ema_rapide": 50,
+            "objectif_r": 2.625,
+            "swing": 8
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 310,
+            "resultat_usd": -2030.6801422773533,
+            "resultat_pct": -20.306801422773532,
+            "perte_max_pct": 31.45670297949648,
+            "gagnants_pct": 28.064516129032256
+          },
+          "validation": {
+            "trades": 150,
+            "resultat_usd": 3661.3249752298457,
+            "resultat_pct": 36.61324975229846,
+            "perte_max_pct": 17.91177126992905,
+            "gagnants_pct": 35.333333333333336
+          },
+          "motif": "recherche en perte"
+        }
       },
       "grille": {
         "atr": [
@@ -8176,7 +8232,35 @@
       "racine": "pullback",
       "mecanisme": "Variante Pullback générée depuis une proposition Faiseur : grille d'un point, un seul levier, live éteint.",
       "unites": {
-        "15min": null
+        "15min": {
+          "params": {
+            "atr": 21,
+            "buffer_atr": 1.0,
+            "cap_atr": 1.5,
+            "ema_lente": 200,
+            "ema_pullback": 21,
+            "ema_rapide": 50,
+            "objectif_r": 2.5625,
+            "swing": 8
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 31,
+            "resultat_usd": 956.6213130378535,
+            "resultat_pct": 9.566213130378536,
+            "perte_max_pct": 4.881050450982042,
+            "gagnants_pct": 41.935483870967744
+          },
+          "validation": {
+            "trades": 14,
+            "resultat_usd": 260.00532403934346,
+            "resultat_pct": 2.600053240393435,
+            "perte_max_pct": 7.730690077760125,
+            "gagnants_pct": 35.714285714285715
+          },
+          "motif": "moins de 40 trades en recherche"
+        }
       },
       "grille": {
         "atr": [
@@ -15400,5 +15484,5 @@
       }
     }
   ],
-  "source_horodatage": "2026-12-19T23:38:59+00:00"
+  "source_horodatage": "2026-12-20T00:58:44+00:00"
 }
