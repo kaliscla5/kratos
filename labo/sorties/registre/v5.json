@@ -13018,5 +13018,62 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-19T23:38:23+00:00"
+  },
+  {
+    "identite": "7a54dd7e2990b71fcda620f40b8c76ebe92a4cb6af6975ae4dcec5f57a260aa1",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr2p5-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr2p5",
+    "module_source": "sources/f88740e1f06fcb4e2c14b4b1053c5d712e184c8bc6606c466fc3fa341c4daf91.py",
+    "unite": "15min",
+    "params": {
+      "atr": 21,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.5,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.625,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-20T00:58:04+00:00"
+  },
+  {
+    "identite": "dd1b9b46a078e00ff5162bcb1dde874b8bc8b4efb155ef8f05ee618c6b6e8a5c",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr3-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr3",
+    "module_source": "sources/e9cbd319e59d3732aaf87ddf99a5d0cfcb7e74eaa72a9340561adcb676920b00.py",
+    "unite": "15min",
+    "params": {
+      "atr": 21,
+      "buffer_atr": 1.0,
+      "cap_atr": 3.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.625,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-20T00:58:04+00:00"
+  },
+  {
+    "identite": "61edb058ede47873299195a56729821d7595a6e70bf3824c01b823c1ec69b447",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr1p5-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr1p5",
+    "module_source": "sources/3642fea71afceaa93427a413cb248bf44c746394ff42520641cff7a4fbbd6a51.py",
+    "unite": "15min",
+    "params": {
+      "atr": 21,
+      "buffer_atr": 1.0,
+      "cap_atr": 1.5,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5625,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-20T00:58:04+00:00"
   }
 ]
