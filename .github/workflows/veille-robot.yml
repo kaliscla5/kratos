@@ -2,6 +2,8 @@ name: Veille robot démo
 
 # Filet d'alerte : échoue si le battement robot ou les bougies sont trop vieux.
 # Indépendant de PC-KALIS (cloud). Live OFF. Aucun commit.
+# Cron GitHub conservé en filet. Cadence ~15 min : tâche Windows PC tour
+# (labo/ops/planificateur-veille.md), dispatch seulement si aucun run actif.
 on:
   schedule:
     - cron: "*/15 * * * *"

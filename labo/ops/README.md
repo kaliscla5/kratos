@@ -7,6 +7,10 @@ Papier only. `INTERRUPTEUR = False`. Pas de secrets dans le dépôt. Pas de prix
 Self-hosted GitHub Actions sur le **PC tour Windows** uniquement (pas le Mac).  
 Doc + checklist : [`runner-pc.md`](runner-pc.md). Variable repo `KRATOS_RUNS_ON` ; absent = cloud.
 
+## Veille robot (~15 min)
+
+Le cron GitHub de `veille-robot.yml` reste le filet. Cadence ~15 min : tâche Windows sur le PC tour, [`planificateur-veille.md`](planificateur-veille.md). Live OFF.
+
 ## Champion papier (swap)
 
 Championne papier **official** : `pausegain-1j` (4 / 1,7 / 6) + shadows dans `labo/papier/papers.json` (carnets isolés). Swap official seulement si confirmée bat au score **et** gel/`preuve_stats` OK (`labo/papier/champion.py`). Post-juge : `labo/sorties/champion.json`. Preuve stats papier : `labo/sorties/preuve.json` (séances, trades, PnL/DD vs official) — seuils dans `labo/papier/README.md`. Aucun ordre, aucun swap auto. Live OFF. Gel inchangé tant que GO Kalis absent.
