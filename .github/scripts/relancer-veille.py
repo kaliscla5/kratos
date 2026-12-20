@@ -139,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         dispatcher(repo)
     except (RuntimeError, FileNotFoundError, subprocess.TimeoutExpired, OSError) as exc:
-        print(f"dispatch refusé ({exc})", file=sys.stderr)
+        print(f"dispatch refuse ({exc})", file=sys.stderr)
         return 1
 
     print("dispatch veille-robot.yml demande")
