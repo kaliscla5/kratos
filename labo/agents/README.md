@@ -159,7 +159,7 @@ Workflow `agents.yml` injecte `LLM_ROUTER=1` + secrets (jamais committer une val
 | Secret Actions | Rôle |
 | --- | --- |
 | **`APINEX_API_KEY`** | Volume Éclaireur via routeur (Apinex `free/gpt-6-luna`) — **à coller** |
-| `XAI_API_KEY` | Fallback si pas d’Apinex / soft-skip partiel |
+| `XAI_API_KEY` | Fallback si pas d’Apinex, et repli si l’appel Apinex échoue (ex. HTTP 402) |
 | `FIRECRAWL_API_KEY` | Secours scrape allowlist (Firecrawl). Absent = fetch naïf seul |
 
 **Où coller `sk-apx…` (Kalis) :**
@@ -175,7 +175,7 @@ Ne jamais coller la clé dans un issue, PR, chat agent, ni fichier versionné.
 
 | Env | Rôle |
 | --- | --- |
-| `LLM_ROUTER=1` | Active `llm_routeur` : volume Éclaireur → free (Apinex→Groq→OpenRouter) si clé, sinon xAI |
+| `LLM_ROUTER=1` | Active `llm_routeur` : volume Éclaireur → free (Apinex→Groq→OpenRouter) si clé, sinon xAI. Si l’appel free échoue et que `XAI_API_KEY` est présente, un seul repli xAI |
 | `LLM_PROVIDER=apinex` | Force Éclaireur → APInex (sans routeur) |
 | `APINEX_API_KEY` | Clé `sk-apx…` ([apinex.bond](https://apinex.bond)) |
 | `GROQ_API_KEY` / `OPENROUTER_API_KEY` | Free tiers alternatifs (routeur) |

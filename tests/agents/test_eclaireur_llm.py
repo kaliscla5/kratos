@@ -188,6 +188,122 @@ def test_router_flag_choisit_apinex_sans_llm_provider():
     assert "routeur" in out["motif"]
 
 
+def _environ_routeur_apinex_et_xai():
+    return {
+        ENV_ROUTER: "1",
+        ENV_APINEX_CLE: "sk-apx-fake",
+        ENV_CLE: "xai-also-present",
+    }
+
+
+def test_routeur_apinex_402_repli_xai():
+    """Apinex HTTP 402 + clé xAI : un second appel xAI, résumé ok."""
+    urls = []
+
+    def _ouvrir(requete, timeout=None):  # noqa: ARG001
+        urls.append(requete.full_url)
+        if "apinex" in requete.full_url:
+            raise HTTPError(
+                requete.full_url,
+                402,
+                "payment required",
+                hdrs=None,
+                fp=io.BytesIO(b'{"error":"billing"}'),
+            )
+        assert requete.headers["Authorization"] == "Bearer xai-also-present"
+        return _FausseReponse({
+            "choices": [{"message": {"content": "Tenue calme evoquee par les sources."}}],
+        })
+
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ=_environ_routeur_apinex_et_xai(),
+        ouvrir=_ouvrir,
+    )
+    assert out["etat"] == "ok"
+    assert out["provider"] == "xai"
+    assert out["cle_env"] == ENV_CLE
+    assert out["resume"]
+    assert "repli" in out["motif"]
+    assert urls[0].startswith(APINEX_BASE_DEFAUT.rstrip("/"))
+    assert urls[1] == "https://api.x.ai/v1/chat/completions"
+    assert len(urls) == 2
+
+
+def test_routeur_apinex_402_sans_cle_xai_reste_erreur():
+    urls = []
+
+    def _ouvrir(requete, timeout=None):  # noqa: ARG001
+        urls.append(requete.full_url)
+        raise HTTPError(
+            requete.full_url,
+            402,
+            "payment required",
+            hdrs=None,
+            fp=io.BytesIO(b'{"error":"billing"}'),
+        )
+
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ={ENV_ROUTER: "1", ENV_APINEX_CLE: "sk-apx-fake"},
+        ouvrir=_ouvrir,
+    )
+    assert out["etat"] == "erreur"
+    assert out["resume"] is None
+    assert out["provider"] == PROVIDER_APINEX
+    assert "soft-fail" in out["motif"]
+    assert len(urls) == 1
+
+
+def test_routeur_apinex_ok_n_appelle_pas_xai():
+    urls = []
+
+    def _ouvrir(requete, timeout=None):  # noqa: ARG001
+        urls.append(requete.full_url)
+        return _FausseReponse({
+            "choices": [{"message": {"content": "Tenue calme evoquee par les sources."}}],
+        })
+
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ=_environ_routeur_apinex_et_xai(),
+        ouvrir=_ouvrir,
+    )
+    assert out["etat"] == "ok"
+    assert out["provider"] == PROVIDER_APINEX
+    assert len(urls) == 1
+    assert "x.ai" not in urls[0]
+
+
+def test_routeur_repli_xai_chiffre_reste_erreur():
+    urls = []
+
+    def _ouvrir(requete, timeout=None):  # noqa: ARG001
+        urls.append(requete.full_url)
+        if "apinex" in requete.full_url:
+            raise HTTPError(
+                requete.full_url,
+                402,
+                "payment required",
+                hdrs=None,
+                fp=io.BytesIO(b'{"error":"billing"}'),
+            )
+        return _FausseReponse({
+            "choices": [{"message": {"content": "Le prix a 2650 dollars monte."}}],
+        })
+
+    out = resumer_sources(
+        [{"chemin": "a.md", "titre": "Idee calme", "empreinte": "a" * 32}],
+        environ=_environ_routeur_apinex_et_xai(),
+        ouvrir=_ouvrir,
+    )
+    assert out["etat"] == "erreur"
+    assert out["resume"] is None
+    assert out["provider"] == "xai"
+    assert "soft-fail" in out["motif"]
+    assert len(urls) == 2
+
+
 def test_sans_router_apinex_key_ignoree_defaut_xai():
     """Sans LLM_ROUTER / LLM_PROVIDER, défaut reste xAI même si APINEX_API_KEY présente."""
     vu = {}
