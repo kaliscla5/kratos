@@ -36,6 +36,7 @@ function Find-Python {
 
 try {
     $python = Find-Python
+    $env:PYTHONIOENCODING = "utf-8"
     $sortie = & $python $script 2>&1
     $code = $LASTEXITCODE
     $texte = (($sortie | ForEach-Object { "$_" }) -join " ").Trim()

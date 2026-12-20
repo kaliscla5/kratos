@@ -129,11 +129,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if not doit_dispatcher(runs):
         ids = ", ".join(str(r.get("databaseId") or r.get("id") or "?") for r in runs_actifs(runs))
-        print(f"dispatch inutile, déjà en file ou en cours ({ids})")
+        print(f"dispatch inutile, deja en file ou en cours ({ids})")
         return 0
 
     if dry_run:
-        print("dry-run : dispatch veille-robot.yml serait demandé")
+        print("dry-run : dispatch veille-robot.yml serait demande")
         return 0
 
     try:
@@ -142,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"dispatch refusé ({exc})", file=sys.stderr)
         return 1
 
-    print("dispatch veille-robot.yml demandé")
+    print("dispatch veille-robot.yml demande")
     return 0
 
 
