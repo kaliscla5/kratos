@@ -13075,5 +13075,43 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-20T00:58:04+00:00"
+  },
+  {
+    "identite": "6cc49262749e7a6d9cbbdb941746b236438bc4a906621633d510339084fdb115",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr2p5-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr2p5",
+    "module_source": "sources/11cbe1f4f02523298a693fa83f8778cb4fd4126401775da9e28bdee1baef2eea.py",
+    "unite": "15min",
+    "params": {
+      "atr": 21,
+      "buffer_atr": 1.0,
+      "cap_atr": 2.5,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5625,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-20T02:02:27+00:00"
+  },
+  {
+    "identite": "725d36d399f43e8ebf2c1b3f1e0951d743339872ad29644cca1511e86df03beb",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr3-15min",
+    "famille": "Pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr3",
+    "module_source": "sources/fc25c867abca9bb6ff54220cc5d50d99abeaa2d3a5a8ec992e0810bf29fdce0f.py",
+    "unite": "15min",
+    "params": {
+      "atr": 21,
+      "buffer_atr": 1.0,
+      "cap_atr": 3.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.5625,
+      "swing": 8
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-20T02:02:27+00:00"
   }
 ]
