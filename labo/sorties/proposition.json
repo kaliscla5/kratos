@@ -1,6 +1,6 @@
 {
-  "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625-15min",
-  "famille": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625",
+  "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625-15min",
+  "famille": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625",
   "params": {
     "atr": 21,
     "buffer_atr": 1.0,
@@ -8,17 +8,17 @@
     "ema_lente": 200,
     "ema_pullback": 21,
     "ema_rapide": 50,
-    "objectif_r": 2.625,
+    "objectif_r": 2.5625,
     "swing": 8
   },
   "delta_grille": {
-    "cap_atr": 1.75
+    "cap_atr": 2.5
   },
-  "motif": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625 : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier cap_atr=1.75 (saute le déjà jugé).",
-  "motif_source": "perte max 11,1 % > 9 % en recherche",
-  "source_horodatage_passage": "2026-12-19T23:36:50+00:00",
-  "horodatage": "2026-12-19T23:37:30.052228+00:00",
-  "identite_source": "4798ad072164bee5ca4720579fce0663fad2bd540baf5b78a6d00b76142e4b08",
+  "motif": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625 : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier cap_atr=2.5 (saute le déjà jugé).",
+  "motif_source": "perte max 11,6 % > 9 % en recherche",
+  "source_horodatage_passage": "2026-12-19T23:38:59+00:00",
+  "horodatage": "2026-12-20T00:56:29.729275+00:00",
+  "identite_source": "d7260afebd2893d06c54e0d4c8f4f8fc06bc270dde4770a67f71f99ff1b6cd54",
   "role": "faiseur",
   "ordre": false,
   "live": false

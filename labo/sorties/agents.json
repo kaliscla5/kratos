@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-20T00:56:16.363181+00:00",
+  "horodatage": "2026-12-20T00:57:04.806458+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -857,48 +857,127 @@
     }
   ],
   "proposition": {
-    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625-15min",
-    "famille": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625",
+    "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625-15min",
+    "famille": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625",
     "delta_grille": {
-      "cap_atr": 1.75
+      "cap_atr": 2.5
     },
-    "motif": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625 : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier cap_atr=1.75 (saute le déjà jugé).",
-    "horodatage": "2026-12-19T23:37:30.052228+00:00",
+    "motif": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625 : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier cap_atr=2.5 (saute le déjà jugé).",
+    "horodatage": "2026-12-20T00:56:29.729275+00:00",
     "ordre": false,
     "live": false
   },
   "lecture": {
-    "source": "labo\\agents\\sources\\note-tenue.md",
+    "source": "labo\\agents\\sources\\note-barre-retour.md",
     "idees": [
-      "Une tenue trop longue laisse filer la plus mauvaise descente",
-      "Sortir quand le sens de la pause s'inverse évite de rendre le gain",
-      "Filtrer les séances sans mouvement net réduit le bruit",
-      "Une confirmation après la pause limite les fausses reprises"
+      "Le prix dans une fenêtre, hors milieu, tend à revenir vers ce milieu",
+      "Le stop juste hors bord limite la descente si le retour échoue",
+      "Une fenêtre un peu plus large ou plus courte change le cadre sans inventer de séance",
+      "Diversifier vers la barre évite de recloner une pause déjà saturée"
     ],
-    "horodatage": "2026-12-19T19:09:40.562581+00:00",
+    "horodatage": "2026-12-20T00:56:29.729275+00:00",
     "ordre": false,
     "live": false
   },
   "resume": {
     "sources": [
-      "labo\\agents\\sources\\note-tenue.md",
+      "labo\\agents\\sources\\note-barre-retour.md",
       "labo/sorties/lecture.json",
       "labo\\strategies\\CONTRAT.md"
     ],
     "idees": [
-      "Une tenue trop longue laisse filer la plus mauvaise descente",
-      "Sortir quand le sens de la pause s'inverse évite de rendre le gain",
-      "Filtrer les séances sans mouvement net réduit le bruit",
-      "Une confirmation après la pause limite les fausses reprises",
+      "Le prix dans une fenêtre, hors milieu, tend à revenir vers ce milieu",
+      "Le stop juste hors bord limite la descente si le retour échoue",
+      "Une fenêtre un peu plus large ou plus courte change le cadre sans inventer de séance",
+      "Diversifier vers la barre évite de recloner une pause déjà saturée",
       "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge",
       "Pas de look-ahead : décider seulement avec les bougies déjà closes"
     ],
-    "horodatage": "2026-12-19T19:09:40.562581+00:00",
+    "horodatage": "2026-12-20T00:56:29.729275+00:00",
     "ordre": false,
     "live": false
   },
   "eclaireur": {
-    "nouvelles": [],
+    "nouvelles": [
+      {
+        "chemin": "labo\\agents\\sources\\note-barre-retour.md",
+        "titre": "Barre — retour vers le milieu",
+        "empreinte": "1c115dcbb021d06a9f5b77a0c37bb7075c037fc1697b84e12b183e5bc5d6930a"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\note-lbma-or.md",
+        "titre": "Marché de l'or — cadre LBMA",
+        "empreinte": "1987d261c0bc0a032637069ee77dcc091c4115fb01108c5b05081e2393099d64"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\note-pullback-risque.md",
+        "titre": "Pullback — levier de risque, pas densifier l'objectif",
+        "empreinte": "2f1fda4375beb1b70d3a723457157241e4539233ef8c5fea73330d26eb09b6b6"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-andramarkets-com-dashboards.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "d29e9e42206a30e0e0ddb4b2890d9855f93a1d4061805a766e456f400c120d6d",
+        "url": "https://andramarkets.com/dashboards",
+        "empreinte_texte": "881c7a0df61c3d98aadc08f2ff0b517839433a39d244bcc323c17f370732d5ee"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-gold-org-goldhub-data-gold-prices.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "f6710d35ebb54dc8a05af3ee4133b81951c3ba04af2b3b55bbaa0968df4a0a08",
+        "url": "https://www.gold.org/goldhub/data/gold-prices",
+        "empreinte_texte": "b822aa604f060f3da1a9c31c8fba8003b4545c5714c789afeaec208dc4551bb6"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-gold-org-goldhub-research-gold-demand-trends.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "f50a9828c1202a077642219f5fa898ef6c181b2c1ec5c315710173fa864cd16f",
+        "url": "https://www.gold.org/goldhub/research/gold-demand-trends",
+        "empreinte_texte": "79ab78929e34497a885446aef85c070e0d5b46694575bf379d056616c95eaf08"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-gold-org-news-and-events.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "0e330b32a90dc7a36671d49650893a77deb85226c08542c63575e0c342e32ca3",
+        "url": "https://www.gold.org/news-and-events",
+        "empreinte_texte": "10900b12484e1dd32ad55e1130034e3f476d314e1363785f66c018221928c1fb"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-kitco-com-charts-gold.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "a312ad2ad2e3c5d6ab10925315a9bc735755c76eaef4dc7a28636f70965373b6",
+        "url": "https://www.kitco.com/charts/gold",
+        "empreinte_texte": "1c0b0bbe5b70e19b9aa57c00bd40e7a14e1719fa63b314d47892ce62f654b7ca"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-kitco-com-market.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "8403a1b0bbc779e7974544770cd96045744fb45046fe02df7cd6498c598e3a24",
+        "url": "https://www.kitco.com/market",
+        "empreinte_texte": "ae2bdc16a52430d68cc71d17f5abb3c7e9b5130ad8987d1a0f77b65ad0dc2b1b"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-kitco-com-news-gold.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "f26c0cc0fe5639c4819f44cdb738cd8ec97cbbd91b213855822fd2382f93e4ac",
+        "url": "https://www.kitco.com/news/gold",
+        "empreinte_texte": "31d28d84ee881efd3a3eda8640b003295ffd1efc810dd7406bffc93da617d58e"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-lbma-org-uk-prices-and-data-precious-metal-prices.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "87c725f135a3b2209e569ee63d44ee2b6aecee6f08c5afab1f017af7869c6e85",
+        "url": "https://www.lbma.org.uk/prices-and-data/precious-metal-prices",
+        "empreinte_texte": "d7f0e28f662f4eb136a997bbed46850f88af99cb00869ced33971cb72fe57463"
+      },
+      {
+        "chemin": "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd.md",
+        "titre": "Source web (Éclaireur)",
+        "empreinte": "2c3eeb882e6e3663c8dd41f12a6cf0b285fb6c865ca2818173b05c4eba846bd2",
+        "url": "https://www.tradingview.com/symbols/XAUUSD",
+        "empreinte_texte": "26f0f7fd960be9d938b17501a35a5ab9f6b7d375ecb930d04efe668b4d15efd8"
+      }
+    ],
     "sautees": [
       "labo\\agents\\sources\\note-familles-or.md",
       "labo\\agents\\sources\\note-sessions-londres-newyork.md",
@@ -922,14 +1001,15 @@
       "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd-ideas.md",
       "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd-technicals.md"
     ],
-    "horodatage": "2026-12-19T19:09:40.562581+00:00",
+    "horodatage": "2026-12-20T00:56:29.729275+00:00",
     "llm": {
-      "etat": "skip",
-      "motif": "aucune nouvelle source a resumer (cle OK)",
+      "etat": "erreur",
+      "motif": "LLM soft-fail : HTTP 402: {\"error\":{\"message\":\"Top up at least $7 in total to unlock 25M free tokens daily for life. Top up at https://apinex.bond/billing\",\"type\":\"billing_error\",\"param\":null,\"code\":null}}",
       "resume": null,
       "faits": [],
       "provider": "apinex",
       "cle_env": "APINEX_API_KEY",
+      "modele": "free/gpt-6-luna",
       "extraction": "skip"
     },
     "ordre": false,

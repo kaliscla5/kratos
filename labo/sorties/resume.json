@@ -1,20 +1,20 @@
 {
   "role": "resumeur",
   "sources": [
-    "labo\\agents\\sources\\note-tenue.md",
+    "labo\\agents\\sources\\note-barre-retour.md",
     "labo/sorties/lecture.json",
     "labo\\strategies\\CONTRAT.md"
   ],
   "idees": [
-    "Une tenue trop longue laisse filer la plus mauvaise descente",
-    "Sortir quand le sens de la pause s'inverse évite de rendre le gain",
-    "Filtrer les séances sans mouvement net réduit le bruit",
-    "Une confirmation après la pause limite les fausses reprises",
+    "Le prix dans une fenêtre, hors milieu, tend à revenir vers ce milieu",
+    "Le stop juste hors bord limite la descente si le retour échoue",
+    "Une fenêtre un peu plus large ou plus courte change le cadre sans inventer de séance",
+    "Diversifier vers la barre évite de recloner une pause déjà saturée",
     "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge",
     "Pas de look-ahead : décider seulement avec les bougies déjà closes"
   ],
   "motif": "synthèse lecture + contrat, sans chiffre marché",
-  "horodatage": "2026-12-19T19:09:40.562581+00:00",
+  "horodatage": "2026-12-20T00:56:29.729275+00:00",
   "ordre": false,
   "live": false
 }
