@@ -116,6 +116,7 @@ Après Faiseur / boucle : `python -m labo.agents.materialiser --ecrire --limite 
 - soft-skip si déjà catalogue / déjà jugé / fichier présent / famille inconnue / live-ordre (anti-doublon in-batch)
 - **pause anti-spam juge** : env / var repo `KRATOS_PAUSE_MATERIALISER` ∈ `{1,true,oui,on}` → `etat=pause`, **0** fichier (pas de path trigger). Actions : défaut `0` (écrit les grilles) si var absente. Re-pause : var = `1`. Faiseur peut encore écrire `proposition.json`.
 - `agents.yml` publie `labo/strategies/**` avec `GITHUB_TOKEN` (github-actions[bot]) : GitHub ne déclenche **aucun** workflow sur un tel push, donc le path trigger de `juge.yml` ne part pas. Relais : `declencher-juge.yml` (`workflow_run` après agents réussi) lance `juge.yml` par `workflow_dispatch` si des grilles/la barre sont plus récentes que le dernier juge réussi ; filet : cron `juge.yml` 08:47 / 20:47 UTC. Pas de PAT.
+- Ce juge dispatché par le bot ne déclenche pas non plus le `workflow_run` Faiseur de `agents.yml`. Après succès, `declencher-juge.yml` attend ce run puis lance `agents.yml` `role=faiseur`, sauf si un run agents est déjà en file. Le juge `schedule` garde le chaînage `workflow_run`.
 - live / ordre / `INTERRUPTEUR` **inchangés** (éteints)
 - LLM agents = Éclaireur seulement ; Lecteur / Résumeur / Faiseur restent déterministes
 - Actions (`agents.yml`) : `LLM_ROUTER=1` + secret `APINEX_API_KEY` → volume free Apinex ; fallback secret `XAI_API_KEY`. Live OFF.
@@ -146,7 +147,8 @@ python -m labo.sorties.ecrire
 | Déclencheur | Rôle | Cadence |
 | --- | --- | --- |
 | `schedule` cron `17 7,11,15,23 * * *` UTC | `boucle` | 4×/jour (≈ 08:17 / 12:17 / 16:17 / 00:17 Europe/Paris hiver) |
-| `workflow_run` après **Passage du juge** réussi | `faiseur` | chaînage post-juge (pas de fetch web) + materialiser |
+| `workflow_run` après **Passage du juge** réussi | `faiseur` | chaînage post-juge planifié (pas de fetch web) + materialiser |
+| `declencher-juge.yml` après juge bot réussi | `faiseur` | le dispatch bot ne produit pas de `workflow_run` ; le relais attend le juge puis dispatch |
 | `workflow_dispatch` | `eclaireur` \| `lecteur` \| `resumeur` \| `faiseur` \| `boucle` | manuel |
 
 Éclaireur / boucle : fetch allowlist + résumé LLM si secret présent.

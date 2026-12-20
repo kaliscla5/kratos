@@ -11,6 +11,12 @@ name: Déclencher le juge
 # Workflow séparé (pas un job d'agents.yml) : le groupe de concurrence `kratos` de juge.yml
 # est en cancel-in-progress et annulerait le run agents encore actif.
 # Filet : juge.yml a aussi un cron.
+#
+# Après ce juge dispatché par GITHUB_TOKEN, GitHub ne déclenche pas le
+# workflow_run de agents.yml (acteur github-actions[bot]). Le Faiseur
+# post-juge ne part donc pas. Ce relais attend la fin du juge qu'il a lancé,
+# puis dispatch agents.yml role=faiseur. Le juge planifié (acteur humain /
+# schedule) continue de déclencher agents.yml par workflow_run.
 on:
   workflow_run:
     workflows: ["Agents (Éclaireur / Lecteur / Résumeur / Faiseur)"]
@@ -27,7 +33,8 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Le juge peut durer jusqu'à 350 min ; ce job attend sa fin avant le Faiseur.
+    timeout-minutes: 360
     steps:
       - name: Lancer le juge si des grilles sont en attente
         env:
@@ -57,9 +64,35 @@ jobs:
               attente=1
             fi
           done
-          if [ "$attente" = "1" ]; then
-            gh workflow run juge.yml -R "$REPO" --ref "$BRANCHE"
-            echo "juge.yml lancé (workflow_dispatch)"
-          else
+          if [ "$attente" != "1" ]; then
             echo "rien d'inédit depuis le dernier juge : pas de lancement"
+            exit 0
           fi
+          sortie=$(gh workflow run juge.yml -R "$REPO" --ref "$BRANCHE")
+          echo "$sortie"
+          echo "juge.yml lancé (workflow_dispatch)"
+          run_id=$(printf '%s\n' "$sortie" | sed -n 's#.*/actions/runs/\([0-9][0-9]*\).*#\1#p' | head -n 1)
+          if [ -z "$run_id" ]; then
+            sleep 8
+            run_id=$(gh run list -R "$REPO" --workflow juge.yml --event workflow_dispatch --limit 1 \
+              --json databaseId --jq '.[0].databaseId // empty')
+          fi
+          if [ -z "$run_id" ]; then
+            echo "run juge introuvable après dispatch"
+            exit 1
+          fi
+          echo "attente du juge $run_id"
+          gh run watch "$run_id" -R "$REPO" --exit-status
+          conclusion=$(gh run view "$run_id" -R "$REPO" --json conclusion --jq '.conclusion')
+          if [ "$conclusion" != "success" ]; then
+            echo "juge $run_id conclusion=$conclusion : Faiseur non lancé"
+            exit 1
+          fi
+          agentsEnCours=$(gh run list -R "$REPO" --workflow agents.yml --json status \
+            --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$agentsEnCours" != "0" ]; then
+            echo "agents déjà en file / en cours ($agentsEnCours) : Faiseur non relancé"
+            exit 0
+          fi
+          gh workflow run agents.yml -R "$REPO" --ref "$BRANCHE" -f role=faiseur
+          echo "Faiseur lancé après juge $run_id"
