@@ -129,18 +129,18 @@
       ]
     }
   },
-  "horodatage": "2026-12-20T08:50:47.111868+00:00",
+  "horodatage": "2026-12-20T08:51:53.112752+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté.",
   "sante": {
     "ok": true,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-20T08:50:47.111868+00:00",
+    "battement_horodatage": "2026-12-20T08:51:53.112752+00:00",
     "battement_age_s": 0,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-18T21:59:00+00:00",
-    "donnees_age_s": 125507,
+    "donnees_age_s": 125573,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": false,
