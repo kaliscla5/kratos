@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-21T23:08:14.018583+00:00",
+  "horodatage": "2026-12-21T23:09:08.485107+00:00",
   "etape": 2,
   "produit": "Artémis",
   "live": false,
@@ -93,7 +93,7 @@
           "2026-12-02"
         ],
         "dernieres": [
-          "2026-12-17T23:00:00+00:00"
+          "2026-12-20T23:00:00+00:00"
         ]
       },
       "seuil": "même fenêtre",
@@ -103,9 +103,9 @@
       "id": "seances",
       "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
       "ok": false,
-      "mesure": 12,
+      "mesure": 13,
       "seuil": 20,
-      "motif": "12 séance(s) close(s) (min 20)"
+      "motif": "13 séance(s) close(s) (min 20)"
     },
     {
       "id": "pas_de_swap_auto",
@@ -132,14 +132,14 @@
     "journal": "journal.json",
     "etat": "ouvert",
     "ouvert_le": "2026-12-02",
-    "derniere_bougie_fermee": "2026-12-17T23:00:00+00:00",
+    "derniere_bougie_fermee": "2026-12-20T23:00:00+00:00",
     "score_juge": 695.12,
     "nombre_trades_fermes": 3,
     "resultat_net_usd": 118.01,
     "position_ouverte": true,
     "live": false,
     "ordre_reel": false,
-    "seances_closes": 12,
+    "seances_closes": 13,
     "compte_usd": 10000.0,
     "equity_fermee_usd": 10118.01,
     "perte_max_usd": 69.09,
@@ -158,14 +158,14 @@
       "journal": "carnets/shadow-2255.json",
       "etat": "ouvert",
       "ouvert_le": "2026-12-02",
-      "derniere_bougie_fermee": "2026-12-17T23:00:00+00:00",
+      "derniere_bougie_fermee": "2026-12-20T23:00:00+00:00",
       "score_juge": 1059.18,
       "nombre_trades_fermes": 4,
       "resultat_net_usd": 84.71,
       "position_ouverte": true,
       "live": false,
       "ordre_reel": false,
-      "seances_closes": 12,
+      "seances_closes": 13,
       "compte_usd": 10000.0,
       "equity_fermee_usd": 10084.71,
       "perte_max_usd": 69.12,
@@ -183,14 +183,14 @@
       "journal": "carnets/shadow-2155.json",
       "etat": "ouvert",
       "ouvert_le": "2026-12-02",
-      "derniere_bougie_fermee": "2026-12-17T23:00:00+00:00",
+      "derniere_bougie_fermee": "2026-12-20T23:00:00+00:00",
       "score_juge": 892.48,
       "nombre_trades_fermes": 4,
       "resultat_net_usd": 84.71,
       "position_ouverte": true,
       "live": false,
       "ordre_reel": false,
-      "seances_closes": 12,
+      "seances_closes": 13,
       "compte_usd": 10000.0,
       "equity_fermee_usd": 10084.71,
       "perte_max_usd": 69.12,
@@ -246,7 +246,7 @@
               "2026-12-02"
             ],
             "dernieres": [
-              "2026-12-17T23:00:00+00:00"
+              "2026-12-20T23:00:00+00:00"
             ]
           },
           "seuil": "même fenêtre",
@@ -256,9 +256,9 @@
           "id": "seances",
           "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
           "ok": false,
-          "mesure": 12,
+          "mesure": 13,
           "seuil": 20,
-          "motif": "12 séance(s) close(s) (min 20)"
+          "motif": "13 séance(s) close(s) (min 20)"
         },
         {
           "id": "trades",
@@ -369,7 +369,7 @@
               "2026-12-02"
             ],
             "dernieres": [
-              "2026-12-17T23:00:00+00:00"
+              "2026-12-20T23:00:00+00:00"
             ]
           },
           "seuil": "même fenêtre",
@@ -379,9 +379,9 @@
           "id": "seances",
           "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
           "ok": false,
-          "mesure": 12,
+          "mesure": 13,
           "seuil": 20,
-          "motif": "12 séance(s) close(s) (min 20)"
+          "motif": "13 séance(s) close(s) (min 20)"
         },
         {
           "id": "trades",
