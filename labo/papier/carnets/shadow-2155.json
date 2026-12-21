@@ -187,17 +187,44 @@
         "statut": "refusé",
         "motif": "interrupteur éteint : aucun ordre envoyé"
       }
+    },
+    {
+      "evenement": "entree",
+      "unite": "1j",
+      "bougie_t": "2026-12-20T23:00:00+00:00",
+      "entree_t": "2026-12-20T23:00:00+00:00",
+      "mode": "papier",
+      "live": false,
+      "horodatage": "2026-12-21T05:55:58.473098+00:00",
+      "sens": -1,
+      "prix_ref": 3657.09,
+      "prix_entree": 3657.09,
+      "stop": 3747.62,
+      "onces": 1.1189,
+      "compte_avant": 10084.71,
+      "garde_fou": "refusé : risque 101.29 USD > 1 % du compte",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "pas de demande : garde-fou"
+      },
+      "note": "Trade compté comme au juge (taille calculée à la clôture de décision) ; le garde-fou du robot aurait refusé cette demande."
     }
   ],
-  "position": null,
+  "position": {
+    "sens": -1,
+    "prix_entree": 3657.09,
+    "stop": 3747.62,
+    "bougie_entree": "2026-12-20T23:00:00+00:00",
+    "unite": "1j",
+    "onces": 1.1189,
+    "prix_mark": 3660.03,
+    "resultat_latent_usd": -3.29,
+    "mark_horodatage": "2026-12-21T05:55:58.473098+00:00"
+  },
   "unite_papier": "1j",
   "note": "Journal ouvert. pausegain-1j rejouée par le moteur du juge sur les bougies 1j : décisions sur closes seulement, fills/stops aussi sur la séance courante (minutes réelles). Coûts du juge (spread, glissement, frais de nuit et d'ouverture). Mode papier. Live verrouillé. Aucun ordre réel.",
-  "en_attente": {
-    "sens": -1,
-    "stop": 3747.62,
-    "texte": "entrée décidée à la dernière clôture, exécutée à l'ouverture suivante"
-  },
-  "derniere_bougie_traitee": "2026-12-17T23:00:00+00:00",
+  "en_attente": null,
+  "derniere_bougie_traitee": "2026-12-20T23:00:00+00:00",
   "derniere_bougie_fermee": "2026-12-17T23:00:00+00:00",
-  "seance_courante": null
+  "seance_courante": "2026-12-20T23:00:00+00:00"
 }

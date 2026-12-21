@@ -10,10 +10,10 @@
     "amplitude": 1.7,
     "tenue": 6
   },
-  "dernier_prix_labo": 3658.590088,
+  "dernier_prix_labo": 3660.030029,
   "source_prix": "spot_public",
-  "stop": 3622.00418712,
-  "onces": 2.7333,
+  "stop": 3623.42972871,
+  "onces": 2.7322,
   "ordre": {
     "statut": "refusé",
     "motif": "interrupteur éteint : aucun ordre envoyé"
@@ -23,33 +23,73 @@
     "etat": "multi",
     "multi": true,
     "nombre_carnets": 3,
-    "lignes_ajoutees": 0,
-    "position": null,
+    "lignes_ajoutees": 1,
+    "position": {
+      "sens": -1,
+      "prix_entree": 3657.09,
+      "stop": 3726.61,
+      "bougie_entree": "2026-12-20T23:00:00+00:00",
+      "unite": "1j",
+      "onces": 1.4429,
+      "prix_mark": 3660.03,
+      "resultat_latent_usd": -4.24,
+      "mark_horodatage": "2026-12-21T05:55:58.473098+00:00"
+    },
     "resultat_net_usd": 118.01,
     "carnets": [
       {
         "id": "official",
         "role": "official",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
         "resultat_net_usd": 118.01,
-        "position": null
+        "position": {
+          "sens": -1,
+          "prix_entree": 3657.09,
+          "stop": 3726.61,
+          "bougie_entree": "2026-12-20T23:00:00+00:00",
+          "unite": "1j",
+          "onces": 1.4429,
+          "prix_mark": 3660.03,
+          "resultat_latent_usd": -4.24,
+          "mark_horodatage": "2026-12-21T05:55:58.473098+00:00"
+        }
       },
       {
         "id": "shadow-2255",
         "role": "shadow",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
         "resultat_net_usd": 84.71,
-        "position": null
+        "position": {
+          "sens": -1,
+          "prix_entree": 3657.09,
+          "stop": 3747.62,
+          "bougie_entree": "2026-12-20T23:00:00+00:00",
+          "unite": "1j",
+          "onces": 1.1189,
+          "prix_mark": 3660.03,
+          "resultat_latent_usd": -3.29,
+          "mark_horodatage": "2026-12-21T05:55:58.473098+00:00"
+        }
       },
       {
         "id": "shadow-2155",
         "role": "shadow",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
         "resultat_net_usd": 84.71,
-        "position": null
+        "position": {
+          "sens": -1,
+          "prix_entree": 3657.09,
+          "stop": 3747.62,
+          "bougie_entree": "2026-12-20T23:00:00+00:00",
+          "unite": "1j",
+          "onces": 1.1189,
+          "prix_mark": 3660.03,
+          "resultat_latent_usd": -3.29,
+          "mark_horodatage": "2026-12-21T05:55:58.473098+00:00"
+        }
       }
     ],
     "comparaison": {
@@ -73,8 +113,18 @@
         "gel_bascule": true,
         "nombre_trades_fermes": 3,
         "resultat_net_usd": 118.01,
-        "position_ouverte": false,
-        "position": null,
+        "position_ouverte": true,
+        "position": {
+          "sens": -1,
+          "prix_entree": 3657.09,
+          "stop": 3726.61,
+          "bougie_entree": "2026-12-20T23:00:00+00:00",
+          "unite": "1j",
+          "onces": 1.4429,
+          "prix_mark": 3660.03,
+          "resultat_latent_usd": -4.24,
+          "mark_horodatage": "2026-12-21T05:55:58.473098+00:00"
+        },
         "live": false,
         "ordre_reel": false,
         "note": "Championne officielle (ENG-158). Gel inchangé."
@@ -96,8 +146,18 @@
           "gel_bascule": false,
           "nombre_trades_fermes": 4,
           "resultat_net_usd": 84.71,
-          "position_ouverte": false,
-          "position": null,
+          "position_ouverte": true,
+          "position": {
+            "sens": -1,
+            "prix_entree": 3657.09,
+            "stop": 3747.62,
+            "bougie_entree": "2026-12-20T23:00:00+00:00",
+            "unite": "1j",
+            "onces": 1.1189,
+            "prix_mark": 3660.03,
+            "resultat_latent_usd": -3.29,
+            "mark_horodatage": "2026-12-21T05:55:58.473098+00:00"
+          },
           "live": false,
           "ordre_reel": false,
           "note": "Confirmée v5 qui bat l'officiel au score — shadow paper pour preuve_stats future. Ne remplace pas l'officiel.",
@@ -119,8 +179,18 @@
           "gel_bascule": false,
           "nombre_trades_fermes": 4,
           "resultat_net_usd": 84.71,
-          "position_ouverte": false,
-          "position": null,
+          "position_ouverte": true,
+          "position": {
+            "sens": -1,
+            "prix_entree": 3657.09,
+            "stop": 3747.62,
+            "bougie_entree": "2026-12-20T23:00:00+00:00",
+            "unite": "1j",
+            "onces": 1.1189,
+            "prix_mark": 3660.03,
+            "resultat_latent_usd": -3.29,
+            "mark_horodatage": "2026-12-21T05:55:58.473098+00:00"
+          },
           "live": false,
           "ordre_reel": false,
           "note": "2e confirmée v5 qui bat l'officiel (score ~892). Shadow parallèle.",
@@ -129,28 +199,22 @@
       ]
     }
   },
-  "horodatage": "2026-12-21T05:54:52.353193+00:00",
-  "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté. Alerte : Données anciennes (55 h) pendant la séance : la collecte n'a pas rafraîchi les bougies.",
+  "horodatage": "2026-12-21T05:55:58.473098+00:00",
+  "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté.",
   "sante": {
-    "ok": false,
+    "ok": true,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-21T05:54:52.353193+00:00",
+    "battement_horodatage": "2026-12-21T05:55:58.473098+00:00",
     "battement_age_s": 0,
     "battement_stale": false,
     "battement_max_s": 1200,
-    "donnees_horodatage": "2026-12-18T21:59:00+00:00",
-    "donnees_age_s": 201352,
-    "donnees_stale": true,
+    "donnees_horodatage": "2026-12-21T05:54:00+00:00",
+    "donnees_age_s": 118,
+    "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
-    "alertes": [
-      {
-        "code": "donnees_stale",
-        "gravite": "alerte",
-        "texte": "Données anciennes (55 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
-      }
-    ],
+    "alertes": [],
     "runner": "ubuntu-latest",
     "note": "Robot démo sur cloud ubuntu-latest : la veille PC-KALIS ne coupe pas le papier. Live OFF."
   }
