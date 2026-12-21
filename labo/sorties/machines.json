@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-21T14:09:01.497948+00:00",
+  "horodatage": "2026-12-21T14:10:07.823084+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
@@ -12,7 +12,7 @@
       "dernier_succes": "2026-12-11T07:50:35.334211+00:00"
     },
     "robot_demo": {
-      "dernier_succes": "2026-12-21T14:08:58.212331+00:00"
+      "dernier_succes": "2026-12-21T14:10:04.511478+00:00"
     }
   },
   "courtier": "TradeLocker démo, lecture seule",
@@ -25,18 +25,18 @@
       "statut": "refusé",
       "motif": "interrupteur éteint : aucun ordre envoyé"
     },
-    "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté. Alerte : Données anciennes (7 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
+    "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté. Alerte : Données anciennes (8 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
   },
   "sante": {
     "ok": false,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-21T14:08:58.212331+00:00",
+    "battement_horodatage": "2026-12-21T14:10:04.511478+00:00",
     "battement_age_s": 3,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-21T06:09:00+00:00",
-    "donnees_age_s": 28801,
+    "donnees_age_s": 28867,
     "donnees_stale": true,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
