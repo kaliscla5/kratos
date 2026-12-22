@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-22T23:27:44.255941+00:00",
+  "horodatage": "2026-12-22T23:28:49.571065+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
@@ -12,7 +12,7 @@
       "dernier_succes": "2026-12-11T07:50:35.334211+00:00"
     },
     "robot_demo": {
-      "dernier_succes": "2026-12-22T23:27:41.773314+00:00"
+      "dernier_succes": "2026-12-22T23:28:47.137601+00:00"
     }
   },
   "courtier": "TradeLocker démo, lecture seule",
@@ -25,18 +25,18 @@
       "statut": "refusé",
       "motif": "interrupteur éteint : aucun ordre envoyé"
     },
-    "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté. Alerte : Données anciennes (3 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
+    "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté. Alerte : Données anciennes (4 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
   },
   "sante": {
     "ok": false,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-22T23:27:41.773314+00:00",
+    "battement_horodatage": "2026-12-22T23:28:47.137601+00:00",
     "battement_age_s": 2,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-22T19:28:00+00:00",
-    "donnees_age_s": 14384,
+    "donnees_age_s": 14449,
     "donnees_stale": true,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
@@ -44,7 +44,7 @@
       {
         "code": "donnees_stale",
         "gravite": "alerte",
-        "texte": "Données anciennes (3 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
+        "texte": "Données anciennes (4 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
       }
     ],
     "runner": "ubuntu-latest",
@@ -54,7 +54,7 @@
     {
       "code": "donnees_stale",
       "gravite": "alerte",
-      "texte": "Données anciennes (3 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
+      "texte": "Données anciennes (4 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
     }
   ]
 }
