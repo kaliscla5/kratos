@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-22T03:57:11.914914+00:00",
+  "horodatage": "2026-12-22T03:58:07.517559+00:00",
   "etape": 4,
   "etat": "proposition_prete",
   "devise": "L'IA propose, le code juge. Grille auto depuis proposition ; live / ordre éteints.",
@@ -868,33 +868,32 @@
     "live": false
   },
   "lecture": {
-    "source": "labo\\agents\\sources\\note-familles-or.md",
+    "source": "labo\\agents\\sources\\note-barre-retour.md",
     "idees": [
-      "La famille pause entre après une fenêtre calme étroite et suit son sens, stop au bord opposé",
-      "La famille barre cherche un retour vers le milieu d'une fenêtre récente, stop juste hors bord",
-      "La famille londres joue la première cassure du range asiatique filtrée par la tendance horaire",
-      "La famille newyork casse le même range asiatique pendant l'ouverture américaine",
-      "La famille orc continue après la petite range d'ouverture de New York dans le sens de la moyenne"
+      "Le prix dans une fenêtre, hors milieu, tend à revenir vers ce milieu",
+      "Le stop juste hors bord limite la descente si le retour échoue",
+      "Une fenêtre un peu plus large ou plus courte change le cadre sans inventer de séance",
+      "Diversifier vers la barre évite de recloner une pause déjà saturée"
     ],
-    "horodatage": "2026-12-21T16:57:26.601418+00:00",
+    "horodatage": "2026-12-22T03:57:30.510973+00:00",
     "ordre": false,
     "live": false
   },
   "resume": {
     "sources": [
-      "labo\\agents\\sources\\note-familles-or.md",
+      "labo\\agents\\sources\\note-barre-retour.md",
       "labo/sorties/lecture.json",
       "labo\\strategies\\CONTRAT.md"
     ],
     "idees": [
-      "La famille pause entre après une fenêtre calme étroite et suit son sens, stop au bord opposé",
-      "La famille barre cherche un retour vers le milieu d'une fenêtre récente, stop juste hors bord",
-      "La famille londres joue la première cassure du range asiatique filtrée par la tendance horaire",
-      "La famille newyork casse le même range asiatique pendant l'ouverture américaine",
-      "La famille orc continue après la petite range d'ouverture de New York dans le sens de la moyenne",
-      "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge"
+      "Le prix dans une fenêtre, hors milieu, tend à revenir vers ce milieu",
+      "Le stop juste hors bord limite la descente si le retour échoue",
+      "Une fenêtre un peu plus large ou plus courte change le cadre sans inventer de séance",
+      "Diversifier vers la barre évite de recloner une pause déjà saturée",
+      "Une seule hypothèse à la fois : un levier ou une famille, grille écrite avant le juge",
+      "Pas de look-ahead : décider seulement avec les bougies déjà closes"
     ],
-    "horodatage": "2026-12-21T16:57:26.601418+00:00",
+    "horodatage": "2026-12-22T03:57:30.510973+00:00",
     "ordre": false,
     "live": false
   },
@@ -935,7 +934,7 @@
       "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd-technicals.md",
       "labo\\agents\\sources\\web-www-tradingview-com-symbols-xauusd.md"
     ],
-    "horodatage": "2026-12-21T16:57:26.601418+00:00",
+    "horodatage": "2026-12-22T03:57:30.510973+00:00",
     "llm": {
       "etat": "skip",
       "motif": "aucune nouvelle source a resumer (cle OK)",

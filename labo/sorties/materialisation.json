@@ -1,174 +1,11 @@
 {
-  "etat": "ecrit",
-  "motif": "3 stratégie(s) matérialisée(s) (limite 16)",
+  "etat": "skip",
+  "motif": "aucune inédite (limite 16, 25 skip(s), prochaines=16)",
   "limite": 16,
-  "ecrits": 3,
+  "ecrits": 0,
   "prets": 0,
-  "skips": 23,
-  "items": [
-    {
-      "etat": "ecrit",
-      "nom": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p75",
-      "classe": "Pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p75",
-      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p75-15min",
-      "famille_source": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625-15min",
-      "racine": "pullback",
-      "parent": "Pullback",
-      "unite": "15min",
-      "params": {
-        "atr": 21,
-        "buffer_atr": 1.0,
-        "cap_atr": 1.75,
-        "ema_lente": 200,
-        "ema_pullback": 21,
-        "ema_rapide": 50,
-        "objectif_r": 2.625,
-        "swing": 8
-      },
-      "delta_grille": {
-        "cap_atr": 1.75
-      },
-      "grille": {
-        "atr": [
-          21
-        ],
-        "buffer_atr": [
-          1.0
-        ],
-        "cap_atr": [
-          1.75
-        ],
-        "ema_lente": [
-          200
-        ],
-        "ema_pullback": [
-          21
-        ],
-        "ema_rapide": [
-          50
-        ],
-        "objectif_r": [
-          2.625
-        ],
-        "swing": [
-          8
-        ]
-      },
-      "chemin": "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p75.py",
-      "motif": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625 : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier cap_atr=1.75 (saute le déjà jugé).",
-      "ecrit": true,
-      "ordre": false,
-      "live": false
-    },
-    {
-      "etat": "ecrit",
-      "nom": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p5",
-      "classe": "Pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p5",
-      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p5-15min",
-      "famille_source": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625-15min",
-      "racine": "pullback",
-      "parent": "Pullback",
-      "unite": "15min",
-      "params": {
-        "atr": 21,
-        "buffer_atr": 1.0,
-        "cap_atr": 1.5,
-        "ema_lente": 200,
-        "ema_pullback": 21,
-        "ema_rapide": 50,
-        "objectif_r": 2.625,
-        "swing": 8
-      },
-      "delta_grille": {
-        "cap_atr": 1.5
-      },
-      "grille": {
-        "atr": [
-          21
-        ],
-        "buffer_atr": [
-          1.0
-        ],
-        "cap_atr": [
-          1.5
-        ],
-        "ema_lente": [
-          200
-        ],
-        "ema_pullback": [
-          21
-        ],
-        "ema_rapide": [
-          50
-        ],
-        "objectif_r": [
-          2.625
-        ],
-        "swing": [
-          8
-        ]
-      },
-      "chemin": "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p5.py",
-      "motif": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625 : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier cap_atr=1.5 (saute le déjà jugé).",
-      "ecrit": true,
-      "ordre": false,
-      "live": false
-    },
-    {
-      "etat": "ecrit",
-      "nom": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr1p75",
-      "classe": "Pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr1p75",
-      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr1p75-15min",
-      "famille_source": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625-15min",
-      "racine": "pullback",
-      "parent": "Pullback",
-      "unite": "15min",
-      "params": {
-        "atr": 21,
-        "buffer_atr": 1.0,
-        "cap_atr": 1.75,
-        "ema_lente": 200,
-        "ema_pullback": 21,
-        "ema_rapide": 50,
-        "objectif_r": 2.5625,
-        "swing": 8
-      },
-      "delta_grille": {
-        "cap_atr": 1.75
-      },
-      "grille": {
-        "atr": [
-          21
-        ],
-        "buffer_atr": [
-          1.0
-        ],
-        "cap_atr": [
-          1.75
-        ],
-        "ema_lente": [
-          200
-        ],
-        "ema_pullback": [
-          21
-        ],
-        "ema_rapide": [
-          50
-        ],
-        "objectif_r": [
-          2.5625
-        ],
-        "swing": [
-          8
-        ]
-      },
-      "chemin": "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr1p75.py",
-      "motif": "Variante de pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625 : stop plus près ou moins de trades pour tenir la perte max en recherche. — levier cap_atr=1.75 (saute le déjà jugé).",
-      "ecrit": true,
-      "ordre": false,
-      "live": false
-    }
-  ],
+  "skips": 25,
+  "items": [],
   "skips_detail": [
     {
       "etat": "skip",
@@ -272,6 +109,16 @@
     },
     {
       "etat": "skip",
+      "motif": "aucun levier inédit pour pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625-15min {'atr': 21, 'buffer_atr': 1.0, 'cap_atr': 2.0, 'ema_lente': 200, 'ema_pullback': 21, 'ema_rapide': 50, 'objectif_r': 2.625, 'swing': 8} — tous les crans candidats déjà jugés",
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625-15min"
+    },
+    {
+      "etat": "skip",
+      "motif": "aucun levier inédit pour pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625-15min {'atr': 21, 'buffer_atr': 1.0, 'cap_atr': 2.0, 'ema_lente': 200, 'ema_pullback': 21, 'ema_rapide': 50, 'objectif_r': 2.5625, 'swing': 8} — tous les crans candidats déjà jugés",
+      "strategie_id": "pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625-15min"
+    },
+    {
+      "etat": "skip",
       "motif": "densifier stoppé (recherche en perte) : tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75-15min",
       "strategie_id": "tjrbreakevenr0p75breakevenr0p5objectifr3heuresortie21objectifr2p75-15min"
     },
@@ -304,27 +151,13 @@
       "etat": "skip",
       "motif": "densifier stoppé (recherche en perte) : newyork-15min",
       "strategie_id": "newyork-15min"
-    },
-    {
-      "etat": "skip",
-      "motif": "densifier stoppé (recherche en perte) : newyorkobjectifr2p5-15min",
-      "strategie_id": "newyorkobjectifr2p5-15min"
-    },
-    {
-      "etat": "skip",
-      "motif": "densifier stoppé (recherche en perte) : orcobjectifr2p75heuresortie23-15min",
-      "strategie_id": "orcobjectifr2p75heuresortie23-15min"
     }
   ],
-  "chemins": [
-    "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p75.py",
-    "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625capatr1p5.py",
-    "labo\\strategies\\pullbackswing8objectifr1p75objectifr2p5objectifr3objectifr2p75atr21objectifr2p625objectifr2p5625capatr1p75.py"
-  ],
-  "horodatage": "2026-12-19T23:37:33.358507+00:00",
+  "chemins": [],
+  "horodatage": "2026-12-22T03:58:05.898823+00:00",
   "role": "materialiser",
   "batch": true,
-  "ecrit": true,
+  "ecrit": false,
   "ordre": false,
   "live": false
 }
