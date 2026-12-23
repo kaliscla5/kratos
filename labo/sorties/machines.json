@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-23T22:59:57.973779+00:00",
+  "horodatage": "2026-12-23T23:01:04.376241+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
@@ -12,7 +12,7 @@
       "dernier_succes": "2026-12-11T07:50:35.334211+00:00"
     },
     "robot_demo": {
-      "dernier_succes": "2026-12-23T22:59:54.835520+00:00"
+      "dernier_succes": "2026-12-23T23:01:01.351220+00:00"
     }
   },
   "courtier": "TradeLocker démo, lecture seule",
@@ -31,15 +31,15 @@
     "ok": true,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-23T22:59:54.835520+00:00",
+    "battement_horodatage": "2026-12-23T23:01:01.351220+00:00",
     "battement_age_s": 3,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-23T21:23:00+00:00",
-    "donnees_age_s": 5817,
+    "donnees_age_s": 5884,
     "donnees_stale": false,
     "donnees_max_s": 10800,
-    "seance_ouverte": false,
+    "seance_ouverte": true,
     "alertes": [],
     "runner": "ubuntu-latest",
     "note": "Robot démo sur cloud ubuntu-latest : la veille PC-KALIS ne coupe pas le papier. Live OFF."
