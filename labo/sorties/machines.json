@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-23T03:32:39.143239+00:00",
+  "horodatage": "2026-12-23T03:33:45.306187+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
@@ -12,7 +12,7 @@
       "dernier_succes": "2026-12-11T07:50:35.334211+00:00"
     },
     "robot_demo": {
-      "dernier_succes": "2026-12-23T03:32:35.971835+00:00"
+      "dernier_succes": "2026-12-23T03:33:42.068278+00:00"
     }
   },
   "courtier": "TradeLocker démo, lecture seule",
@@ -25,24 +25,36 @@
       "statut": "refusé",
       "motif": "interrupteur éteint : aucun ordre envoyé"
     },
-    "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
+    "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté. Alerte : Données anciennes (3 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
   },
   "sante": {
-    "ok": true,
+    "ok": false,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-23T03:32:35.971835+00:00",
+    "battement_horodatage": "2026-12-23T03:33:42.068278+00:00",
     "battement_age_s": 3,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-23T00:33:00+00:00",
-    "donnees_age_s": 10779,
-    "donnees_stale": false,
+    "donnees_age_s": 10845,
+    "donnees_stale": true,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
-    "alertes": [],
+    "alertes": [
+      {
+        "code": "donnees_stale",
+        "gravite": "alerte",
+        "texte": "Données anciennes (3 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
+      }
+    ],
     "runner": "ubuntu-latest",
     "note": "Robot démo sur cloud ubuntu-latest : la veille PC-KALIS ne coupe pas le papier. Live OFF."
   },
-  "alertes": []
+  "alertes": [
+    {
+      "code": "donnees_stale",
+      "gravite": "alerte",
+      "texte": "Données anciennes (3 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
+    }
+  ]
 }
