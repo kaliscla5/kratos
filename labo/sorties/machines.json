@@ -1,12 +1,12 @@
 {
-  "horodatage": "2026-12-23T00:49:17.893054+00:00",
+  "horodatage": "2026-12-23T00:49:23.872483+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
       "dernier_succes": "2026-12-23T00:34:51.622050+00:00"
     },
     "juge": {
-      "dernier_succes": "2026-12-22T16:15:20+00:00"
+      "dernier_succes": "2026-12-23T00:49:10+00:00"
     },
     "sonde": {
       "dernier_succes": "2026-12-11T07:50:35.334211+00:00"
@@ -32,11 +32,11 @@
     "live": false,
     "ordre_reel": false,
     "battement_horodatage": "2026-12-23T00:49:14.634597+00:00",
-    "battement_age_s": 3,
+    "battement_age_s": 9,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-23T00:33:00+00:00",
-    "donnees_age_s": 977,
+    "donnees_age_s": 983,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
