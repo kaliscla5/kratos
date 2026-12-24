@@ -1,9 +1,9 @@
 {
-  "horodatage": "2026-12-24T02:46:46.882238+00:00",
+  "horodatage": "2026-12-24T02:47:42.264110+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
-      "dernier_succes": "2026-12-23T21:24:42.474090+00:00"
+      "dernier_succes": "2026-12-24T02:47:31.395743+00:00"
     },
     "juge": {
       "dernier_succes": "2026-12-24T00:56:39+00:00"
@@ -28,33 +28,21 @@
     "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté. Alerte : Données anciennes (5 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
   },
   "sante": {
-    "ok": false,
+    "ok": true,
     "live": false,
     "ordre_reel": false,
     "battement_horodatage": "2026-12-24T02:46:44.444405+00:00",
-    "battement_age_s": 2,
+    "battement_age_s": 57,
     "battement_stale": false,
     "battement_max_s": 1200,
-    "donnees_horodatage": "2026-12-23T21:23:00+00:00",
-    "donnees_age_s": 19426,
-    "donnees_stale": true,
+    "donnees_horodatage": "2026-12-24T02:46:00+00:00",
+    "donnees_age_s": 102,
+    "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
-    "alertes": [
-      {
-        "code": "donnees_stale",
-        "gravite": "alerte",
-        "texte": "Données anciennes (5 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
-      }
-    ],
+    "alertes": [],
     "runner": "ubuntu-latest",
     "note": "Robot démo sur cloud ubuntu-latest : la veille PC-KALIS ne coupe pas le papier. Live OFF."
   },
-  "alertes": [
-    {
-      "code": "donnees_stale",
-      "gravite": "alerte",
-      "texte": "Données anciennes (5 h) pendant la séance : la collecte n'a pas rafraîchi les bougies."
-    }
-  ]
+  "alertes": []
 }
