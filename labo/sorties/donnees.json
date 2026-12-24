@@ -1,11 +1,11 @@
 {
-  "horodatage": "2026-12-24T06:38:49.382301+00:00",
+  "horodatage": "2026-12-24T10:43:16.945850+00:00",
   "sources": {
     "tradelocker": {
       "premier": "2023-03-02",
       "dernier": "2026-12-24",
       "jours": 1188,
-      "bougies": 1352156,
+      "bougies": 1352401,
       "trous": [
         {
           "debut": "2026-11-02T05:00:00+00:00",
@@ -3167,8 +3167,8 @@
     }
   },
   "dernier_cours": {
-    "t": "2026-12-24T06:37:00+00:00",
-    "c": 3654.68
+    "t": "2026-12-24T10:42:00+00:00",
+    "c": 3646.58
   },
-  "texte": "1188 jours de bougies minute, du 2023-03-02 au 2026-12-24 ; 631 trous signalés. Séance UTC 2026-12-24 rafraîchie (397 minutes) pour le papier."
+  "texte": "1188 jours de bougies minute, du 2023-03-02 au 2026-12-24 ; 631 trous signalés. Séance UTC 2026-12-24 rafraîchie (642 minutes) pour le papier."
 }
