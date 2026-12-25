@@ -440,6 +440,7 @@ def test_fichier_couts_versionne_vient_du_profil_mesure():
     """couts.json = médianes live mesurées ; heures absentes non inventées ; swaps fiche."""
     import statistics
 
+    from labo.donnees.mesurer_spread import charger, profil_median
     from labo.moteur.couts import CHEMIN_COUTS
 
     contenu = json.loads(CHEMIN_COUTS.read_text(encoding="utf-8"))
@@ -447,7 +448,9 @@ def test_fichier_couts_versionne_vient_du_profil_mesure():
     assert len(heures) >= 12
     assert heures <= {str(h) for h in range(24)}
     # heures non mesurées dans le journal actuel : absentes, pas inventées
-    assert "2" not in heures and "14" not in heures
+    journal = charger()
+    heures_journal = {str(int(h)) for h in profil_median(journal.get("echantillons") or [])}
+    assert heures == heures_journal
     assert all(float(v) >= 0 for v in contenu["spread_par_heure"].values())
     assert contenu["glissement"] == pytest.approx(
         statistics.median(float(v) for v in contenu["spread_par_heure"].values()) / 2
