@@ -61,6 +61,19 @@ def test_donnees_stale_seulement_en_seance():
     assert weekend["ok"] is True
 
 
+def test_donnees_stale_faux_un_jour_ferie():
+    # 25 déc. 2026 15:00 NY : férié. Cours du 24 déc. 13:44 NY, plus de 3 h.
+    ferie = evaluer_sante(
+        {"horodatage": "2026-12-25T19:55:00+00:00"},
+        {"dernier_cours": {"t": "2026-12-24T18:44:00+00:00", "c": 3636.57}},
+        datetime(2026, 12, 25, 20, 0, tzinfo=UTC),
+    )
+    assert ferie["donnees_age_s"] > DONNEES_MAX_S
+    assert ferie["seance_ouverte"] is False
+    assert ferie["donnees_stale"] is False
+    assert ferie["ok"] is True
+
+
 def test_live_allume_alerte():
     sante = evaluer_sante(
         {
