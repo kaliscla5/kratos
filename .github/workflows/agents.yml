@@ -165,32 +165,42 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Le battement réécrit ces JSON (horodatage) à chaque minute.
+          # Les republier fait échouer le rebase même après régénération.
+          # Le prochain battement relit eclaireur / lecture / resume / proposition.
+          restaurer_battement='for f in apercu recherche cartes strategies banque couts machines papier agents decisions preuve robot; do git checkout -q HEAD -- "labo/sorties/$f.json" 2>/dev/null || true; done'
+          eval "$restaurer_battement"
           if [ "$AGENT_ROLE" = "lecteur" ]; then
             msg="Lecture Lecteur (pas d'ordre, pas de merge)."
-            regen="python -m labo.agents.lecteur \"$AGENT_SOURCE\" && python -m labo.sorties.ecrire"
-            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
+            regen="python -m labo.agents.lecteur \"$AGENT_SOURCE\" && python -m labo.sorties.ecrire && $restaurer_battement"
+            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties/lecture.json
           elif [ "$AGENT_ROLE" = "resumeur" ]; then
             msg="Résumé Résumeur (pas d'ordre, pas de merge)."
-            regen="python -m labo.agents.resumeur && python -m labo.sorties.ecrire"
-            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
+            regen="python -m labo.agents.resumeur && python -m labo.sorties.ecrire && $restaurer_battement"
+            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties/resume.json
           elif [ "$AGENT_ROLE" = "eclaireur" ]; then
             msg="Sources Éclaireur web allowlist (+ LLM routeur si APINEX/XAI)."
-            regen="python -m labo.agents.eclaireur --web && python -m labo.sorties.ecrire"
-            # sorties + dumps locaux pour que le Lecteur reste fichier-local.
-            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties labo/agents/sources
+            regen="python -m labo.agents.eclaireur --web && python -m labo.sorties.ecrire && $restaurer_battement"
+            # dumps locaux pour que le Lecteur reste fichier-local.
+            bash .github/scripts/publier.sh "$msg" "$regen" \
+              labo/sorties/eclaireur.json labo/agents/sources
           elif [ "$AGENT_ROLE" = "boucle" ]; then
             msg="Boucle agents cron (Éclaireur→Lecteur→Résumeur→Faiseur, pas d'ordre, pas de merge)."
-            regen="python -m labo.agents.boucle && python -m labo.sorties.ecrire"
-            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties labo/agents/sources
+            regen="python -m labo.agents.boucle && python -m labo.sorties.ecrire && $restaurer_battement"
+            bash .github/scripts/publier.sh "$msg" "$regen" \
+              labo/sorties/eclaireur.json labo/sorties/lecture.json \
+              labo/sorties/resume.json labo/sorties/proposition.json \
+              labo/sorties/materialisation.json labo/agents/sources
           else
             msg="Proposition Faiseur (pas d'ordre, pas de merge)."
-            regen="python -m labo.agents && python -m labo.sorties.ecrire"
-            bash .github/scripts/publier.sh "$msg" "$regen" labo/sorties
+            regen="python -m labo.agents && python -m labo.sorties.ecrire && $restaurer_battement"
+            bash .github/scripts/publier.sh "$msg" "$regen" \
+              labo/sorties/proposition.json labo/sorties/materialisation.json
           fi
           # Dernière étape : push stratégies → paths labo/strategies/** déclenche juge.yml.
           if [ "${MATERIALISER_ETAT:-}" = "ecrit" ]; then
             msg="Matérialiser batch → grilles (live off, déclenche juge)."
-            regen="python -m labo.agents.materialiser --ecrire --limite 16 && python -m labo.sorties.ecrire"
+            regen="python -m labo.agents.materialiser --ecrire --limite 16 && python -m labo.sorties.ecrire && $restaurer_battement"
             bash .github/scripts/publier.sh "$msg" "$regen" \
-              labo/strategies labo/sorties/materialisation.json labo/sorties
+              labo/strategies labo/sorties/materialisation.json
           fi
