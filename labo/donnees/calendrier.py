@@ -30,6 +30,11 @@ def _minute_du_jour(heure: str) -> int:
     return int(h) * 60 + int(m)
 
 
+def _instant_local(texte: str, fuseau: str) -> pd.Timestamp:
+    t = pd.Timestamp(texte)
+    return t.tz_localize(fuseau) if t.tzinfo is None else t.tz_convert(fuseau)
+
+
 def minutes_ouvertes(debut: datetime, fin: datetime, cal: dict) -> pd.DatetimeIndex:
     """Débuts de minute (UTC) qui devraient avoir une bougie dans [debut, fin)."""
     d = pd.Timestamp(debut)
@@ -52,6 +57,10 @@ def minutes_ouvertes(debut: datetime, fin: datetime, cal: dict) -> pd.DatetimeIn
     # Jours entièrement fermés : ceux qui tombent entre la fermeture et l'ouverture.
     ecart = (jour - jour_fer) % 7
     ouvert &= ~((ecart > 0) & (ecart < (jour_ouv - jour_fer) % 7))
+    for fermeture in cal.get("fermetures") or []:
+        debut_f = _instant_local(fermeture["debut"], cal["fuseau"])
+        fin_f = _instant_local(fermeture["fin"], cal["fuseau"])
+        ouvert &= ~((local >= debut_f) & (local < fin_f))
     return minutes[ouvert]
 
 

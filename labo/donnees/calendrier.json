@@ -3,5 +3,47 @@
   "ouverture_semaine": "dimanche 18:00",
   "fermeture_semaine": "vendredi 17:00",
   "pause_quotidienne": ["17:00", "18:00"],
-  "source": "défaut, à corriger par la sonde"
+  "fermetures": [
+    {
+      "debut": "2023-12-24 18:00",
+      "fin": "2023-12-25 18:00",
+      "motif": "Noël 2023 : séance du lundi 25 close, reprise 18:00 NY"
+    },
+    {
+      "debut": "2023-12-31 18:00",
+      "fin": "2024-01-01 18:00",
+      "motif": "Jour de l'an 2024 : séance du lundi 1er close, reprise 18:00 NY"
+    },
+    {
+      "debut": "2024-12-24 13:46",
+      "fin": "2024-12-25 18:00",
+      "motif": "Noël 2024 : clôture anticipée 13:45 NY le 24, 25 close jusqu'à 18:00 NY"
+    },
+    {
+      "debut": "2024-12-31 18:00",
+      "fin": "2025-01-01 18:00",
+      "motif": "Jour de l'an 2025 : séance du mercredi 1er close, reprise 18:00 NY"
+    },
+    {
+      "debut": "2025-12-24 13:46",
+      "fin": "2025-12-25 18:00",
+      "motif": "Noël 2025 : clôture anticipée 13:45 NY le 24, 25 close jusqu'à 18:00 NY"
+    },
+    {
+      "debut": "2025-12-31 18:00",
+      "fin": "2026-01-01 18:00",
+      "motif": "Jour de l'an 2026 : séance du jeudi 1er close, reprise 18:00 NY"
+    },
+    {
+      "debut": "2026-12-24 13:46",
+      "fin": "2026-12-27 18:00",
+      "motif": "Noël 2026 : clôture anticipée 13:45 NY le 24, vendredi 25 close, reprise dimanche 18:00 NY"
+    },
+    {
+      "debut": "2026-12-31 18:00",
+      "fin": "2027-01-03 18:00",
+      "motif": "Jour de l'an 2027 : vendredi 1er close, reprise dimanche 18:00 NY"
+    }
+  ],
+  "source": "semaine NY + fermetures Noël / Jour de l'an lues dans les bougies TradeLocker"
 }
