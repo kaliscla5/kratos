@@ -98,6 +98,18 @@ class PropositionRefusee(ValueError):
     """Proposition invalide : live/ordre, PnL inventé, ou file vide."""
 
 
+class FileEpuisee(PropositionRefusee):
+    """Aucun levier inédit : succès soft CLI, comme la boucle. Pas une proposition inventée."""
+
+
+def est_refus_file_epuisee(err: BaseException) -> bool:
+    """True seulement si le refus est une file sans levier inédit."""
+    if isinstance(err, FileEpuisee):
+        return True
+    msg = str(err)
+    return "aucun levier inédit" in msg or "aucune hypothèse inédite" in msg
+
+
 def _lire(chemin: Path) -> dict | list | None:
     return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else None
 
@@ -585,7 +597,7 @@ def construire_depuis_proche(
         }
         return valider_proposition(brut)
 
-    raise PropositionRefusee(
+    raise FileEpuisee(
         f"aucun levier inédit pour {sid} {params} — tous les crans candidats déjà jugés"
     )
 
@@ -689,7 +701,7 @@ def proposer(
                 "prochaines vide — labo_utile a une hypothèse textuelle, "
                 "mais le Faiseur exige prochaines[0] structuré"
             )
-        raise PropositionRefusee("prochaines vide : rien à proposer")
+        raise FileEpuisee("prochaines vide : rien à proposer")
 
     deja = _essais_deja_juges(racine, passage)
     maintenant = maintenant or datetime.now(UTC)
@@ -714,7 +726,7 @@ def proposer(
                 )
             except PropositionRefusee as err:
                 erreurs.append(str(err))
-        raise PropositionRefusee(
+        raise FileEpuisee(
             "aucune hypothèse inédite dans prochaines — " + " ; ".join(erreurs[:3])
         )
     proposition = lot[0]
@@ -738,9 +750,20 @@ def lire_proposition(racine_depot: Path | None = None) -> dict | None:
 
 
 def main() -> None:
-    prop = proposer()
     from labo.console_utf8 import print_json, print_ligne
 
+    try:
+        prop = proposer()
+    except PropositionRefusee as err:
+        # Aligné sur la boucle : file épuisée = succès soft. Contrat / live / ordre restent durs.
+        if est_refus_file_epuisee(err):
+            print_ligne(f"faiseur soft-skip : {err}")
+            print_ligne(
+                "faiseur OK - pas de nouvelle proposition inedite "
+                "(deja juge / file epuisee). Pas d'ordre, pas de merge."
+            )
+            return
+        raise
     print_json(prop)
     print_ligne(
         "ecrit : labo/sorties/proposition.json - "

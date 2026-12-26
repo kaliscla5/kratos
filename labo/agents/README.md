@@ -97,6 +97,8 @@ python -m labo.agents
 python -m labo.agents.faiseur
 ```
 
+Post-juge (`python -m labo.agents`) : si aucun levier inédit, même soft-skip que la boucle — sortie 0, refus journalisé, `proposition.json` inchangée. Contrat manquant, live ou ordre restent un échec dur.
+
 ## Boucle (cadence)
 
 Enchaîne **Éclaireur → Lecteur → Résumeur → Faiseur** en un run.
