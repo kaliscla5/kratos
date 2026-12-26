@@ -572,7 +572,8 @@
       "heure_utc": 21,
       "bid": 3636.57,
       "ask": 3636.67,
-      "spread": 0.09999999999990905
+      "spread": 0.09999999999990905,
+      "exclu": "marche_ferme"
     }
   ],
   "spread_median_par_heure_utc": {
@@ -597,7 +598,7 @@
     "18": 0.1150000000000091,
     "19": 0.15000000000009095,
     "20": 0.12000000000034561,
-    "21": 0.15000000000009095,
+    "21": 0.15499999999997272,
     "23": 0.1999999999998181
   },
   "heures_couvertes": 23,
@@ -606,8 +607,9 @@
     "heure_utc": 21,
     "bid": 3636.57,
     "ask": 3636.67,
-    "spread": 0.09999999999990905
+    "spread": 0.09999999999990905,
+    "exclu": "marche_ferme"
   },
-  "echantillons_utiles": 68,
-  "echantillons_exclus": 12
+  "echantillons_utiles": 67,
+  "echantillons_exclus": 13
 }
