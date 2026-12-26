@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-25T23:59:09.508849+00:00",
+  "horodatage": "2026-12-26T00:00:14.272935+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -196,16 +196,16 @@
     "etat": "ouverte",
     "titre": "Ouverte",
     "sens": -1,
-    "prix_entree": 3657.09,
+    "prix_entree": 3657.11,
     "stop": 3726.61,
-    "onces": 1.4429,
-    "lot": 1.4429,
+    "onces": 1.4436,
+    "lot": 1.4436,
     "bougie_entree": "2026-12-20T23:00:00+00:00",
     "unite": "1j",
     "prix_mark": 3636.99,
-    "resultat_latent_usd": 29.0,
-    "montant_usd": "+29 USD",
-    "texte": "Latent +29 USD brut · vente @ 3657,09 → mark 3636,99 · 1,44 onces · stop 3726,61 — pas un résultat fermé, avant coûts de sortie",
+    "resultat_latent_usd": 29.05,
+    "montant_usd": "+29,05 USD",
+    "texte": "Latent +29,05 USD brut · vente @ 3657,11 → mark 3636,99 · 1,44 onces · stop 3726,61 — pas un résultat fermé, avant coûts de sortie",
     "mode": "papier",
     "live": false
   },
@@ -224,8 +224,8 @@
       "motif": "Ancien suivi sur bougies 1h, abandonné le 2026-12-06 : le stop n'était pas lu (un trade stoppé s'affichait en gain), l'entrée se faisait au prix de clôture du signal, sans spread ni frais, et l'unité n'était pas celle de la stratégie jugée (1j). Gardé pour mémoire, hors résultat."
     },
     "cible_mensuelle_pct": 1.0,
-    "mensuel_estime_pct": 1.54,
-    "jours_ouverts": 23,
+    "mensuel_estime_pct": 1.48,
+    "jours_ouverts": 24,
     "compte_ref_usd": 10000.0,
     "motif_mensuel": "estimé depuis résultat net paper / compte_ref × 30 j (cible informative ; la barre V4 reste DD / hasard / trades)"
   },
@@ -252,14 +252,14 @@
         "position_ouverte": true,
         "position": {
           "sens": -1,
-          "prix_entree": 3657.09,
+          "prix_entree": 3657.11,
           "stop": 3726.61,
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
-          "onces": 1.4429,
+          "onces": 1.4436,
           "prix_mark": 3636.99,
-          "resultat_latent_usd": 29.0,
-          "mark_horodatage": "2026-12-25T23:59:07.445099+00:00"
+          "resultat_latent_usd": 29.05,
+          "mark_horodatage": "2026-12-26T00:00:12.212658+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -284,14 +284,14 @@
         "position_ouverte": true,
         "position": {
           "sens": -1,
-          "prix_entree": 3657.09,
+          "prix_entree": 3657.11,
           "stop": 3747.62,
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
-          "onces": 1.1189,
+          "onces": 1.1193,
           "prix_mark": 3636.99,
-          "resultat_latent_usd": 22.49,
-          "mark_horodatage": "2026-12-25T23:59:07.445099+00:00"
+          "resultat_latent_usd": 22.52,
+          "mark_horodatage": "2026-12-26T00:00:12.212658+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -316,14 +316,14 @@
         "position_ouverte": true,
         "position": {
           "sens": -1,
-          "prix_entree": 3657.09,
+          "prix_entree": 3657.11,
           "stop": 3747.62,
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
-          "onces": 1.1189,
+          "onces": 1.1193,
           "prix_mark": 3636.99,
-          "resultat_latent_usd": 22.49,
-          "mark_horodatage": "2026-12-25T23:59:07.445099+00:00"
+          "resultat_latent_usd": 22.52,
+          "mark_horodatage": "2026-12-26T00:00:12.212658+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -354,14 +354,14 @@
         "position_ouverte": true,
         "position": {
           "sens": -1,
-          "prix_entree": 3657.09,
+          "prix_entree": 3657.11,
           "stop": 3726.61,
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
-          "onces": 1.4429,
+          "onces": 1.4436,
           "prix_mark": 3636.99,
-          "resultat_latent_usd": 29.0,
-          "mark_horodatage": "2026-12-25T23:59:07.445099+00:00"
+          "resultat_latent_usd": 29.05,
+          "mark_horodatage": "2026-12-26T00:00:12.212658+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -387,14 +387,14 @@
           "position_ouverte": true,
           "position": {
             "sens": -1,
-            "prix_entree": 3657.09,
+            "prix_entree": 3657.11,
             "stop": 3747.62,
             "bougie_entree": "2026-12-20T23:00:00+00:00",
             "unite": "1j",
-            "onces": 1.1189,
+            "onces": 1.1193,
             "prix_mark": 3636.99,
-            "resultat_latent_usd": 22.49,
-            "mark_horodatage": "2026-12-25T23:59:07.445099+00:00"
+            "resultat_latent_usd": 22.52,
+            "mark_horodatage": "2026-12-26T00:00:12.212658+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -420,14 +420,14 @@
           "position_ouverte": true,
           "position": {
             "sens": -1,
-            "prix_entree": 3657.09,
+            "prix_entree": 3657.11,
             "stop": 3747.62,
             "bougie_entree": "2026-12-20T23:00:00+00:00",
             "unite": "1j",
-            "onces": 1.1189,
+            "onces": 1.1193,
             "prix_mark": 3636.99,
-            "resultat_latent_usd": 22.49,
-            "mark_horodatage": "2026-12-25T23:59:07.445099+00:00"
+            "resultat_latent_usd": 22.52,
+            "mark_horodatage": "2026-12-26T00:00:12.212658+00:00"
           },
           "live": false,
           "ordre_reel": false,
