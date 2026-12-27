@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-27T14:27:36.125373+00:00",
+  "horodatage": "2026-12-27T14:28:33.879866+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
@@ -32,11 +32,11 @@
     "live": false,
     "ordre_reel": false,
     "battement_horodatage": "2026-12-27T14:27:33.842001+00:00",
-    "battement_age_s": 2,
+    "battement_age_s": 60,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-24T18:44:00+00:00",
-    "donnees_age_s": 243816,
+    "donnees_age_s": 243873,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": false,
