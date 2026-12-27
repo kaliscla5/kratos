@@ -574,6 +574,13 @@
       "ask": 3636.67,
       "spread": 0.09999999999990905,
       "exclu": "marche_ferme"
+    },
+    {
+      "t": "2026-12-27T23:45:48.921276+00:00",
+      "heure_utc": 23,
+      "bid": 3625.14,
+      "ask": 3625.44,
+      "spread": 0.3000000000001819
     }
   ],
   "spread_median_par_heure_utc": {
@@ -603,13 +610,12 @@
   },
   "heures_couvertes": 23,
   "dernier_echantillon": {
-    "t": "2026-12-24T21:57:48.727404+00:00",
-    "heure_utc": 21,
-    "bid": 3636.57,
-    "ask": 3636.67,
-    "spread": 0.09999999999990905,
-    "exclu": "marche_ferme"
+    "t": "2026-12-27T23:45:48.921276+00:00",
+    "heure_utc": 23,
+    "bid": 3625.14,
+    "ask": 3625.44,
+    "spread": 0.3000000000001819
   },
-  "echantillons_utiles": 67,
+  "echantillons_utiles": 68,
   "echantillons_exclus": 13
 }
