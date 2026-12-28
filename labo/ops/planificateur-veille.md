@@ -62,6 +62,8 @@ Unregister-ScheduledTask -TaskName KratosVeilleRobot15min -Confirm:$false
 
 Le cron GitHub continue tout seul.
 
+Collecte horaire (`donnees.yml`) : même mécanisme, tâche à part, voir [`planificateur-collecte.md`](planificateur-collecte.md). Ne pas fusionner les deux tâches.
+
 ## Dépannage
 
 | Symptôme | Piste |

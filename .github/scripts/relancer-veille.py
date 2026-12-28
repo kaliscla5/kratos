@@ -75,7 +75,7 @@ def doit_dispatcher(runs: list) -> bool:
     return not runs_actifs(runs)
 
 
-def lister_runs(repo: str) -> list:
+def lister_runs(repo: str, workflow: str = WORKFLOW) -> list:
     resultat = _gh(
         [
             "run",
@@ -83,7 +83,7 @@ def lister_runs(repo: str) -> list:
             "--repo",
             repo,
             "--workflow",
-            WORKFLOW,
+            workflow,
             "--limit",
             "20",
             "--json",
@@ -99,12 +99,12 @@ def lister_runs(repo: str) -> list:
     return payload
 
 
-def dispatcher(repo: str) -> None:
+def dispatcher(repo: str, workflow: str = WORKFLOW) -> None:
     resultat = _gh(
         [
             "workflow",
             "run",
-            WORKFLOW,
+            workflow,
             "--repo",
             repo,
             "--ref",
