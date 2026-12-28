@@ -10,10 +10,10 @@
     "amplitude": 1.7,
     "tenue": 6
   },
-  "dernier_prix_labo": 3595.209961,
+  "dernier_prix_labo": 3595.370117,
   "source_prix": "spot_public",
-  "stop": 3559.25786139,
-  "onces": 2.7815,
+  "stop": 3559.41641583,
+  "onces": 2.7814,
   "ordre": {
     "statut": "refusé",
     "motif": "interrupteur éteint : aucun ordre envoyé"
@@ -31,9 +31,9 @@
       "bougie_entree": "2026-12-20T23:00:00+00:00",
       "unite": "1j",
       "onces": 1.4436,
-      "prix_mark": 3595.21,
-      "resultat_latent_usd": 89.36,
-      "mark_horodatage": "2026-12-28T23:17:44.832706+00:00"
+      "prix_mark": 3595.37,
+      "resultat_latent_usd": 89.13,
+      "mark_horodatage": "2026-12-28T23:18:51.716985+00:00"
     },
     "resultat_net_usd": 118.01,
     "carnets": [
@@ -50,46 +50,26 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.4436,
-          "prix_mark": 3595.21,
-          "resultat_latent_usd": 89.36,
-          "mark_horodatage": "2026-12-28T23:17:44.832706+00:00"
+          "prix_mark": 3595.37,
+          "resultat_latent_usd": 89.13,
+          "mark_horodatage": "2026-12-28T23:18:51.716985+00:00"
         }
       },
       {
         "id": "shadow-2255",
         "role": "shadow",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
-        "resultat_net_usd": 84.71,
-        "position": {
-          "sens": -1,
-          "prix_entree": 3657.11,
-          "stop": 3747.62,
-          "bougie_entree": "2026-12-20T23:00:00+00:00",
-          "unite": "1j",
-          "onces": 1.1193,
-          "prix_mark": 3595.21,
-          "resultat_latent_usd": 69.28,
-          "mark_horodatage": "2026-12-28T23:17:44.832706+00:00"
-        }
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
+        "resultat_net_usd": 156.38,
+        "position": null
       },
       {
         "id": "shadow-2155",
         "role": "shadow",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
-        "resultat_net_usd": 84.71,
-        "position": {
-          "sens": -1,
-          "prix_entree": 3657.11,
-          "stop": 3747.62,
-          "bougie_entree": "2026-12-20T23:00:00+00:00",
-          "unite": "1j",
-          "onces": 1.1193,
-          "prix_mark": 3595.21,
-          "resultat_latent_usd": 69.28,
-          "mark_horodatage": "2026-12-28T23:17:44.832706+00:00"
-        }
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
+        "resultat_net_usd": 156.38,
+        "position": null
       }
     ],
     "comparaison": {
@@ -121,9 +101,9 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.4436,
-          "prix_mark": 3595.21,
-          "resultat_latent_usd": 89.36,
-          "mark_horodatage": "2026-12-28T23:17:44.832706+00:00"
+          "prix_mark": 3595.37,
+          "resultat_latent_usd": 89.13,
+          "mark_horodatage": "2026-12-28T23:18:51.716985+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -144,24 +124,14 @@
           "ouvert_le": "2026-12-02",
           "score_juge": 1059.18,
           "gel_bascule": false,
-          "nombre_trades_fermes": 4,
-          "resultat_net_usd": 84.71,
-          "position_ouverte": true,
-          "position": {
-            "sens": -1,
-            "prix_entree": 3657.11,
-            "stop": 3747.62,
-            "bougie_entree": "2026-12-20T23:00:00+00:00",
-            "unite": "1j",
-            "onces": 1.1193,
-            "prix_mark": 3595.21,
-            "resultat_latent_usd": 69.28,
-            "mark_horodatage": "2026-12-28T23:17:44.832706+00:00"
-          },
+          "nombre_trades_fermes": 5,
+          "resultat_net_usd": 156.38,
+          "position_ouverte": false,
+          "position": null,
           "live": false,
           "ordre_reel": false,
           "note": "Confirmée v5 qui bat l'officiel au score — shadow paper pour preuve_stats future. Ne remplace pas l'officiel.",
-          "delta_vs_official_usd": -33.3
+          "delta_vs_official_usd": 38.37
         },
         {
           "id": "shadow-2155",
@@ -177,40 +147,30 @@
           "ouvert_le": "2026-12-02",
           "score_juge": 892.48,
           "gel_bascule": false,
-          "nombre_trades_fermes": 4,
-          "resultat_net_usd": 84.71,
-          "position_ouverte": true,
-          "position": {
-            "sens": -1,
-            "prix_entree": 3657.11,
-            "stop": 3747.62,
-            "bougie_entree": "2026-12-20T23:00:00+00:00",
-            "unite": "1j",
-            "onces": 1.1193,
-            "prix_mark": 3595.21,
-            "resultat_latent_usd": 69.28,
-            "mark_horodatage": "2026-12-28T23:17:44.832706+00:00"
-          },
+          "nombre_trades_fermes": 5,
+          "resultat_net_usd": 156.38,
+          "position_ouverte": false,
+          "position": null,
           "live": false,
           "ordre_reel": false,
           "note": "2e confirmée v5 qui bat l'officiel (score ~892). Shadow parallèle.",
-          "delta_vs_official_usd": -33.3
+          "delta_vs_official_usd": 38.37
         }
       ]
     }
   },
-  "horodatage": "2026-12-28T23:17:44.832706+00:00",
+  "horodatage": "2026-12-28T23:18:51.716985+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté.",
   "sante": {
     "ok": true,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-28T23:17:44.832706+00:00",
+    "battement_horodatage": "2026-12-28T23:18:51.716985+00:00",
     "battement_age_s": 0,
     "battement_stale": false,
     "battement_max_s": 1200,
-    "donnees_horodatage": "2026-12-28T21:16:00+00:00",
-    "donnees_age_s": 7304,
+    "donnees_horodatage": "2026-12-28T23:17:00+00:00",
+    "donnees_age_s": 111,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": true,

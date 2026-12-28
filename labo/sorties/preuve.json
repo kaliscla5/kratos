@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-28T23:18:08.846898+00:00",
+  "horodatage": "2026-12-28T23:18:54.703188+00:00",
   "etape": 2,
   "produit": "Artémis",
   "live": false,
@@ -93,7 +93,7 @@
           "2026-12-02"
         ],
         "dernieres": [
-          "2026-12-23T23:00:00+00:00"
+          "2026-12-27T23:00:00+00:00"
         ]
       },
       "seuil": "même fenêtre",
@@ -103,9 +103,9 @@
       "id": "seances",
       "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
       "ok": false,
-      "mesure": 16,
+      "mesure": 17,
       "seuil": 20,
-      "motif": "16 séance(s) close(s) (min 20)"
+      "motif": "17 séance(s) close(s) (min 20)"
     },
     {
       "id": "pas_de_swap_auto",
@@ -132,14 +132,14 @@
     "journal": "journal.json",
     "etat": "ouvert",
     "ouvert_le": "2026-12-02",
-    "derniere_bougie_fermee": "2026-12-23T23:00:00+00:00",
+    "derniere_bougie_fermee": "2026-12-27T23:00:00+00:00",
     "score_juge": 695.12,
     "nombre_trades_fermes": 3,
     "resultat_net_usd": 118.01,
     "position_ouverte": true,
     "live": false,
     "ordre_reel": false,
-    "seances_closes": 16,
+    "seances_closes": 17,
     "compte_usd": 10000.0,
     "equity_fermee_usd": 10118.01,
     "perte_max_usd": 69.09,
@@ -158,16 +158,16 @@
       "journal": "carnets/shadow-2255.json",
       "etat": "ouvert",
       "ouvert_le": "2026-12-02",
-      "derniere_bougie_fermee": "2026-12-23T23:00:00+00:00",
+      "derniere_bougie_fermee": "2026-12-27T23:00:00+00:00",
       "score_juge": 1059.18,
-      "nombre_trades_fermes": 4,
-      "resultat_net_usd": 84.71,
-      "position_ouverte": true,
+      "nombre_trades_fermes": 5,
+      "resultat_net_usd": 156.38,
+      "position_ouverte": false,
       "live": false,
       "ordre_reel": false,
-      "seances_closes": 16,
+      "seances_closes": 17,
       "compte_usd": 10000.0,
-      "equity_fermee_usd": 10084.71,
+      "equity_fermee_usd": 10156.38,
       "perte_max_usd": 69.12,
       "perte_max_pct": 0.6807
     },
@@ -183,16 +183,16 @@
       "journal": "carnets/shadow-2155.json",
       "etat": "ouvert",
       "ouvert_le": "2026-12-02",
-      "derniere_bougie_fermee": "2026-12-23T23:00:00+00:00",
+      "derniere_bougie_fermee": "2026-12-27T23:00:00+00:00",
       "score_juge": 892.48,
-      "nombre_trades_fermes": 4,
-      "resultat_net_usd": 84.71,
-      "position_ouverte": true,
+      "nombre_trades_fermes": 5,
+      "resultat_net_usd": 156.38,
+      "position_ouverte": false,
       "live": false,
       "ordre_reel": false,
-      "seances_closes": 16,
+      "seances_closes": 17,
       "compte_usd": 10000.0,
-      "equity_fermee_usd": 10084.71,
+      "equity_fermee_usd": 10156.38,
       "perte_max_usd": 69.12,
       "perte_max_pct": 0.6807
     }
@@ -206,10 +206,10 @@
         "tenue": 5
       },
       "score_juge": 1059.18,
-      "resultat_net_usd": 84.71,
-      "delta_vs_official_usd": -33.3,
+      "resultat_net_usd": 156.38,
+      "delta_vs_official_usd": 38.37,
       "perte_max_pct": 0.6807,
-      "nombre_trades_fermes": 4,
+      "nombre_trades_fermes": 5,
       "criteres": [
         {
           "id": "live_off",
@@ -246,7 +246,7 @@
               "2026-12-02"
             ],
             "dernieres": [
-              "2026-12-23T23:00:00+00:00"
+              "2026-12-27T23:00:00+00:00"
             ]
           },
           "seuil": "même fenêtre",
@@ -256,9 +256,9 @@
           "id": "seances",
           "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
           "ok": false,
-          "mesure": 16,
+          "mesure": 17,
           "seuil": 20,
-          "motif": "16 séance(s) close(s) (min 20)"
+          "motif": "17 séance(s) close(s) (min 20)"
         },
         {
           "id": "trades",
@@ -266,18 +266,18 @@
           "ok": false,
           "mesure": {
             "official": 3,
-            "shadow": 4
+            "shadow": 5
           },
           "seuil": 8,
-          "motif": "official 3 / shadow 4 (min 8)"
+          "motif": "official 3 / shadow 5 (min 8)"
         },
         {
           "id": "pnl",
           "libelle": "Shadow bat official d'au moins 50 USD (PnL fermé)",
           "ok": false,
-          "mesure": -33.3,
+          "mesure": 38.37,
           "seuil": 50.0,
-          "motif": "delta -33.30 USD (seuil ≥ 50)"
+          "motif": "delta +38.37 USD (seuil ≥ 50)"
         },
         {
           "id": "dd_plafond",
@@ -329,10 +329,10 @@
         "tenue": 5
       },
       "score_juge": 892.48,
-      "resultat_net_usd": 84.71,
-      "delta_vs_official_usd": -33.3,
+      "resultat_net_usd": 156.38,
+      "delta_vs_official_usd": 38.37,
       "perte_max_pct": 0.6807,
-      "nombre_trades_fermes": 4,
+      "nombre_trades_fermes": 5,
       "criteres": [
         {
           "id": "live_off",
@@ -369,7 +369,7 @@
               "2026-12-02"
             ],
             "dernieres": [
-              "2026-12-23T23:00:00+00:00"
+              "2026-12-27T23:00:00+00:00"
             ]
           },
           "seuil": "même fenêtre",
@@ -379,9 +379,9 @@
           "id": "seances",
           "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
           "ok": false,
-          "mesure": 16,
+          "mesure": 17,
           "seuil": 20,
-          "motif": "16 séance(s) close(s) (min 20)"
+          "motif": "17 séance(s) close(s) (min 20)"
         },
         {
           "id": "trades",
@@ -389,18 +389,18 @@
           "ok": false,
           "mesure": {
             "official": 3,
-            "shadow": 4
+            "shadow": 5
           },
           "seuil": 8,
-          "motif": "official 3 / shadow 4 (min 8)"
+          "motif": "official 3 / shadow 5 (min 8)"
         },
         {
           "id": "pnl",
           "libelle": "Shadow bat official d'au moins 50 USD (PnL fermé)",
           "ok": false,
-          "mesure": -33.3,
+          "mesure": 38.37,
           "seuil": 50.0,
-          "motif": "delta -33.30 USD (seuil ≥ 50)"
+          "motif": "delta +38.37 USD (seuil ≥ 50)"
         },
         {
           "id": "dd_plafond",
