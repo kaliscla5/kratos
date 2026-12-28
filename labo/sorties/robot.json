@@ -10,10 +10,10 @@
     "amplitude": 1.7,
     "tenue": 6
   },
-  "dernier_prix_labo": 3596.75,
+  "dernier_prix_labo": 3602.330078,
   "source_prix": "spot_public",
-  "stop": 3560.7825,
-  "onces": 2.7803,
+  "stop": 3566.3067772199997,
+  "onces": 2.776,
   "ordre": {
     "statut": "refusé",
     "motif": "interrupteur éteint : aucun ordre envoyé"
@@ -31,9 +31,9 @@
       "bougie_entree": "2026-12-20T23:00:00+00:00",
       "unite": "1j",
       "onces": 1.4436,
-      "prix_mark": 3596.75,
-      "resultat_latent_usd": 87.14,
-      "mark_horodatage": "2026-12-28T23:28:50.437213+00:00"
+      "prix_mark": 3602.33,
+      "resultat_latent_usd": 79.08,
+      "mark_horodatage": "2026-12-28T23:29:57.232871+00:00"
     },
     "resultat_net_usd": 118.01,
     "carnets": [
@@ -50,9 +50,9 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.4436,
-          "prix_mark": 3596.75,
-          "resultat_latent_usd": 87.14,
-          "mark_horodatage": "2026-12-28T23:28:50.437213+00:00"
+          "prix_mark": 3602.33,
+          "resultat_latent_usd": 79.08,
+          "mark_horodatage": "2026-12-28T23:29:57.232871+00:00"
         }
       },
       {
@@ -101,9 +101,9 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.4436,
-          "prix_mark": 3596.75,
-          "resultat_latent_usd": 87.14,
-          "mark_horodatage": "2026-12-28T23:28:50.437213+00:00"
+          "prix_mark": 3602.33,
+          "resultat_latent_usd": 79.08,
+          "mark_horodatage": "2026-12-28T23:29:57.232871+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -159,18 +159,18 @@
       ]
     }
   },
-  "horodatage": "2026-12-28T23:28:50.437213+00:00",
+  "horodatage": "2026-12-28T23:29:57.232871+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté.",
   "sante": {
     "ok": true,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-28T23:28:50.437213+00:00",
+    "battement_horodatage": "2026-12-28T23:29:57.232871+00:00",
     "battement_age_s": 0,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-28T23:17:00+00:00",
-    "donnees_age_s": 710,
+    "donnees_age_s": 777,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
