@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-28T07:00:27.442510+00:00",
+  "horodatage": "2026-12-28T07:01:02.988747+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -202,10 +202,10 @@
     "lot": 1.4436,
     "bougie_entree": "2026-12-20T23:00:00+00:00",
     "unite": "1j",
-    "prix_mark": 3607.96,
-    "resultat_latent_usd": 70.95,
-    "montant_usd": "+70,95 USD",
-    "texte": "Latent +70,95 USD brut · vente @ 3657,11 → mark 3607,96 · 1,44 onces · stop 3726,61 — pas un résultat fermé, avant coûts de sortie",
+    "prix_mark": 3604.86,
+    "resultat_latent_usd": 75.43,
+    "montant_usd": "+75,43 USD",
+    "texte": "Latent +75,43 USD brut · vente @ 3657,11 → mark 3604,86 · 1,44 onces · stop 3726,61 — pas un résultat fermé, avant coûts de sortie",
     "mode": "papier",
     "live": false
   },
@@ -257,9 +257,9 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.4436,
-          "prix_mark": 3607.96,
-          "resultat_latent_usd": 70.95,
-          "mark_horodatage": "2026-12-28T06:59:54.773083+00:00"
+          "prix_mark": 3604.86,
+          "resultat_latent_usd": 75.43,
+          "mark_horodatage": "2026-12-28T07:01:00.581875+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -289,9 +289,9 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.1193,
-          "prix_mark": 3607.96,
-          "resultat_latent_usd": 55.01,
-          "mark_horodatage": "2026-12-28T06:59:54.773083+00:00"
+          "prix_mark": 3604.86,
+          "resultat_latent_usd": 58.48,
+          "mark_horodatage": "2026-12-28T07:01:00.581875+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -321,9 +321,9 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.1193,
-          "prix_mark": 3607.96,
-          "resultat_latent_usd": 55.01,
-          "mark_horodatage": "2026-12-28T06:59:54.773083+00:00"
+          "prix_mark": 3604.86,
+          "resultat_latent_usd": 58.48,
+          "mark_horodatage": "2026-12-28T07:01:00.581875+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -359,9 +359,9 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.4436,
-          "prix_mark": 3607.96,
-          "resultat_latent_usd": 70.95,
-          "mark_horodatage": "2026-12-28T06:59:54.773083+00:00"
+          "prix_mark": 3604.86,
+          "resultat_latent_usd": 75.43,
+          "mark_horodatage": "2026-12-28T07:01:00.581875+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -392,9 +392,9 @@
             "bougie_entree": "2026-12-20T23:00:00+00:00",
             "unite": "1j",
             "onces": 1.1193,
-            "prix_mark": 3607.96,
-            "resultat_latent_usd": 55.01,
-            "mark_horodatage": "2026-12-28T06:59:54.773083+00:00"
+            "prix_mark": 3604.86,
+            "resultat_latent_usd": 58.48,
+            "mark_horodatage": "2026-12-28T07:01:00.581875+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -425,9 +425,9 @@
             "bougie_entree": "2026-12-20T23:00:00+00:00",
             "unite": "1j",
             "onces": 1.1193,
-            "prix_mark": 3607.96,
-            "resultat_latent_usd": 55.01,
-            "mark_horodatage": "2026-12-28T06:59:54.773083+00:00"
+            "prix_mark": 3604.86,
+            "resultat_latent_usd": 58.48,
+            "mark_horodatage": "2026-12-28T07:01:00.581875+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -489,7 +489,7 @@
               "2026-12-02"
             ],
             "dernieres": [
-              "2026-12-22T23:00:00+00:00"
+              "2026-12-23T23:00:00+00:00"
             ]
           },
           "seuil": "même fenêtre",
@@ -499,9 +499,9 @@
           "id": "seances",
           "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
           "ok": false,
-          "mesure": 15,
+          "mesure": 16,
           "seuil": 20,
-          "motif": "15 séance(s) close(s) (min 20)"
+          "motif": "16 séance(s) close(s) (min 20)"
         },
         {
           "id": "pas_de_swap_auto",
@@ -565,7 +565,7 @@
                   "2026-12-02"
                 ],
                 "dernieres": [
-                  "2026-12-22T23:00:00+00:00"
+                  "2026-12-23T23:00:00+00:00"
                 ]
               },
               "seuil": "même fenêtre",
@@ -575,9 +575,9 @@
               "id": "seances",
               "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
               "ok": false,
-              "mesure": 15,
+              "mesure": 16,
               "seuil": 20,
-              "motif": "15 séance(s) close(s) (min 20)"
+              "motif": "16 séance(s) close(s) (min 20)"
             },
             {
               "id": "trades",
@@ -680,7 +680,7 @@
                   "2026-12-02"
                 ],
                 "dernieres": [
-                  "2026-12-22T23:00:00+00:00"
+                  "2026-12-23T23:00:00+00:00"
                 ]
               },
               "seuil": "même fenêtre",
@@ -690,9 +690,9 @@
               "id": "seances",
               "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
               "ok": false,
-              "mesure": 15,
+              "mesure": 16,
               "seuil": 20,
-              "motif": "15 séance(s) close(s) (min 20)"
+              "motif": "16 séance(s) close(s) (min 20)"
             },
             {
               "id": "trades",
@@ -753,7 +753,7 @@
         "resultat_net_usd": 118.01,
         "perte_max_pct": 0.6782,
         "nombre_trades_fermes": 3,
-        "seances_closes": 15
+        "seances_closes": 16
       },
       "shadows": [
         {
@@ -761,14 +761,14 @@
           "resultat_net_usd": 84.71,
           "perte_max_pct": 0.6807,
           "nombre_trades_fermes": 4,
-          "seances_closes": 15
+          "seances_closes": 16
         },
         {
           "id": "shadow-2155",
           "resultat_net_usd": 84.71,
           "perte_max_pct": 0.6807,
           "nombre_trades_fermes": 4,
-          "seances_closes": 15
+          "seances_closes": 16
         }
       ],
       "note": "Mesure papier hors juge. Score juge ≠ preuve. Même si preuve_atteinte, GEL_BASCULE reste True jusqu'au GO Kalis. Live OFF. Aucun swap auto."
