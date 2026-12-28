@@ -11,6 +11,10 @@ Doc + checklist : [`runner-pc.md`](runner-pc.md). Variable repo `KRATOS_RUNS_ON`
 
 Le cron GitHub de `veille-robot.yml` reste le filet. Cadence ~15 min : tâche Windows sur le PC tour, [`planificateur-veille.md`](planificateur-veille.md). Live OFF.
 
+## Collecte (`donnees.yml`, horaire en séance)
+
+Les crons GitHub de `donnees.yml` restent le filet. Cadence horaire pendant la séance or : tâche Windows sur le PC tour, [`planificateur-collecte.md`](planificateur-collecte.md). Même mécanisme que la veille (dispatch `gh`, pas de doublon si un run est déjà en file ou en cours). Live OFF.
+
 ## Champion papier (swap)
 
 Championne papier **official** : `pausegain-1j` (4 / 1,7 / 6) + shadows dans `labo/papier/papers.json` (carnets isolés). Swap official seulement si confirmée bat au score **et** gel/`preuve_stats` OK (`labo/papier/champion.py`). Post-juge : `labo/sorties/champion.json`. Preuve stats papier : `labo/sorties/preuve.json` (séances, trades, PnL/DD vs official) — seuils dans `labo/papier/README.md`. Aucun ordre, aucun swap auto. Live OFF. Gel inchangé tant que GO Kalis absent.
