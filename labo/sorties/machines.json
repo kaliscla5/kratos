@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-29T20:33:55.756155+00:00",
+  "horodatage": "2026-12-29T20:35:02.498273+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
@@ -12,7 +12,7 @@
       "dernier_succes": "2026-12-11T07:50:35.334211+00:00"
     },
     "robot_demo": {
-      "dernier_succes": "2026-12-29T20:33:52.577150+00:00"
+      "dernier_succes": "2026-12-29T20:34:59.396191+00:00"
     }
   },
   "courtier": "TradeLocker démo, lecture seule",
@@ -31,12 +31,12 @@
     "ok": true,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-29T20:33:52.577150+00:00",
+    "battement_horodatage": "2026-12-29T20:34:59.396191+00:00",
     "battement_age_s": 3,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-29T20:16:00+00:00",
-    "donnees_age_s": 1075,
+    "donnees_age_s": 1142,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
