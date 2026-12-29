@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-29T23:17:44.661170+00:00",
+  "horodatage": "2026-12-29T23:17:56.616266+00:00",
   "etape": 2,
   "produit": "Artémis",
   "live": false,
@@ -93,7 +93,7 @@
           "2026-12-02"
         ],
         "dernieres": [
-          "2026-12-27T23:00:00+00:00"
+          "2026-12-28T23:00:00+00:00"
         ]
       },
       "seuil": "même fenêtre",
@@ -103,9 +103,9 @@
       "id": "seances",
       "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
       "ok": false,
-      "mesure": 17,
+      "mesure": 18,
       "seuil": 20,
-      "motif": "17 séance(s) close(s) (min 20)"
+      "motif": "18 séance(s) close(s) (min 20)"
     },
     {
       "id": "pas_de_swap_auto",
@@ -132,16 +132,16 @@
     "journal": "journal.json",
     "etat": "ouvert",
     "ouvert_le": "2026-12-02",
-    "derniere_bougie_fermee": "2026-12-27T23:00:00+00:00",
+    "derniere_bougie_fermee": "2026-12-28T23:00:00+00:00",
     "score_juge": 695.12,
-    "nombre_trades_fermes": 3,
-    "resultat_net_usd": 118.01,
-    "position_ouverte": true,
+    "nombre_trades_fermes": 4,
+    "resultat_net_usd": 280.52,
+    "position_ouverte": false,
     "live": false,
     "ordre_reel": false,
-    "seances_closes": 17,
+    "seances_closes": 18,
     "compte_usd": 10000.0,
-    "equity_fermee_usd": 10118.01,
+    "equity_fermee_usd": 10280.52,
     "perte_max_usd": 69.09,
     "perte_max_pct": 0.6782
   },
@@ -158,14 +158,14 @@
       "journal": "carnets/shadow-2255.json",
       "etat": "ouvert",
       "ouvert_le": "2026-12-02",
-      "derniere_bougie_fermee": "2026-12-27T23:00:00+00:00",
+      "derniere_bougie_fermee": "2026-12-28T23:00:00+00:00",
       "score_juge": 1059.18,
       "nombre_trades_fermes": 5,
       "resultat_net_usd": 156.38,
-      "position_ouverte": false,
+      "position_ouverte": true,
       "live": false,
       "ordre_reel": false,
-      "seances_closes": 17,
+      "seances_closes": 18,
       "compte_usd": 10000.0,
       "equity_fermee_usd": 10156.38,
       "perte_max_usd": 69.12,
@@ -183,14 +183,14 @@
       "journal": "carnets/shadow-2155.json",
       "etat": "ouvert",
       "ouvert_le": "2026-12-02",
-      "derniere_bougie_fermee": "2026-12-27T23:00:00+00:00",
+      "derniere_bougie_fermee": "2026-12-28T23:00:00+00:00",
       "score_juge": 892.48,
       "nombre_trades_fermes": 5,
       "resultat_net_usd": 156.38,
-      "position_ouverte": false,
+      "position_ouverte": true,
       "live": false,
       "ordre_reel": false,
-      "seances_closes": 17,
+      "seances_closes": 18,
       "compte_usd": 10000.0,
       "equity_fermee_usd": 10156.38,
       "perte_max_usd": 69.12,
@@ -207,7 +207,7 @@
       },
       "score_juge": 1059.18,
       "resultat_net_usd": 156.38,
-      "delta_vs_official_usd": 38.37,
+      "delta_vs_official_usd": -124.14,
       "perte_max_pct": 0.6807,
       "nombre_trades_fermes": 5,
       "criteres": [
@@ -246,7 +246,7 @@
               "2026-12-02"
             ],
             "dernieres": [
-              "2026-12-27T23:00:00+00:00"
+              "2026-12-28T23:00:00+00:00"
             ]
           },
           "seuil": "même fenêtre",
@@ -256,28 +256,28 @@
           "id": "seances",
           "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
           "ok": false,
-          "mesure": 17,
+          "mesure": 18,
           "seuil": 20,
-          "motif": "17 séance(s) close(s) (min 20)"
+          "motif": "18 séance(s) close(s) (min 20)"
         },
         {
           "id": "trades",
           "libelle": "≥ 8 trades fermés par carnet",
           "ok": false,
           "mesure": {
-            "official": 3,
+            "official": 4,
             "shadow": 5
           },
           "seuil": 8,
-          "motif": "official 3 / shadow 5 (min 8)"
+          "motif": "official 4 / shadow 5 (min 8)"
         },
         {
           "id": "pnl",
           "libelle": "Shadow bat official d'au moins 50 USD (PnL fermé)",
           "ok": false,
-          "mesure": 38.37,
+          "mesure": -124.14,
           "seuil": 50.0,
-          "motif": "delta +38.37 USD (seuil ≥ 50)"
+          "motif": "delta -124.14 USD (seuil ≥ 50)"
         },
         {
           "id": "dd_plafond",
@@ -330,7 +330,7 @@
       },
       "score_juge": 892.48,
       "resultat_net_usd": 156.38,
-      "delta_vs_official_usd": 38.37,
+      "delta_vs_official_usd": -124.14,
       "perte_max_pct": 0.6807,
       "nombre_trades_fermes": 5,
       "criteres": [
@@ -369,7 +369,7 @@
               "2026-12-02"
             ],
             "dernieres": [
-              "2026-12-27T23:00:00+00:00"
+              "2026-12-28T23:00:00+00:00"
             ]
           },
           "seuil": "même fenêtre",
@@ -379,28 +379,28 @@
           "id": "seances",
           "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
           "ok": false,
-          "mesure": 17,
+          "mesure": 18,
           "seuil": 20,
-          "motif": "17 séance(s) close(s) (min 20)"
+          "motif": "18 séance(s) close(s) (min 20)"
         },
         {
           "id": "trades",
           "libelle": "≥ 8 trades fermés par carnet",
           "ok": false,
           "mesure": {
-            "official": 3,
+            "official": 4,
             "shadow": 5
           },
           "seuil": 8,
-          "motif": "official 3 / shadow 5 (min 8)"
+          "motif": "official 4 / shadow 5 (min 8)"
         },
         {
           "id": "pnl",
           "libelle": "Shadow bat official d'au moins 50 USD (PnL fermé)",
           "ok": false,
-          "mesure": 38.37,
+          "mesure": -124.14,
           "seuil": 50.0,
-          "motif": "delta +38.37 USD (seuil ≥ 50)"
+          "motif": "delta -124.14 USD (seuil ≥ 50)"
         },
         {
           "id": "dd_plafond",
