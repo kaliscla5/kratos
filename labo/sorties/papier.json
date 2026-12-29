@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-29T06:45:30.983460+00:00",
+  "horodatage": "2026-12-29T06:46:35.963424+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -202,10 +202,10 @@
     "lot": 1.4436,
     "bougie_entree": "2026-12-20T23:00:00+00:00",
     "unite": "1j",
-    "prix_mark": 3618.79,
-    "resultat_latent_usd": 55.32,
-    "montant_usd": "+55,32 USD",
-    "texte": "Latent +55,32 USD brut · vente @ 3657,11 → mark 3618,79 · 1,44 onces · stop 3726,61 — pas un résultat fermé, avant coûts de sortie",
+    "prix_mark": 3618.07,
+    "resultat_latent_usd": 56.36,
+    "montant_usd": "+56,36 USD",
+    "texte": "Latent +56,36 USD brut · vente @ 3657,11 → mark 3618,07 · 1,44 onces · stop 3726,61 — pas un résultat fermé, avant coûts de sortie",
     "mode": "papier",
     "live": false
   },
@@ -257,9 +257,9 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.4436,
-          "prix_mark": 3618.79,
-          "resultat_latent_usd": 55.32,
-          "mark_horodatage": "2026-12-29T06:45:29.030568+00:00"
+          "prix_mark": 3618.07,
+          "resultat_latent_usd": 56.36,
+          "mark_horodatage": "2026-12-29T06:46:33.912857+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -339,9 +339,9 @@
           "bougie_entree": "2026-12-20T23:00:00+00:00",
           "unite": "1j",
           "onces": 1.4436,
-          "prix_mark": 3618.79,
-          "resultat_latent_usd": 55.32,
-          "mark_horodatage": "2026-12-29T06:45:29.030568+00:00"
+          "prix_mark": 3618.07,
+          "resultat_latent_usd": 56.36,
+          "mark_horodatage": "2026-12-29T06:46:33.912857+00:00"
         },
         "live": false,
         "ordre_reel": false,
