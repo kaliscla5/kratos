@@ -99,7 +99,7 @@
           "tenue": 5
         },
         "resultat_net_usd": 156.38,
-        "delta_vs_official_usd": 38.37,
+        "delta_vs_official_usd": -124.14,
         "score_juge": 1059.18
       },
       {
@@ -110,10 +110,10 @@
           "tenue": 5
         },
         "resultat_net_usd": 156.38,
-        "delta_vs_official_usd": 38.37,
+        "delta_vs_official_usd": -124.14,
         "score_juge": 892.48
       }
     ],
-    "official_resultat_net_usd": 118.01
+    "official_resultat_net_usd": 280.52
   }
 }
