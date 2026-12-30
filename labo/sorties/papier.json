@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-30T11:13:51.556237+00:00",
+  "horodatage": "2026-12-30T11:14:56.475368+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -287,7 +287,7 @@
           "onces": 0.8446,
           "prix_mark": 3542.81,
           "resultat_latent_usd": 3.06,
-          "mark_horodatage": "2026-12-30T11:13:49.350677+00:00"
+          "mark_horodatage": "2026-12-30T11:14:54.345673+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -319,7 +319,7 @@
           "onces": 0.8446,
           "prix_mark": 3542.81,
           "resultat_latent_usd": 3.06,
-          "mark_horodatage": "2026-12-30T11:13:49.350677+00:00"
+          "mark_horodatage": "2026-12-30T11:14:54.345673+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -380,7 +380,7 @@
             "onces": 0.8446,
             "prix_mark": 3542.81,
             "resultat_latent_usd": 3.06,
-            "mark_horodatage": "2026-12-30T11:13:49.350677+00:00"
+            "mark_horodatage": "2026-12-30T11:14:54.345673+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -413,7 +413,7 @@
             "onces": 0.8446,
             "prix_mark": 3542.81,
             "resultat_latent_usd": 3.06,
-            "mark_horodatage": "2026-12-30T11:13:49.350677+00:00"
+            "mark_horodatage": "2026-12-30T11:14:54.345673+00:00"
           },
           "live": false,
           "ordre_reel": false,
