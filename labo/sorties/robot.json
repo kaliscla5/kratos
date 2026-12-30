@@ -50,7 +50,7 @@
           "onces": 0.8446,
           "prix_mark": 3526.33,
           "resultat_latent_usd": 16.98,
-          "mark_horodatage": "2026-12-30T22:56:07.587647+00:00"
+          "mark_horodatage": "2026-12-30T22:57:12.479945+00:00"
         }
       },
       {
@@ -68,7 +68,7 @@
           "onces": 0.8446,
           "prix_mark": 3526.33,
           "resultat_latent_usd": 16.98,
-          "mark_horodatage": "2026-12-30T22:56:07.587647+00:00"
+          "mark_horodatage": "2026-12-30T22:57:12.479945+00:00"
         }
       }
     ],
@@ -126,7 +126,7 @@
             "onces": 0.8446,
             "prix_mark": 3526.33,
             "resultat_latent_usd": 16.98,
-            "mark_horodatage": "2026-12-30T22:56:07.587647+00:00"
+            "mark_horodatage": "2026-12-30T22:57:12.479945+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -159,7 +159,7 @@
             "onces": 0.8446,
             "prix_mark": 3526.33,
             "resultat_latent_usd": 16.98,
-            "mark_horodatage": "2026-12-30T22:56:07.587647+00:00"
+            "mark_horodatage": "2026-12-30T22:57:12.479945+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -169,18 +169,18 @@
       ]
     }
   },
-  "horodatage": "2026-12-30T22:56:07.587647+00:00",
+  "horodatage": "2026-12-30T22:57:12.479945+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté.",
   "sante": {
     "ok": true,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-30T22:56:07.587647+00:00",
+    "battement_horodatage": "2026-12-30T22:57:12.479945+00:00",
     "battement_age_s": 0,
     "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-30T21:30:00+00:00",
-    "donnees_age_s": 5167,
+    "donnees_age_s": 5232,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": false,
