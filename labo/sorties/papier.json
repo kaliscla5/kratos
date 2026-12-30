@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-30T07:14:13.851513+00:00",
+  "horodatage": "2026-12-30T07:15:19.610998+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 4, amplitude 1,7, tenue 6). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -285,9 +285,9 @@
           "bougie_entree": "2026-12-29T23:00:00+00:00",
           "unite": "1j",
           "onces": 0.8446,
-          "prix_mark": 3565.76,
-          "resultat_latent_usd": -16.33,
-          "mark_horodatage": "2026-12-30T07:14:11.483212+00:00"
+          "prix_mark": 3566.4,
+          "resultat_latent_usd": -16.87,
+          "mark_horodatage": "2026-12-30T07:15:17.221574+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -317,9 +317,9 @@
           "bougie_entree": "2026-12-29T23:00:00+00:00",
           "unite": "1j",
           "onces": 0.8446,
-          "prix_mark": 3565.76,
-          "resultat_latent_usd": -16.33,
-          "mark_horodatage": "2026-12-30T07:14:11.483212+00:00"
+          "prix_mark": 3566.4,
+          "resultat_latent_usd": -16.87,
+          "mark_horodatage": "2026-12-30T07:15:17.221574+00:00"
         },
         "live": false,
         "ordre_reel": false,
@@ -378,9 +378,9 @@
             "bougie_entree": "2026-12-29T23:00:00+00:00",
             "unite": "1j",
             "onces": 0.8446,
-            "prix_mark": 3565.76,
-            "resultat_latent_usd": -16.33,
-            "mark_horodatage": "2026-12-30T07:14:11.483212+00:00"
+            "prix_mark": 3566.4,
+            "resultat_latent_usd": -16.87,
+            "mark_horodatage": "2026-12-30T07:15:17.221574+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -411,9 +411,9 @@
             "bougie_entree": "2026-12-29T23:00:00+00:00",
             "unite": "1j",
             "onces": 0.8446,
-            "prix_mark": 3565.76,
-            "resultat_latent_usd": -16.33,
-            "mark_horodatage": "2026-12-30T07:14:11.483212+00:00"
+            "prix_mark": 3566.4,
+            "resultat_latent_usd": -16.87,
+            "mark_horodatage": "2026-12-30T07:15:17.221574+00:00"
           },
           "live": false,
           "ordre_reel": false,
