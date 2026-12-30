@@ -10,10 +10,10 @@
     "amplitude": 1.7,
     "tenue": 6
   },
-  "dernier_prix_labo": 3524.820068,
+  "dernier_prix_labo": 3523.820068,
   "source_prix": "spot_public",
-  "stop": 3489.57186732,
-  "onces": 2.837,
+  "stop": 3488.58186732,
+  "onces": 2.8378,
   "ordre": {
     "statut": "refusé",
     "motif": "interrupteur éteint : aucun ordre envoyé"
@@ -23,17 +23,37 @@
     "etat": "multi",
     "multi": true,
     "nombre_carnets": 3,
-    "lignes_ajoutees": 0,
-    "position": null,
+    "lignes_ajoutees": 1,
+    "position": {
+      "sens": -1,
+      "prix_entree": 3523.3,
+      "stop": 3662.48,
+      "bougie_entree": "2026-12-30T23:00:00+00:00",
+      "unite": "1j",
+      "onces": 0.7388,
+      "prix_mark": 3523.82,
+      "resultat_latent_usd": -0.38,
+      "mark_horodatage": "2026-12-30T23:18:38.771246+00:00"
+    },
     "resultat_net_usd": 280.52,
     "carnets": [
       {
         "id": "official",
         "role": "official",
-        "etat": "a_jour",
-        "lignes_ajoutees": 0,
+        "etat": "mis_a_jour",
+        "lignes_ajoutees": 1,
         "resultat_net_usd": 280.52,
-        "position": null
+        "position": {
+          "sens": -1,
+          "prix_entree": 3523.3,
+          "stop": 3662.48,
+          "bougie_entree": "2026-12-30T23:00:00+00:00",
+          "unite": "1j",
+          "onces": 0.7388,
+          "prix_mark": 3523.82,
+          "resultat_latent_usd": -0.38,
+          "mark_horodatage": "2026-12-30T23:18:38.771246+00:00"
+        }
       },
       {
         "id": "shadow-2255",
@@ -48,9 +68,9 @@
           "bougie_entree": "2026-12-29T23:00:00+00:00",
           "unite": "1j",
           "onces": 0.8446,
-          "prix_mark": 3524.82,
-          "resultat_latent_usd": 18.25,
-          "mark_horodatage": "2026-12-30T23:17:33.630870+00:00"
+          "prix_mark": 3523.82,
+          "resultat_latent_usd": 19.1,
+          "mark_horodatage": "2026-12-30T23:18:38.771246+00:00"
         }
       },
       {
@@ -66,9 +86,9 @@
           "bougie_entree": "2026-12-29T23:00:00+00:00",
           "unite": "1j",
           "onces": 0.8446,
-          "prix_mark": 3524.82,
-          "resultat_latent_usd": 18.25,
-          "mark_horodatage": "2026-12-30T23:17:33.630870+00:00"
+          "prix_mark": 3523.82,
+          "resultat_latent_usd": 19.1,
+          "mark_horodatage": "2026-12-30T23:18:38.771246+00:00"
         }
       }
     ],
@@ -93,8 +113,18 @@
         "gel_bascule": true,
         "nombre_trades_fermes": 4,
         "resultat_net_usd": 280.52,
-        "position_ouverte": false,
-        "position": null,
+        "position_ouverte": true,
+        "position": {
+          "sens": -1,
+          "prix_entree": 3523.3,
+          "stop": 3662.48,
+          "bougie_entree": "2026-12-30T23:00:00+00:00",
+          "unite": "1j",
+          "onces": 0.7388,
+          "prix_mark": 3523.82,
+          "resultat_latent_usd": -0.38,
+          "mark_horodatage": "2026-12-30T23:18:38.771246+00:00"
+        },
         "live": false,
         "ordre_reel": false,
         "note": "Championne officielle (ENG-158). Gel inchangé."
@@ -124,9 +154,9 @@
             "bougie_entree": "2026-12-29T23:00:00+00:00",
             "unite": "1j",
             "onces": 0.8446,
-            "prix_mark": 3524.82,
-            "resultat_latent_usd": 18.25,
-            "mark_horodatage": "2026-12-30T23:17:33.630870+00:00"
+            "prix_mark": 3523.82,
+            "resultat_latent_usd": 19.1,
+            "mark_horodatage": "2026-12-30T23:18:38.771246+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -157,9 +187,9 @@
             "bougie_entree": "2026-12-29T23:00:00+00:00",
             "unite": "1j",
             "onces": 0.8446,
-            "prix_mark": 3524.82,
-            "resultat_latent_usd": 18.25,
-            "mark_horodatage": "2026-12-30T23:17:33.630870+00:00"
+            "prix_mark": 3523.82,
+            "resultat_latent_usd": 19.1,
+            "mark_horodatage": "2026-12-30T23:18:38.771246+00:00"
           },
           "live": false,
           "ordre_reel": false,
@@ -169,18 +199,18 @@
       ]
     }
   },
-  "horodatage": "2026-12-30T23:17:33.630870+00:00",
+  "horodatage": "2026-12-30T23:18:38.771246+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté.",
   "sante": {
     "ok": true,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-30T23:17:33.630870+00:00",
+    "battement_horodatage": "2026-12-30T23:18:38.771246+00:00",
     "battement_age_s": 0,
     "battement_stale": false,
     "battement_max_s": 1200,
-    "donnees_horodatage": "2026-12-30T21:30:00+00:00",
-    "donnees_age_s": 6453,
+    "donnees_horodatage": "2026-12-30T23:16:00+00:00",
+    "donnees_age_s": 158,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
