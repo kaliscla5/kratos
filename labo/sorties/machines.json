@@ -1,9 +1,9 @@
 {
-  "horodatage": "2026-12-31T14:34:50.375167+00:00",
+  "horodatage": "2026-12-31T15:17:52.297588+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
-      "dernier_succes": "2026-12-31T14:17:52.902467+00:00"
+      "dernier_succes": "2026-12-31T15:17:42.338218+00:00"
     },
     "juge": {
       "dernier_succes": "2026-12-31T01:23:01+00:00"
@@ -28,21 +28,33 @@
     "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
   },
   "sante": {
-    "ok": true,
+    "ok": false,
     "live": false,
     "ordre_reel": false,
     "battement_horodatage": "2026-12-31T14:34:48.284871+00:00",
-    "battement_age_s": 2,
-    "battement_stale": false,
+    "battement_age_s": 2584,
+    "battement_stale": true,
     "battement_max_s": 1200,
-    "donnees_horodatage": "2026-12-31T14:16:00+00:00",
-    "donnees_age_s": 1130,
+    "donnees_horodatage": "2026-12-31T15:16:00+00:00",
+    "donnees_age_s": 112,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
-    "alertes": [],
+    "alertes": [
+      {
+        "code": "battement_stale",
+        "gravite": "alerte",
+        "texte": "Battement robot ancien (43 min) : le papier n'avance plus tout seul."
+      }
+    ],
     "runner": "ubuntu-latest",
     "note": "Robot démo sur cloud ubuntu-latest : la veille PC-KALIS ne coupe pas le papier. Live OFF."
   },
-  "alertes": []
+  "alertes": [
+    {
+      "code": "battement_stale",
+      "gravite": "alerte",
+      "texte": "Battement robot ancien (43 min) : le papier n'avance plus tout seul."
+    }
+  ]
 }
