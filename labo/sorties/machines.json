@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-31T19:17:39.914494+00:00",
+  "horodatage": "2026-12-31T19:22:40.655795+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
@@ -12,7 +12,7 @@
       "dernier_succes": "2026-12-11T07:50:35.334211+00:00"
     },
     "robot_demo": {
-      "dernier_succes": "2026-12-31T14:34:48.284871+00:00"
+      "dernier_succes": "2026-12-31T19:22:37.488716+00:00"
     }
   },
   "courtier": "TradeLocker démo, lecture seule",
@@ -28,33 +28,21 @@
     "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
   },
   "sante": {
-    "ok": false,
+    "ok": true,
     "live": false,
     "ordre_reel": false,
-    "battement_horodatage": "2026-12-31T14:34:48.284871+00:00",
-    "battement_age_s": 16971,
-    "battement_stale": true,
+    "battement_horodatage": "2026-12-31T19:22:37.488716+00:00",
+    "battement_age_s": 3,
+    "battement_stale": false,
     "battement_max_s": 1200,
     "donnees_horodatage": "2026-12-31T19:16:00+00:00",
-    "donnees_age_s": 99,
+    "donnees_age_s": 400,
     "donnees_stale": false,
     "donnees_max_s": 10800,
     "seance_ouverte": true,
-    "alertes": [
-      {
-        "code": "battement_stale",
-        "gravite": "alerte",
-        "texte": "Battement robot ancien (282 min) : le papier n'avance plus tout seul."
-      }
-    ],
+    "alertes": [],
     "runner": "ubuntu-latest",
     "note": "Robot démo sur cloud ubuntu-latest : la veille PC-KALIS ne coupe pas le papier. Live OFF."
   },
-  "alertes": [
-    {
-      "code": "battement_stale",
-      "gravite": "alerte",
-      "texte": "Battement robot ancien (282 min) : le papier n'avance plus tout seul."
-    }
-  ]
+  "alertes": []
 }
