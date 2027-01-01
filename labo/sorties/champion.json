@@ -88,7 +88,7 @@
       "go_requis": true,
       "gel_bascule": true,
       "swap_autorise": false,
-      "motif": "preuve non atteinte — séances · shadow-2255: séances, trades, PnL · shadow-2155: séances, trades, PnL"
+      "motif": "preuve non atteinte — shadow-2255: trades, PnL · shadow-2155: trades, PnL"
     },
     "shadows": [
       {
