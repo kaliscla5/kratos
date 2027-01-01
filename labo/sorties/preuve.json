@@ -1,5 +1,5 @@
 {
-  "horodatage": "2027-01-01T00:49:42.271987+00:00",
+  "horodatage": "2027-01-01T00:50:07.231829+00:00",
   "etape": 2,
   "produit": "Artémis",
   "live": false,
@@ -11,7 +11,7 @@
   "go_requis": true,
   "preuve_atteinte": false,
   "candidates_ok": [],
-  "motif": "preuve non atteinte — séances · shadow-2255: séances, trades, PnL · shadow-2155: séances, trades, PnL",
+  "motif": "preuve non atteinte — shadow-2255: trades, PnL · shadow-2155: trades, PnL",
   "criteres": [
     {
       "id": "live_off",
@@ -93,7 +93,7 @@
           "2026-12-02"
         ],
         "dernieres": [
-          "2026-12-29T23:00:00+00:00"
+          "2026-12-30T23:00:00+00:00"
         ]
       },
       "seuil": "même fenêtre",
@@ -102,10 +102,10 @@
     {
       "id": "seances",
       "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
-      "ok": false,
-      "mesure": 19,
+      "ok": true,
+      "mesure": 20,
       "seuil": 20,
-      "motif": "19 séance(s) close(s) (min 20)"
+      "motif": "20 séance(s) close(s) (min 20)"
     },
     {
       "id": "pas_de_swap_auto",
@@ -132,14 +132,14 @@
     "journal": "journal.json",
     "etat": "ouvert",
     "ouvert_le": "2026-12-02",
-    "derniere_bougie_fermee": "2026-12-29T23:00:00+00:00",
+    "derniere_bougie_fermee": "2026-12-30T23:00:00+00:00",
     "score_juge": 695.12,
     "nombre_trades_fermes": 4,
     "resultat_net_usd": 280.52,
     "position_ouverte": true,
     "live": false,
     "ordre_reel": false,
-    "seances_closes": 19,
+    "seances_closes": 20,
     "compte_usd": 10000.0,
     "equity_fermee_usd": 10280.52,
     "perte_max_usd": 69.09,
@@ -158,14 +158,14 @@
       "journal": "carnets/shadow-2255.json",
       "etat": "ouvert",
       "ouvert_le": "2026-12-02",
-      "derniere_bougie_fermee": "2026-12-29T23:00:00+00:00",
+      "derniere_bougie_fermee": "2026-12-30T23:00:00+00:00",
       "score_juge": 1059.18,
       "nombre_trades_fermes": 5,
       "resultat_net_usd": 156.38,
       "position_ouverte": true,
       "live": false,
       "ordre_reel": false,
-      "seances_closes": 19,
+      "seances_closes": 20,
       "compte_usd": 10000.0,
       "equity_fermee_usd": 10156.38,
       "perte_max_usd": 69.12,
@@ -183,14 +183,14 @@
       "journal": "carnets/shadow-2155.json",
       "etat": "ouvert",
       "ouvert_le": "2026-12-02",
-      "derniere_bougie_fermee": "2026-12-29T23:00:00+00:00",
+      "derniere_bougie_fermee": "2026-12-30T23:00:00+00:00",
       "score_juge": 892.48,
       "nombre_trades_fermes": 5,
       "resultat_net_usd": 156.38,
       "position_ouverte": true,
       "live": false,
       "ordre_reel": false,
-      "seances_closes": 19,
+      "seances_closes": 20,
       "compte_usd": 10000.0,
       "equity_fermee_usd": 10156.38,
       "perte_max_usd": 69.12,
@@ -246,7 +246,7 @@
               "2026-12-02"
             ],
             "dernieres": [
-              "2026-12-29T23:00:00+00:00"
+              "2026-12-30T23:00:00+00:00"
             ]
           },
           "seuil": "même fenêtre",
@@ -255,10 +255,10 @@
         {
           "id": "seances",
           "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
-          "ok": false,
-          "mesure": 19,
+          "ok": true,
+          "mesure": 20,
           "seuil": 20,
-          "motif": "19 séance(s) close(s) (min 20)"
+          "motif": "20 séance(s) close(s) (min 20)"
         },
         {
           "id": "trades",
@@ -313,13 +313,12 @@
         }
       ],
       "manquants": [
-        "seances",
         "trades",
         "pnl"
       ],
       "criteres_ok": false,
       "preuve_atteinte": false,
-      "motif": "preuve non atteinte : séances, trades, PnL"
+      "motif": "preuve non atteinte : trades, PnL"
     },
     {
       "id": "shadow-2155",
@@ -369,7 +368,7 @@
               "2026-12-02"
             ],
             "dernieres": [
-              "2026-12-29T23:00:00+00:00"
+              "2026-12-30T23:00:00+00:00"
             ]
           },
           "seuil": "même fenêtre",
@@ -378,10 +377,10 @@
         {
           "id": "seances",
           "libelle": "≥ 20 séances 1j closes depuis ouvert_le",
-          "ok": false,
-          "mesure": 19,
+          "ok": true,
+          "mesure": 20,
           "seuil": 20,
-          "motif": "19 séance(s) close(s) (min 20)"
+          "motif": "20 séance(s) close(s) (min 20)"
         },
         {
           "id": "trades",
@@ -436,13 +435,12 @@
         }
       ],
       "manquants": [
-        "seances",
         "trades",
         "pnl"
       ],
       "criteres_ok": false,
       "preuve_atteinte": false,
-      "motif": "preuve non atteinte : séances, trades, PnL"
+      "motif": "preuve non atteinte : trades, PnL"
     }
   ],
   "note": "Mesure papier hors juge. Score juge ≠ preuve. Même si preuve_atteinte, GEL_BASCULE reste True jusqu'au GO Kalis. Live OFF. Aucun swap auto."
